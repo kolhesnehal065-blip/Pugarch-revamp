@@ -1,0 +1,536 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Mail, Menu, X } from 'lucide-react';
+import {
+  COMPANY_INFO,
+  PrototypeKey,
+  ROUTE_META,
+  RouteKey,
+} from './data/pugarchData';
+import { PugArchLogo } from './components/PugArchLogo';
+import { PageExportModal } from './components/PageExportModal';
+import { ThreeBackground } from './components/ThreeBackground';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { WorkPage } from './pages/WorkPage';
+import { BlogsPage } from './pages/BlogsPage';
+import { CareersPage } from './pages/CareersPage';
+import { ContactPage } from './pages/ContactPage';
+import { PoliciesPage } from './pages/PoliciesPage';
+
+function parseHashRoute(): RouteKey {
+  const hash = window.location.hash.replace('#', '') as RouteKey;
+  return ROUTE_META[hash] ? hash : 'home';
+}
+
+const NAV_LINKS: { key: RouteKey; label: string }[] = [
+  { key: 'home', label: 'Home' },
+  { key: 'about', label: 'About' },
+  { key: 'services', label: 'Services' },
+  { key: 'work', label: 'Our Work' },
+  { key: 'blogs', label: 'Blogs' },
+  { key: 'careers', label: 'Careers' },
+  { key: 'contact', label: 'Contact' },
+];
+
+export default function App() {
+  const [route, setRoute] = useState<RouteKey>(() => parseHashRoute());
+  const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
+  const pageContainerRef = useRef<HTMLDivElement>(null);
+
+  const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
+    const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
+    setRoute(validRoute);
+    setMobileMenuOpen(false);
+    document.title = ROUTE_META[validRoute].title;
+
+    if (pushState && window.location.hash !== `#${validRoute}`) {
+      window.history.pushState({ route: validRoute }, ROUTE_META[validRoute].title, `#${validRoute}`);
+    }
+
+    if (scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    document.title = ROUTE_META[route].title;
+  }, [route]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const nextRoute = parseHashRoute();
+      navigate(nextRoute, false);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [navigate]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+      setScrollProgress(Math.min(100, (window.scrollY / maxScroll) * 100));
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleDownloadStandalonePage = (targetRoute: RouteKey) => {
+    const meta = ROUTE_META[targetRoute];
+    if (!meta) return;
+
+    const currentHtml = pageContainerRef.current?.innerHTML ?? '';
+    const noteIfDifferent =
+      targetRoute !== route
+        ? `<div style="max-width:1120px;margin:16px auto;padding:12px 16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;font-size:12px;color:#475569;">Exported view snapshot for <strong>${meta.label}</strong> (${meta.filename}). Open the live portal to switch interactive routes dynamically.</div>`
+        : '';
+
+    const standaloneHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${meta.title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; background: #FFFFFF; color: #0F172A; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="/assets/aistudio/image_1b6b2826.png" alt="PugArch Technology Pvt. Ltd." class="h-10 w-auto object-contain" />
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Our Work</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  ${noteIfDifferent}
+  ${currentHtml}
+  <footer class="bg-slate-50 text-slate-600 py-10 mt-12 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>© 2026 ${COMPANY_INFO.name} · Nagpur &amp; Mumbai · ${COMPANY_INFO.phone}</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="whatsapp-policy.html">WhatsApp Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+    const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = meta.filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
+      {/* Global Whole-Website Background Image */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/assets/site-background.jpg')" }}
+        aria-hidden="true"
+      />
+
+      {/* Global Three.js Animated Background */}
+      <ThreeBackground />
+
+      {/* Top Scroll Progress Bar */}
+      <div
+        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 transition-all duration-100"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
+      {/* Sticky 3-Zone Top Navigation Header */}
+      <header className="sticky top-0 z-40 glass-nav">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-8">
+          {/* Zone 1: Clean Brand Lockup */}
+          <button
+            type="button"
+            onClick={() => navigate('home')}
+            className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg"
+            aria-label="PugArch Technology Home"
+          >
+            <PugArchLogo variant="header" />
+          </button>
+
+          {/* Zone 2: Clean Single-Line Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
+            {NAV_LINKS.map((item) => {
+              const active = route === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => navigate(item.key)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    active ? 'nav-active' : ''
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Primary Action + Mobile Menu Trigger */}
+          <div className="flex items-center gap-3 shrink-0">
+           
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
+            {NAV_LINKS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => navigate(item.key)}
+                aria-current={route === item.key ? 'page' : undefined}
+                className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${
+                  route === item.key ? 'bg-[#FDF2F3] text-[#BC1823] font-semibold' : 'hover:bg-[#F8F9FC]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <div className="border-t border-slate-100 pt-2.5 mt-2 grid grid-cols-3 gap-2 text-xs">
+              <button
+                type="button"
+                onClick={() => navigate('terms')}
+                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
+              >
+                Terms
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('privacy')}
+                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
+              >
+                Privacy
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('whatsapp-policy')}
+                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
+              >
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Active Page Content with Smooth CSS Route Transitions */}
+      <div ref={pageContainerRef} className="flex-1 relative z-10">
+        <div key={route} className="animate-fade-slide-up">
+          {route === 'home' && (
+            <HomePage
+              onNavigate={navigate}
+              onSelectPrototype={(proto) => setActiveProto(proto)}
+            />
+          )}
+          {route === 'about' && <AboutPage onNavigate={navigate} />}
+          {route === 'services' && <ServicesPage onNavigate={navigate} />}
+          {route === 'work' && (
+            <WorkPage
+              activeProto={activeProto}
+              onSelectPrototype={(proto) => setActiveProto(proto)}
+              onNavigate={navigate}
+            />
+          )}
+          {route === 'blogs' && <BlogsPage onNavigate={navigate} />}
+          {route === 'careers' && (
+            <CareersPage onNavigate={navigate} focusJoinFormSignal={focusJoinFormSignal} />
+          )}
+          {route === 'contact' && <ContactPage onNavigate={navigate} />}
+          {(route === 'terms' || route === 'privacy' || route === 'whatsapp-policy') && (
+            <PoliciesPage policyType={route} onNavigate={navigate} />
+          )}
+        </div>
+      </div>
+
+      {/* Global Corporate Footer — Deep Plum (#3F1A57) */}
+      <footer className="bg-[#3F1A57] text-white/80 pt-10 pb-10 border-t border-[#5D297D] relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Top Call-to-Action Strip */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-white/15">
+            <div className="space-y-0.5">
+              <div className="text-xs font-mono font-semibold text-[#F5F0F9]">
+                Careers &amp; Engineering Delivery
+              </div>
+              <div className="font-display font-bold text-base text-white">
+                Build enterprise mobility, GIS, and digital communication platforms with us.
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                navigate('careers', true, false);
+                setFocusJoinFormSignal((prev) => prev + 1);
+              }}
+              className="px-5 py-2.5 rounded-lg bg-[#BC1823] hover:bg-[#E51922] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
+            >
+              Join Our Team!
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+            {/* Brand, Tagline & Follow Us On */}
+            <div className="lg:col-span-3 space-y-5">
+              <button
+                type="button"
+                onClick={() => navigate('home')}
+                className="text-left cursor-pointer inline-flex px-3 py-1.5 rounded-xl bg-white shadow-sm"
+                aria-label="PugArch Home"
+              >
+                <PugArchLogo variant="footer" />
+              </button>
+              <p className="text-sm text-white/75 leading-relaxed">
+                PugArch - Shaping Tomorrow&apos;s Tech Landscape
+              </p>
+
+              <div className="space-y-2.5">
+                <div className="text-xs font-semibold text-white">Follow Us On</div>
+                <div className="flex items-center gap-2.5">
+                  <a
+                    href="https://www.linkedin.com/company/pugarch-technology-pvt-ltd/"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="PugArch LinkedIn"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.facebook.com/pugarch"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="PugArch Facebook"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/pugarch"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="PugArch Instagram"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    aria-label="Email PugArch"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setExportModalOpen(true)}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-mono text-white/90 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Export Individual .HTML Pages</span>
+              </button>
+            </div>
+
+            {/* Quick Links */}
+            <div className="lg:col-span-3 space-y-3.5">
+              <h4 className="font-display font-bold text-sm text-white">Quick Links</h4>
+              <ul className="space-y-2.5 text-sm text-white/75">
+                {(
+                  [
+                    { routeKey: 'home', label: 'Home' },
+                    { routeKey: 'services', label: 'Services' },
+                    { routeKey: 'about', label: 'About Us' },
+                    { routeKey: 'blogs', label: 'Blog' },
+                    { routeKey: 'work', label: 'Products' },
+                    { routeKey: 'contact', label: 'Contact Us' },
+                  ] as { routeKey: RouteKey; label: string }[]
+                ).map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(item.routeKey)}
+                      className="hover:text-white transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Legal & Compliance */}
+            <div className="lg:col-span-2 space-y-3.5">
+              <h4 className="font-display font-bold text-sm text-white">Legal &amp; Compliance</h4>
+              <ul className="space-y-2.5 text-sm text-white/75">
+                {(
+                  [
+                    { routeKey: 'about', label: 'About Us' },
+                    { routeKey: 'contact', label: 'Contact' },
+                    { routeKey: 'privacy', label: 'Privacy Policy' },
+                    { routeKey: 'terms', label: 'Terms & Conditions' },
+                    { routeKey: 'whatsapp-policy', label: 'WhatsApp Policy' },
+                  ] as { routeKey: RouteKey; label: string }[]
+                ).map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(item.routeKey)}
+                      className="hover:text-white transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact Us */}
+            <div className="lg:col-span-4 space-y-3 text-xs">
+              <h4 className="font-display font-bold text-sm text-white">Contact Us</h4>
+              <p className="text-white/75 leading-relaxed">
+                <strong className="text-white">Registered Office (Nagpur):</strong> L-18 LIG Mahada
+                Colony, Laxman Nagar, Manewada, Nagpur, Maharashtra - 440027
+              </p>
+              <p className="text-white/75 leading-relaxed">
+                <strong className="text-white">Branch Office (Mumbai):</strong> W-31/2403, Lodha Amara,
+                Sandozbaugh, Thane-400607 &amp; Off No. 128, Raghuleela Mega Mall, Kandivali (W),
+                Mumbai-400067, Maharashtra, India
+              </p>
+              <ul className="space-y-1.5 pt-1 text-white/85">
+                <li>
+                  <span className="text-white/40 mr-1.5" aria-hidden="true">•</span>
+                  <strong className="text-white">Mail:</strong>{' '}
+                  <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#F5F0F9] font-medium hover:underline">
+                    {COMPANY_INFO.email}
+                  </a>
+                </li>
+                <li>
+                  <span className="text-white/40 mr-1.5" aria-hidden="true">•</span>
+                  <strong className="text-white">Contact No:</strong>{' '}
+                  <a href="tel:+918180006916" className="font-mono font-semibold text-white hover:text-[#F5F0F9]">
+                    8180006916
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Certifications & Standards Row */}
+          <div className="py-8 border-b border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="text-xs font-mono font-semibold text-white/70 tracking-wide shrink-0">
+              Certifications &amp; Standards
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 lg:max-w-4xl">
+              {[
+                { code: 'ISO 9001:2015', subtitle: 'Quality Management', shortCode: '9001:2015' },
+                { code: 'ISO/IEC 20000-1:2018', subtitle: 'IT Service Management', shortCode: '20000-1:2018' },
+                { code: 'ISO/IEC 27001:2022', subtitle: 'Information Security', shortCode: '27001:2022' },
+              ].map((iso) => (
+                <div
+                  key={iso.code}
+                  className="p-3.5 rounded-xl bg-white/10 border border-white/15 flex items-center gap-3.5"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#F5F0F9] flex flex-col items-center justify-center shrink-0 px-1">
+                    <span className="font-display font-extrabold text-[11px] text-[#5D297D] leading-none">
+                      ISO
+                    </span>
+                    <span className="font-mono font-bold text-[7.5px] text-[#181A20] tabular-nums leading-tight mt-0.5">
+                      {iso.shortCode}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-display font-bold text-sm text-white truncate tabular-nums">
+                      {iso.code}
+                    </div>
+                    <div className="text-xs text-white/70 mt-0.5 truncate">{iso.subtitle}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Copyright & Non-Government Authority Disclosure */}
+          <div className="pt-6 text-center space-y-1.5 text-xs">
+            <div className="text-white/90 font-medium">
+              © 2026 PugArch Technology Pvt Ltd. All rights reserved.
+            </div>
+            <div className="text-white/60">
+              PugArch Technology is a private technology service provider and is not a government
+              authority.
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Standalone .HTML Page Exporter Modal */}
+      <PageExportModal
+        isOpen={exportModalOpen}
+        onClose={() => setExportModalOpen(false)}
+        onDownloadPage={handleDownloadStandalonePage}
+      />
+    </div>
+  );
+}

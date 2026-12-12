@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PugArch Technology Pvt. Ltd. — Intelligent Enterprise &amp; GovTech Solutions</title>
+  <meta name="description" content="PugArch Technology Pvt. Ltd. — Turning complex enterprise, field, and public-sector workflows into high-precision web, mobile, GIS, and AI-powered platforms." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              red: '#DC2626',
+              redDark: '#B91C1C',
+              blue: '#1D4ED8',
+              blueDark: '#1E40AF',
+              slate: '#0F172A',
+              surface: '#F8FAFC',
+            }
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -8px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03)',
+            'elevated': '0 24px 54px -12px rgba(15, 23, 42, 0.12), 0 8px 20px -4px rgba(29, 78, 216, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js (r128) & GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle Light Architectural Grid Pattern */
+    .architectural-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+    }
+
+    /* Glassmorphic Light Header */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+    }
+
+    /* Active Navigation Pill */
+    .nav-link.nav-active {
+      color: #1D4ED8;
+      font-weight: 600;
+      position: relative;
+    }
+    .nav-link.nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #DC2626, #1D4ED8);
+    }
+
+    /* True 3D Interactive Perspective Tilt Cards with Specular Sheen & Depth Pop-Out */
+    .tilt-3d-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+      transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+
+    .tilt-3d-card:hover {
+      border-color: rgba(29, 78, 216, 0.35);
+      box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.14), 0 0 28px rgba(220, 38, 38, 0.08);
+    }
+
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        circle 280px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(220, 38, 38, 0.08),
+        rgba(29, 78, 216, 0.12) 45%,
+        transparent 75%
+      );
+      z-index: 2;
+    }
+
+    .tilt-3d-card:hover .tilt-sheen {
+      opacity: 1;
+    }
+
+    .tilt-inner {
+      transform: translateZ(20px);
+      transform-style: preserve-3d;
+    }
+
+    /* Continuous Ambient Floating & Marquee Keyframes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 34s linear infinite;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track-left,
+    .marquee-wrapper:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    /* Prototype Mockup Scanline */
+    @keyframes scanPulse {
+      0% { transform: translateY(-100%); opacity: 0.2; }
+      50% { opacity: 0.85; }
+      100% { transform: translateY(220%); opacity: 0.2; }
+    }
+    .scan-beam {
+      animation: scanPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Multi-page view management */
+    .page-view {
+      display: none;
+    }
+    .page-view.active-page {
+      display: block;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+
+<body class="bg-white text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Persistent Full-Viewport 3D WebGL Architectural Ambient Canvas -->
+  <div id="global-three-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-85" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#DC2626] via-[#1D4ED8] to-[#2563EB] z-[60] transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY MULTI-PAGE GLASS HEADER WITH OFFICIAL RED & BLUE PUGARCH LOGO  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Official PugArch Red & Royal Blue Logo -->
+      <a href="#home" data-route="home" class="route-link flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PugArch Red and Blue Emblem">
+            <defs>
+              <linearGradient id="pugHeaderRed" x1="6" y1="5" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EF4444"/>
+                <stop offset="100%" stop-color="#B91C1C"/>
+              </linearGradient>
+              <linearGradient id="pugHeaderBlue" x1="10" y1="12" x2="32" y2="35" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+            </defs>
+            <path d="M9 33V12.5C9 8.91015 11.9101 6 15.5 6H23.5C28.7467 6 33 10.2533 33 15.5C33 20.7467 28.7467 25 23.5 25H16.5V19.5H23C25.4853 19.5 27.5 17.4853 27.5 15C27.5 12.5147 25.4853 10.5 23 10.5H15V33H9Z" fill="url(#pugHeaderRed)"/>
+            <path d="M15.5 14H22.2C23.7464 14 25 15.2536 25 16.8C25 18.3464 23.7464 19.6 22.2 19.6H15.5V35H10V19.5C10 16.4624 12.4624 14 15.5 14Z" fill="url(#pugHeaderBlue)" fill-opacity="0.94"/>
+            <circle cx="28.5" cy="30.5" r="3" fill="#2563EB"/>
+            <circle cx="28.5" cy="30.5" r="1.2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-[22px] tracking-tight leading-none flex items-center">
+            <span class="text-[#DC2626]">Pug</span><span class="text-[#1D4ED8]">Arch</span>
+          </span>
+          <span class="text-[9.5px] font-mono font-semibold uppercase tracking-[0.14em] text-slate-500 mt-1">Technology Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Multi-Page Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-600">
+        <a href="#home" data-route="home" class="route-link nav-link nav-active hover:text-[#1D4ED8] transition-colors py-1">Home</a>
+        <a href="#about" data-route="about" class="route-link nav-link hover:text-[#1D4ED8] transition-colors py-1">About Us</a>
+        <a href="#services" data-route="services" class="route-link nav-link hover:text-[#1D4ED8] transition-colors py-1">Services</a>
+        <a href="#work" data-route="work" class="route-link nav-link hover:text-[#1D4ED8] transition-colors py-1">Our Work</a>
+        <a href="#contact" data-route="contact" class="route-link nav-link hover:text-[#1D4ED8] transition-colors py-1">Contact</a>
+        <span class="h-4 w-px bg-slate-200"></span>
+        <a href="#terms" data-route="terms" class="route-link nav-link hover:text-[#DC2626] transition-colors py-1">Terms</a>
+        <a href="#privacy" data-route="privacy" class="route-link nav-link hover:text-[#DC2626] transition-colors py-1">Privacy</a>
+        <a href="#whatsapp-policy" data-route="whatsapp-policy" class="route-link nav-link hover:text-emerald-600 transition-colors py-1">WhatsApp Policy</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openPageExportModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-mono font-semibold transition-colors cursor-pointer">
+          <span>Pages (.html)</span>
+        </button>
+        <a href="#work" data-route="work" class="route-link hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity">
+          <span>Live Prototypes</span>
+        </a>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#home" data-route="home" class="route-link block px-3 py-2 rounded-xl hover:bg-slate-50">Home (index.html)</a>
+      <a href="#about" data-route="about" class="route-link block px-3 py-2 rounded-xl hover:bg-slate-50">About Us (about.html)</a>
+      <a href="#services" data-route="services" class="route-link block px-3 py-2 rounded-xl hover:bg-slate-50">Services &amp; Stack (services.html)</a>
+      <a href="#work" data-route="work" class="route-link block px-3 py-2 rounded-xl hover:bg-slate-50">Our Work &amp; Prototypes (work.html)</a>
+      <a href="#contact" data-route="contact" class="route-link block px-3 py-2 rounded-xl hover:bg-slate-50">Contact Us (contact.html)</a>
+      <div class="border-t border-slate-100 pt-2 mt-2 grid grid-cols-3 gap-2 text-xs">
+        <a href="#terms" data-route="terms" class="route-link px-2.5 py-2 rounded-lg bg-slate-50 text-center font-semibold">Terms</a>
+        <a href="#privacy" data-route="privacy" class="route-link px-2.5 py-2 rounded-lg bg-slate-50 text-center font-semibold">Privacy</a>
+        <a href="#whatsapp-policy" data-route="whatsapp-policy" class="route-link px-2.5 py-2 rounded-lg bg-slate-50 text-center font-semibold">WhatsApp</a>
+      </div>
+      <button type="button" onclick="openPageExportModal()" class="w-full mt-2 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-mono font-semibold">
+        Download All 8 Separate .HTML Files
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: HOME (index.html)                                             -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-view active-page relative z-10">
+    <!-- Hero Section with 3D Interactive Architectural Modular Matrix -->
+    <section class="relative architectural-grid pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-xs text-xs font-mono font-semibold text-slate-700">
+              <span class="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse"></span>
+              <span>NAGPUR HQ • MUMBAI BRANCH • GOVTECH &amp; ENTERPRISE</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-slate-900 tracking-tight leading-[1.08]">
+              Intelligent <span class="bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] bg-clip-text text-transparent">Enterprise &amp; GovTech</span> Architecture.
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              <strong class="text-slate-900">PugArch Technology Pvt. Ltd.</strong> engineers high-precision web portals, offline-first field mobile apps, KML spatial telemetry, and AI biometric platforms built for ground-level scale.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a href="#work" data-route="work" class="route-link inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] text-white text-sm font-semibold shadow-elevated hover:opacity-95 transition-opacity">
+                <span>Launch 5 Live Prototypes</span>
+                <span>→</span>
+              </a>
+              <a href="#contact" data-route="contact" class="route-link inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-sm font-semibold shadow-soft transition-colors">
+                <span>Book Consultation</span>
+              </a>
+            </div>
+
+            <!-- Telemetry Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 max-w-lg">
+              <div>
+                <div class="font-display font-extrabold text-2xl text-slate-900">5+</div>
+                <div class="text-[11px] font-mono text-slate-500">Flagship Platforms</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl text-[#1D4ED8]">99.4%</div>
+                <div class="text-[11px] font-mono text-slate-500">Biometric Accuracy</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl text-[#DC2626]">STQC</div>
+                <div class="text-[11px] font-mono text-slate-500">&amp; VAPT Hardened</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Three.js 3D Architectural Modular Matrix -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl bg-white/85 backdrop-blur-md border border-slate-200/90 shadow-elevated p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                  <span class="text-[10px] font-mono font-bold uppercase text-[#1D4ED8]">3D WebGL Architectural Matrix</span>
+                  <div id="three-mode-label" class="text-xs font-semibold text-slate-800">Enterprise Stack • Step-Pyramid Matrix</div>
+                </div>
+                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                  <button type="button" id="morph-stack" onclick="setThreeFormation('stack')" class="morph-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-[#1D4ED8] text-white transition-colors cursor-pointer">STACK</button>
+                  <button type="button" id="morph-wave" onclick="setThreeFormation('wave')" class="morph-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer">WAVE</button>
+                  <button type="button" id="morph-towers" onclick="setThreeFormation('towers')" class="morph-btn px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer">TOWERS</button>
+                </div>
+              </div>
+
+              <div id="hero-three-container" class="w-full h-[330px] sm:h-[380px] rounded-2xl bg-gradient-to-b from-slate-50 to-blue-50/40 cursor-grab active:cursor-grabbing overflow-hidden"></div>
+
+              <div class="pt-3 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>Drag canvas to rotate 3D matrix</span>
+                <span class="text-emerald-600 font-semibold">● 64 NODES ACTIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continuous Dual-Direction Tech Marquee -->
+        <div class="marquee-wrapper mt-14 py-3 border-y border-slate-200/80 bg-white/80 rounded-2xl overflow-hidden space-y-2">
+          <div class="marquee-track-left gap-6 text-xs font-mono font-semibold text-slate-600">
+            <span>◆ PUGARCH EMS (AI FACE-ID)</span>
+            <span class="text-[#DC2626]">◆ PUGARCH FSM (OFFLINE FIELD SYNC)</span>
+            <span class="text-[#1D4ED8]">◆ FOREST MANAGEMENT GIS (KML PATROL)</span>
+            <span>◆ FACILITY QR ASSET AUDITS</span>
+            <span class="text-[#DC2626]">◆ JSGSMILE SHG E-PROCUREMENT</span>
+            <span class="text-[#1D4ED8]">◆ STQC &amp; VAPT CERTIFIED ARCHITECTURE</span>
+            <span>◆ PUGARCH EMS (AI FACE-ID)</span>
+            <span class="text-[#DC2626]">◆ PUGARCH FSM (OFFLINE FIELD SYNC)</span>
+            <span class="text-[#1D4ED8]">◆ FOREST MANAGEMENT GIS (KML PATROL)</span>
+            <span>◆ FACILITY QR ASSET AUDITS</span>
+            <span class="text-[#DC2626]">◆ JSGSMILE SHG E-PROCUREMENT</span>
+            <span class="text-[#1D4ED8]">◆ STQC &amp; VAPT CERTIFIED ARCHITECTURE</span>
+          </div>
+        </div>
+
+        <!-- Quick Multi-Page Directory Cards -->
+        <div class="mt-14">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a href="#about" data-route="about" class="route-link tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft group block">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-11 h-11 rounded-2xl bg-red-50 text-[#DC2626] flex items-center justify-center mb-4 font-mono font-bold text-sm">01</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-[#DC2626] transition-colors">About PugArch</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Our Nagpur &amp; Mumbai engineering DNA, mission, vision, and 4 core engineering pillars.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DC2626] mt-4">Open About Page →</span>
+            </div>
+          </a>
+
+          <a href="#services" data-route="services" class="route-link tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft group block">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center mb-4 font-mono font-bold text-sm">02</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-[#1D4ED8] transition-colors">Services &amp; Stack</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Full-stack cloud engineering, offline-first mobility, GIS spatial telemetry, and DevSecOps.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] mt-4">Open Services Page →</span>
+            </div>
+          </a>
+
+          <a href="#work" data-route="work" class="route-link tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft group block">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-11 h-11 rounded-2xl bg-red-50 text-[#DC2626] flex items-center justify-center mb-4 font-mono font-bold text-sm">03</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-[#DC2626] transition-colors">Our Work (5 Live Apps)</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Interactive simulators for EMS, FSM, Forest Management, Facility Solution &amp; jsgSmile.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DC2626] mt-4">Launch Prototypes →</span>
+            </div>
+          </a>
+
+          <a href="#contact" data-route="contact" class="route-link tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft group block">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center mb-4 font-mono font-bold text-sm">04</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-[#1D4ED8] transition-colors">Contact &amp; Offices</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Connect directly with our Nagpur Registered HQ and Mumbai Branch Office teams.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] mt-4">Open Contact Page →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME SECTION 2: ABOUT PUGARCH OVERVIEW -->
+    <section class="py-20 bg-slate-50/90 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-[#DC2626] border border-red-200 text-xs font-mono font-semibold uppercase tracking-wider">
+              01 • About PugArch Technology
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+              Built for Ground-Level Reliability &amp; Enterprise Scale
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Headquartered in Nagpur with a dedicated delivery center in Mumbai, <strong class="text-slate-900">PugArch Technology Pvt. Ltd.</strong> engineers resilient software for government departments, conservation authorities, and multi-site enterprises.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#about" data-route="about" class="route-link inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-200 text-xs font-semibold shadow-xs transition-colors">
+                Read Full Company Story →
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="tilt-3d-card p-5 rounded-2xl bg-white border border-slate-200 shadow-soft">
+              <div class="tilt-sheen"></div>
+              <div class="text-xs font-mono font-bold text-[#DC2626] mb-1">PURPOSEFUL INNOVATION</div>
+              <p class="text-xs text-slate-600 leading-relaxed">AI computer vision, offline SQLite sync, and KML spatial mapping tailored for field realities.</p>
+            </div>
+            <div class="tilt-3d-card p-5 rounded-2xl bg-white border border-slate-200 shadow-soft">
+              <div class="tilt-sheen"></div>
+              <div class="text-xs font-mono font-bold text-[#1D4ED8] mb-1">STQC &amp; VAPT HARDENED</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Strict adherence to Indian sovereign cloud norms, DPDPA 2023 privacy, and security audits.</p>
+            </div>
+            <div class="tilt-3d-card p-5 rounded-2xl bg-white border border-slate-200 shadow-soft">
+              <div class="tilt-sheen"></div>
+              <div class="text-xs font-mono font-bold text-[#1D4ED8] mb-1">HUMAN-CENTRIC UX</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Zero-training-friction apps designed for frontline beat guards, field reps, and administrators.</p>
+            </div>
+            <div class="tilt-3d-card p-5 rounded-2xl bg-white border border-slate-200 shadow-soft">
+              <div class="tilt-sheen"></div>
+              <div class="text-xs font-mono font-bold text-[#DC2626] mb-1">MEASURABLE IMPACT</div>
+              <p class="text-xs text-slate-600 leading-relaxed">Real-time operational visibility, automated payroll/SLA compliance, and transparent audit trails.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME SECTION 3: CORE SERVICES & CAPABILITIES -->
+    <section class="py-20 bg-white/90 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1D4ED8] border border-blue-200 text-xs font-mono font-semibold uppercase tracking-wider">
+              02 • Services &amp; Capabilities
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+              Full-Spectrum Technology Engineering
+            </h2>
+          </div>
+          <a href="#services" data-route="services" class="route-link inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors self-start md:self-auto">
+            Explore All 6 Capabilities →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <span class="text-xs font-mono font-bold text-[#DC2626]">01 / CLOUD &amp; WEB</span>
+              <h3 class="font-display font-bold text-lg text-slate-900 mt-2">Enterprise SaaS &amp; GovTech Portals</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Multi-tenant web applications, role-based command dashboards, and EntityLocker / ERP API integrations.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100 flex gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-700">React / Next.js</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-700">Node / Python</span>
+            </div>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <span class="text-xs font-mono font-bold text-[#1D4ED8]">02 / MOBILITY &amp; OFFLINE</span>
+              <h3 class="font-display font-bold text-lg text-slate-900 mt-2">Offline-First Android &amp; iOS Apps</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Encrypted local SQLite vaults with automatic delta sync for zero-connectivity forest and rural territories.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100 flex gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-700">Flutter / Kotlin</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-700">Geofencing</span>
+            </div>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <span class="text-xs font-mono font-bold text-[#DC2626]">03 / AI &amp; SPATIAL GIS</span>
+              <h3 class="font-display font-bold text-lg text-slate-900 mt-2">AI Biometrics &amp; KML Geo-Telemetry</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">Anti-spoof facial attendance, receipt OCR extraction, and real-time KML boundary patrol analytics.</p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-slate-100 flex gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-700">Face-ID ML</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 font-mono text-[10px] text-slate-700">PostGIS / KML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME SECTION 4: FEATURED OUR WORK TILES (ALIGNED 3-COLUMN GRID) -->
+    <section class="py-20 bg-slate-50/95 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-[#DC2626] border border-red-200 text-xs font-mono font-semibold uppercase tracking-wider">
+              03 • Our Work &amp; Flagship Platforms
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+              Production Platforms Deployed Across India
+            </h2>
+          </div>
+          <a href="#work" data-route="work" class="route-link inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] text-white text-xs font-semibold shadow-sm transition-all self-start md:self-auto">
+            Open Interactive Live Sandboxes →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Tile 1 -->
+          <div class="tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-[#1D4ED8] to-cyan-500"></div>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1D4ED8] font-mono text-[11px] font-bold">WORKFORCE OS</span>
+                  <span class="text-[11px] font-mono text-emerald-600 font-semibold">● LIVE</span>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">PugArch EMS</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">AI Face-ID biometric attendance with anti-spoof liveness, 100m site geofencing, dynamic shift rosters, and payroll automation.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500">99.4% Face Match</span>
+              <a href="#work" data-route="work" onclick="selectPrototype('ems')" class="route-link text-xs font-bold text-[#1D4ED8] hover:underline">Test Demo →</a>
+            </div>
+          </div>
+
+          <!-- Tile 2 -->
+          <div class="tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-[#DC2626] to-amber-500"></div>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] font-mono text-[11px] font-bold">FIELD FORCE</span>
+                  <span class="text-[11px] font-mono text-emerald-600 font-semibold">● LIVE</span>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">PugArch FSM</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">GPS beat route tracking, offline SQLite order booking, receipt OCR expense claims, and real-time field executive telemetry.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500">Zero-Signal Sync</span>
+              <a href="#work" data-route="work" onclick="selectPrototype('fsm')" class="route-link text-xs font-bold text-[#DC2626] hover:underline">Test Demo →</a>
+            </div>
+          </div>
+
+          <!-- Tile 3 -->
+          <div class="tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-emerald-600 to-teal-500"></div>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold">GOVTECH GIS</span>
+                  <span class="text-[11px] font-mono text-emerald-600 font-semibold">● LIVE</span>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">Forest Management</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">KML compartment patrol logging, wildlife &amp; waterhole census, and geo-stamped emergency fire/incident alerts.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500">±2.4m GPS Precision</span>
+              <a href="#work" data-route="work" onclick="selectPrototype('forest')" class="route-link text-xs font-bold text-emerald-700 hover:underline">Test Demo →</a>
+            </div>
+          </div>
+
+          <!-- Tile 4 -->
+          <div class="tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 to-orange-600"></div>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-mono text-[11px] font-bold">INFRA &amp; ASSETS</span>
+                  <span class="text-[11px] font-mono text-emerald-600 font-semibold">● LIVE</span>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">Facility Management</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">QR-tagged equipment lifecycle tracking, preventive HVAC/DG maintenance workflows, and multi-site vendor SLA audits.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500">98.6% Asset Uptime</span>
+              <a href="#work" data-route="work" onclick="selectPrototype('facility')" class="route-link text-xs font-bold text-amber-700 hover:underline">Test Demo →</a>
+            </div>
+          </div>
+
+          <!-- Tile 5 -->
+          <div class="tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 to-[#1D4ED8]"></div>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono text-[11px] font-bold">E-PROCUREMENT</span>
+                  <span class="text-[11px] font-mono text-emerald-600 font-semibold">● LIVE</span>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-slate-900">jsgSmile SHG Portal</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Digital marketplace and audited RFQ tendering platform empowering Self-Help Groups with EntityLocker KYC.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono text-slate-500">STQC &amp; VAPT Audited</span>
+              <a href="#work" data-route="work" onclick="selectPrototype('jsgsmile')" class="route-link text-xs font-bold text-indigo-700 hover:underline">Test Demo →</a>
+            </div>
+          </div>
+
+          <!-- Tile 6: Custom Enterprise Build CTA Tile -->
+          <div class="tilt-3d-card rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white border border-slate-800 shadow-elevated overflow-hidden flex flex-col justify-between p-6">
+            <div class="tilt-sheen"></div>
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 text-red-300 font-mono text-[11px] font-bold">CUSTOM ARCHITECTURE</span>
+              <h3 class="font-display font-extrabold text-xl text-white mt-3">Need a Custom Enterprise or GovTech Platform?</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">Partner with our Nagpur &amp; Mumbai engineering teams to architect bespoke web, mobile, GIS, or AI systems.</p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-white/10">
+              <a href="#contact" data-route="contact" class="route-link inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity">
+                Schedule Architecture Consultation →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME SECTION 5: DUAL OFFICES & QUICK CONTACT BANNER -->
+    <section class="py-20 bg-white/95 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="text-xs font-mono font-bold uppercase text-[#1D4ED8]">04 • Connect With PugArch</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Two Engineering Hubs. One Unified Delivery Team.</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Reach out for product demos, RFP collaborations, or enterprise software consultations.</p>
+            <div class="pt-2">
+              <a href="#contact" data-route="contact" class="route-link inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold shadow-sm transition-colors">
+                Open Contact &amp; Inquiry Form →
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div class="text-[11px] font-mono font-bold uppercase text-[#DC2626]">Registered Office • Nagpur HQ</div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">L-18 LIG Mahada Colony, Laxman Nagar, Manewada, Nagpur, Maharashtra 440034</p>
+              <div class="text-[11px] font-mono text-slate-500 mt-2">info@pugarch.in • +91 712 274 5600</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div class="text-[11px] font-mono font-bold uppercase text-[#1D4ED8]">Branch Office • Mumbai</div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">W-31/2403, Lodha Amara, Sandozbaugh, Kolshet Road, Thane West, Maharashtra 400607</p>
+              <div class="text-[11px] font-mono text-slate-500 mt-2">Mon–Sat • 10:00 AM – 7:00 PM IST</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: ABOUT US (about.html)                                         -->
+  <!-- ===================================================================== -->
+  <main id="page-about" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">About Us (about.html)</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#DC2626] border border-red-200 text-xs font-mono font-semibold uppercase tracking-wider">
+            About PugArch Technology Pvt. Ltd.
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight leading-tight">
+            Engineering Purposeful Technology for Real-World Operations.
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Founded in Nagpur with a strong operational presence in Mumbai, <strong class="text-slate-900">PugArch Technology Pvt. Ltd.</strong> specializes in building mission-critical digital ecosystems for enterprises, government departments, and field-intensive organizations.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed">
+            From deep-forest offline patrol telemetry and AI-assisted biometric workforce management to transparent SHG e-procurement portals, we architect software that thrives under real-world connectivity, compliance, and scale constraints.
+          </p>
+
+          <!-- Mission & Vision 3D Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="tilt-3d-card p-5 rounded-2xl bg-white border border-slate-200 shadow-soft">
+              <div class="tilt-sheen"></div>
+              <div class="tilt-inner">
+                <div class="text-xs font-mono font-bold uppercase text-[#DC2626] mb-1.5">Our Mission</div>
+                <p class="text-sm text-slate-700 leading-relaxed">Deliver resilient, human-centric digital systems that eliminate operational friction and empower frontline teams.</p>
+              </div>
+            </div>
+            <div class="tilt-3d-card p-5 rounded-2xl bg-white border border-slate-200 shadow-soft">
+              <div class="tilt-sheen"></div>
+              <div class="tilt-inner">
+                <div class="text-xs font-mono font-bold uppercase text-[#1D4ED8] mb-1.5">Our Vision</div>
+                <p class="text-sm text-slate-700 leading-relaxed">Be India's most trusted engineering partner for intelligent enterprise automation and public-sector digital transformation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Pillars Bento -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#DC2626] flex items-center justify-center mb-5 font-mono font-bold">01</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Purposeful Innovation</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Leveraging AI computer vision, GIS mapping, and cloud-native stacks where they solve tangible bottlenecks.</p>
+            </div>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center mb-5 font-mono font-bold">02</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Human-Centric Design</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Interfaces crafted for instant adoption—from field forest guards in low-signal zones to CXO command centers.</p>
+            </div>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center mb-5 font-mono font-bold">03</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">STQC &amp; VAPT Audited</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Strict adherence to government cybersecurity audits, DPDPA 2023 privacy rules, and encrypted data pipelines.</p>
+            </div>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+            <div class="tilt-sheen"></div>
+            <div class="tilt-inner">
+              <div class="w-12 h-12 rounded-2xl bg-red-50 text-[#DC2626] flex items-center justify-center mb-5 font-mono font-bold">04</div>
+              <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Meaningful Impact</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Measurable reduction in administrative overhead, transparent audit trails, and real-time ground accountability.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: SERVICES & CAPABILITIES (services.html)                       -->
+  <!-- ===================================================================== -->
+  <main id="page-services" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">Services &amp; Capabilities (services.html)</span>
+      </nav>
+
+      <div class="max-w-3xl mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D4ED8] border border-blue-200 text-xs font-mono font-semibold uppercase tracking-wider mb-4">
+          Core Engineering Capabilities
+        </div>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          End-to-End Digital Product Engineering
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg mt-4">
+          From initial system architecture and UI/UX prototyping to cloud deployment, security hardening, and multi-year managed support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="tilt-3d-card p-7 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+          <div class="tilt-sheen"></div>
+          <div class="tilt-inner">
+            <span class="text-xs font-mono font-bold text-[#DC2626] uppercase">01 / Web &amp; Cloud</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 mt-2 mb-3">Enterprise Web &amp; SaaS Portals</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">High-concurrency microservices, multi-tenant dashboards, role-based access control, and automated ERP/API integrations.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">React / Next.js</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Node.js / Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-3d-card p-7 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+          <div class="tilt-sheen"></div>
+          <div class="tilt-inner">
+            <span class="text-xs font-mono font-bold text-[#1D4ED8] uppercase">02 / Mobility</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 mt-2 mb-3">Offline-First Field Mobile Apps</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Android &amp; iOS applications engineered with local encrypted SQLite vaults, background delta sync, and zero-signal resilience.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Flutter / Kotlin</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">SQLite Sync</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Geofencing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-3d-card p-7 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+          <div class="tilt-sheen"></div>
+          <div class="tilt-inner">
+            <span class="text-xs font-mono font-bold text-[#DC2626] uppercase">03 / Spatial &amp; GIS</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 mt-2 mb-3">GIS Mapping &amp; Geo-Telemetry</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Interactive KML/GeoJSON boundary layers, live GPS patrol breadcrumbs, polygon asset mapping, and heat-map analytics.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">PostGIS</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Leaflet / Mapbox</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">KML Layers</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-3d-card p-7 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+          <div class="tilt-sheen"></div>
+          <div class="tilt-inner">
+            <span class="text-xs font-mono font-bold text-[#1D4ED8] uppercase">04 / AI &amp; Vision</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 mt-2 mb-3">AI Biometrics &amp; Liveness Verification</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Sub-second facial recognition with anti-spoof liveness detection, OCR document extraction, and predictive anomaly alerts.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Face-ID ML</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Anti-Spoofing</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Smart OCR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-3d-card p-7 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+          <div class="tilt-sheen"></div>
+          <div class="tilt-inner">
+            <span class="text-xs font-mono font-bold text-[#DC2626] uppercase">05 / GovTech</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 mt-2 mb-3">e-Procurement &amp; Citizen Portals</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Transparent RFQ bidding engines, EntityLocker / DigiLocker KYC verification, and WCAG-accessible public service portals.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">STQC Ready</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">EntityLocker</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">Audit Trails</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-3d-card p-7 rounded-3xl bg-white border border-slate-200/90 shadow-soft">
+          <div class="tilt-sheen"></div>
+          <div class="tilt-inner">
+            <span class="text-xs font-mono font-bold text-[#1D4ED8] uppercase">06 / DevSecOps</span>
+            <h3 class="font-display font-bold text-xl text-slate-900 mt-2 mb-3">Cloud Infra, VAPT &amp; WhatsApp APIs</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">Automated CI/CD pipelines, CERT-In empaneled VAPT remediation, and official WhatsApp Business Cloud API integrations.</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">AWS / NIC Cloud</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">VAPT Hardened</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]">WhatsApp API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: OUR WORK & 5 INTERACTIVE LIVE PROTOTYPES (work.html)          -->
+  <!-- ===================================================================== -->
+  <main id="page-work" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">Our Work &amp; Live Prototypes (work.html)</span>
+      </nav>
+
+      <!-- Header & Category Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 text-[#DC2626] border border-red-200 text-xs font-mono font-semibold uppercase tracking-wider mb-3">
+            Our Work • Interactive Product Sandboxes
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
+            Flagship Platforms &amp; Live Prototypes
+          </h1>
+          <p class="text-slate-600 text-base sm:text-lg mt-3 max-w-2xl">
+            Click any product below to test a live, interactive UI prototype simulating PugArch's real-world enterprise and public-sector deployments.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterWorkCategory('all')" data-cat="all" class="work-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-colors cursor-pointer">All Work (5)</button>
+          <button type="button" onclick="filterWorkCategory('workforce')" data-cat="workforce" class="work-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Workforce &amp; Field</button>
+          <button type="button" onclick="filterWorkCategory('govtech')" data-cat="govtech" class="work-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">GovTech &amp; Forest</button>
+          <button type="button" onclick="filterWorkCategory('enterprise')" data-cat="enterprise" class="work-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">Facility &amp; SHG</button>
+        </div>
+      </div>
+
+      <!-- 5 Product Selector Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 mb-8">
+        <button type="button" onclick="selectPrototype('ems')" data-proto="ems" data-category="workforce" class="proto-tab tilt-3d-card text-left p-4 rounded-2xl bg-white border-2 border-[#1D4ED8] shadow-md transition-all cursor-pointer">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-blue-50 text-[#1D4ED8]">Workforce</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </div>
+          <div class="font-display font-bold text-sm text-slate-900">PugArch EMS</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">AI Face-ID &amp; Shift Roster</div>
+        </button>
+
+        <button type="button" onclick="selectPrototype('fsm')" data-proto="fsm" data-category="workforce" class="proto-tab tilt-3d-card text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-soft transition-all cursor-pointer">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-red-50 text-[#DC2626]">Field Sales</span>
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+          </div>
+          <div class="font-display font-bold text-sm text-slate-900">PugArch FSM</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">GPS Beats &amp; Offline Sync</div>
+        </button>
+
+        <button type="button" onclick="selectPrototype('forest')" data-proto="forest" data-category="govtech" class="proto-tab tilt-3d-card text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-soft transition-all cursor-pointer">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">GovTech GIS</span>
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+          </div>
+          <div class="font-display font-bold text-sm text-slate-900">Forest Management</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">KML Compartments &amp; Patrol</div>
+        </button>
+
+        <button type="button" onclick="selectPrototype('facility')" data-proto="facility" data-category="enterprise" class="proto-tab tilt-3d-card text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-soft transition-all cursor-pointer">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-50 text-amber-700">Infra &amp; Assets</span>
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+          </div>
+          <div class="font-display font-bold text-sm text-slate-900">Facility Solution</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">QR Audits &amp; SLA Tickets</div>
+        </button>
+
+        <button type="button" onclick="selectPrototype('jsgsmile')" data-proto="jsgsmile" data-category="govtech enterprise" class="proto-tab tilt-3d-card text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-300 shadow-soft transition-all cursor-pointer">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">e-Procurement</span>
+            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+          </div>
+          <div class="font-display font-bold text-sm text-slate-900">jsgSmile Portal</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">SHG Tenders &amp; L1 Bidding</div>
+        </button>
+      </div>
+
+      <!-- Interactive Prototype Stage -->
+      <div id="work-sandbox-stage" class="rounded-3xl bg-white border border-slate-200 shadow-elevated overflow-hidden mb-16">
+        <!-- Browser Chrome Top Bar -->
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#DC2626]"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span id="proto-url-bar" class="ml-3 px-3 py-1 rounded-lg bg-white border border-slate-200 text-xs font-mono text-slate-600">https://ems.pugarch.in/live-sandbox</span>
+          </div>
+          <span class="text-[11px] font-mono font-semibold text-[#1D4ED8] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">INTERACTIVE PROTOTYPE • CLICK CONTROLS BELOW</span>
+        </div>
+
+        <!-- PROTOTYPE 1: PUGARCH EMS -->
+        <div id="proto-panel-ems" class="proto-panel p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[#1D4ED8] font-mono text-xs font-bold">PUGARCH EMS • WORKFORCE OS</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">AI Face-ID Attendance, Geofencing &amp; Payroll Automation</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Eliminates proxy punching across distributed branch offices and field sites with anti-spoof facial recognition, 100m GPS geofence locks, and automated shift-to-payroll calculation.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-700 font-medium">
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Sub-second liveness facial verification</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Dynamic multi-shift roster &amp; overtime engine</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Instant leave approvals &amp; statutory compliance reports</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-mono text-slate-500">ACTIVE SITE GEOFENCE</div>
+                <select id="ems-site-select" onchange="updateEmsSite()" class="mt-1 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800">
+                  <option value="Nagpur HQ — Manewada (Lat 21.10, Lng 79.10)">Nagpur HQ — Manewada Zone</option>
+                  <option value="Mumbai Branch — Lodha Amara Thane (Lat 19.23, Lng 72.98)">Mumbai Branch — Thane Hub</option>
+                  <option value="Pench Forest Circle — Gate 04 (Lat 21.64, Lng 79.22)">Pench Field Station — Gate 04</option>
+                </select>
+              </div>
+              <button type="button" onclick="triggerEmsFaceScan()" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold shadow-sm cursor-pointer">
+                Run Live Face-ID Punch
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="relative h-44 rounded-2xl bg-slate-900 overflow-hidden flex flex-col items-center justify-center text-white p-4 border border-slate-800">
+                <div class="scan-beam absolute inset-x-4 h-0.5 bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
+                <div class="w-16 h-16 rounded-full border-2 border-dashed border-cyan-400 flex items-center justify-center mb-2">
+                  <svg class="w-8 h-8 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </div>
+                <div id="ems-scan-status" class="text-xs font-mono text-cyan-300 text-center">LIVENESS READY • 99.4% CONFIDENCE</div>
+                <div id="ems-site-readout" class="text-[10px] font-mono text-slate-400 mt-1 text-center">Nagpur HQ — Manewada (Lat 21.10, Lng 79.10)</div>
+              </div>
+
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
+                <div>
+                  <div class="text-[11px] font-mono font-bold text-slate-400 uppercase">Live Shift Roster</div>
+                  <div class="mt-2 space-y-2 text-xs">
+                    <div class="flex justify-between items-center py-1 border-b border-slate-100">
+                      <span class="font-semibold text-slate-800">Aarav Deshmukh (Lead)</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px]">09:02 AM IN</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1 border-b border-slate-100">
+                      <span class="font-semibold text-slate-800">Snehal Kulkarni (Ops)</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px]">09:14 AM IN</span>
+                    </div>
+                    <div class="flex justify-between items-center py-1">
+                      <span class="font-semibold text-slate-800">Rohan Joshi (Field)</span>
+                      <span id="ems-latest-badge" class="px-2 py-0.5 rounded bg-blue-50 text-[#1D4ED8] font-mono text-[10px]">VERIFIED</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                  <span>Present: <strong class="text-slate-900">142 / 146</strong></span>
+                  <span class="text-emerald-600 font-bold">97.2% SLA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOTYPE 2: PUGARCH FSM -->
+        <div id="proto-panel-fsm" class="proto-panel hidden p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="px-2.5 py-1 rounded-md bg-red-50 text-[#DC2626] font-mono text-xs font-bold">PUGARCH FSM • FIELD FORCE</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Beat Route Planning, Offline Vault &amp; Instant Expense Claims</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Built for distributed field executives operating across low-connectivity territories—featuring automated beat check-ins, receipt OCR expense logging, and queue-guaranteed offline sync.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="button" onclick="toggleFsmOffline()" id="fsm-net-btn" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer">Network: ONLINE (Toggle Offline)</button>
+              <button type="button" onclick="logFsmVisit()" class="px-3.5 py-2 rounded-xl bg-[#DC2626] text-white text-xs font-semibold cursor-pointer">+ Log Beat Check-In</button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-slate-800">BEAT ROUTE #NGP-09 • LIVE TELEMETRY</span>
+              <span id="fsm-sync-status" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">CLOUD SYNCED • 0 QUEUED</span>
+            </div>
+            <div id="fsm-log-feed" class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-900">10:15 AM • Vidarbha Agro Distributors</span>
+                  <span class="block text-[11px] text-slate-500">Geo-tagged Order #ORD-8821 • ₹48,500</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px]">SYNCED</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+                <div>
+                  <span class="font-bold text-slate-900">12:40 PM • Hingna MIDC Industrial Depot</span>
+                  <span class="block text-[11px] text-slate-500">Inventory Audit + Fuel Receipt OCR (₹620)</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px]">SYNCED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOTYPE 3: FOREST MANAGEMENT SOLUTION -->
+        <div id="proto-panel-forest" class="proto-panel hidden p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-mono text-xs font-bold">GOVTECH GIS • FOREST CONSERVATION</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">KML Compartment Patrol, Wildlife Sightings &amp; Fire Alerts</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Empowers forest beat guards and range officers with offline KML compartment boundaries, timestamped photo-proof incident reporting, and real-time command room alerts.
+            </p>
+            <button type="button" onclick="triggerForestIncident()" class="px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold cursor-pointer">
+              Simulate Geo-Tagged Patrol Alert
+            </button>
+          </div>
+          <div class="lg:col-span-7 bg-slate-900 text-white rounded-2xl border border-slate-800 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-emerald-400 font-bold">COMPARTMENT KML #C-114 • TADOBA BUFFER</span>
+              <span class="text-slate-400">GPS ACCURACY: ±2.4m</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-slate-800/90 border border-slate-700">
+                <div class="text-lg font-display font-extrabold text-emerald-400">18.4 km</div>
+                <div class="text-[10px] font-mono text-slate-400">Foot Patrol Logged</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-800/90 border border-slate-700">
+                <div class="text-lg font-display font-extrabold text-cyan-400">14 / 14</div>
+                <div class="text-[10px] font-mono text-slate-400">Waterholes Verified</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-800/90 border border-slate-700">
+                <div id="forest-alert-count" class="text-lg font-display font-extrabold text-amber-400">01</div>
+                <div class="text-[10px] font-mono text-slate-400">Active Beat Alerts</div>
+              </div>
+            </div>
+            <div id="forest-alert-box" class="p-3.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200">
+              [LOG 14:22] Beat Guard #FG-09 verified boundary pillar #42 with geo-stamped photo proof.
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOTYPE 4: FACILITY MANAGEMENT SOLUTION -->
+        <div id="proto-panel-facility" class="proto-panel hidden p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 font-mono text-xs font-bold">INFRASTRUCTURE &amp; ASSETS</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">QR Asset Tagging, Preventive Maintenance &amp; SLA Audits</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Centralizes multi-site building operations, HVAC/DG preventive maintenance schedules, housekeeping checklists, and vendor SLA escalations.
+            </p>
+            <button type="button" onclick="resolveFacilityTicket()" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer">
+              Approve QR Maintenance Sign-Off
+            </button>
+          </div>
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-slate-800">MULTI-SITE ASSET HEALTH MONITOR</span>
+              <span class="text-emerald-600 font-bold">98.6% UPTIME</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold text-slate-900">QR #AST-402 • Chiller Plant B (Tower 2)</span>
+                <span class="block text-[11px] text-slate-500">Scheduled Preventive Audit • Technician On-Site</span>
+              </div>
+              <span id="facility-ticket-badge" class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 font-mono font-bold text-[10px]">PENDING SIGN-OFF</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold text-slate-900">QR #AST-118 • 500kVA DG Backup Unit</span>
+                <span class="block text-[11px] text-slate-500">Fuel &amp; Load Bank Telemetry Verified</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-mono font-bold text-[10px]">HEALTHY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOTYPE 5: JSGSMILE E-PROCUREMENT & SHG PORTAL -->
+        <div id="proto-panel-jsgsmile" class="proto-panel hidden p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 font-mono text-xs font-bold">JSGSMILE • SHG &amp; E-PROCUREMENT</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Transparent SHG Marketplace &amp; Audited RFQ Bidding</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Connects Self-Help Groups (SHGs) and institutional buyers with EntityLocker KYC verification, automated L1/L2 bid evaluation, and STQC-compliant audit logs.
+            </p>
+            <button type="button" onclick="evaluateJsgBids()" class="px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer">
+              Run Automated L1 Bid Evaluation
+            </button>
+          </div>
+          <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="font-bold text-slate-800">TENDER #JSG-2026-109 • 12,000 SCHOOL KITS</span>
+              <span id="jsg-status-pill" class="px-2.5 py-1 rounded-md bg-blue-50 text-[#1D4ED8] font-bold">3 SEALED BIDS</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
+                <span class="font-semibold text-slate-900">Mahila Shakti SHG Federation (Nagpur)</span>
+                <span id="jsg-bid-1" class="font-mono font-bold text-slate-700">₹18,40,000 • KYC VERIFIED</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
+                <span class="font-semibold text-slate-900">Vidarbha Handloom Cluster</span>
+                <span class="font-mono font-bold text-slate-500">₹19,15,000 • KYC VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured Equal-Height Product Tiles Grid (3 Columns Desktop, 2 Tablet, 1 Mobile) -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase text-[#1D4ED8]">Complete Product Portfolio</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">Architectural Product Tiles</h2>
+          </div>
+          <p class="text-xs text-slate-500">Click "Launch Interactive Sandbox" on any tile to load its simulator above.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: PugArch EMS -->
+          <article data-category="workforce" class="work-portfolio-tile tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-[#1D4ED8] to-cyan-500"></div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1D4ED8] font-mono text-[11px] font-bold">WORKFORCE OS</span>
+                  <span class="font-mono text-[11px] text-slate-400">01 / 05</span>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900">PugArch EMS</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Enterprise Employee Management System with AI Face-ID liveness, geofenced punch-ins, shift rosters, and statutory payroll exports.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">AI Face-ID</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">100m Geofence</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">Shift Payroll</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold text-emerald-700">99.4% Liveness SLA</span>
+              <button type="button" onclick="launchSandboxFromTile('ems')" class="px-3.5 py-1.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-colors cursor-pointer">
+                Launch Sandbox ↑
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: PugArch FSM -->
+          <article data-category="workforce" class="work-portfolio-tile tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-[#DC2626] to-amber-500"></div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-red-50 text-[#DC2626] font-mono text-[11px] font-bold">FIELD SALES</span>
+                  <span class="font-mono text-[11px] text-slate-400">02 / 05</span>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900">PugArch FSM</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Field Force &amp; Sales Management platform featuring beat route planning, zero-signal offline SQLite sync, and OCR receipt claims.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">GPS Beats</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">Offline Vault</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">Expense OCR</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold text-emerald-700">100% Offline Sync</span>
+              <button type="button" onclick="launchSandboxFromTile('fsm')" class="px-3.5 py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-semibold transition-colors cursor-pointer">
+                Launch Sandbox ↑
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Forest Management Solution -->
+          <article data-category="govtech" class="work-portfolio-tile tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-emerald-600 to-teal-500"></div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono text-[11px] font-bold">GOVTECH GIS</span>
+                  <span class="font-mono text-[11px] text-slate-400">03 / 05</span>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900">Forest Management Solution</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Spatial conservation suite with KML compartment overlays, beat guard foot-patrol telemetry, waterhole audits, and fire SOS alerts.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">KML Layers</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">Geo-Photo Proof</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">Fire SOS</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold text-emerald-700">±2.4m GPS Lock</span>
+              <button type="button" onclick="launchSandboxFromTile('forest')" class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Launch Sandbox ↑
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Facility Management Solution -->
+          <article data-category="enterprise" class="work-portfolio-tile tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 to-orange-600"></div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-mono text-[11px] font-bold">INFRA &amp; ASSETS</span>
+                  <span class="font-mono text-[11px] text-slate-400">04 / 05</span>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900">Facility Management Solution</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Multi-building asset &amp; maintenance command center with QR code equipment scanning, preventive schedules, and vendor SLA tracking.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">QR Asset Tags</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">Preventive PM</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">SLA Escalation</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold text-emerald-700">98.6% Asset Uptime</span>
+              <button type="button" onclick="launchSandboxFromTile('facility')" class="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Launch Sandbox ↑
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: jsgSmile e-Procurement & SHG Portal -->
+          <article data-category="govtech enterprise" class="work-portfolio-tile tilt-3d-card rounded-3xl bg-white border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between">
+            <div class="tilt-sheen"></div>
+            <div>
+              <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 to-[#1D4ED8]"></div>
+              <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono text-[11px] font-bold">E-PROCUREMENT</span>
+                  <span class="font-mono text-[11px] text-slate-400">05 / 05</span>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900">jsgSmile SHG &amp; Tender Portal</h3>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Transparent B2G &amp; institutional marketplace empowering Self-Help Groups with EntityLocker KYC, sealed RFQ bidding, and L1 evaluation.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">EntityLocker KYC</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">L1 Bid Engine</span>
+                  <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[10px]">STQC Audited</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] font-mono font-semibold text-emerald-700">100% Audit Trail</span>
+              <button type="button" onclick="launchSandboxFromTile('jsgsmile')" class="px-3.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Launch Sandbox ↑
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6: Custom Build Architecture Card -->
+          <article data-category="workforce govtech enterprise" class="work-portfolio-tile tilt-3d-card rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 text-white border border-slate-800 shadow-elevated overflow-hidden flex flex-col justify-between p-6">
+            <div class="tilt-sheen"></div>
+            <div class="space-y-3">
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 text-red-300 font-mono text-[11px] font-bold">CUSTOM ENGINEERING</span>
+              <h3 class="font-display font-extrabold text-xl text-white">Bespoke Enterprise &amp; GovTech Builds</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">From custom GIS command centers to STQC-certified citizen portals, our Nagpur &amp; Mumbai teams deliver end-to-end architecture.</p>
+            </div>
+            <div class="pt-5 mt-4 border-t border-white/10">
+              <a href="#contact" data-route="contact" class="route-link inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-opacity">
+                Request Custom Architecture →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 5: CONTACT US & DUAL OFFICES (contact.html)                      -->
+  <!-- ===================================================================== -->
+  <main id="page-contact" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">Contact Us (contact.html)</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Office Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1D4ED8] border border-blue-200 text-xs font-mono font-semibold uppercase tracking-wider mb-3">
+              Connect With PugArch
+            </span>
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+              Start Your Digital Transformation
+            </h1>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              Reach out to schedule a live product walkthrough of EMS, FSM, Forest Management, Facility Solution, or jsgSmile.
+            </p>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft space-y-2">
+            <div class="tilt-sheen"></div>
+            <div class="text-xs font-mono font-bold uppercase text-[#DC2626]">Registered Office • Nagpur HQ</div>
+            <p class="text-sm text-slate-700 leading-relaxed">L-18 LIG Mahada Colony, Laxman Nagar, Manewada, Nagpur, Maharashtra 440034</p>
+            <div class="text-xs font-mono text-slate-500 pt-1">Email: info@pugarch.in • Tel: +91 712 274 5600</div>
+          </div>
+
+          <div class="tilt-3d-card p-6 rounded-3xl bg-white border border-slate-200 shadow-soft space-y-2">
+            <div class="tilt-sheen"></div>
+            <div class="text-xs font-mono font-bold uppercase text-[#1D4ED8]">Branch Office • Mumbai</div>
+            <p class="text-sm text-slate-700 leading-relaxed">W-31/2403, Lodha Amara, Sandozbaugh, Kolshet Road, Thane West, Maharashtra 400607</p>
+            <div class="text-xs font-mono text-slate-500 pt-1">Hours: Mon–Sat • 10:00 AM – 7:00 PM IST</div>
+          </div>
+        </div>
+
+        <!-- Right Project Inquiry Form -->
+        <div class="lg:col-span-7">
+          <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-elevated">
+            <h2 class="font-display font-extrabold text-2xl text-slate-900 mb-2">Send a Project or Demo Inquiry</h2>
+            <p class="text-xs text-slate-500 mb-6">Our solutions architect in Nagpur or Mumbai will respond within 1 business day.</p>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
+                  <input type="text" required placeholder="e.g., Snehal Kulkarni" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Organization / Department *</label>
+                  <input type="text" required placeholder="Company or Gov Dept" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Work Email *</label>
+                  <input type="email" required placeholder="name@organization.in" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Phone / WhatsApp Number *</label>
+                  <input type="tel" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#1D4ED8]" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Platform or Service of Interest</label>
+                <select class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#1D4ED8]">
+                  <option>PugArch EMS (AI Face-ID &amp; Payroll)</option>
+                  <option>PugArch FSM (Field Force &amp; Offline Sync)</option>
+                  <option>Forest Management Solution (GIS &amp; Patrol)</option>
+                  <option>Facility Management Solution (QR Assets &amp; SLA)</option>
+                  <option>jsgSmile e-Procurement &amp; SHG Portal</option>
+                  <option>Custom Web / Mobile / GovTech Development</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Project Brief *</label>
+                <textarea rows="3" required placeholder="Tell us about your team size, deployment goals, or timeline..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-[#1D4ED8]"></textarea>
+              </div>
+
+              <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" checked class="mt-0.5 rounded border-slate-300 text-[#1D4ED8]" />
+                <span>I agree to receive consultation follow-ups via email or official WhatsApp Business in accordance with PugArch's <a href="#whatsapp-policy" data-route="whatsapp-policy" class="route-link text-[#1D4ED8] underline">WhatsApp Policy</a> and <a href="#privacy" data-route="privacy" class="route-link text-[#DC2626] underline">Privacy Policy</a>.</span>
+              </label>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#DC2626] to-[#1D4ED8] text-white text-sm font-semibold shadow-md hover:opacity-95 transition-opacity cursor-pointer">
+                Submit Inquiry to PugArch Engineering Team →
+              </button>
+
+              <div id="contact-success-msg" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+                ✓ Thank you! Your inquiry has been logged with our Nagpur &amp; Mumbai solutions desk. We will reach out shortly.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 6: TERMS & CONDITIONS (terms.html)                               -->
+  <!-- ===================================================================== -->
+  <main id="page-terms" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">Terms &amp; Conditions (terms.html)</span>
+      </nav>
+
+      <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-soft space-y-6">
+        <div class="border-b border-slate-100 pb-6">
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-[#1D4ED8] font-mono text-xs font-semibold">LEGAL GOVERNANCE • UPDATED 2026</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">Terms &amp; Conditions</h1>
+          <p class="text-xs font-mono text-slate-500 mt-2">Effective Date: January 1, 2026 • Applicable to pugarch.in &amp; Proprietary Cloud Platforms</p>
+        </div>
+
+        <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">1. Acceptance of Terms</h2>
+            <p>By accessing <strong class="text-slate-900">pugarch.in</strong> or utilizing any software product, mobile application, or API operated by <strong class="text-slate-900">PugArch Technology Pvt. Ltd.</strong> ("PugArch"), you agree to be bound by these Terms &amp; Conditions and all applicable laws of India.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">2. Intellectual Property &amp; Software Licensing</h2>
+            <p>All source code, UI architectures, three-dimensional visualizations, proprietary platforms (including PugArch EMS, PugArch FSM, Forest Management Solution, Facility Management Solution, and jsgSmile), trademarks, and logos are the exclusive intellectual property of PugArch Technology Pvt. Ltd. Enterprise SaaS access is granted strictly under executed Master Service Agreements (MSAs) or Government Work Orders.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">3. Acceptable Use &amp; Security Integrity</h2>
+            <p>Users and client organizations shall not reverse-engineer, scrape, perform unauthorized penetration testing, bypass geofencing/biometric controls, or upload malicious payloads to any PugArch hosted environment.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">4. Confidentiality &amp; Limitation of Liability</h2>
+            <p>Both parties agree to maintain strict confidentiality over proprietary technical specifications, tender pricing, and operational telemetry. To the maximum extent permitted under Indian law, PugArch's aggregate liability shall not exceed the fees paid under the applicable Statement of Work during the preceding twelve (12) months.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">5. Governing Law &amp; Jurisdiction</h2>
+            <p>These Terms &amp; Conditions are governed by the laws of India. Any disputes arising hereunder shall be subject to the exclusive jurisdiction of the competent courts in <strong class="text-slate-900">Nagpur, Maharashtra</strong>.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 7: PRIVACY POLICY (privacy-policy.html)                          -->
+  <!-- ===================================================================== -->
+  <main id="page-privacy" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">Privacy Policy (privacy-policy.html)</span>
+      </nav>
+
+      <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-soft space-y-6">
+        <div class="border-b border-slate-100 pb-6">
+          <span class="px-3 py-1 rounded-full bg-red-50 text-[#DC2626] font-mono text-xs font-semibold">DPDPA 2023 &amp; ISO/VAPT ALIGNED</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">Privacy Policy</h1>
+          <p class="text-xs font-mono text-slate-500 mt-2">Data Fiduciary: PugArch Technology Pvt. Ltd., Nagpur, Maharashtra</p>
+        </div>
+
+        <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">1. Scope &amp; Regulatory Compliance</h2>
+            <p>PugArch Technology Pvt. Ltd. respects individual privacy and processes personal data in accordance with the <strong class="text-slate-900">Digital Personal Data Protection Act, 2023 (DPDPA)</strong> and the Information Technology (Reasonable Security Practices and Procedures) Rules, 2011.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">2. Categories of Data Processed</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-slate-800">Corporate Inquiry Data:</strong> Name, organization, work email, phone/WhatsApp number, and project requirements submitted on <code class="font-mono text-xs">pugarch.in</code>.</li>
+              <li><strong class="text-slate-800">Enterprise Platform Telemetry (As Data Processor):</strong> For deployed clients using PugArch EMS, FSM, or Forest Solutions, encrypted facial vectors, shift timestamps, and duty-hours GPS coordinates are processed solely on behalf of the employing enterprise or government department.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">3. Encryption &amp; Zero-Sale Commitment</h2>
+            <p>All data in transit is secured via TLS 1.3 and data at rest is encrypted with AES-256 on Indian sovereign cloud regions. PugArch never sells, rents, or monetizes personal or biometric data to third-party advertisers.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">4. Rights of Data Principals &amp; Grievance Officer</h2>
+            <p>You may request access, correction, erasure, or withdrawal of consent by contacting our Data Protection &amp; Grievance Officer at <a href="mailto:privacy@pugarch.in" class="text-[#1D4ED8] font-semibold underline">privacy@pugarch.in</a> or writing to our Registered Office in Manewada, Nagpur 440034.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 8: WHATSAPP BUSINESS POLICY (whatsapp-policy.html)               -->
+  <!-- ===================================================================== -->
+  <main id="page-whatsapp-policy" class="page-view relative z-10 pt-28 pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6">
+        <a href="#home" data-route="home" class="route-link hover:text-[#1D4ED8]">Home</a>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">WhatsApp Business Policy (whatsapp-policy.html)</span>
+      </nav>
+
+      <div class="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-soft space-y-6">
+        <div class="border-b border-slate-100 pb-6">
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-mono text-xs font-semibold">META WHATSAPP BUSINESS PLATFORM COMPLIANCE</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">WhatsApp Communication Policy</h1>
+          <p class="text-xs font-mono text-slate-500 mt-2">Verified Official Messaging Governance • PugArch Technology Pvt. Ltd.</p>
+        </div>
+
+        <div class="space-y-5 text-sm text-slate-600 leading-relaxed">
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">1. Explicit Opt-In Consent</h2>
+            <p>PugArch Technology Pvt. Ltd. initiates WhatsApp Business messages only after receiving verifiable, explicit opt-in consent from users via our website inquiry forms, client onboarding portals, or direct user-initiated WhatsApp conversations.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">2. Permitted Message Categories</h2>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-slate-800">Transactional &amp; Workflow Alerts:</strong> Shift attendance summaries, field beat sync confirmations, SLA ticket updates, and tender status notifications for authorized platform users.</li>
+              <li><strong class="text-slate-800">Support &amp; Consultation Follow-Ups:</strong> Responses to demo requests, technical support tickets, and scheduled architecture consultations.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">3. Instant Opt-Out Mechanism (STOP / UNSUBSCRIBE)</h2>
+            <p>Recipients may revoke WhatsApp messaging consent at any time by replying <code class="px-2 py-0.5 rounded bg-slate-100 font-mono text-xs font-bold text-slate-900">STOP</code> or <code class="px-2 py-0.5 rounded bg-slate-100 font-mono text-xs font-bold text-slate-900">UNSUBSCRIBE</code> to any official PugArch WhatsApp thread. Suppression takes effect immediately.</p>
+          </section>
+
+          <section>
+            <h2 class="font-display font-bold text-lg text-slate-900 mb-1.5">4. Anti-Phishing &amp; Account Security</h2>
+            <p>Official PugArch WhatsApp accounts will <strong class="text-slate-900">never</strong> ask for your banking passwords, UPI PINs, or one-time login OTPs over chat. Report any suspicious impersonation immediately to <a href="mailto:security@pugarch.in" class="text-[#1D4ED8] font-semibold underline">security@pugarch.in</a>.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- GLOBAL MULTI-PAGE CORPORATE FOOTER (WITH ALL 8 SEPARATE PAGE LINKS)   -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-950 text-slate-400 pt-16 pb-10 border-t border-slate-800 relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+
+        <!-- Brand & Official PugArch Red & Blue Logo (4 Cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#home" data-route="home" class="route-link flex items-center gap-3 group">
+            <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+              <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PugArch Red and Blue Emblem">
+                <defs>
+                  <linearGradient id="pugFooterRed" x1="6" y1="5" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#EF4444"/>
+                    <stop offset="100%" stop-color="#B91C1C"/>
+                  </linearGradient>
+                  <linearGradient id="pugFooterBlue" x1="10" y1="12" x2="32" y2="35" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB"/>
+                    <stop offset="100%" stop-color="#1E3A8A"/>
+                  </linearGradient>
+                </defs>
+                <path d="M9 33V12.5C9 8.91015 11.9101 6 15.5 6H23.5C28.7467 6 33 10.2533 33 15.5C33 20.7467 28.7467 25 23.5 25H16.5V19.5H23C25.4853 19.5 27.5 17.4853 27.5 15C27.5 12.5147 25.4853 10.5 23 10.5H15V33H9Z" fill="url(#pugFooterRed)"/>
+                <path d="M15.5 14H22.2C23.7464 14 25 15.2536 25 16.8C25 18.3464 23.7464 19.6 22.2 19.6H15.5V35H10V19.5C10 16.4624 12.4624 14 15.5 14Z" fill="url(#pugFooterBlue)" fill-opacity="0.94"/>
+                <circle cx="28.5" cy="30.5" r="3" fill="#2563EB"/>
+                <circle cx="28.5" cy="30.5" r="1.2" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display font-extrabold text-[22px] tracking-tight leading-none flex items-center">
+                <span class="text-[#EF4444]">Pug</span><span class="text-[#3B82F6]">Arch</span>
+              </span>
+              <span class="text-[9.5px] font-mono uppercase tracking-[0.14em] text-slate-400 mt-1">Technology Pvt. Ltd.</span>
+            </div>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Empowering enterprises, public-sector departments, and conservation agencies with custom web, mobile, GIS, and AI-driven digital ecosystems.
+          </p>
+          <button type="button" onclick="openPageExportModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200 transition-colors cursor-pointer">
+            <span>Export Individual .HTML Pages (8 Files)</span>
+          </button>
+        </div>
+
+        <!-- Portal Pages (3 Cols) -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Portal Pages</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" data-route="home" class="route-link hover:text-white transition-colors">Home (index.html)</a></li>
+            <li><a href="#about" data-route="about" class="route-link hover:text-white transition-colors">About Us (about.html)</a></li>
+            <li><a href="#services" data-route="services" class="route-link hover:text-white transition-colors">Services (services.html)</a></li>
+            <li><a href="#work" data-route="work" class="route-link hover:text-white transition-colors">Our Work &amp; Prototypes (work.html)</a></li>
+            <li><a href="#contact" data-route="contact" class="route-link hover:text-white transition-colors">Contact Us (contact.html)</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Policies (2 Cols) -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Legal Pages</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#terms" data-route="terms" class="route-link hover:text-white transition-colors">Terms &amp; Conditions</a></li>
+            <li><a href="#privacy" data-route="privacy" class="route-link hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#whatsapp-policy" data-route="whatsapp-policy" class="route-link hover:text-white transition-colors">WhatsApp Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Dual Offices (3 Cols) -->
+        <div class="lg:col-span-3 space-y-3 text-xs">
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider">Offices</h4>
+          <div>
+            <span class="font-mono font-bold text-[#EF4444] uppercase">Nagpur HQ:</span>
+            <p class="text-slate-400 mt-0.5">L-18 LIG Mahada Colony, Laxman Nagar, Manewada, Nagpur 440034</p>
+          </div>
+          <div>
+            <span class="font-mono font-bold text-[#3B82F6] uppercase">Mumbai Branch:</span>
+            <p class="text-slate-400 mt-0.5">W-31/2403, Lodha Amara, Sandozbaugh, Thane-400607</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 PugArch Technology Pvt. Ltd. All rights reserved.</div>
+        <div class="flex flex-wrap gap-5">
+          <a href="#terms" data-route="terms" class="route-link hover:text-slate-300">terms.html</a>
+          <a href="#privacy" data-route="privacy" class="route-link hover:text-slate-300">privacy-policy.html</a>
+          <a href="#whatsapp-policy" data-route="whatsapp-policy" class="route-link hover:text-slate-300">whatsapp-policy.html</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- STANDALONE .HTML PAGE EXPORTER MODAL                                  -->
+  <!-- Generates clean, independent .html files for each of the 8 pages      -->
+  <!-- ===================================================================== -->
+  <div id="page-export-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-mono font-bold uppercase text-[#DC2626]">Multi-File Architecture Export</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-0.5">Download Separate Standalone HTML Pages</h3>
+          <p class="text-xs text-slate-500 mt-1">Export any page below as its own standalone <code class="text-[#1D4ED8] font-mono">.html</code> document with the official red &amp; blue PugArch branding.</p>
+        </div>
+        <button type="button" onclick="closePageExportModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5">
+        <button type="button" onclick="downloadStandalonePage('home')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8] hover:bg-blue-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">Home Page</div>
+            <div class="font-mono text-[11px] text-slate-500">index.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#1D4ED8]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('about')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8] hover:bg-blue-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">About Us Page</div>
+            <div class="font-mono text-[11px] text-slate-500">about.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#1D4ED8]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('services')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8] hover:bg-blue-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">Services &amp; Stack</div>
+            <div class="font-mono text-[11px] text-slate-500">services.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#1D4ED8]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('work')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8] hover:bg-blue-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">Our Work &amp; Prototypes</div>
+            <div class="font-mono text-[11px] text-slate-500">work.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#1D4ED8]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('contact')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8] hover:bg-blue-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">Contact Us Page</div>
+            <div class="font-mono text-[11px] text-slate-500">contact.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#1D4ED8]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('terms')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#DC2626] hover:bg-red-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">Terms &amp; Conditions</div>
+            <div class="font-mono text-[11px] text-slate-500">terms.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#DC2626]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('privacy')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#DC2626] hover:bg-red-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">Privacy Policy (DPDPA)</div>
+            <div class="font-mono text-[11px] text-slate-500">privacy-policy.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-[#DC2626]">Download ↓</span>
+        </button>
+
+        <button type="button" onclick="downloadStandalonePage('whatsapp-policy')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-emerald-600 hover:bg-emerald-50/40 text-left transition-colors cursor-pointer">
+          <div>
+            <div class="font-bold text-xs text-slate-900">WhatsApp Policy</div>
+            <div class="font-mono text-[11px] text-slate-500">whatsapp-policy.html</div>
+          </div>
+          <span class="text-xs font-mono font-bold text-emerald-700">Download ↓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ROUTER, 3D THREE.JS ENGINES, 3D TILT & PROTOTYPES          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. MULTI-PAGE ROUTER & SEPARATE STANDALONE .HTML EXPORTER
+    // =========================================================================
+    const ROUTE_META = {
+      'home': {
+        title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',
+        filename: 'index.html'
+      },
+      'about': {
+        title: 'About Us — PugArch Technology Pvt. Ltd.',
+        filename: 'about.html'
+      },
+      'services': {
+        title: 'Services & Capabilities — PugArch Technology Pvt. Ltd.',
+        filename: 'services.html'
+      },
+      'work': {
+        title: 'Our Work & Live Prototypes — PugArch Technology Pvt. Ltd.',
+        filename: 'work.html'
+      },
+      'contact': {
+        title: 'Contact Us — PugArch Technology Pvt. Ltd.',
+        filename: 'contact.html'
+      },
+      'terms': {
+        title: 'Terms & Conditions — PugArch Technology Pvt. Ltd.',
+        filename: 'terms.html'
+      },
+      'privacy': {
+        title: 'Privacy Policy (DPDPA 2023) — PugArch Technology Pvt. Ltd.',
+        filename: 'privacy-policy.html'
+      },
+      'whatsapp-policy': {
+        title: 'WhatsApp Business Policy — PugArch Technology Pvt. Ltd.',
+        filename: 'whatsapp-policy.html'
+      }
+    };
+
+    function navigateToPage(routeKey, pushState = true) {
+      const targetRoute = ROUTE_META[routeKey] ? routeKey : 'home';
+      const meta = ROUTE_META[targetRoute];
+
+      document.querySelectorAll('.page-view').forEach((el) => {
+        el.classList.remove('active-page');
+      });
+
+      const activeView = document.getElementById(`page-${targetRoute}`);
+      if (activeView) {
+        activeView.classList.add('active-page');
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo(activeView, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' });
+        }
+      }
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.classList.remove('nav-active');
+        if (link.dataset.route === targetRoute) {
+          link.classList.add('nav-active');
+        }
+      });
+
+      document.title = meta.title;
+      if (pushState && window.location.hash !== `#${targetRoute}`) {
+        history.pushState({ route: targetRoute }, meta.title, `#${targetRoute}`);
+      }
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.route-link');
+      if (link && link.dataset.route) {
+        e.preventDefault();
+        navigateToPage(link.dataset.route, true);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const hashRoute = window.location.hash.replace('#', '') || 'home';
+      navigateToPage(hashRoute, false);
+    });
+
+    function openPageExportModal() {
+      document.getElementById('page-export-modal').classList.remove('hidden');
+    }
+    function closePageExportModal() {
+      document.getElementById('page-export-modal').classList.add('hidden');
+    }
+
+    function downloadStandalonePage(routeKey) {
+      const meta = ROUTE_META[routeKey];
+      const pageEl = document.getElementById(`page-${routeKey}`);
+      if (!meta || !pageEl) return;
+
+      const clone = pageEl.cloneNode(true);
+      clone.classList.add('active-page');
+
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${meta.title}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #FFFFFF; color: #0F172A; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .tilt-3d-card { background: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 12px 32px -8px rgba(15,23,42,0.06); }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-xs">
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 33V12.5C9 8.91015 11.9101 6 15.5 6H23.5C28.7467 6 33 10.2533 33 15.5C33 20.7467 28.7467 25 23.5 25H16.5V19.5H23C25.4853 19.5 27.5 17.4853 27.5 15C27.5 12.5147 25.4853 10.5 23 10.5H15V33H9Z" fill="#DC2626"/>
+            <path d="M15.5 14H22.2C23.7464 14 25 15.2536 25 16.8C25 18.3464 23.7464 19.6 22.2 19.6H15.5V35H10V19.5C10 16.4624 12.4624 14 15.5 14Z" fill="#1D4ED8"/>
+            <circle cx="28.5" cy="30.5" r="3" fill="#2563EB"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-xl block leading-none"><span style="color:#DC2626">Pug</span><span style="color:#1D4ED8">Arch</span></span>
+          <span class="text-[9.5px] font-mono font-semibold uppercase tracking-widest text-slate-600">Technology Pvt. Ltd.</span>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html" class="hover:text-[#1D4ED8]">Home</a>
+        <a href="about.html" class="hover:text-[#1D4ED8]">About Us</a>
+        <a href="services.html" class="hover:text-[#1D4ED8]">Services</a>
+        <a href="work.html" class="hover:text-[#1D4ED8]">Our Work</a>
+        <a href="contact.html" class="hover:text-[#1D4ED8]">Contact</a>
+        <a href="terms.html" class="hover:text-[#1D4ED8]">Terms</a>
+        <a href="privacy-policy.html" class="hover:text-[#DC2626]">Privacy</a>
+        <a href="whatsapp-policy.html" class="hover:text-emerald-600">WhatsApp Policy</a>
+      </nav>
+    </div>
+  </header>
+  ${clone.innerHTML}
+  <footer class="bg-slate-950 text-slate-400 py-10 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>© 2026 PugArch Technology Pvt. Ltd. • Nagpur &amp; Mumbai</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="terms.html" class="hover:text-white">Terms &amp; Conditions</a>
+        <a href="privacy-policy.html" class="hover:text-white">Privacy Policy</a>
+        <a href="whatsapp-policy.html" class="hover:text-white">WhatsApp Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = meta.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 2. PERSISTENT SITE-WIDE THREE.JS 3D ARCHITECTURAL AMBIENT ENGINE
+    // =========================================================================
+    let ambientInitialized = false;
+    function initGlobalAmbientThreeJS() {
+      if (ambientInitialized) return;
+      const container = document.getElementById('global-three-canvas');
+      if (!container || typeof THREE === 'undefined') return;
+      ambientInitialized = true;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 22);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+      scene.add(ambientLight);
+
+      const dirLight1 = new THREE.DirectionalLight(0x1D4ED8, 1.3);
+      dirLight1.position.set(12, 16, 15);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0xDC2626, 1.0);
+      dirLight2.position.set(-14, -10, 12);
+      scene.add(dirLight2);
+
+      const ambientGroup = new THREE.Group();
+      scene.add(ambientGroup);
+
+      const wireBlueMat = new THREE.MeshBasicMaterial({ color: 0x1D4ED8, wireframe: true, transparent: true, opacity: 0.14 });
+      const wireRedMat = new THREE.MeshBasicMaterial({ color: 0xDC2626, wireframe: true, transparent: true, opacity: 0.12 });
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xEFF6FF,
+        roughness: 0.15,
+        metalness: 0.05,
+        transparent: true,
+        opacity: 0.25
+      });
+
+      const shapes = [];
+      const geometries = [
+        new THREE.OctahedronGeometry(2.4, 0),
+        new THREE.IcosahedronGeometry(2.8, 0),
+        new THREE.BoxGeometry(2.6, 2.6, 2.6),
+        new THREE.TorusGeometry(2.1, 0.35, 12, 32),
+        new THREE.TetrahedronGeometry(2.3, 0)
+      ];
+
+      const positions = [
+        [-11, 6, -4],
+        [12, 5, -6],
+        [-10, -6, -3],
+        [11, -5, -5],
+        [0, 8, -9],
+        [-4, -8, -7],
+        [6, 0, -10]
+      ];
+
+      positions.forEach((pos, idx) => {
+        const geom = geometries[idx % geometries.length];
+        const wireMat = idx % 2 === 0 ? wireBlueMat : wireRedMat;
+        const mesh = new THREE.Mesh(geom, wireMat);
+        const inner = new THREE.Mesh(geom, glassMat);
+        inner.scale.setScalar(0.82);
+        mesh.add(inner);
+
+        mesh.position.set(pos[0], pos[1], pos[2]);
+        mesh.userData = {
+          baseX: pos[0],
+          baseY: pos[1],
+          baseZ: pos[2],
+          rotSpeedX: (Math.random() - 0.5) * 0.008,
+          rotSpeedY: (Math.random() - 0.5) * 0.01,
+          floatOffset: idx * 1.15
+        };
+        ambientGroup.add(mesh);
+        shapes.push(mesh);
+      });
+
+      const pCount = 110;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPos[i * 3] = (Math.random() - 0.5) * 38;
+        pPos[i * 3 + 1] = (Math.random() - 0.5) * 26;
+        pPos[i * 3 + 2] = (Math.random() - 0.5) * 18 - 4;
+      }
+      const pGeom = new THREE.BufferGeometry();
+      pGeom.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0x1D4ED8, size: 0.14, transparent: true, opacity: 0.35 });
+      const particles = new THREE.Points(pGeom, pMat);
+      ambientGroup.add(particles);
+
+      let mouseX = 0;
+      let mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animateAmbient() {
+        requestAnimationFrame(animateAmbient);
+        const t = clock.getElapsedTime();
+        const scrollRatio = window.scrollY / Math.max(document.body.scrollHeight - window.innerHeight, 1);
+
+        ambientGroup.rotation.y += (mouseX * 0.18 - ambientGroup.rotation.y) * 0.04;
+        ambientGroup.rotation.x += (-mouseY * 0.12 - ambientGroup.rotation.x) * 0.04;
+        ambientGroup.position.y = scrollRatio * 4.5;
+
+        shapes.forEach((mesh) => {
+          mesh.rotation.x += mesh.userData.rotSpeedX;
+          mesh.rotation.y += mesh.userData.rotSpeedY;
+          mesh.position.y = mesh.userData.baseY + Math.sin(t * 0.9 + mesh.userData.floatOffset) * 0.45;
+        });
+
+        particles.rotation.y = t * 0.025;
+        renderer.render(scene, camera);
+      }
+
+      animateAmbient();
+    }
+
+    // =========================================================================
+    // 3. HERO INTERACTIVE THREE.JS 3D ARCHITECTURAL MODULAR MATRIX & KINETIC WAVE
+    // =========================================================================
+    let currentThreeFormation = 'stack';
+    const formationMeta = {
+      stack: 'Enterprise Stack • Step-Pyramid Matrix',
+      wave: 'Kinetic Data-Wave • Real-Time Telemetry',
+      towers: 'Modular Towers • Microservice Clusters'
+    };
+
+    function setThreeFormation(mode) {
+      currentThreeFormation = mode;
+      const label = document.getElementById('three-mode-label');
+      if (label) label.textContent = formationMeta[mode] || formationMeta.stack;
+
+      document.querySelectorAll('.morph-btn').forEach((btn) => {
+        btn.classList.remove('bg-[#1D4ED8]', 'text-white');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const activeBtn = document.getElementById(`morph-${mode}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeBtn.classList.add('bg-[#1D4ED8]', 'text-white');
+      }
+    }
+
+    let heroThreeInitialized = false;
+    function initHeroThreeMatrix() {
+      if (heroThreeInitialized) return;
+      const container = document.getElementById('hero-three-container');
+      if (!container || typeof THREE === 'undefined') return;
+      heroThreeInitialized = true;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(6.5, 5.8, 7.2);
+      camera.lookAt(0, 0.4, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 1.15);
+      scene.add(hemiLight);
+
+      const topLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      topLight.position.set(8, 16, 10);
+      scene.add(topLight);
+
+      const blueRimLight = new THREE.DirectionalLight(0x1D4ED8, 0.85);
+      blueRimLight.position.set(-10, 6, 8);
+      scene.add(blueRimLight);
+
+      const redRimLight = new THREE.DirectionalLight(0xDC2626, 0.65);
+      redRimLight.position.set(10, -4, -8);
+      scene.add(redRimLight);
+
+      const matrixGroup = new THREE.Group();
+      scene.add(matrixGroup);
+
+      const gridHelper = new THREE.GridHelper(6.2, 12, 0xcbd5e1, 0xe2e8f0);
+      gridHelper.position.y = -0.22;
+      matrixGroup.add(gridHelper);
+
+      const matFrost = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 0.05,
+        roughness: 0.18,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.1,
+        transparent: true,
+        opacity: 0.94
+      });
+
+      const matRoyalBlue = new THREE.MeshPhysicalMaterial({
+        color: 0x1D4ED8,
+        emissive: 0x1E3A8A,
+        emissiveIntensity: 0.25,
+        metalness: 0.15,
+        roughness: 0.2,
+        clearcoat: 1.0
+      });
+
+      const matCrimsonRed = new THREE.MeshPhysicalMaterial({
+        color: 0xDC2626,
+        emissive: 0x991B1B,
+        emissiveIntensity: 0.24,
+        metalness: 0.15,
+        roughness: 0.2,
+        clearcoat: 1.0
+      });
+
+      const edgeLineMat = new THREE.LineBasicMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.55 });
+      const blockGeo = new THREE.BoxGeometry(0.46, 0.42, 0.46);
+      const edgeGeo = new THREE.EdgesGeometry(blockGeo);
+
+      const gridSize = 8;
+      const spacing = 0.58;
+      const offset = ((gridSize - 1) * spacing) / 2;
+      const slabs = [];
+
+      for (let gx = 0; gx < gridSize; gx++) {
+        for (let gz = 0; gz < gridSize; gz++) {
+          const distCenter = Math.hypot(gx - 3.5, gz - 3.5);
+          let mat = matFrost;
+          if ((gx + gz) % 7 === 0 || distCenter < 1.2) {
+            mat = matCrimsonRed;
+          } else if ((gx * 3 + gz) % 5 === 0) {
+            mat = matRoyalBlue;
+          }
+
+          const mesh = new THREE.Mesh(blockGeo, mat);
+          const wire = new THREE.LineSegments(edgeGeo, edgeLineMat);
+          mesh.add(wire);
+
+          const x = gx * spacing - offset;
+          const z = gz * spacing - offset;
+          mesh.position.set(x, 0.2, z);
+          matrixGroup.add(mesh);
+
+          slabs.push({
+            mesh,
+            gx,
+            gz,
+            x,
+            z,
+            distCenter,
+            phase: (gx * 0.65) + (gz * 0.55)
+          });
+        }
+      }
+
+      const traceMatBlue = new THREE.MeshBasicMaterial({ color: 0x1D4ED8, transparent: true, opacity: 0.5 });
+      const traceMatRed = new THREE.MeshBasicMaterial({ color: 0xDC2626, transparent: true, opacity: 0.45 });
+      [-1.45, 0, 1.45].forEach((pos, idx) => {
+        const barX = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.025, 0.03), idx % 2 === 0 ? traceMatBlue : traceMatRed);
+        barX.position.set(0, -0.18, pos);
+        matrixGroup.add(barX);
+
+        const barZ = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.025, 5.2), idx % 2 === 0 ? traceMatRed : traceMatBlue);
+        barZ.position.set(pos, -0.18, 0);
+        matrixGroup.add(barZ);
+      });
+
+      let isDragging = false;
+      let prevPointer = { x: 0, y: 0 };
+      let targetRotY = 0;
+      let targetRotX = 0;
+
+      container.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        prevPointer = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        targetRotY += dx * 0.008;
+        targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + dy * 0.006));
+        prevPointer = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animateHeroMatrix() {
+        requestAnimationFrame(animateHeroMatrix);
+        const t = clock.getElapsedTime();
+
+        if (!isDragging) {
+          targetRotY += 0.003;
+        }
+        matrixGroup.rotation.y += (targetRotY - matrixGroup.rotation.y) * 0.08;
+        matrixGroup.rotation.x += (targetRotX - matrixGroup.rotation.x) * 0.08;
+
+        slabs.forEach((s) => {
+          let targetScaleY = 1;
+          if (currentThreeFormation === 'stack') {
+            targetScaleY = Math.max(0.4, 3.6 - s.distCenter * 0.65) + Math.sin(t * 2.1 + s.phase) * 0.25;
+          } else if (currentThreeFormation === 'wave') {
+            targetScaleY = 1.6 + Math.sin(t * 2.8 + s.x * 1.4) * 0.95 + Math.cos(t * 2.2 + s.z * 1.4) * 0.75;
+          } else if (currentThreeFormation === 'towers') {
+            const isCluster = (s.gx % 3 === 1 && s.gz % 3 === 1);
+            targetScaleY = (isCluster ? 4.4 : 0.7) + Math.sin(t * 2.4 + s.phase) * 0.35;
+          }
+
+          s.mesh.scale.y += (targetScaleY - s.mesh.scale.y) * 0.1;
+          s.mesh.position.y = (0.42 * s.mesh.scale.y) / 2 - 0.2;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      animateHeroMatrix();
+    }
+
+    // =========================================================================
+    // 4. TRUE 3D MOUSE HOVER TILT & SPECULAR SHEEN INTERACTIONS
+    // =========================================================================
+    function init3DTiltCards() {
+      document.querySelectorAll('.tilt-3d-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6.5;
+          const rotateY = ((x - centerX) / centerX) * 6.5;
+
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE OUR WORK PROTOTYPE SANDBOX HANDLERS
+    // =========================================================================
+    const PROTO_URLS = {
+      ems: 'https://ems.pugarch.in/live-sandbox',
+      fsm: 'https://fsm.pugarch.in/field-telemetry',
+      forest: 'https://forest.pugarch.in/kml-command',
+      facility: 'https://facility.pugarch.in/qr-audits',
+      jsgsmile: 'https://jsgsmile.pugarch.in/e-procurement'
+    };
+
+    function selectPrototype(protoKey) {
+      document.querySelectorAll('.proto-panel').forEach((p) => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`proto-panel-${protoKey}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.proto-tab').forEach((tab) => {
+        tab.classList.remove('border-2', 'border-[#1D4ED8]', 'shadow-md');
+        tab.classList.add('border', 'border-slate-200');
+      });
+      const activeTab = document.querySelector(`.proto-tab[data-proto="${protoKey}"]`);
+      if (activeTab) {
+        activeTab.classList.remove('border', 'border-slate-200');
+        activeTab.classList.add('border-2', 'border-[#1D4ED8]', 'shadow-md');
+      }
+
+      const urlBar = document.getElementById('proto-url-bar');
+      if (urlBar && PROTO_URLS[protoKey]) urlBar.textContent = PROTO_URLS[protoKey];
+    }
+
+    function filterWorkCategory(cat) {
+      document.querySelectorAll('.work-cat-btn').forEach((btn) => {
+        btn.classList.remove('bg-slate-900', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeBtn = document.querySelector(`.work-cat-btn[data-cat="${cat}"]`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+        activeBtn.classList.add('bg-slate-900', 'text-white');
+      }
+
+      let firstVisible = null;
+      document.querySelectorAll('.proto-tab').forEach((tab) => {
+        const cats = tab.dataset.category || '';
+        if (cat === 'all' || cats.includes(cat)) {
+          tab.style.display = '';
+          if (!firstVisible) firstVisible = tab.dataset.proto;
+        } else {
+          tab.style.display = 'none';
+        }
+      });
+
+      document.querySelectorAll('.work-portfolio-tile').forEach((tile) => {
+        const cats = tile.dataset.category || '';
+        tile.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+      });
+
+      if (firstVisible) selectPrototype(firstVisible);
+    }
+
+    function launchSandboxFromTile(protoKey) {
+      selectPrototype(protoKey);
+      const stage = document.getElementById('work-sandbox-stage');
+      if (stage) {
+        stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function updateEmsSite() {
+      const sel = document.getElementById('ems-site-select');
+      const readout = document.getElementById('ems-site-readout');
+      if (sel && readout) readout.textContent = sel.value;
+    }
+
+    function triggerEmsFaceScan() {
+      const status = document.getElementById('ems-scan-status');
+      const badge = document.getElementById('ems-latest-badge');
+      if (status) status.textContent = 'SCANNING LIVENESS BIOMETRICS...';
+      setTimeout(() => {
+        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (status) status.textContent = `VERIFIED AT ${now} • 99.7% MATCH`;
+        if (badge) {
+          badge.textContent = `${now} IN`;
+          badge.className = 'px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px]';
+        }
+      }, 450);
+    }
+
+    let fsmOffline = false;
+    let fsmQueuedCount = 0;
+    function toggleFsmOffline() {
+      fsmOffline = !fsmOffline;
+      const btn = document.getElementById('fsm-net-btn');
+      const status = document.getElementById('fsm-sync-status');
+      if (fsmOffline) {
+        if (btn) {
+          btn.textContent = 'Network: OFFLINE (Toggle Online)';
+          btn.className = 'px-3.5 py-2 rounded-xl bg-amber-600 text-white text-xs font-semibold cursor-pointer';
+        }
+        if (status) {
+          status.textContent = `OFFLINE SQLITE VAULT • ${fsmQueuedCount} QUEUED`;
+          status.className = 'px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200 font-semibold';
+        }
+      } else {
+        fsmQueuedCount = 0;
+        if (btn) {
+          btn.textContent = 'Network: ONLINE (Toggle Offline)';
+          btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold cursor-pointer';
+        }
+        if (status) {
+          status.textContent = 'CLOUD SYNCED • 0 QUEUED';
+          status.className = 'px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold';
+        }
+        document.querySelectorAll('#fsm-log-feed span').forEach((sp) => {
+          if (sp.textContent.trim() === 'QUEUED') {
+            sp.textContent = 'SYNCED';
+            sp.className = 'px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-mono text-[10px]';
+          }
+        });
+      }
+    }
+
+    function logFsmVisit() {
+      const feed = document.getElementById('fsm-log-feed');
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      if (fsmOffline) {
+        fsmQueuedCount++;
+        document.getElementById('fsm-sync-status').textContent = `OFFLINE SQLITE VAULT • ${fsmQueuedCount} QUEUED`;
+      }
+      const item = document.createElement('div');
+      item.className = 'p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between';
+      item.innerHTML = `
+        <div>
+          <span class="font-bold text-slate-900">${now} • Wardha Road Retail Hub</span>
+          <span class="block text-[11px] text-slate-500">Geo-tagged Beat Check-In + Stock Proof</span>
+        </div>
+        <span class="px-2 py-0.5 rounded ${fsmOffline ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'} font-mono text-[10px]">
+          ${fsmOffline ? 'QUEUED' : 'SYNCED'}
+        </span>
+      `;
+      if (feed) feed.prepend(item);
+    }
+
+    let forestAlerts = 1;
+    function triggerForestIncident() {
+      forestAlerts++;
+      document.getElementById('forest-alert-count').textContent = String(forestAlerts).padStart(2, '0');
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('forest-alert-box').textContent =
+        `[ALERT ${now}] Geo-tagged Tiger Pugmark & Acoustic Log uploaded from Compartment #C-114 (Lat 20.241, Lng 79.360).`;
+    }
+
+    function resolveFacilityTicket() {
+      const badge = document.getElementById('facility-ticket-badge');
+      badge.textContent = 'SIGNED OFF • SLA MET';
+      badge.className = 'px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-mono font-bold text-[10px]';
+    }
+
+    function evaluateJsgBids() {
+      document.getElementById('jsg-status-pill').textContent = 'L1 AWARDED • AUDIT LOGGED';
+      document.getElementById('jsg-bid-1').textContent = '₹18,40,000 • L1 WINNER';
+      document.getElementById('jsg-bid-1').className = 'font-mono font-bold text-emerald-600';
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-success-msg').classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('scroll', () => {
+      const progress = document.getElementById('scroll-progress');
+      if (!progress) return;
+      const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+      progress.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100)}%`;
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const menu = document.getElementById('mobile-menu');
+        if (menu) menu.classList.toggle('hidden');
+      });
+    }
+
+    window.onload = function () {
+      const initialRoute = window.location.hash.replace('#', '') || 'home';
+      navigateToPage(initialRoute, false);
+      initGlobalAmbientThreeJS();
+      initHeroThreeMatrix();
+      init3DTiltCards();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-red: #BC1823;
+  --color-brand-red-dark: #E51922;
+  --color-brand-blue: #5D297D;
+  --color-brand-blue-dark: #3F1A57;
+  --color-brand-slate: #181A20;
+  --color-brand-surface: #F8F9FC;
+  --shadow-soft: 0 8px 24px rgba(24, 26, 32, 0.04);
+  --shadow-elevated: 0 20px 44px -14px rgba(24, 26, 32, 0.12), 0 8px 20px -6px rgba(93, 41, 125, 0.1);
+}
+
+:root {
+  /* Brand Colors */
+  --color-crimson: #BC1823;
+  --color-signal-red: #E51922;
+  --color-royal-purple: #5D297D;
+  --color-deep-plum: #3F1A57;
+
+  /* Brand Tints */
+  --color-lavender-mist: #F5F0F9;
+  --color-rose-tint: #FDF2F3;
+
+  /* Neutrals & Surfaces */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8F9FC;
+  --color-text-primary: #181A20;
+  --color-text-secondary: #525866;
+  --color-border: #E2E6EF;
+
+  /* Typography */
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Elevation & Radius */
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --shadow-card: 0 8px 24px rgba(24, 26, 32, 0.04);
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keyboard Focus Discipline */
+:focus-visible {
+  outline: 2px solid #5D297D;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Global Smooth Control Transitions */
+button,
+a,
+input,
+textarea,
+select {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle Light Architectural Grid Pattern with Soft Peripheral Ambient */
+.architectural-grid {
+  background-size: 48px 48px;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(93, 41, 125, 0.055), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(188, 24, 35, 0.045), transparent 70%),
+    linear-gradient(to right, rgba(226, 230, 239, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 230, 239, 0.55) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Glassmorphic Light Header */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Active & Hover Navigation Underline */
+.nav-link {
+  position: relative;
+  transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #BC1823, #5D297D);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after {
+  transform: scaleX(0.45);
+}
+.nav-link.nav-active {
+  color: #BC1823;
+  font-weight: 600;
+}
+.nav-link.nav-active::after {
+  transform: scaleX(1);
+}
+
+/* Smooth Route & Tab Entrance Keyframes */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes drawerSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-drawer-down {
+  animation: drawerSlideDown 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interactive 3D Perspective Tilt Cards with Specular Sheen */
+.tilt-3d-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+  transition:
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tilt-3d-card:hover {
+  border-color: rgba(29, 78, 216, 0.28);
+  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.1), 0 4px 16px -4px rgba(29, 78, 216, 0.06);
+}
+
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    circle 260px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(220, 38, 38, 0.05),
+    rgba(29, 78, 216, 0.075) 45%,
+    transparent 75%
+  );
+  z-index: 2;
+}
+
+.tilt-3d-card:hover .tilt-sheen {
+  opacity: 1;
+}
+
+.tilt-inner {
+  transform: translateZ(14px);
+  transform-style: preserve-3d;
+}
+
+/* Continuous Marquee Keyframes & Edge Fade Mask */
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-wrapper {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 38s linear infinite;
+}
+.marquee-wrapper:hover .marquee-track-left {
+  animation-play-state: paused;
+}
+
+/* Prototype Mockup Scanline */
+@keyframes scanPulse {
+  0% { transform: translateY(-100%); opacity: 0.2; }
+  50% { opacity: 0.85; }
+  100% { transform: translateY(220%); opacity: 0.2; }
+}
+.scan-beam {
+  animation: scanPulse 2.4s ease-in-out infinite;
+}
+
+/* Light Vision Liquid Flow Keyframes */
+@keyframes liquidFlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3%, 2.5%, 0) scale(1.03); }
+}
+@keyframes liquidFlowReverse {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.02); }
+  50% { transform: translate3d(3%, -2%, 0) scale(0.98); }
+}
+@keyframes flowDash {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+.animate-liquid-flow {
+  animation: liquidFlow 14s ease-in-out infinite;
+}
+.animate-liquid-flow-reverse {
+  animation: liquidFlowReverse 18s ease-in-out infinite;
+}
+.animate-flow-dash {
+  animation: flowDash 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track-left,
+  .scan-beam,
+  .animate-fade-slide-up,
+  .animate-drawer-down,
+  .animate-liquid-flow,
+  .animate-liquid-flow-reverse,
+  .animate-flow-dash {
+    animation: none;
+  }
+  .tilt-3d-card,
+  .nav-link::after {
+    transition: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F8FAFC; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
