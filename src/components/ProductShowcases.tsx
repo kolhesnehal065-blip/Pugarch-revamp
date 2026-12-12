@@ -190,8 +190,10 @@ export function ProductShowcases({
       id: product.key,
       renderCard: (isFront) => (
         <div
-          className={`[container-type:inline-size] w-full h-full rounded-2xl overflow-hidden border flex flex-col justify-between shadow-xl transition-shadow font-sans ${
-            isFront ? `${theme.borderFront} shadow-(--shadow-elevated)` : theme.borderIdle
+          className={`[container-type:inline-size] relative w-full h-full rounded-2xl overflow-hidden border flex flex-col justify-between shadow-xl transition-all duration-300 font-sans ${
+            isFront
+              ? `${theme.borderFront} shadow-(--shadow-elevated) ring-1 ring-inset ring-white/80`
+              : `${theme.borderIdle} opacity-95`
           }`}
         >
           {/* Top Color Accent Strip */}
@@ -201,6 +203,17 @@ export function ProductShowcases({
           <div
             className={`relative flex-1 p-[clamp(14px,5.2cqi,22px)] flex flex-col justify-between overflow-hidden bg-gradient-to-br ${theme.surface}`}
           >
+            {/* Fine Architectural Dot Matrix & Glossy Sheen */}
+            <div
+              className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
+              aria-hidden="true"
+            />
+            <div
+              className={`absolute -inset-x-10 -top-16 h-40 rotate-[-14deg] bg-gradient-to-b from-white/55 to-transparent pointer-events-none transition-opacity duration-500 ${
+                isFront ? 'opacity-80' : 'opacity-30 group-hover:opacity-70'
+              }`}
+              aria-hidden="true"
+            />
             {/* Subtle Architectural Circles */}
             <div
               className="absolute -right-12 -top-12 w-44 h-44 rounded-full border border-[#5D297D]/10 pointer-events-none"

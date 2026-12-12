@@ -80,6 +80,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId: number | null = null;
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      const x = e.clientX;
+      const y = e.clientY;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--cursor-x', `${x}px`);
+        document.documentElement.style.setProperty('--cursor-y', `${y}px`);
+      });
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
@@ -170,6 +190,12 @@ export default function App() {
       {/* Global Three.js Animated Background */}
       <ThreeBackground />
 
+      {/* Global Fluid Cursor Spotlight */}
+      <div
+        className="fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
+        aria-hidden="true"
+      />
+
       {/* Top Scroll Progress Bar */}
       <div
         className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 transition-all duration-100"
@@ -184,7 +210,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg"
+            className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg hover:scale-[1.03] transition-transform duration-300"
             aria-label="PugArch Technology Home"
           >
             <PugArchLogo variant="header" />
@@ -316,7 +342,7 @@ export default function App() {
                 navigate('careers', true, false);
                 setFocusJoinFormSignal((prev) => prev + 1);
               }}
-              className="px-5 py-2.5 rounded-lg bg-[#BC1823] hover:bg-[#E51922] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="px-5 py-2.5 rounded-lg bg-[#BC1823] hover:bg-[#E51922] hover:-translate-y-0.5 hover:shadow-lg text-white text-xs font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               Join Our Team!
             </button>
@@ -345,7 +371,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="PugArch LinkedIn"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -356,7 +382,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="PugArch Facebook"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
                   >
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
@@ -367,7 +393,7 @@ export default function App() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="PugArch Instagram"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -378,7 +404,7 @@ export default function App() {
                   <a
                     href={`mailto:${COMPANY_INFO.email}`}
                     aria-label="Email PugArch"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] border border-white/15 flex items-center justify-center text-white transition-colors"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
                   >
                     <Mail className="w-4 h-4" />
                   </a>

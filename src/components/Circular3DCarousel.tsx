@@ -86,6 +86,9 @@ export function Circular3DCarousel({
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const rotState = useRef({ angle: 0 });
+  const prevAngleRef = useRef(0);
+  const smoothVelRef = useRef(0);
+  const parallaxRef = useRef({ targetX: 0, targetY: 0, currentX: 0, currentY: 0 });
   const dragStartX = useRef(0);
   const dragStartAngle = useRef(0);
   const dragVelocity = useRef(0);
@@ -126,19 +129,37 @@ export function Circular3DCarousel({
     (baseAngle: number) => {
       if (!ringRef.current) return;
       const totalAngle = baseAngle;
+      const { currentX, currentY } = parallaxRef.current;
+      const vel = smoothVelRef.current;
 
-      // Slight camera elevation (-2deg) + pulling cylinder closer for a wide, spread-out 3D arc
-      ringRef.current.style.transform = `translateZ(-${Math.round(
+      // Dynamic 3D camera tilt + pointer parallax
+      const tiltX = -2.2 + currentY * 3.5;
+      const camYaw = currentX * 2.2;
+      const camLiftY = currentY * -6;
+      ringRef.current.style.transform = `translate3d(0, ${camLiftY.toFixed(1)}px, -${Math.round(
         metrics.radius * 0.88
-      )}px) rotateX(-2deg) rotateY(${totalAngle}deg)`;
+      )}px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${(totalAngle + camYaw).toFixed(3)}deg)`;
 
-      // Update per-plate depth opacity and pointer interactivity; back-facing cards fade out cleanly
+      // Per-plate 3D depth pop, scale, velocity banking, and horizon pitch
+      const bankZ = reducedMotion ? 0 : Math.max(-3.2, Math.min(3.2, -vel * 0.035));
       for (let i = 0; i < ringCount; i++) {
         const el = cardRefs.current[i];
         if (!el) continue;
-        const deg = i * stepAngle + totalAngle;
+        const itemAngle = i * stepAngle;
+        const deg = itemAngle + totalAngle;
         const rad = (deg * Math.PI) / 180;
         const facing = Math.cos(rad); // 1 = dead front, 0 = side edge, -1 = back
+
+        const liftZ = reducedMotion ? 0 : Math.max(0, facing - 0.55) * 64;
+        const scale = reducedMotion ? 1 : 0.93 + Math.max(0, facing) * 0.09;
+        const pitchX = reducedMotion ? 0 : (1 - Math.max(0, facing)) * -3.5;
+
+        el.style.transform = `rotateY(${itemAngle}deg) translateZ(${(
+          metrics.radius + liftZ
+        ).toFixed(1)}px) scale(${scale.toFixed(4)}) rotateZ(${bankZ.toFixed(
+          2
+        )}deg) rotateX(${pitchX.toFixed(2)}deg)`;
+
         const opacity =
           facing >= 0.15 ? 0.5 + facing * 0.5 : Math.max(0, (facing + 0.15) * 1.6);
         el.style.opacity = opacity.toFixed(3);
@@ -152,7 +173,7 @@ export function Circular3DCarousel({
         setActiveRingIndex(nextFront);
       }
     },
-    [computeFrontRingIndex, metrics.radius, ringCount, stepAngle]
+    [computeFrontRingIndex, metrics.radius, reducedMotion, ringCount, stepAngle]
   );
 
   useEffect(() => {
@@ -200,15 +221,28 @@ export function Circular3DCarousel({
     [ringCount, spinToRingIndex]
   );
 
-  // Continuous 60fps GSAP ticker orbital drift
+  // Continuous 60fps GSAP ticker: orbital drift + smooth 3D parallax & velocity banking
   useEffect(() => {
     if (reducedMotion || ringCount <= 1) return;
 
     const speedDegPerSec = -8.5;
     const onTick = (_time: number, deltaMs: number) => {
-      if (isHovered.current || isDragging || isTweening.current) return;
       const dt = Math.min(deltaMs / 1000, 0.05);
-      rotState.current.angle += speedDegPerSec * dt;
+
+      if (!isHovered.current && !isDragging && !isTweening.current) {
+        rotState.current.angle += speedDegPerSec * dt;
+      }
+
+      // Compute instantaneous angular velocity (deg/s) and smooth it for 3D banking
+      const rawVel = dt > 0 ? (rotState.current.angle - prevAngleRef.current) / dt : 0;
+      prevAngleRef.current = rotState.current.angle;
+      smoothVelRef.current += (rawVel - smoothVelRef.current) * 0.14;
+
+      // Smoothly lerp pointer 3D camera parallax
+      const p = parallaxRef.current;
+      p.currentX += (p.targetX - p.currentX) * 0.08;
+      p.currentY += (p.targetY - p.currentY) * 0.08;
+
       applyTransform(rotState.current.angle);
     };
 
@@ -233,6 +267,14 @@ export function Circular3DCarousel({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (stageRef.current && !reducedMotion) {
+      const rect = stageRef.current.getBoundingClientRect();
+      if (rect.width && rect.height) {
+        parallaxRef.current.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        parallaxRef.current.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      }
+    }
+
     if (!isDragging) return;
     const now = performance.now();
     const dt = Math.max(now - lastDragTime.current, 1);
@@ -290,6 +332,8 @@ export function Circular3DCarousel({
       }}
       onMouseLeave={() => {
         isHovered.current = false;
+        parallaxRef.current.targetX = 0;
+        parallaxRef.current.targetY = 0;
       }}
     >
       {/* 3D Drum Stage */}
@@ -307,6 +351,22 @@ export function Circular3DCarousel({
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
+        {/* Soft Edge Vignettes for Seamless Full-Bleed Entry/Exit */}
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 z-30 bg-gradient-to-r from-white/90 via-white/35 to-transparent"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 z-30 bg-gradient-to-l from-white/90 via-white/35 to-transparent"
+          aria-hidden="true"
+        />
+
+        {/* Grounded 3D Orbital Floor Shadow */}
+        <div
+          className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-[min(520px,70vw)] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,41,125,0.16),rgba(188,24,35,0.06)_50%,transparent_75%)] blur-md"
+          aria-hidden="true"
+        />
+
         <div
           ref={ringRef}
           style={{
@@ -318,7 +378,6 @@ export function Circular3DCarousel({
         >
           {ringEntries.map((entry, idx) => {
             const isFront = idx === activeRingIndex;
-            const itemAngle = idx * stepAngle;
             return (
               <div
                 key={entry.ringKey}
@@ -336,10 +395,9 @@ export function Circular3DCarousel({
                 style={{
                   width: `${metrics.cardWidth}px`,
                   height: `${metrics.cardHeight}px`,
-                  transform: `rotateY(${itemAngle}deg) translateZ(${metrics.radius}px)`,
                   backfaceVisibility: 'hidden',
                 }}
-                className="absolute inset-0 rounded-xl cursor-pointer will-change-transform"
+                className="group absolute inset-0 rounded-2xl cursor-pointer will-change-transform"
               >
                 {entry.item.renderCard(isFront)}
               </div>
@@ -349,40 +407,42 @@ export function Circular3DCarousel({
       </div>
 
       {/* Carousel Controls & Plate Indicators */}
-      <div className="mt-5 flex items-center justify-center gap-4 px-4">
-        <button
-          type="button"
-          onClick={() => stepBy(-1)}
-          aria-label="Previous item"
-          className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-        </button>
+      <div className="mt-5 flex justify-center px-4">
+        <div className="inline-flex items-center gap-3 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-sm">
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            aria-label="Previous item"
+            className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 active:scale-95 border border-slate-200/90 text-slate-700 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
 
-        <div className="flex items-center gap-1.5">
-          {items.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => spinToRingIndex(idx)}
-              aria-label={`Focus item ${idx + 1}`}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                idx === activeSourceIndex
-                  ? 'w-7 bg-[#5D297D]'
-                  : 'w-2 bg-slate-300 hover:bg-slate-400'
-              }`}
-            />
-          ))}
+          <div className="flex items-center gap-1.5 px-1">
+            {items.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => spinToRingIndex(idx)}
+                aria-label={`Focus item ${idx + 1}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeSourceIndex
+                    ? 'w-7 bg-gradient-to-r from-[#BC1823] to-[#5D297D]'
+                    : 'w-2 bg-slate-300 hover:bg-slate-400'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            aria-label="Next item"
+            className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 active:scale-95 border border-slate-200/90 text-slate-700 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => stepBy(1)}
-          aria-label="Next item"
-          className="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" aria-hidden="true" />
-        </button>
       </div>
     </div>
   );

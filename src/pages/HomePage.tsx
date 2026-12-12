@@ -480,20 +480,28 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             <div className="marquee-track-left gap-6 items-stretch">
               {[0, 1].flatMap((loopIdx) =>
                 [
-                  { id: 'jis', name: 'JIS Group' },
-                  { id: 'zp-dhule', name: 'Zilla Parishad, Dhule' },
-                  { id: 'nmc-nagpur', name: 'Nagpur Municipal Corporation' },
-                  { id: 'gmc-nagpur', name: 'Government Medical College, Nagpur' },
-                  { id: 'ycce-nagpur', name: 'Yeshwantrao Chavan College of Engineering' },
-                  { id: 'meghe-group', name: 'Meghe Group of Institutions' },
-                  { id: 'vnit-nagpur', name: 'Visvesvaraya National Institute of Technology' },
-                  { id: 'sipna-coet', name: 'Sipna College of Engineering & Technology' },
+                  { id: 'jis', name: 'JIS Group', logo: '/assets/clients/jis.svg' },
+                  { id: 'zp-dhule', name: 'Zilla Parishad, Dhule', logo: '/assets/clients/zp-dhule.png' },
+                  { id: 'nmc-nagpur', name: 'Nagpur Municipal Corporation', logo: '/assets/clients/nmc-nagpur.svg' },
+                  { id: 'gmc-nagpur', name: 'Government Medical College, Nagpur', logo: '/assets/clients/gmc-nagpur.png' },
+                  { id: 'ycce-nagpur', name: 'Yeshwantrao Chavan College of Engineering', logo: '/assets/clients/ycce-nagpur.jpg' },
+                  { id: 'meghe-group', name: 'Meghe Group of Institutions', logo: '/assets/clients/meghe-group.png' },
+                  { id: 'vnit-nagpur', name: 'Visvesvaraya National Institute of Technology', logo: '/assets/clients/vnit-nagpur.jpeg' },
+                  { id: 'sipna-coet', name: 'Sipna College of Engineering & Technology', logo: '/assets/clients/sipna-coet.png' },
                 ].map((client) => (
                   <div
                     key={`${client.id}-${loopIdx}`}
-                    className="shrink-0 px-8 py-6 sm:px-10 sm:py-7 rounded-2xl bg-white border border-slate-200 hover:border-[#5D297D]/40 shadow-(--shadow-soft) transition-colors flex items-center justify-center text-center"
+                    className="group hover-lift shrink-0 px-6 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white border border-slate-200 hover:border-[#5D297D]/40 shadow-(--shadow-soft) flex items-center gap-4"
                   >
-                    <div className="font-display font-bold text-lg sm:text-xl text-slate-900 tracking-tight whitespace-nowrap">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+                      <img
+                        src={client.logo}
+                        alt={`${client.name} logo`}
+                        loading="lazy"
+                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                      />
+                    </div>
+                    <div className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-[#5D297D] tracking-tight whitespace-nowrap transition-colors">
                       {client.name}
                     </div>
                   </div>
