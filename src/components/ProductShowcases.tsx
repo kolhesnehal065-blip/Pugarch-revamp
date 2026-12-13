@@ -1,7 +1,9 @@
+'use client';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Layers, Maximize2, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Layers, Maximize2, Sparkles, Wifi, X } from 'lucide-react';
 import { PRODUCT_TILES, ProductTile, PrototypeKey, RouteKey } from '../data/pugarchData';
 import { Circular3DCarousel, Circular3DCarouselItem } from './Circular3DCarousel';
 
@@ -14,14 +16,11 @@ interface ProductShowcasesProps {
 }
 
 function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
-  );
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -256,86 +255,56 @@ export function ProductShowcases({
       id: product.key,
       renderCard: (isFront) => (
         <div
-          className={`[container-type:inline-size] relative w-full h-full rounded-2xl overflow-hidden border flex flex-col justify-between shadow-xl transition-all duration-300 font-sans ${
+          className={`relative w-[290px] sm:w-[320px] h-[465px] sm:h-[495px] mx-auto rounded-[46px] border-[6px] border-slate-800/95 bg-[#FAFAFC] overflow-hidden flex flex-col font-sans transition-all duration-300 ${
             isFront
-              ? `${theme.borderFront} shadow-(--shadow-elevated) ring-1 ring-inset ring-white/80`
-              : `${theme.borderIdle} opacity-95`
+              ? 'shadow-[0_28px_64px_-18px_rgba(15,23,42,0.22),0_12px_30px_-10px_rgba(93,41,125,0.16)] ring-1 ring-white/60'
+              : 'shadow-[0_18px_42px_-16px_rgba(15,23,42,0.14)] opacity-95'
           }`}
         >
-          {/* Top Color Accent Strip */}
-          <div className={`h-1.5 w-full bg-gradient-to-r ${theme.topBar} shrink-0`} />
-
-          {/* Upper Visual Canvas */}
+          {/* Inner Glass Bezel Highlight */}
           <div
-            className={`relative flex-1 p-[clamp(14px,5.2cqi,22px)] flex flex-col justify-between overflow-hidden bg-gradient-to-br ${theme.surface}`}
-          >
-            {/* Fine Architectural Dot Matrix & Glossy Sheen */}
-            <div
-              className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
-              aria-hidden="true"
-            />
-            <div
-              className={`absolute -inset-x-10 -top-16 h-40 rotate-[-14deg] bg-gradient-to-b from-white/55 to-transparent pointer-events-none transition-opacity duration-500 ${
-                isFront ? 'opacity-80' : 'opacity-30 group-hover:opacity-70'
-              }`}
-              aria-hidden="true"
-            />
-            {/* Subtle Architectural Circles */}
-            <div
-              className="absolute -right-12 -top-12 w-44 h-44 rounded-full border border-[#5D297D]/10 pointer-events-none"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-white/60 blur-xl pointer-events-none"
-              aria-hidden="true"
-            />
+            className="pointer-events-none absolute inset-0 rounded-[40px] ring-1 ring-inset ring-black/5 z-30"
+            aria-hidden="true"
+          />
 
-            {/* Top-Left Plate Tag */}
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span
-                className={`px-2.5 py-1 rounded-md bg-white/95 border border-slate-200/80 text-[clamp(10px,3cqi,11.5px)] font-sans font-semibold tracking-wider uppercase tabular-nums shadow-2xs ${product.badgeClasses}`}
-              >
-                PLATE 0{i + 1}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white/95 border border-slate-200/70 text-[clamp(10px,3cqi,11.5px)] font-sans font-medium text-slate-700 truncate">
-                {product.metricsLabel}
-              </span>
+          {/* Top Status Bar & Dynamic Island */}
+          <div className="relative z-20 px-5 pt-2.5 pb-1.5 flex items-center justify-between bg-[#FAFAFC] shrink-0">
+            <span className="text-[10px] font-semibold text-slate-900 tabular-nums tracking-tight">
+              9:41
+            </span>
+
+            {/* Dynamic Island Pill */}
+            <div
+              className="w-[82px] h-[20px] rounded-full bg-slate-950 flex items-center justify-end px-2 shadow-inner"
+              aria-hidden="true"
+            >
+              <span className="w-2 h-2 rounded-full bg-slate-800 ring-1 ring-slate-700/80" />
             </div>
 
-            {/* Center Product Summary & Feature Bullets */}
-            <div className="relative z-10 space-y-[clamp(8px,2.8cqi,12px)] my-auto pt-2">
-              <div className="font-display font-semibold text-[clamp(12.5px,4.1cqi,15px)] text-slate-900 leading-snug">
-                {product.subtitle}
+            <div className="flex items-center gap-1 text-slate-900" aria-hidden="true">
+              <Wifi className="w-3 h-3" />
+              <div className="w-4 h-2 rounded-[3px] border border-slate-900/70 p-[1px] flex items-center">
+                <div className="w-full h-full bg-slate-900 rounded-[1px]" />
               </div>
-              <p className="font-sans text-[clamp(11px,3.5cqi,13px)] text-slate-700 leading-relaxed line-clamp-2">
-                {product.description}
-              </p>
-              <ul className="space-y-1 pt-0.5">
-                {product.features.slice(0, 4).map((feat) => (
-                  <li
-                    key={feat}
-                    className="flex items-center gap-2 text-[clamp(10.5px,3.2cqi,12px)] font-sans text-slate-700 truncate"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#5D297D] shrink-0" aria-hidden="true" />
-                    <span className="truncate">{feat}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
 
-          {/* Bottom Light Plate Footer */}
-          <div className="bg-white px-[clamp(14px,5.2cqi,22px)] py-[clamp(12px,4cqi,18px)] border-t border-slate-200/80 flex items-center justify-between gap-3">
+          {/* App Top Bar */}
+          <div className="relative z-10 px-4 pt-2 pb-2.5 bg-[#FAFAFC] border-b border-slate-200/70 flex items-center justify-between gap-2 shrink-0">
             <div className="min-w-0">
-              <div
-                className={`text-[clamp(10px,3cqi,11.5px)] font-sans uppercase tracking-wider font-semibold truncate ${theme.category}`}
-              >
-                {product.badge}
+              <div className="flex items-center gap-1.5">
+                <span className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${theme.topBar}`} />
+                <span
+                  className={`text-[9.5px] font-mono uppercase tracking-wider font-semibold truncate ${theme.category}`}
+                >
+                  {product.badge}
+                </span>
               </div>
-              <div className="font-display font-bold text-[clamp(15px,5.2cqi,19px)] text-slate-900 truncate mt-0.5">
+              <h3 className="font-display font-bold text-[15px] text-slate-900 truncate leading-tight mt-0.5">
                 {product.title}
-              </div>
+              </h3>
             </div>
+
             <button
               type="button"
               onClick={(e) => {
@@ -343,10 +312,77 @@ export function ProductShowcases({
                 setSelectedProduct(product);
               }}
               aria-label={`Inspect ${product.title}`}
-              className={`w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer ${theme.btnHover}`}
+              className={`w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-700 hover:text-white flex items-center justify-center shrink-0 shadow-2xs transition-colors cursor-pointer ${theme.btnHover}`}
             >
-              <Maximize2 className="w-4 h-4" aria-hidden="true" />
+              <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
+          </div>
+
+          {/* Mobile App Screen Content */}
+          <div className="relative flex-1 px-3.5 py-3 flex flex-col gap-2.5 overflow-hidden bg-[#FAFAFC]">
+            {/* Hero Metric / Status Widget */}
+            <div
+              className={`relative rounded-3xl p-3.5 border border-slate-200/60 bg-gradient-to-br ${theme.surface} overflow-hidden shadow-2xs`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span
+                  className={`px-2 py-0.5 rounded-md bg-white/95 border border-slate-200/80 text-[9px] font-mono font-semibold uppercase tracking-wider tabular-nums ${product.badgeClasses}`}
+                >
+                  MODULE 0{i + 1}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 text-[9px] font-mono font-medium text-emerald-700 border border-emerald-200/80">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  LIVE
+                </span>
+              </div>
+
+              <div className="font-display font-semibold text-[12px] text-slate-900 leading-snug">
+                {product.subtitle}
+              </div>
+
+              <div className="mt-2 pt-2 border-t border-slate-900/10 flex items-center justify-between text-[10px] font-medium text-slate-700">
+                <span className="truncate">{product.metricsLabel}</span>
+                <span className="font-mono text-[9.5px] text-slate-500">99.9% SLA</span>
+              </div>
+            </div>
+
+            {/* App Overview & Feature Widgets */}
+            <div className="rounded-3xl bg-white/95 border border-slate-200/60 p-3.5 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.06)] flex-1 flex flex-col justify-center gap-2.5">
+              <p className="text-[11.5px] text-slate-600 leading-relaxed line-clamp-3">
+                {product.description}
+              </p>
+
+              <div className="space-y-1.5 pt-2 border-t border-slate-100">
+                <div className="text-[9.5px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                  Active Capabilities
+                </div>
+                {product.features.slice(0, 4).map((feat) => (
+                  <div
+                    key={feat}
+                    className="flex items-center gap-1.5 text-[11px] text-slate-700 font-medium truncate"
+                  >
+                    <CheckCircle2
+                      className={`w-3.5 h-3.5 shrink-0 ${theme.category}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{feat}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom App Action Bar & Home Indicator */}
+          <div className="relative z-10 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 pt-2 pb-2 shrink-0">
+            <div className="flex items-center justify-between text-[10px] font-semibold text-slate-700 mb-2">
+              <span className="text-slate-500 font-normal">Interactive Preview</span>
+              <span className={`inline-flex items-center gap-0.5 ${theme.category}`}>
+                Open Sandbox <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+              </span>
+            </div>
+            <div className="flex justify-center">
+              <div className="w-24 h-1 rounded-full bg-slate-900/20" aria-hidden="true" />
+            </div>
           </div>
         </div>
       ),
@@ -354,7 +390,7 @@ export function ProductShowcases({
   });
 
   return (
-    <div ref={rootRef} className="space-y-8 relative">
+    <div ref={rootRef} className="min-h-[600px] pt-8 pb-16 space-y-8 relative">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-2xl">

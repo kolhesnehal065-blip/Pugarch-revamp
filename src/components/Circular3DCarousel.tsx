@@ -1,3 +1,5 @@
+'use client';
+
 import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -24,25 +26,24 @@ interface StageMetrics {
 function computeMetrics(viewportWidth: number, ringCount: number): StageMetrics {
   const safeCount = Math.max(ringCount, 10);
   if (viewportWidth < 640) {
-    const cardWidth = Math.min(285, Math.max(240, viewportWidth - 64));
-    const cardHeight = Math.round(cardWidth * 1.15);
+    const cardWidth = 290;
+    const cardHeight = 465;
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 40, viewportWidth * 0.68));
-    return { cardWidth, cardHeight, radius, perspective: 920 };
+    const radius = Math.round(Math.max(minRadius + 40, viewportWidth * 0.72));
+    return { cardWidth, cardHeight, radius, perspective: 1100 };
   }
   if (viewportWidth < 1024) {
-    const cardWidth = Math.round(Math.min(350, Math.max(295, viewportWidth * 0.36)));
-    const cardHeight = Math.round(cardWidth * 1.08);
+    const cardWidth = 320;
+    const cardHeight = 495;
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 64, viewportWidth * 0.64));
-    return { cardWidth, cardHeight, radius, perspective: Math.round(viewportWidth * 1.25) };
+    const radius = Math.round(Math.max(minRadius + 70, viewportWidth * 0.56));
+    return { cardWidth, cardHeight, radius, perspective: 1300 };
   }
-  const cardWidth = Math.round(Math.min(430, Math.max(335, viewportWidth * 0.265)));
-  const cardHeight = Math.round(cardWidth * 1.06);
+  const cardWidth = 320;
+  const cardHeight = 495;
   const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-  const radius = Math.round(Math.max(minRadius + 95, viewportWidth * 0.66));
-  const perspective = Math.round(Math.max(1350, viewportWidth * 1.25));
-  return { cardWidth, cardHeight, radius, perspective };
+  const radius = Math.round(Math.max(minRadius + 100, viewportWidth * 0.48));
+  return { cardWidth, cardHeight, radius, perspective: 1400 };
 }
 
 export function Circular3DCarousel({
@@ -71,7 +72,7 @@ export function Circular3DCarousel({
   const [activeRingIndex, setActiveRingIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [metrics, setMetrics] = useState<StageMetrics>(() =>
-    computeMetrics(typeof window !== 'undefined' ? window.innerWidth : 1280, ringCount)
+    computeMetrics(1280, ringCount)
   );
 
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -145,7 +146,7 @@ export function Circular3DCarousel({
         const facing = Math.cos(rad); // 1 = dead front, 0 = side edge, -1 = back
 
         const liftZ = reducedMotion ? 0 : Math.max(0, facing - 0.55) * 64;
-        const scale = reducedMotion ? 1 : 0.93 + Math.max(0, facing) * 0.09;
+        const scale = reducedMotion ? 1 : 0.85 + Math.max(0, facing) * 0.15;
         const pitchX = reducedMotion ? 0 : (1 - Math.max(0, facing)) * -3.5;
 
         el.style.transform = `rotateY(${itemAngle}deg) translateZ(${(
@@ -155,8 +156,10 @@ export function Circular3DCarousel({
         )}deg) rotateX(${pitchX.toFixed(2)}deg)`;
 
         const opacity =
-          facing >= 0.15 ? 0.5 + facing * 0.5 : Math.max(0, (facing + 0.15) * 1.6);
+          facing >= 0.15 ? 0.42 + facing * 0.58 : Math.max(0, (facing + 0.15) * 1.5);
+        const blurPx = reducedMotion || facing > 0.88 ? 0 : (1 - Math.max(0, facing)) * 1.5;
         el.style.opacity = opacity.toFixed(3);
+        el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
         el.style.zIndex = String(Math.round((facing + 1) * 50));
         el.style.pointerEvents = facing > 0 ? 'auto' : 'none';
       }
@@ -338,10 +341,10 @@ export function Circular3DCarousel({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         style={{
-          height: `${metrics.cardHeight + 80}px`,
+          height: `${metrics.cardHeight + 96}px`,
           perspective: `${metrics.perspective}px`,
         }}
-        className={`relative w-full overflow-hidden flex items-center justify-center touch-pan-y bg-[radial-gradient(ellipse_75%_60%_at_50%_50%,rgba(93,41,125,0.055),rgba(188,24,35,0.025)_55%,transparent_80%)] ${
+        className={`relative w-full flex items-center justify-center touch-pan-y bg-[radial-gradient(ellipse_75%_60%_at_50%_50%,rgba(93,41,125,0.055),rgba(188,24,35,0.025)_55%,transparent_80%)] ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -357,7 +360,7 @@ export function Circular3DCarousel({
 
         {/* Grounded 3D Orbital Floor Shadow */}
         <div
-          className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-[min(520px,70vw)] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,41,125,0.16),rgba(188,24,35,0.06)_50%,transparent_75%)] blur-md"
+          className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-[min(520px,70vw)] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,41,125,0.16),rgba(188,24,35,0.06)_50%,transparent_75%)] blur-md"
           aria-hidden="true"
         />
 
@@ -368,7 +371,7 @@ export function Circular3DCarousel({
             height: `${metrics.cardHeight}px`,
             transformStyle: 'preserve-3d',
           }}
-          className="relative will-change-transform"
+          className="relative translate-y-6 will-change-transform"
         >
           {ringEntries.map((entry, idx) => {
             const isFront = idx === activeRingIndex;
@@ -391,7 +394,7 @@ export function Circular3DCarousel({
                   height: `${metrics.cardHeight}px`,
                   backfaceVisibility: 'hidden',
                 }}
-                className="group absolute inset-0 rounded-2xl cursor-pointer will-change-transform"
+                className="group absolute inset-0 rounded-[46px] cursor-pointer will-change-transform"
               >
                 {entry.item.renderCard(isFront)}
               </div>
@@ -401,7 +404,7 @@ export function Circular3DCarousel({
       </div>
 
       {/* Carousel Controls & Plate Indicators */}
-      <div className="mt-5 flex justify-center px-4">
+      <div className="mt-12 flex justify-center px-4">
         <div className="inline-flex items-center gap-3 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-sm">
           <button
             type="button"

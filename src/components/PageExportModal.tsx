@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { ROUTE_META, RouteKey } from '../data/pugarchData';

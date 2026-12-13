@@ -1,9 +1,10 @@
+'use client';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { ArrowUpRight, Globe, Layers, Maximize2, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Globe, Layers, Maximize2, X } from 'lucide-react';
 import { LIVE_PROJECTS, LiveProject, PrototypeKey, RouteKey } from '../data/pugarchData';
-import { Circular3DCarousel, Circular3DCarouselItem } from './Circular3DCarousel';
 
 interface LiveProjectsShowcaseProps {
   onNavigate: (route: RouteKey) => void;
@@ -45,8 +46,8 @@ function ProjectThreeCanvas({
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
     camera.position.set(0, 0, 8.5);
 
-    const primaryHex = accent === 'red' ? 0xbc1823 : 0x5d297d;
-    const secondaryHex = accent === 'red' ? 0x5d297d : 0x3b82f6;
+    const primaryHex = accent === 'red' ? 0xf43f5e : 0xa855f7;
+    const secondaryHex = accent === 'red' ? 0xa855f7 : 0x38bdf8;
 
     const group = new THREE.Group();
     scene.add(group);
@@ -56,7 +57,7 @@ function ProjectThreeCanvas({
       color: primaryHex,
       wireframe: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.42,
     });
     const globeMesh = new THREE.Mesh(globeGeom, globeMat);
     group.add(globeMesh);
@@ -65,7 +66,7 @@ function ProjectThreeCanvas({
     const ringMat = new THREE.MeshBasicMaterial({
       color: secondaryHex,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.5,
     });
     const ringMesh = new THREE.Mesh(ringGeom, ringMat);
     ringMesh.rotation.x = Math.PI / 2.6;
@@ -166,21 +167,90 @@ export function LiveProjectsShowcase({
 }: LiveProjectsShowcaseProps) {
   const [selectedProject, setSelectedProject] = useState<LiveProject | null>(null);
   const [isClosing, setIsClosing] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
-  );
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
 
   const modalBackdropRef = useRef<HTMLDivElement>(null);
   const modalCardRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const manualPauseTimeoutRef = useRef<number | null>(null);
+
+  const scrollProjects = useCallback((direction: 'left' | 'right') => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const halfWidth = container.scrollWidth / 2;
+    if (direction === 'left' && container.scrollLeft <= 16 && halfWidth > 0) {
+      container.scrollLeft += halfWidth;
+    }
+
+    setIsAutoScrollPaused(true);
+    if (manualPauseTimeoutRef.current !== null) {
+      window.clearTimeout(manualPauseTimeoutRef.current);
+    }
+    manualPauseTimeoutRef.current = window.setTimeout(() => {
+      setIsAutoScrollPaused(false);
+    }, 1400);
+
+    container.scrollBy({
+      left: direction === 'left' ? -376 : 376,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (manualPauseTimeoutRef.current !== null) {
+        window.clearTimeout(manualPauseTimeoutRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  // Seamless infinite horizontal auto-scrolling (pauses on hover, focus, modal, or reduced motion)
+  useEffect(() => {
+    if (reducedMotion || isAutoScrollPaused || selectedProject !== null) {
+      return;
+    }
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    let carry = 0;
+    const speedPxPerSec = 38;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const container = scrollContainerRef.current;
+      if (container) {
+        const halfWidth = container.scrollWidth / 2;
+        if (halfWidth > container.clientWidth) {
+          carry += speedPxPerSec * dt;
+          if (carry >= 1) {
+            const step = Math.floor(carry);
+            carry -= step;
+            container.scrollLeft += step;
+            if (container.scrollLeft >= halfWidth) {
+              container.scrollLeft -= halfWidth;
+            }
+          }
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [reducedMotion, isAutoScrollPaused, selectedProject]);
 
   // GSAP Open Animation when selectedProject mounts
   useEffect(() => {
@@ -258,203 +328,152 @@ export function LiveProjectsShowcase({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedProject, handleCloseModal]);
 
-interface ProjectTheme {
-  topBar: string;
-  surface: string;
-  borderFront: string;
-  borderIdle: string;
-  ring: string;
-  pill: string;
-  category: string;
-  btnHover: string;
-}
-
-const PROJECT_THEMES: Record<string, ProjectTheme> = {
-  'website-development': {
-    topBar: 'from-[#5D297D] to-indigo-600',
-    surface: 'from-[#F5F0F9] via-purple-100/80 to-indigo-100/90',
-    borderFront: 'border-[#5D297D]/55',
-    borderIdle: 'border-purple-200/90',
-    ring: 'border-[#5D297D]/18',
-    pill: 'border-purple-200 text-[#5D297D]',
-    category: 'text-[#5D297D]',
-    btnHover: 'hover:bg-[#5D297D] hover:border-[#5D297D]',
-  },
-  bhulekh: {
-    topBar: 'from-amber-600 to-orange-600',
-    surface: 'from-amber-50 via-amber-100/80 to-orange-100/85',
-    borderFront: 'border-amber-600/50',
-    borderIdle: 'border-amber-200/90',
-    ring: 'border-amber-600/18',
-    pill: 'border-amber-200 text-amber-800',
-    category: 'text-amber-700',
-    btnHover: 'hover:bg-amber-600 hover:border-amber-600',
-  },
-  'fsm-live': {
-    topBar: 'from-blue-600 to-cyan-600',
-    surface: 'from-sky-50 via-blue-100/80 to-cyan-100/85',
-    borderFront: 'border-blue-600/50',
-    borderIdle: 'border-blue-200/90',
-    ring: 'border-blue-600/18',
-    pill: 'border-blue-200 text-blue-700',
-    category: 'text-blue-700',
-    btnHover: 'hover:bg-blue-600 hover:border-blue-600',
-  },
-  sahaj: {
-    topBar: 'from-[#BC1823] to-rose-600',
-    surface: 'from-[#FDF2F3] via-rose-100/85 to-red-100/85',
-    borderFront: 'border-[#BC1823]/50',
-    borderIdle: 'border-rose-200/90',
-    ring: 'border-[#BC1823]/18',
-    pill: 'border-rose-200 text-[#BC1823]',
-    category: 'text-[#BC1823]',
-    btnHover: 'hover:bg-[#BC1823] hover:border-[#BC1823]',
-  },
-  'jsgsmile-live': {
-    topBar: 'from-violet-600 to-fuchsia-600',
-    surface: 'from-violet-50 via-fuchsia-50/90 to-purple-100/90',
-    borderFront: 'border-violet-600/50',
-    borderIdle: 'border-violet-200/90',
-    ring: 'border-violet-600/18',
-    pill: 'border-violet-200 text-violet-700',
-    category: 'text-violet-700',
-    btnHover: 'hover:bg-violet-600 hover:border-violet-600',
-  },
-  'forest-live': {
-    topBar: 'from-emerald-600 to-teal-600',
-    surface: 'from-emerald-50 via-emerald-100/85 to-teal-100/85',
-    borderFront: 'border-emerald-600/50',
-    borderIdle: 'border-emerald-200/90',
-    ring: 'border-emerald-600/18',
-    pill: 'border-emerald-200 text-emerald-800',
-    category: 'text-emerald-700',
-    btnHover: 'hover:bg-emerald-600 hover:border-emerald-600',
-  },
-};
-
-  const carouselItems: Circular3DCarouselItem[] = LIVE_PROJECTS.map((project) => {
-    const theme = PROJECT_THEMES[project.id] ?? PROJECT_THEMES['website-development'];
-    return {
-      id: project.id,
-      renderCard: (isFront) => (
-        <div
-          className={`[container-type:inline-size] relative w-full h-full rounded-2xl overflow-hidden border flex flex-col justify-between shadow-xl transition-all duration-300 font-sans ${
-            isFront
-              ? `${theme.borderFront} shadow-(--shadow-elevated) ring-1 ring-inset ring-white/80`
-              : `${theme.borderIdle} opacity-95`
-          }`}
-        >
-          {/* Top Color Accent Strip */}
-          <div className={`h-1.5 w-full bg-gradient-to-r ${theme.topBar} shrink-0`} />
-
-          {/* Upper Visual Plate */}
-          <div
-            className={`relative flex-1 p-[clamp(14px,5.2cqi,22px)] flex flex-col justify-between overflow-hidden bg-gradient-to-br ${theme.surface}`}
-          >
-            {/* Fine Architectural Dot Matrix & Glossy Sheen */}
-            <div
-              className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
-              aria-hidden="true"
-            />
-            <div
-              className={`absolute -inset-x-10 -top-16 h-40 rotate-[-14deg] bg-gradient-to-b from-white/55 to-transparent pointer-events-none transition-opacity duration-500 ${
-                isFront ? 'opacity-80' : 'opacity-30 group-hover:opacity-70'
-              }`}
-              aria-hidden="true"
-            />
-            {/* Architectural Ring Accent */}
-            <div
-              className={`absolute -right-10 -bottom-10 w-44 h-44 rounded-full border pointer-events-none ${theme.ring}`}
-              aria-hidden="true"
-            />
-            <div
-              className={`absolute -right-2 -bottom-2 w-28 h-28 rounded-full border pointer-events-none ${theme.ring}`}
-              aria-hidden="true"
-            />
-
-            {/* Top-Left Plate Pill */}
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span
-                className={`px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs border text-[clamp(10px,3cqi,11.5px)] font-sans font-semibold tracking-wider uppercase tabular-nums shadow-2xs ${theme.pill}`}
-              >
-                PLATE {project.index}
-              </span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]" />
-            </div>
-
-            {/* Center Portal Domain & Summary */}
-            <div className="relative z-10 space-y-[clamp(8px,3cqi,14px)] my-auto pt-4">
-              <div
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 border text-[clamp(11px,3.4cqi,12.5px)] font-sans font-medium max-w-full truncate shadow-2xs ${theme.pill}`}
-              >
-                <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate">{project.domain}</span>
-              </div>
-              <p className="font-sans text-[clamp(11.5px,3.8cqi,13.5px)] text-slate-700 leading-relaxed line-clamp-3">
-                {project.description}
-              </p>
-            </div>
-          </div>
-
-          {/* Bottom Light Plate Footer */}
-          <div className="bg-white px-[clamp(14px,5.2cqi,22px)] py-[clamp(12px,4cqi,18px)] border-t border-slate-200/80 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div
-                className={`text-[clamp(10px,3cqi,11.5px)] font-sans uppercase tracking-wider truncate font-semibold ${theme.category}`}
-              >
-                {project.category}
-              </div>
-              <div className="font-display font-bold text-[clamp(15px,5.2cqi,19px)] text-slate-900 truncate mt-0.5">
-                {project.name}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedProject(project);
-              }}
-              aria-label={`Inspect ${project.name}`}
-              className={`w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer ${theme.btnHover}`}
-            >
-              <Maximize2 className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      ),
-    };
-  });
-
   return (
     <div>
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
-          <div className="text-xs font-mono font-semibold text-[#5D297D]">
-            Live Client Portals &amp; Deployed Applications
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-mono font-semibold tracking-wider uppercase shadow-xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#be185d] to-[#7e22ce]" />
+            <span>Live Client Portals &amp; Deployed Applications</span>
           </div>
-          <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
-            Projects Engineered &amp; Live on the Web
+          <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0f172a] tracking-tight mt-2.5">
+            Projects Engineered{' '}
+            <span className="bg-gradient-to-r from-[#be185d] to-[#7e22ce] bg-clip-text text-transparent">
+              &amp; Live on the Web
+            </span>
           </h3>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Drag or click any plate in the 3D ring to rotate, then expand to inspect in 3D.
+          <p className="text-xs sm:text-sm text-[#64748b] mt-1">
+            Auto-scrolling live client portals — click any card to inspect in 3D or visit live.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('work')}
-          className="text-xs font-semibold text-[#5D297D] hover:underline cursor-pointer self-start sm:self-auto whitespace-nowrap"
-        >
-          View All Work &amp; Sandboxes →
-        </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => scrollProjects('left')}
+              aria-label="Scroll projects left"
+              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#7e22ce] hover:text-[#7e22ce] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollProjects('right')}
+              aria-label="Scroll projects right"
+              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#7e22ce] hover:text-[#7e22ce] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('work')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap"
+          >
+            <span>View All Work &amp; Sandboxes</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
-      {/* 3D Circular Cylinder Carousel */}
-      <Circular3DCarousel
-        items={carouselItems}
-        onSelectFront={(idx) => setSelectedProject(LIVE_PROJECTS[idx])}
-        reducedMotion={reducedMotion}
-        ariaLabel="Projects Engineered and Live on the Web 3D Carousel"
-      />
+      {/* Light-Theme Seamless Auto-Scrolling Horizontal Track */}
+      <div className="relative -mx-1">
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/90 to-transparent z-20"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white/90 to-transparent z-20"
+          aria-hidden="true"
+        />
+
+        <div
+          ref={scrollContainerRef}
+          onMouseEnter={() => setIsAutoScrollPaused(true)}
+          onMouseLeave={() => setIsAutoScrollPaused(false)}
+          onFocusCapture={() => setIsAutoScrollPaused(true)}
+          onBlurCapture={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              setIsAutoScrollPaused(false);
+            }
+          }}
+          className="flex gap-4 overflow-x-auto py-4 px-1 no-scrollbar"
+        >
+          {[...LIVE_PROJECTS, ...LIVE_PROJECTS].map((project, idx) => (
+            <div
+              key={`${project.id}-${idx}`}
+              onClick={() => setSelectedProject(project)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedProject(project);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`${project.name} — inspect project details`}
+              className="group flex-none w-[360px] max-w-[86vw] h-[212px] rounded-[16px] overflow-hidden border border-[#e2e8f0] hover:border-[#7e22ce]/40 bg-[#ffffff] flex flex-col justify-between shadow-[0_4px_20px_-4px_rgba(15,23,42,0.08)] hover:shadow-[0_12px_28px_-8px_rgba(126,34,206,0.16)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7e22ce]"
+            >
+              <div className="h-[3px] w-full bg-gradient-to-r from-[#be185d] to-[#7e22ce] shrink-0" />
+
+              <div className="relative flex-1 p-4 flex flex-col justify-between overflow-hidden">
+                <div
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(190,24,93,0.04),transparent_65%)] pointer-events-none"
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                <div className="relative z-10 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono uppercase tracking-wider truncate font-semibold text-[#9333ea]">
+                      {project.category}
+                    </div>
+                    <h4 className="font-display font-bold text-base text-[#0f172a] truncate mt-0.5">
+                      {project.name}
+                    </h4>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[10px] font-mono font-semibold text-[#059669] uppercase tracking-wider shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
+                    LIVE
+                  </span>
+                </div>
+
+                <p className="relative z-10 text-xs text-[#64748b] leading-relaxed line-clamp-2 mt-2">
+                  {project.description}
+                </p>
+              </div>
+
+              <div className="relative z-10 bg-[#f8fafc] px-4 py-2.5 border-t border-[#e2e8f0] flex items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#e2e8f0] text-[11px] font-mono text-[#0f172a] min-w-0 truncate">
+                  <Globe className="w-3.5 h-3.5 shrink-0 text-[#be185d]" aria-hidden="true" />
+                  <span className="truncate">{project.domain}</span>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-[#64748b] group-hover:text-[#7e22ce] transition-colors">
+                    <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                    <span>3D</span>
+                  </span>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label={`Visit ${project.name}`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#be185d] to-[#7e22ce] hover:opacity-90 text-white text-[11px] font-semibold shadow-2xs transition-opacity"
+                  >
+                    <span>Visit</span>
+                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* GSAP + Three.js Open/Close Project Inspector Modal */}
       {selectedProject && (
@@ -464,19 +483,19 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4 perspective-[1200px]"
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 perspective-[1200px]"
         >
           <div
             ref={modalCardRef}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+            className="relative w-full max-w-xl rounded-3xl bg-slate-950 border border-white/15 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] overflow-hidden text-slate-100"
           >
             {/* Three.js Interactive 3D Header Canvas */}
             <div
-              className={`relative h-48 sm:h-52 overflow-hidden border-b border-slate-200/80 ${
+              className={`relative h-48 sm:h-52 overflow-hidden border-b border-white/10 ${
                 selectedProject.accent === 'red'
-                  ? 'bg-gradient-to-br from-[#FDF2F3] via-white to-[#F5F0F9]'
-                  : 'bg-gradient-to-br from-[#F5F0F9] via-white to-blue-50/70'
+                  ? 'bg-gradient-to-br from-rose-950/60 via-slate-950 to-purple-950/50'
+                  : 'bg-gradient-to-br from-indigo-950/60 via-slate-950 to-purple-950/50'
               }`}
             >
               <ProjectThreeCanvas
@@ -488,7 +507,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
                 type="button"
                 onClick={handleCloseModal}
                 aria-label="Close project preview"
-                className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-slate-200 hover:text-white flex items-center justify-center shadow-xs transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -496,8 +515,8 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
               <div className="relative z-10 h-full p-6 flex flex-col justify-between pointer-events-none">
                 <div
                   data-modal-stagger
-                  className={`inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white/90 border border-slate-200/80 ${
-                    selectedProject.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
+                  className={`inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-900/80 backdrop-blur-md border border-white/15 ${
+                    selectedProject.accent === 'red' ? 'text-rose-300' : 'text-purple-300'
                   }`}
                 >
                   <span>
@@ -506,8 +525,13 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
                 </div>
 
                 <div data-modal-stagger>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200/80 text-xs font-mono text-slate-700">
-                    <Globe className="w-3.5 h-3.5 text-[#5D297D]" aria-hidden="true" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-md border border-white/15 text-xs font-mono text-slate-200">
+                    <Globe
+                      className={`w-3.5 h-3.5 ${
+                        selectedProject.accent === 'red' ? 'text-rose-400' : 'text-purple-400'
+                      }`}
+                      aria-hidden="true"
+                    />
                     <span>{selectedProject.domain}</span>
                   </div>
                 </div>
@@ -515,32 +539,32 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-5">
+            <div className="p-6 sm:p-8 space-y-5 bg-slate-950">
               <div data-modal-stagger>
                 <h4
                   id="project-modal-title"
-                  className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight"
+                  className="font-display font-extrabold text-2xl sm:text-3xl text-white tracking-tight"
                 >
                   {selectedProject.name}
                 </h4>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mt-2.5">
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed mt-2.5">
                   {selectedProject.description}
                 </p>
               </div>
 
               <div
                 data-modal-stagger
-                className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100"
+                className="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10"
               >
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={selectedProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-xs font-semibold shadow-xs transition-colors whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg transition-colors whitespace-nowrap ${
                       selectedProject.accent === 'red'
-                        ? 'bg-[#BC1823] hover:bg-[#E51922]'
-                        : 'bg-[#5D297D] hover:bg-[#3F1A57]'
+                        ? 'bg-gradient-to-r from-[#BC1823] to-rose-600 hover:from-rose-600 hover:to-rose-500'
+                        : 'bg-gradient-to-r from-[#5D297D] to-indigo-600 hover:from-purple-600 hover:to-indigo-500'
                     }`}
                   >
                     <span>Open Live Website</span>
@@ -555,9 +579,9 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
                         handleCloseModal();
                         onOpenSandbox(key);
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <Layers className="w-3.5 h-3.5 text-[#5D297D]" aria-hidden="true" />
+                      <Layers className="w-3.5 h-3.5 text-purple-300" aria-hidden="true" />
                       <span>Launch Sandbox</span>
                     </button>
                   )}
@@ -566,7 +590,7 @@ const PROJECT_THEMES: Record<string, ProjectTheme> = {
                 <button
                   type="button"
                   onClick={handleCloseModal}
-                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-transparent hover:bg-white/10 border border-white/15 text-slate-300 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Close
                 </button>

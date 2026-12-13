@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { BLOG_POSTS, BlogArticle, RouteKey } from '../data/pugarchData';
