@@ -1,8 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  Building2,
+  CheckCircle2,
+  Clock,
+  Code2,
+  Eye,
+  Globe,
+  Layers,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Scale,
+  Send,
+  Shield,
+  Target,
+} from 'lucide-react';
 import { COMPANY_INFO, RouteKey } from '../data/pugarchData';
 
 interface PoliciesPageProps {
-  policyType: 'terms' | 'privacy' | 'whatsapp-policy';
+  policyType: 'legal-about' | 'legal-contact' | 'terms' | 'privacy' | 'whatsapp-policy';
   onNavigate: (route: RouteKey) => void;
 }
 
@@ -59,17 +77,19 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   return (
     <main className="relative z-10 pt-10 sm:pt-12 pb-24 font-sans">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Policy Quick Switcher */}
+        {/* Legal & Compliance Quick Switcher */}
         <div
-          className="flex flex-wrap gap-1.5 p-1.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl mb-8 w-fit"
+          className="flex flex-wrap gap-1.5 p-1.5 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl mb-8 w-fit shadow-(--shadow-soft)"
           role="tablist"
-          aria-label="Policy documents"
+          aria-label="Legal and compliance documents"
         >
           {(
             [
-              { id: 'terms', label: 'Terms & Conditions' },
+              { id: 'legal-about', label: 'About Us' },
+              { id: 'legal-contact', label: 'Contact' },
               { id: 'privacy', label: 'Privacy Policy' },
-              { id: 'whatsapp-policy', label: 'WhatsApp Usage Policy' },
+              { id: 'terms', label: 'Terms & Conditions' },
+              { id: 'whatsapp-policy', label: 'WhatsApp Policy' },
             ] as const
           ).map((item) => (
             <button
@@ -80,8 +100,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               onClick={() => onNavigate(item.id)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 policyType === item.id
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                  ? 'bg-gradient-to-r from-[#5D297D] to-[#BC1823] text-white shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
               }`}
             >
               {item.label}
@@ -134,81 +154,997 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           {/* Main Readable Policy Column */}
           <div ref={articleRef} className="min-w-0">
 
-        {policyType === 'terms' && (
-          <article className="space-y-5">
-            <header className="rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#BC1823] to-[#5D297D]" />
+        {policyType === 'legal-about' && (
+          <article className="space-y-5 animate-fade-slide-up">
+            <header className="legal-hero-card">
+              <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#F5F0F9] text-xs font-semibold text-[#5D297D] tracking-wide">
-                  Legal Governance · Effective 2026
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F0F9] border border-[#5D297D]/15 text-xs font-semibold text-[#5D297D] tracking-wide">
+                  <Building2 className="w-3.5 h-3.5" />
+                  Legal &amp; Compliance · Corporate Profile
                 </span>
                 <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
-                  Terms &amp; Conditions
+                  About PugArch Technology
                 </h1>
-                <p className="text-xs font-sans text-slate-500 mt-2 tabular-nums">
-                  {COMPANY_INFO.name} · CIN: {COMPANY_INFO.cin}
+                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[65ch]">
+                  Empowering Organizations with Cutting-Edge Digital Communication Solutions
                 </p>
               </div>
             </header>
 
             <div className="policy-doc">
-              <section>
-                <h2 className="font-display font-bold text-lg text-slate-900 mb-1.5">
-                  1. Acceptance of Terms &amp; Private Entity Clarification
+              {/* Who We Are */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Who We Are
                 </h2>
                 <p>
-                  By accessing <strong className="text-slate-900">pugarch.in</strong> or utilizing any
-                  software platform, mobile application, or API operated by{' '}
-                  <strong className="text-slate-900">{COMPANY_INFO.name}</strong>, you agree to be bound
-                  by these Terms &amp; Conditions and all applicable laws of India.{' '}
-                  {COMPANY_INFO.disclaimer}
+                  <strong className="text-slate-900">PugArch Technology Pvt Ltd</strong> is a registered
+                  technology services and software platform provider incorporated under the Companies Act,
+                  2013. We specialize in developing and deploying advanced digital communication platforms
+                  that enable seamless, secure, and efficient communication for organizations across various
+                  sectors.
+                </p>
+                <p>
+                  Our expertise lies in integrating modern messaging technologies, including WhatsApp Business
+                  APIs, SMS gateways, email automation, and custom communication solutions. We serve as a
+                  technology enabler, providing the infrastructure and tools that organizations need to
+                  connect with their stakeholders effectively.
+                </p>
+                <p>
+                  With a strong foundation in software development, cloud computing, and API integration,
+                  PugArch Technology has established itself as a trusted partner for businesses, educational
+                  institutions, and public sector organizations seeking reliable communication solutions.
                 </p>
               </section>
 
-              <section>
-                <h2 className="font-display font-bold text-lg text-slate-900 mb-1.5">
-                  2. Intellectual Property &amp; Software Licensing
+              {/* Our Core Services */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Our Core Services
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#F5F0F9] text-[#5D297D] flex items-center justify-center">
+                      <MessageSquare className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-1 !mb-0">
+                      WhatsApp Business API Integration
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Official WhatsApp Cloud API integration for transactional notifications, customer
+                      support, and opt-in based communication.
+                    </p>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#FDF2F3] text-[#BC1823] flex items-center justify-center">
+                      <Code2 className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-1 !mb-0">
+                      Custom Software Development
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Tailored software solutions including web applications, mobile apps, and enterprise
+                      platforms designed to meet specific organizational needs.
+                    </p>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                      <Layers className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-1 !mb-0">
+                      Digital Communication Platforms
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Multi-channel communication systems integrating SMS, email, push notifications, and
+                      messaging APIs for unified stakeholder engagement.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Important Clarification */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                  Important Clarification
+                </h2>
+                <p className="font-semibold text-slate-900">
+                  PugArch Technology Pvt Ltd is a private technology service provider and is NOT a government
+                  authority, government department, or public sector undertaking.
+                </p>
+                <p>
+                  We provide technology platforms and communication services that may be utilized by
+                  government departments, public authorities, educational institutions, and private
+                  organizations. However, we do not represent, impersonate, or act on behalf of any
+                  government body unless explicitly authorized through formal agreements.
+                </p>
+                <p>
+                  Our role is strictly limited to providing technology infrastructure and software services.
+                  We do not issue official government decisions, certificates, licenses, or any form of
+                  governmental authorization.
+                </p>
+                <div className="legal-callout-amber p-4 text-xs sm:text-sm font-semibold text-amber-950">
+                  Disclaimer: We are a technology service provider and do not represent any government
+                  authority unless explicitly authorized through documented legal agreements.
+                </div>
+              </section>
+
+              {/* Company Information */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Company Information
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                  <div className="legal-subcard p-5 space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
+                      <Building2 className="w-4 h-4 text-[#5D297D]" />
+                      Legal Entity
+                    </div>
+                    <div className="space-y-1 text-slate-600 text-xs">
+                      <div><strong className="text-slate-800">Company Name:</strong> PugArch Technology Pvt Ltd</div>
+                      <div><strong className="text-slate-800">Type:</strong> Private Limited Company</div>
+                      <div><strong className="text-slate-800">Incorporation:</strong> Registered under the Companies Act, 2013</div>
+                      <div><strong className="text-slate-800">Industry:</strong> Information Technology &amp; Software Services</div>
+                    </div>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
+                      <MapPin className="w-4 h-4 text-[#BC1823]" />
+                      Registered Office
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      L-18 LIG Mahada Colony,<br />
+                      Laxman Nagar, Manewada,<br />
+                      Nagpur, Maharashtra - 440027<br />
+                      India
+                    </p>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
+                      <MapPin className="w-4 h-4 text-emerald-700" />
+                      Branch Office
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Off No. 128, 1st Floor,<br />
+                      Raghuleela Mega Mall,<br />
+                      Boraspada Road, Behind Poisar Bus Depot,<br />
+                      Kandivali (W), Mumbai - 400067,<br />
+                      Maharashtra, India
+                    </p>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
+                      <Mail className="w-4 h-4 text-[#5D297D]" />
+                      Contact Information
+                    </div>
+                    <div className="space-y-1 text-xs text-slate-600">
+                      <div>
+                        <strong className="text-slate-800">Email:</strong>{' '}
+                        <a href="mailto:info@pugarch.in" className="text-[#5D297D] font-semibold hover:underline">
+                          info@pugarch.in
+                        </a>
+                      </div>
+                      <div>
+                        <strong className="text-slate-800">Phone:</strong>{' '}
+                        <a href="tel:+918180006916" className="font-mono font-semibold text-slate-900 hover:text-[#BC1823]">
+                          +91 8180006916
+                        </a>
+                      </div>
+                      <div>
+                        <strong className="text-slate-800">Website:</strong>{' '}
+                        <a href="https://www.pugarch.in" target="_blank" rel="noreferrer" className="text-[#5D297D] font-semibold hover:underline">
+                          www.pugarch.in
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Our Mission & Our Vision */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Our Mission &amp; Vision
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="legal-callout-purple p-5 space-y-2">
+                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#5D297D]">
+                      <Target className="w-4 h-4" />
+                      Our Mission
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      To empower organizations with innovative, secure, and scalable digital communication
+                      solutions that enhance stakeholder engagement, improve operational efficiency, and drive
+                      digital transformation across sectors.
+                    </p>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2 border-l-4 border-l-[#BC1823]">
+                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#BC1823]">
+                      <Eye className="w-4 h-4" />
+                      Our Vision
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      To be India&apos;s most trusted technology partner for digital communication platforms,
+                      recognized for our commitment to innovation, compliance, data security, and customer
+                      success.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Compliance & Standards */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Compliance &amp; Standards
                 </h2>
                 <p>
-                  All source code, UI architectures, proprietary platforms (including PugArch EMS, PugArch FSM,
-                  Forest Management Solution, Facility Management Solution, and jsgSmile), trademarks, and
-                  logos are the exclusive intellectual property of {COMPANY_INFO.name}. Enterprise SaaS access
-                  is granted strictly under executed Master Service Agreements (MSAs) or project work orders.
+                  PugArch Technology is committed to maintaining the highest standards of compliance, data
+                  protection, and ethical business practices. Our operations adhere to:
+                </p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Information Technology Act, 2000 and IT (Amendment) Act, 2008</li>
+                  <li>WhatsApp Business Policy and Commerce Policy</li>
+                  <li>Meta Business Platform Terms and Policies</li>
+                  <li>Data Protection and Privacy Regulations</li>
+                  <li>Industry best practices for software development and API integration</li>
+                </ul>
+                <p className="pt-2 border-t border-slate-100 text-slate-600 text-sm">
+                  We maintain transparent operations, clear communication with our clients, and strict
+                  adherence to platform policies to ensure sustainable and compliant service delivery.
+                </p>
+              </section>
+            </div>
+          </article>
+        )}
+
+        {policyType === 'legal-contact' && (
+          <article className="space-y-5 animate-fade-slide-up">
+            <header className="legal-hero-card">
+              <div className="legal-hero-bar" />
+              <div className="p-6 sm:p-8">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F3] border border-[#BC1823]/15 text-xs font-semibold text-[#BC1823] tracking-wide">
+                  <Mail className="w-3.5 h-3.5" />
+                  Legal &amp; Compliance · Support &amp; Offices
+                </span>
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+                  Contact Us
+                </h1>
+                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[65ch]">
+                  We&apos;re here to help. Reach out to us for any inquiries about our technology services
+                  and solutions.
+                </p>
+              </div>
+            </header>
+
+            <div className="policy-doc">
+              {/* Office Locations */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Office Locations
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="legal-subcard p-5 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-display font-bold text-base text-slate-900">
+                        <div className="w-8 h-8 rounded-lg bg-[#F5F0F9] text-[#5D297D] flex items-center justify-center">
+                          <MapPin className="w-4 h-4" />
+                        </div>
+                        Registered Office
+                      </div>
+                      <span className="text-[11px] font-mono text-slate-500">Nagpur, Maharashtra</span>
+                    </div>
+                    <div className="text-xs font-semibold text-slate-900 pt-1">
+                      PugArch Technology Pvt Ltd
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      L-18 LIG Mahada Colony,<br />
+                      Laxman Nagar, Manewada,<br />
+                      Nagpur, Maharashtra - 440027<br />
+                      India
+                    </p>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 font-display font-bold text-base text-slate-900">
+                        <div className="w-8 h-8 rounded-lg bg-[#FDF2F3] text-[#BC1823] flex items-center justify-center">
+                          <MapPin className="w-4 h-4" />
+                        </div>
+                        Branch Office
+                      </div>
+                      <span className="text-[11px] font-mono text-slate-500">Mumbai, Maharashtra</span>
+                    </div>
+                    <div className="text-xs font-semibold text-slate-900 pt-1">
+                      PugArch Technology Pvt Ltd
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Off No. 128, 1st Floor,<br />
+                      Raghuleela Mega Mall,<br />
+                      Boraspada Road, Behind Poisar Bus Depot,<br />
+                      Kandivali (W), Mumbai - 400067,<br />
+                      Maharashtra, India
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Direct Contact Channels */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Direct Contact Channels
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="legal-subcard p-5 space-y-1.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#F5F0F9] text-[#5D297D] flex items-center justify-center mb-2">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div className="font-display font-bold text-sm text-slate-900">Email Us</div>
+                    <a
+                      href="mailto:info@pugarch.in"
+                      className="font-mono font-semibold text-xs text-[#5D297D] hover:underline block"
+                    >
+                      info@pugarch.in
+                    </a>
+                    <div className="text-xs text-slate-500">General inquiries and support</div>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-1.5">
+                    <div className="w-9 h-9 rounded-xl bg-[#FDF2F3] text-[#BC1823] flex items-center justify-center mb-2">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <div className="font-display font-bold text-sm text-slate-900">Call Us</div>
+                    <a
+                      href="tel:+918180006916"
+                      className="font-mono font-semibold text-xs text-slate-900 hover:text-[#BC1823] block tabular-nums"
+                    >
+                      +91 8180006916
+                    </a>
+                    <div className="text-xs text-slate-500">Monday to Saturday, 10 AM - 6 PM IST</div>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-1.5">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2">
+                      <Clock className="w-4 h-4" />
+                    </div>
+                    <div className="font-display font-bold text-sm text-slate-900">Business Hours</div>
+                    <div className="font-mono font-semibold text-xs text-emerald-700 tabular-nums">
+                      Mon - Sat: 10:00 AM - 6:00 PM
+                    </div>
+                    <div className="text-xs text-slate-500">Indian Standard Time (IST)</div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Get Support */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  Get Support
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="legal-subcard p-5 space-y-2">
+                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-0 !mb-0">
+                      Technical Support
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      For technical assistance with our platforms, API integrations, or service-related
+                      queries, please contact us via email with detailed information about your issue.
+                    </p>
+                    <a
+                      href="mailto:info@pugarch.in"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#5D297D] hover:underline pt-1"
+                    >
+                      <Mail className="w-3.5 h-3.5" />
+                      info@pugarch.in
+                    </a>
+                  </div>
+
+                  <div className="legal-subcard p-5 space-y-2">
+                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-0 !mb-0">
+                      Business Inquiries
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      For partnership opportunities, enterprise solutions, or general business inquiries,
+                      reach out to our business development team.
+                    </p>
+                    <a
+                      href="tel:+918180006916"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-900 hover:text-[#BC1823] pt-1 tabular-nums"
+                    >
+                      <Phone className="w-3.5 h-3.5" />
+                      +91 8180006916
+                    </a>
+                  </div>
+                </div>
+              </section>
+
+              {/* Important Notice */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                  Important Notice
+                </h2>
+                <div className="legal-callout-amber p-5 space-y-2">
+                  <p className="text-sm font-semibold text-amber-950">
+                    PugArch Technology Pvt Ltd is a private technology service provider. We are NOT a
+                    government authority or government department.
+                  </p>
+                  <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
+                    If you are seeking government services, official certificates, licenses, or governmental
+                    assistance, please contact the relevant government department directly. We provide
+                    technology platforms and software services only.
+                  </p>
+                </div>
+                <p className="text-xs text-slate-600 pt-1">
+                  For WhatsApp-related inquiries, please refer to our{' '}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('whatsapp-policy')}
+                    className="text-[#5D297D] font-semibold underline cursor-pointer hover:text-[#BC1823]"
+                  >
+                    WhatsApp Usage Policy
+                  </button>{' '}
+                  page.
                 </p>
               </section>
 
-              <section>
-                <h2 className="font-display font-bold text-lg text-slate-900 mb-1.5">
-                  3. Third-Party Platform &amp; Gateway Disclaimers
+              {/* We Value Your Time */}
+              <section className="text-center space-y-2.5 bg-gradient-to-br from-[#F5F0F9]/70 via-white to-[#FDF2F3]/70">
+                <h2 className="font-display font-bold text-lg text-slate-900 flex items-center justify-center gap-2 !border-b-0 !pb-0 !mb-1">
+                  <Send className="w-4 h-4 text-[#5D297D]" />
+                  We Value Your Time
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mx-auto leading-relaxed">
+                  Our team strives to respond to all inquiries within 24-48 business hours. For urgent
+                  technical issues affecting active services, please mention &ldquo;URGENT&rdquo; in your
+                  email subject line.
+                </p>
+              </section>
+            </div>
+          </article>
+        )}
+
+        {policyType === 'terms' && (
+          <article className="space-y-5 animate-fade-slide-up">
+            <header className="legal-hero-card">
+              <div className="legal-hero-bar" />
+              <div className="p-6 sm:p-8">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F0F9] border border-[#5D297D]/15 text-xs font-semibold text-[#5D297D] tracking-wide">
+                  <Scale className="w-3.5 h-3.5" />
+                  Legal Governance · Last Updated: February 5, 2026
+                </span>
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+                  Terms &amp; Conditions
+                </h1>
+                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[65ch]">
+                  Please read these terms carefully before using our services
+                </p>
+              </div>
+            </header>
+
+            <div className="policy-doc">
+              {/* 1. Introduction and Acceptance */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  1. Introduction and Acceptance
                 </h2>
                 <p>
-                  Where PugArch integrates third-party communication infrastructure—including the WhatsApp
-                  Business API, telecom SMS gateways, email relays, or cloud hosting providers—PugArch
-                  supplies the integration software and configuration but does not control external platform
-                  uptime, carrier routing, or third-party policy enforcement.
+                  These Terms and Conditions (&ldquo;Terms&rdquo;) govern your access to and use of the
+                  services, website, and platforms provided by{' '}
+                  <strong className="text-slate-900">PugArch Technology Pvt Ltd</strong>{' '}
+                  (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;).
+                </p>
+                <p>
+                  By accessing or using our services, you agree to be bound by these Terms. If you do not
+                  agree with any part of these Terms, you must not use our services.
+                </p>
+                <div className="legal-subcard p-4 sm:p-5 text-xs space-y-1">
+                  <div className="font-mono font-semibold text-slate-900">Company Information:</div>
+                  <div className="text-slate-700 font-medium">PugArch Technology Pvt Ltd</div>
+                  <div className="text-slate-600">
+                    L-18 LIG Mahada Colony, Laxman Nagar, Manewada, Nagpur, Maharashtra - 440027, India
+                  </div>
+                  <div className="text-slate-600">
+                    Email:{' '}
+                    <a href="mailto:info@pugarch.in" className="text-[#5D297D] font-semibold underline">
+                      info@pugarch.in
+                    </a>{' '}
+                    | Phone:{' '}
+                    <a href="tel:+918180006916" className="font-mono font-semibold text-slate-900">
+                      +91 8180006916
+                    </a>
+                  </div>
+                </div>
+              </section>
+
+              {/* 2. Definitions */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  2. Definitions
+                </h2>
+                <ul className="list-disc pl-5 space-y-1.5">
+                  <li>
+                    <strong className="text-slate-900">&ldquo;Services&rdquo;</strong> refers to all
+                    technology services, platforms, APIs, software, and communication tools provided by
+                    PugArch Technology.
+                  </li>
+                  <li>
+                    <strong className="text-slate-900">&ldquo;User&rdquo;</strong> refers to any individual
+                    or organization accessing or using our services.
+                  </li>
+                  <li>
+                    <strong className="text-slate-900">&ldquo;Platform&rdquo;</strong> refers to our
+                    website, web applications, mobile applications, and related infrastructure.
+                  </li>
+                  <li>
+                    <strong className="text-slate-900">&ldquo;Third-Party Platforms&rdquo;</strong> refers
+                    to external services we integrate with, including WhatsApp Business API, SMS gateways, and
+                    other communication channels.
+                  </li>
+                </ul>
+              </section>
+
+              {/* 3. Service Description */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  3. Service Description
+                </h2>
+                <p>PugArch Technology provides technology services including but not limited to:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>WhatsApp Business API integration and messaging services</li>
+                  <li>Custom software development and web applications</li>
+                  <li>Digital communication platforms (SMS, email, push notifications)</li>
+                  <li>API integration and automation solutions</li>
+                  <li>Cloud-based software services</li>
+                </ul>
+                <div className="legal-callout-amber p-4 sm:p-5 space-y-1.5 mt-3">
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-amber-900">
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
+                    Important Clarification
+                  </div>
+                  <p className="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                    PugArch Technology is a private technology service provider and is NOT a government
+                    authority, government department, or public sector organization. We provide technology
+                    platforms that may be used by various organizations, including government departments,
+                    but we do not represent or act on behalf of any government body unless explicitly
+                    authorized.
+                  </p>
+                </div>
+              </section>
+
+              {/* 4. Third-Party Platform Disclaimer */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  4. Third-Party Platform Disclaimer
+                </h2>
+                <div className="legal-callout-purple p-4 space-y-1">
+                  <div className="font-display font-bold text-sm text-[#5D297D]">
+                    Mandatory Third-Party Platform Clause
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700">
+                    Our platform facilitates communication using third-party messaging platforms and does not
+                    control their policies or availability.
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    4.1 WhatsApp Business API
+                  </h3>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>
+                      <strong className="text-slate-900">Ownership:</strong> WhatsApp is owned and operated
+                      by Meta Platforms, Inc. We are an authorized user of WhatsApp Business APIs.
+                    </li>
+                    <li>
+                      <strong className="text-slate-900">Governing Policies:</strong> All WhatsApp
+                      communications are subject to WhatsApp&apos;s Terms of Service, Business Policy, and
+                      Commerce Policy.
+                    </li>
+                    <li>
+                      <strong className="text-slate-900">No Affiliation:</strong> We are not affiliated with,
+                      endorsed by, or representing Meta Platforms, Inc. or WhatsApp.
+                    </li>
+                    <li>
+                      <strong className="text-slate-900">Service Availability:</strong> WhatsApp service
+                      availability, features, and policies are controlled by Meta. We are not responsible for
+                      changes, interruptions, or discontinuation of WhatsApp services.
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    4.2 Other Third-Party Services
+                  </h3>
+                  <p>
+                    We integrate with various third-party services (SMS gateways, email providers, cloud
+                    platforms). We are not responsible for:
+                  </p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Third-party service outages, policy changes, or discontinuation</li>
+                    <li>Data handling practices of third-party platforms (governed by their privacy policies)</li>
+                    <li>Pricing changes or service modifications by third-party providers</li>
+                    <li>Compliance violations by third-party platforms</li>
+                  </ul>
+                </div>
+              </section>
+
+              {/* 5. User Obligations and Acceptable Use */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  5. User Obligations and Acceptable Use
+                </h2>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    5.1 Account Responsibilities
+                  </h3>
+                  <p>Users are responsible for:</p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Maintaining the confidentiality of account credentials</li>
+                    <li>All activities conducted under their account</li>
+                    <li>Ensuring authorized use of services</li>
+                    <li>Promptly notifying us of any unauthorized access</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    5.2 Prohibited Activities
+                  </h3>
+                  <p>Users must NOT:</p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Send spam, unsolicited messages, or promotional content via WhatsApp without explicit user consent</li>
+                    <li>Violate WhatsApp Business Policy, Commerce Policy, or any third-party platform policies</li>
+                    <li>Impersonate any person, organization, or government authority</li>
+                    <li>Use services for illegal activities, fraud, or malicious purposes</li>
+                    <li>Attempt to gain unauthorized access to our systems or other users&apos; data</li>
+                    <li>Reverse engineer, decompile, or modify our software</li>
+                    <li>Transmit viruses, malware, or harmful code</li>
+                    <li>Violate intellectual property rights</li>
+                    <li>Harass, abuse, or harm others through our platform</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    5.3 WhatsApp-Specific Obligations
+                  </h3>
+                  <p>When using WhatsApp services through our platform, users must:</p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Obtain explicit opt-in consent before sending WhatsApp messages</li>
+                    <li>Provide clear opt-out mechanisms (e.g., &ldquo;Reply STOP to unsubscribe&rdquo;)</li>
+                    <li>Use WhatsApp only for transactional, service-related, or opt-in based communication</li>
+                    <li>Not send promotional or marketing messages unless explicitly permitted by WhatsApp policies</li>
+                    <li>Comply with all WhatsApp Business Policy requirements</li>
+                    <li>Respect user privacy and data protection regulations</li>
+                  </ul>
+                </div>
+              </section>
+
+              {/* 6. Intellectual Property Rights */}
+              <section className="space-y-4">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  6. Intellectual Property Rights
+                </h2>
+                <p>
+                  All content, software, code, designs, logos, trademarks, and materials on our platform are
+                  the intellectual property of PugArch Technology Pvt Ltd or our licensors, protected by
+                  copyright, trademark, and other intellectual property laws.
+                </p>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    6.1 License Grant
+                  </h3>
+                  <p>
+                    We grant you a limited, non-exclusive, non-transferable, revocable license to use our
+                    services for their intended purpose. This license does not include rights to:
+                  </p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Reproduce, distribute, or create derivative works</li>
+                    <li>Sell, rent, lease, or sublicense our services</li>
+                    <li>Remove or modify proprietary notices</li>
+                  </ul>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">
+                    6.2 User Content
+                  </h3>
+                  <p>
+                    You retain ownership of content you submit through our platform. By submitting content,
+                    you grant us a license to use, store, and process it solely for service delivery purposes.
+                  </p>
+                </div>
+              </section>
+
+              {/* 7. Payment and Billing */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  7. Payment and Billing
+                </h2>
+                <p>If you subscribe to paid services:</p>
+                <ul className="list-disc pl-5 space-y-1.5">
+                  <li><strong className="text-slate-900">Fees:</strong> You agree to pay all applicable fees as per the pricing plan selected</li>
+                  <li><strong className="text-slate-900">Billing Cycle:</strong> Fees are billed in advance on a monthly, quarterly, or annual basis as specified</li>
+                  <li><strong className="text-slate-900">Payment Methods:</strong> Accepted payment methods will be specified during checkout</li>
+                  <li><strong className="text-slate-900">Late Payments:</strong> Late payments may result in service suspension or termination</li>
+                  <li><strong className="text-slate-900">Refunds:</strong> Refund policies are specified in individual service agreements</li>
+                  <li><strong className="text-slate-900">Price Changes:</strong> We reserve the right to modify pricing with 30 days&apos; notice</li>
+                </ul>
+              </section>
+
+              {/* 8. Service Availability and Modifications */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  8. Service Availability and Modifications
+                </h2>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">8.1 Availability</h3>
+                  <p>
+                    We strive to maintain high service availability but do not guarantee uninterrupted or
+                    error-free service. Scheduled maintenance will be communicated in advance when possible.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">8.2 Modifications</h3>
+                  <p>
+                    We reserve the right to modify, suspend, or discontinue any aspect of our services at any
+                    time, with or without notice. We will make reasonable efforts to notify users of
+                    significant changes.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">8.3 Third-Party Dependencies</h3>
+                  <p>
+                    Service availability may be affected by third-party platform changes (WhatsApp, SMS
+                    providers, cloud services). We are not liable for disruptions caused by third-party
+                    services.
+                  </p>
+                </div>
+              </section>
+
+              {/* 9. Limitation of Liability */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-[#BC1823] shrink-0" />
+                  9. Limitation of Liability
+                </h2>
+                <p className="font-semibold text-xs tracking-wide uppercase text-slate-900">
+                  TO THE MAXIMUM EXTENT PERMITTED BY LAW:
+                </p>
+                <ul className="list-disc pl-5 space-y-1.5">
+                  <li>PugArch Technology shall not be liable for any indirect, incidental, special, consequential, or punitive damages</li>
+                  <li>Our total liability for any claim shall not exceed the amount paid by you for services in the 12 months preceding the claim</li>
+                  <li>We are not responsible for data loss, business interruption, or lost profits</li>
+                  <li>We are not liable for third-party platform failures, policy changes, or service interruptions</li>
+                  <li>We do not guarantee specific outcomes or results from using our services</li>
+                </ul>
+                <p className="pt-2 border-t border-slate-100 text-xs text-slate-500">
+                  Some jurisdictions do not allow limitation of liability for certain damages. In such cases,
+                  our liability shall be limited to the maximum extent permitted by law.
                 </p>
               </section>
 
-              <section>
-                <h2 className="font-display font-bold text-lg text-slate-900 mb-1.5">
-                  4. Acceptable Use &amp; Security Integrity
+              {/* 10. Indemnification */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  10. Indemnification
                 </h2>
                 <p>
-                  Users and client organizations shall not reverse-engineer, scrape, perform unauthorized
-                  penetration testing, bypass geofencing or biometric controls, or upload malicious payloads
-                  to any PugArch-hosted environment.
+                  You agree to indemnify, defend, and hold harmless PugArch Technology, its officers,
+                  directors, employees, and agents from any claims, damages, losses, liabilities, and
+                  expenses (including legal fees) arising from:
+                </p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Your use or misuse of our services</li>
+                  <li>Violation of these Terms or applicable laws</li>
+                  <li>Violation of third-party rights (intellectual property, privacy, etc.)</li>
+                  <li>Content you submit or transmit through our platform</li>
+                  <li>Unauthorized use of your account</li>
+                </ul>
+              </section>
+
+              {/* 11. Data Protection and Privacy */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  11. Data Protection and Privacy
+                </h2>
+                <p>
+                  Your use of our services is also governed by our{' '}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('privacy')}
+                    className="text-emerald-700 font-semibold underline cursor-pointer hover:text-emerald-800"
+                  >
+                    Privacy Policy
+                  </button>
+                  , which describes how we collect, use, and protect your personal information.
+                </p>
+                <p>By using our services, you consent to our data practices as described in the Privacy Policy.</p>
+              </section>
+
+              {/* 12. Termination */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  12. Termination
+                </h2>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">12.1 By User</h3>
+                  <p>
+                    You may terminate your account at any time by contacting us at{' '}
+                    <a href="mailto:info@pugarch.in" className="text-[#5D297D] font-semibold underline">
+                      info@pugarch.in
+                    </a>
+                    . Paid subscriptions may be subject to refund policies specified in your service
+                    agreement.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">12.2 By Company</h3>
+                  <p>We reserve the right to suspend or terminate your access to services immediately, without notice, for:</p>
+                  <ul className="list-disc pl-5 space-y-1">
+                    <li>Violation of these Terms</li>
+                    <li>Fraudulent or illegal activities</li>
+                    <li>Non-payment of fees</li>
+                    <li>Abuse of services or harm to other users</li>
+                    <li>Violation of third-party platform policies (WhatsApp, etc.)</li>
+                  </ul>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">12.3 Effect of Termination</h3>
+                  <p>
+                    Upon termination, your right to use services ceases immediately. We may delete your data
+                    after a reasonable retention period, subject to legal requirements.
+                  </p>
+                </div>
+              </section>
+
+              {/* 13. Governing Law and Dispute Resolution */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  13. Governing Law and Dispute Resolution
+                </h2>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">13.1 Governing Law</h3>
+                  <p>
+                    These Terms shall be governed by and construed in accordance with the laws of India,
+                    without regard to conflict of law principles.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">13.2 Jurisdiction</h3>
+                  <p>
+                    Any disputes arising from these Terms or use of services shall be subject to the exclusive
+                    jurisdiction of courts in <strong className="text-slate-900">Nagpur, Maharashtra, India</strong>.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">13.3 Dispute Resolution</h3>
+                  <p>
+                    Before initiating legal proceedings, parties agree to attempt good-faith resolution
+                    through negotiation. If unresolved within 30 days, either party may pursue legal remedies.
+                  </p>
+                </div>
+              </section>
+
+              {/* 14. Miscellaneous Provisions */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  14. Miscellaneous Provisions
+                </h2>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">14.1 Entire Agreement</h3>
+                  <p>
+                    These Terms, together with our Privacy Policy and any service-specific agreements,
+                    constitute the entire agreement between you and PugArch Technology.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">14.2 Severability</h3>
+                  <p>
+                    If any provision of these Terms is found to be unenforceable, the remaining provisions
+                    shall remain in full effect.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">14.3 Waiver</h3>
+                  <p>Failure to enforce any provision does not constitute a waiver of that provision.</p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">14.4 Assignment</h3>
+                  <p>
+                    You may not assign or transfer these Terms without our written consent. We may assign our
+                    rights and obligations without restriction.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display font-semibold text-sm text-slate-900">14.5 Force Majeure</h3>
+                  <p>
+                    We are not liable for delays or failures due to circumstances beyond our reasonable
+                    control (natural disasters, government actions, pandemics, third-party service outages,
+                    etc.).
+                  </p>
+                </div>
+              </section>
+
+              {/* 15. Changes to Terms */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  15. Changes to Terms
+                </h2>
+                <p>
+                  We reserve the right to modify these Terms at any time. Changes will be effective upon
+                  posting to our website with an updated &ldquo;Last Modified&rdquo; date.
+                </p>
+                <p>Significant changes will be communicated via:</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  <li>Email notification to registered users</li>
+                  <li>Prominent notice on our website</li>
+                  <li>In-app notifications (where applicable)</li>
+                </ul>
+                <p>
+                  Continued use of services after changes constitutes acceptance of the modified Terms. If
+                  you do not agree with changes, you must discontinue use of services.
                 </p>
               </section>
 
-              <section>
-                <h2 className="font-display font-bold text-lg text-slate-900 mb-1.5">
-                  5. Limitation of Liability &amp; Jurisdiction
+              {/* 16. Contact Information */}
+              <section className="space-y-3">
+                <h2 className="font-display font-bold text-lg text-slate-900">
+                  16. Contact Information
                 </h2>
-                <p>
-                  To the maximum extent permitted under Indian law, PugArch&apos;s aggregate liability shall
-                  not exceed the fees paid under the applicable Statement of Work during the preceding twelve
-                  (12) months. These Terms are governed by the laws of India with exclusive jurisdiction of
-                  competent courts in <strong className="text-slate-900">Nagpur, Maharashtra</strong>.
+                <p>For questions, concerns, or clarifications regarding these Terms, please contact us:</p>
+                <div className="legal-subcard p-5 space-y-1.5 text-xs">
+                  <div className="font-display font-bold text-sm text-slate-900">
+                    PugArch Technology Pvt Ltd
+                  </div>
+                  <div className="text-slate-700">
+                    L-18 LIG Mahada Colony, Laxman Nagar, Manewada<br />
+                    Nagpur, Maharashtra - 440027, India
+                  </div>
+                  <div className="pt-1 flex flex-wrap gap-x-5 gap-y-1">
+                    <span>
+                      Email:{' '}
+                      <a href="mailto:info@pugarch.in" className="text-[#5D297D] font-semibold underline">
+                        info@pugarch.in
+                      </a>
+                    </span>
+                    <span>
+                      Phone:{' '}
+                      <a href="tel:+918180006916" className="font-mono font-semibold text-slate-900 tabular-nums">
+                        +91 8180006916
+                      </a>
+                    </span>
+                    <span>
+                      Website:{' '}
+                      <a
+                        href="https://www.pugarch.in"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#5D297D] font-semibold underline"
+                      >
+                        www.pugarch.in
+                      </a>
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              {/* Acknowledgment */}
+              <section className="legal-callout-emerald p-5 sm:p-6 space-y-2">
+                <h2 className="font-display font-bold text-lg text-emerald-900 flex items-center gap-2 !border-b-0 !pb-0 !mb-1">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+                  Acknowledgment
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-emerald-950 tracking-wide">
+                  BY USING OUR SERVICES, YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE
+                  BOUND BY THESE TERMS AND CONDITIONS.
                 </p>
               </section>
             </div>
@@ -216,18 +1152,19 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'privacy' && (
-          <article className="space-y-5">
-            <header className="rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#BC1823] to-[#5D297D]" />
+          <article className="space-y-5 animate-fade-slide-up">
+            <header className="legal-hero-card">
+              <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FDF2F3] text-xs font-semibold text-[#BC1823] tracking-wide">
-                  ISO/IEC 27001:2022 &amp; India IT Act Compliance
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F3] border border-[#BC1823]/15 text-xs font-semibold text-[#BC1823] tracking-wide">
+                  <Shield className="w-3.5 h-3.5" />
+                  ISO/IEC 27001:2022 &amp; India IT Act · Last Updated: February 5, 2026
                 </span>
                 <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
                   Privacy Policy
                 </h1>
-                <p className="text-xs font-sans text-slate-500 mt-2 tabular-nums">
-                  {COMPANY_INFO.name} · CIN: {COMPANY_INFO.cin} · Last Modified: 2026
+                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[65ch]">
+                  Your privacy and data security are our top priorities
                 </p>
               </div>
             </header>
@@ -748,21 +1685,19 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'whatsapp-policy' && (
-          <article className="space-y-5">
-            <header className="rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) overflow-hidden">
-              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-600 to-teal-600" />
+          <article className="space-y-5 animate-fade-slide-up">
+            <header className="legal-hero-card">
+              <div className="legal-hero-bar-emerald" />
               <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 text-xs font-semibold text-emerald-700 tracking-wide">
-                  WhatsApp Business Platform Compliance
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 tracking-wide">
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  WhatsApp Business Platform Compliance · Last Updated: February 5, 2026
                 </span>
                 <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
                   WhatsApp Usage Policy
                 </h1>
-                <p className="text-sm text-slate-600 mt-2 max-w-[65ch]">
+                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[65ch]">
                   Transparent information about how we use WhatsApp Business API to communicate with you
-                </p>
-                <p className="text-xs font-sans text-slate-500 mt-2 tabular-nums">
-                  Last Updated: February 5, 2026 · {COMPANY_INFO.name}
                 </p>
               </div>
             </header>

@@ -6,6 +6,8 @@ export type RouteKey =
   | 'blogs'
   | 'careers'
   | 'contact'
+  | 'legal-about'
+  | 'legal-contact'
   | 'terms'
   | 'privacy'
   | 'whatsapp-policy';
@@ -69,6 +71,20 @@ export const ROUTE_META: Record<RouteKey, RouteMeta> = {
     shortLabel: 'Contact',
     title: 'Contact Us — PugArch Technology Pvt. Ltd.',
     filename: 'contact.html',
+  },
+  'legal-about': {
+    key: 'legal-about',
+    label: 'About PugArch Technology',
+    shortLabel: 'About Us',
+    title: 'About PugArch Technology — Legal & Compliance',
+    filename: 'legal-about.html',
+  },
+  'legal-contact': {
+    key: 'legal-contact',
+    label: 'Contact Us',
+    shortLabel: 'Contact',
+    title: 'Contact Us — Legal & Compliance — PugArch Technology Pvt. Ltd.',
+    filename: 'legal-contact.html',
   },
   terms: {
     key: 'terms',

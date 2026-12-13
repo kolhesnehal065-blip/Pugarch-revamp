@@ -32,7 +32,7 @@ interface NavLinkItem {
 
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'home', key: 'home', label: 'Home' },
-  { id: 'about', key: 'about', label: 'About Us' },
+  { id: 'about', key: 'home', label: 'About Us', sectionId: 'home-about' },
   { id: 'products', key: 'work', label: 'Products' },
   { id: 'services', key: 'home', label: 'Services', sectionId: 'home-services' },
   { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
@@ -244,9 +244,8 @@ export default function App() {
                     }
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    active ? 'nav-active' : ''
-                  }`}
+                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${active ? 'nav-active' : ''
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -256,7 +255,7 @@ export default function App() {
 
           {/* Zone 3: Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
-           
+
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -292,9 +291,8 @@ export default function App() {
                     }
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${
-                    active ? 'bg-[#FDF2F3] text-[#BC1823] font-semibold' : 'hover:bg-[#F8F9FC]'
-                  }`}
+                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${active ? 'bg-[#FDF2F3] text-[#BC1823] font-semibold' : 'hover:bg-[#F8F9FC]'
+                    }`}
                 >
                   {item.label}
                 </button>
@@ -350,7 +348,11 @@ export default function App() {
             <CareersPage onNavigate={navigate} focusJoinFormSignal={focusJoinFormSignal} />
           )}
           {route === 'contact' && <ContactPage onNavigate={navigate} />}
-          {(route === 'terms' || route === 'privacy' || route === 'whatsapp-policy') && (
+          {(route === 'legal-about' ||
+            route === 'legal-contact' ||
+            route === 'terms' ||
+            route === 'privacy' ||
+            route === 'whatsapp-policy') && (
             <PoliciesPage policyType={route} onNavigate={navigate} />
           )}
         </div>
@@ -487,6 +489,8 @@ export default function App() {
               <ul className="space-y-1.5 text-xs text-white/75">
                 {(
                   [
+                    { routeKey: 'legal-about', label: 'About Us' },
+                    { routeKey: 'legal-contact', label: 'Contact' },
                     { routeKey: 'privacy', label: 'Privacy Policy' },
                     { routeKey: 'terms', label: 'Terms & Conditions' },
                     { routeKey: 'whatsapp-policy', label: 'WhatsApp Policy' },

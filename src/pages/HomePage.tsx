@@ -1,16 +1,15 @@
 import { useState } from 'react';
 import {
   COMPANY_INFO,
+  CORE_VALUES,
   MARQUEE_ITEMS,
   PrototypeKey,
   RouteKey,
   ServiceItem,
   SERVICES_LIST,
 } from '../data/pugarchData';
-import { AboutPartnerShowcase } from '../components/AboutPartnerShowcase';
 import { HeroMatrix3D } from '../components/HeroMatrix3D';
 import { LiveProjectsShowcase } from '../components/LiveProjectsShowcase';
-import { MissionVisionValues } from '../components/MissionVisionValues';
 import { ProductShowcases } from '../components/ProductShowcases';
 import { ServiceDetailModal } from '../components/ServiceDetailModal';
 import { SmoothReveal } from '../components/SmoothReveal';
@@ -24,7 +23,7 @@ interface HomePageProps {
 export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
-
+ 
 
   return (
     <main className="relative z-10">
@@ -135,12 +134,13 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
                   <span
                     key={`${item.text}-${idx}`}
-                    className={`whitespace-nowrap ${item.tone === 'red'
-                      ? 'text-[#BC1823]'
-                      : item.tone === 'blue'
-                        ? 'text-[#5D297D]'
-                        : 'text-slate-700'
-                      }`}
+                    className={`whitespace-nowrap ${
+                      item.tone === 'red'
+                        ? 'text-[#BC1823]'
+                        : item.tone === 'blue'
+                          ? 'text-[#5D297D]'
+                          : 'text-slate-700'
+                    }`}
                   >
                     {item.text}
                   </span>
@@ -149,18 +149,59 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             </div>
           </div>
 
-
+         
         </div>
       </section>
 
       {/* HOME SECTION 2: ABOUT PUGARCH OVERVIEW */}
-      <section className="relative overflow-hidden py-20 bg-slate-50/70 border-t border-slate-200/80">
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <SmoothReveal>
-            <AboutPartnerShowcase />
-          </SmoothReveal>
-          <MissionVisionValues />
-        </div>
+      <section id="home-about" className="scroll-mt-20 relative overflow-hidden py-20 bg-slate-50/70 border-t border-slate-200/80">
+        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="text-xs font-mono font-semibold text-[#BC1823]">
+                01. About PugArch Technology
+              </div>
+              <h2
+                className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight"
+                style={{ textWrap: 'balance' }}
+              >
+                Built for Ground-Level Reliability &amp; Enterprise Scale
+              </h2>
+              <p className="text-slate-600 text-base leading-relaxed">{COMPANY_INFO.overview}</p>
+              <p className="text-slate-600 text-sm leading-relaxed border-t border-slate-200 pt-4">
+                <strong className="text-slate-900">Mission:</strong> {COMPANY_INFO.mission}
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('about')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-2xs"
+                >
+                  Read Full Company Story →
+                </button>
+              </div>
+            </div>
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+              {CORE_VALUES.map((val) => (
+                <TiltCard
+                  key={val.index}
+                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-(--shadow-soft) h-full"
+                >
+                  <div className="tilt-inner">
+                    <div
+                      className={`text-xs font-mono font-bold mb-1.5 tabular-nums ${
+                        val.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
+                      }`}
+                    >
+                      {val.index}. {val.title}
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{val.description}</p>
+                  </div>
+                </TiltCard>
+              ))}
+            </div>
+          </div>
+        </SmoothReveal>
       </section>
 
       {/* HOME SECTION 3: CORE SERVICES & CAPABILITIES */}
@@ -201,8 +242,9 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 <div className="tilt-inner flex flex-col justify-between h-full">
                   <div>
                     <div
-                      className={`text-xs font-mono font-bold tabular-nums ${svc.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
-                        }`}
+                      className={`text-xs font-mono font-bold tabular-nums ${
+                        svc.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
+                      }`}
                     >
                       {svc.index}. {svc.category}
                     </div>
@@ -409,10 +451,11 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 <div className="tilt-inner flex flex-col items-center justify-between h-full">
                   <div className="flex flex-col items-center">
                     <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${sector.accent === 'red'
-                        ? 'bg-red-50 text-[#BC1823]'
-                        : 'bg-blue-50 text-[#5D297D]'
-                        }`}
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${
+                        sector.accent === 'red'
+                          ? 'bg-red-50 text-[#BC1823]'
+                          : 'bg-blue-50 text-[#5D297D]'
+                      }`}
                     >
                       {sector.icon}
                     </div>
