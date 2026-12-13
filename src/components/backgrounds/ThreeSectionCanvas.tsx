@@ -1,3 +1,5 @@
+'use client';
+
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -34,27 +36,17 @@ export function ThreeSectionCanvas({
 }: ThreeSectionCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
-  );
-  const [webglSupported] = useState(() =>
-    typeof window !== 'undefined' ? hasWebGLSupport() : false
-  );
-  const [tier, setTier] = useState<ResponsiveTier>(() => {
-    if (typeof window === 'undefined') {
-      return { isMobile: false, isTablet: false };
-    }
-    const w = window.innerWidth;
-    return {
-      isMobile: w < 768,
-      isTablet: w >= 768 && w < 1024,
-    };
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [webglSupported, setWebglSupported] = useState(false);
+  const [tier, setTier] = useState<ResponsiveTier>({
+    isMobile: false,
+    isTablet: false,
   });
 
   useEffect(() => {
+    setWebglSupported(hasWebGLSupport());
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -74,6 +66,7 @@ export function ThreeSectionCanvas({
         return next;
       });
     };
+    updateTier();
     window.addEventListener('resize', updateTier, { passive: true });
     return () => window.removeEventListener('resize', updateTier);
   }, []);

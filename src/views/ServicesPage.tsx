@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { RouteKey, ServiceItem, SERVICES_LIST } from '../data/pugarchData';

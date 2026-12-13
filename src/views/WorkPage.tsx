@@ -1,9 +1,30 @@
-import { useRef } from 'react';
+'use client';
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { LIVE_PROJECTS, PrototypeKey, RouteKey } from '../data/pugarchData';
 import { ProductShowcases } from '../components/ProductShowcases';
 import { SmoothReveal } from '../components/SmoothReveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { TiltCard } from '../components/TiltCard';
+
+gsap.registerPlugin(Flip);
+
+type PortfolioFilter = 'All' | 'e-Governance' | 'Enterprise' | 'Infrastructure';
+
+const FILTER_TABS: PortfolioFilter[] = ['All', 'e-Governance', 'Enterprise', 'Infrastructure'];
+
+function mapProjectToGroup(category: string): Exclude<PortfolioFilter, 'All'> {
+  if (category.includes('Land') || category.includes('SHG') || category.includes('Gov')) {
+    return 'e-Governance';
+  }
+  if (category.includes('Field') || category.includes('Spatial') || category.includes('GIS')) {
+    return 'Infrastructure';
+  }
+  return 'Enterprise';
+}
 
 interface WorkPageProps {
   activeProto?: PrototypeKey;
@@ -12,12 +33,111 @@ interface WorkPageProps {
 }
 
 export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
+  const [activeFilter, setActiveFilter] = useState<PortfolioFilter>('All');
+  const flipStateRef = useRef<Flip.FlipState | null>(null);
   const liveProjectsScrollRef = useRef<HTMLDivElement>(null);
+  const isHoveredOrFocusedRef = useRef(false);
+  const pauseUntilRef = useRef(0);
+  const virtualScrollRef = useRef(0);
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === 'All') return LIVE_PROJECTS;
+    return LIVE_PROJECTS.filter((p) => mapProjectToGroup(p.category) === activeFilter);
+  }, [activeFilter]);
+
+  const handleFilterChange = (nextFilter: PortfolioFilter) => {
+    if (nextFilter === activeFilter) return;
+    const container = liveProjectsScrollRef.current;
+    if (container && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      flipStateRef.current = Flip.getState(container.querySelectorAll('[data-flip-card]'));
+    }
+    setActiveFilter(nextFilter);
+  };
+
+  useLayoutEffect(() => {
+    const state = flipStateRef.current;
+    if (!state) return;
+    flipStateRef.current = null;
+    Flip.from(state, {
+      duration: 0.55,
+      ease: 'power3.out',
+      stagger: 0.04,
+      scale: true,
+      onEnter: (elements) =>
+        gsap.fromTo(elements, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4 }),
+      onLeave: (elements) =>
+        gsap.to(elements, { opacity: 0, scale: 0.92, duration: 0.25 }),
+    });
+  }, [filteredProjects]);
+
+  useEffect(() => {
+    const container = liveProjectsScrollRef.current;
+    if (!container) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotionQuery.matches) return;
+
+    let animationFrameId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSecond = 42;
+
+    virtualScrollRef.current = container.scrollLeft;
+
+    const getLoopWidth = () => {
+      const firstClone = container.children[LIVE_PROJECTS.length] as HTMLElement | undefined;
+      return firstClone ? firstClone.offsetLeft : container.scrollWidth / 2;
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      const isPaused = isHoveredOrFocusedRef.current || now < pauseUntilRef.current;
+      const loopWidth = getLoopWidth();
+
+      if (!isPaused && loopWidth > 0) {
+        if (Math.abs(container.scrollLeft - virtualScrollRef.current) > 2) {
+          virtualScrollRef.current = container.scrollLeft;
+        }
+
+        virtualScrollRef.current += speedPxPerSecond * dt;
+
+        if (virtualScrollRef.current >= loopWidth) {
+          virtualScrollRef.current -= loopWidth;
+        }
+
+        container.scrollLeft = virtualScrollRef.current;
+      } else {
+        virtualScrollRef.current = container.scrollLeft;
+      }
+
+      animationFrameId = window.requestAnimationFrame(tick);
+    };
+
+    animationFrameId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
+  const pauseAutoScroll = (durationMs = 1200) => {
+    pauseUntilRef.current = performance.now() + durationMs;
+  };
 
   const scrollLiveProjects = (direction: 'left' | 'right') => {
     const container = liveProjectsScrollRef.current;
     if (!container) return;
+
+    pauseAutoScroll(1200);
     const scrollAmount = Math.max(container.clientWidth * 0.75, 320);
+    const firstClone = container.children[LIVE_PROJECTS.length] as HTMLElement | undefined;
+    const loopWidth = firstClone ? firstClone.offsetLeft : container.scrollWidth / 2;
+
+    if (direction === 'left' && container.scrollLeft <= 2 && loopWidth > 0) {
+      container.scrollLeft = loopWidth;
+    }
+
     container.scrollBy({
       left: direction === 'left' ? -scrollAmount : scrollAmount,
       behavior: 'smooth',
@@ -49,13 +169,13 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
                 <div className="text-xs font-mono font-bold text-[#BC1823]">
                   Production Web &amp; Enterprise Portals
                 </div>
-                <h2
-                  id="live-projects-heading"
+                <SplitHeadline
+                  as="h2"
                   className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1"
                   style={{ textWrap: 'balance' }}
                 >
                   Live Projects Built by PugArch
-                </h2>
+                </SplitHeadline>
               </div>
               <div className="flex items-end gap-4">
                 <p className="text-xs text-slate-500 max-w-md">
@@ -82,15 +202,57 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
               </div>
             </div>
 
+            {/* Seamless Portfolio Filter Pills (GSAP Flip) */}
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter live projects">
+              {FILTER_TABS.map((tab) => {
+                const isActive = activeFilter === tab;
+                return (
+                  <button
+                    key={tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleFilterChange(tab)}
+                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#5D297D] text-white shadow-[0_6px_18px_-4px_rgba(93,41,125,0.45)]'
+                        : 'bg-white border border-slate-200 text-slate-600 hover:border-[#5D297D]/40 hover:text-[#5D297D]'
+                    }`}
+                  >
+                    {tab}
+                  </button>
+                );
+              })}
+            </div>
+
             <div
               ref={liveProjectsScrollRef}
-              className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 items-stretch"
+              onMouseEnter={() => {
+                isHoveredOrFocusedRef.current = true;
+              }}
+              onMouseLeave={() => {
+                isHoveredOrFocusedRef.current = false;
+              }}
+              onFocus={() => {
+                isHoveredOrFocusedRef.current = true;
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                  isHoveredOrFocusedRef.current = false;
+                }
+              }}
+              onPointerDown={() => pauseAutoScroll(2000)}
+              onTouchStart={() => pauseAutoScroll(2000)}
+              onWheel={() => pauseAutoScroll(1500)}
+              className="flex gap-6 overflow-x-auto pb-4 items-stretch"
             >
-              {LIVE_PROJECTS.map((project) => (
+              {(activeFilter === 'All' ? [...filteredProjects, ...filteredProjects] : filteredProjects).map((project, idx) => (
                 <TiltCard
-                  key={project.id}
-                  className="flex-none w-[85vw] sm:w-[360px] lg:w-[390px] snap-start rounded-3xl bg-white border border-slate-200/90 hover:border-blue-300 shadow-(--shadow-soft) overflow-hidden flex flex-col justify-between transition-colors"
+                  key={`${project.id}-${idx}`}
+                  cursorPill="explore"
+                  className="flex-none w-[85vw] sm:w-[360px] lg:w-[390px] rounded-3xl bg-white border border-slate-200/90 hover:border-blue-300 shadow-(--shadow-soft) overflow-hidden flex flex-col justify-between transition-colors"
                 >
+                  <div data-flip-card className="flex flex-col justify-between h-full">
                   <div>
                     <div
                       className={`h-1.5 w-full ${
@@ -142,6 +304,7 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
                       <span>Visit Project</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
+                  </div>
                   </div>
                 </TiltCard>
               ))}

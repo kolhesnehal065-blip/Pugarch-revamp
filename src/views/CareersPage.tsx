@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { CAREER_ROLES, COMPANY_INFO, RouteKey } from '../data/pugarchData';
 import { TiltCard } from '../components/TiltCard';

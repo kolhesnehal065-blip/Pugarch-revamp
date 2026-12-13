@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect } from 'react';
 import { ArrowUpRight, CheckCircle2, Globe, Monitor, Smartphone, X } from 'lucide-react';
 import { RouteKey, ServiceItem } from '../data/pugarchData';

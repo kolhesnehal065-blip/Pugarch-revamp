@@ -1,19 +1,17 @@
-import { useState } from 'react';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+'use client';
+
 import {
-  COMPANY_INFO,
-  CORE_VALUES,
-  MARQUEE_ITEMS,
   PrototypeKey,
   RouteKey,
-  ServiceItem,
-  SERVICES_LIST,
 } from '../data/pugarchData';
-import { HeroMatrix3D } from '../components/HeroMatrix3D';
+import { AboutPartnerShowcase } from '../components/AboutPartnerShowcase';
+import { HeroArchitecturalSection } from '../components/HeroArchitecturalSection';
 import { LiveProjectsShowcase } from '../components/LiveProjectsShowcase';
+import { MissionVisionValues } from '../components/MissionVisionValues';
+import { OurServicesShowcase } from '../components/OurServicesShowcase';
 import { ProductShowcases } from '../components/ProductShowcases';
-import { ServiceDetailModal } from '../components/ServiceDetailModal';
 import { SmoothReveal } from '../components/SmoothReveal';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { TiltCard } from '../components/TiltCard';
 
 interface HomePageProps {
@@ -22,275 +20,37 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
-
- 
+  const scrollToSection = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
 
   return (
     <main className="relative z-10">
-      {/* Hero Section with Light Vision Liquid Flow & Concentric Arch Signal Waves */}
-      <section className="relative architectural-grid pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
-        {/* Concentric Signal Waves (Arch Motif — 1px stroke #5D297D at 7% opacity) */}
-        <svg
-          viewBox="0 0 1200 640"
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          aria-hidden="true"
-        >
-          {[180, 290, 400, 510, 620].map((r) => (
-            <circle
-              key={r}
-              cx="920"
-              cy="300"
-              r={r}
-              fill="none"
-              stroke="#5D297D"
-              strokeWidth="1"
-              strokeOpacity="0.07"
-            />
-          ))}
-        </svg>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* Left Copy */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card-elevated text-xs font-medium text-[#525866]">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#BC1823] opacity-65" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#BC1823]" />
-                </span>
-                <span>Nagpur &amp; Mumbai · ISO 9001, 20000-1 &amp; 27001 Certified</span>
-              </div>
+      {/* Hero Section: Light UI Architectural Canvas & Tactile Foreground */}
+      <HeroArchitecturalSection
+        onNavigate={onNavigate}
+        onExploreSolutions={() => scrollToSection('home-services')}
+      />
 
-              <h1
-                className="font-display font-bold text-[#181A20] tracking-tight leading-[1.15] max-w-xl"
-                style={{ fontSize: 'clamp(2.125rem, 3.8vw, 3rem)', textWrap: 'balance' }}
-              >
-                Building Intelligent{' '}
-                <span className="bg-gradient-to-r from-[#BC1823] to-[#5D297D] bg-clip-text text-transparent">
-                  Enterprise &amp; GovTech
-                </span>{' '}
-                Platforms
-              </h1>
-
-              <p className="text-[#525866] text-base sm:text-lg leading-relaxed max-w-[65ch]">
-                <strong className="font-semibold text-[#181A20]">{COMPANY_INFO.name}</strong> engineers
-                scalable web portals, offline-first field mobility apps, spatial GIS workflows, and
-                AI biometric systems built for measurable ground accountability.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('work')}
-                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl btn-brand-primary text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>Explore Live Platforms</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl btn-brand-secondary text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>Schedule Consultation</span>
-                </button>
-              </div>
-
-              {/* Clean Editorial Trust Strip */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-5 border-t border-slate-200/80 max-w-lg">
-                <div>
-                  <div className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tabular-nums">
-                    5+
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">Flagship Systems</div>
-                </div>
-                <div className="border-l border-slate-200/80 pl-4 sm:pl-6">
-                  <div className="font-display font-extrabold text-xl sm:text-2xl text-[#5D297D] tabular-nums">
-                    99.4%
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">Biometric Accuracy</div>
-                </div>
-                <div className="border-l border-slate-200/80 pl-4 sm:pl-6">
-                  <div className="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
-                    Triple ISO
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5">Security &amp; Quality</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Interactive 3D Architectural Showcase */}
-            <div className="lg:col-span-6">
-              <HeroMatrix3D
-                onSelectPrototype={(proto) => {
-                  onSelectPrototype(proto);
-                  onNavigate('work');
-                }}
-                onNavigate={onNavigate}
-              />
-            </div>
-          </div>
-
-          {/* Continuous Capability Marquee */}
-          <div className="mt-14 glass-card-elevated rounded-2xl overflow-hidden">
-            <div className="marquee-wrapper marquee-fade-mask py-3.5 overflow-hidden">
-              <div className="marquee-track-left gap-10 text-xs font-semibold tracking-wide text-slate-600 px-4">
-                {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-                  <span
-                    key={`${item.text}-${idx}`}
-                    className={`whitespace-nowrap ${
-                      item.tone === 'red'
-                        ? 'text-[#BC1823]'
-                        : item.tone === 'blue'
-                          ? 'text-[#5D297D]'
-                          : 'text-slate-700'
-                    }`}
-                  >
-                    {item.text}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-         
-        </div>
-      </section>
-
-      {/* HOME SECTION 2: ABOUT PUGARCH OVERVIEW */}
+      {/* HOME SECTION 2: ABOUT US & MISSION / VISION / VALUES */}
       <section id="home-about" className="scroll-mt-20 relative overflow-hidden py-20 bg-slate-50/70 border-t border-slate-200/80">
-        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="text-xs font-mono font-semibold text-[#BC1823]">
-                01. About PugArch Technology
-              </div>
-              <h2
-                className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight"
-                style={{ textWrap: 'balance' }}
-              >
-                Built for Ground-Level Reliability &amp; Enterprise Scale
-              </h2>
-              <p className="text-slate-600 text-base leading-relaxed">{COMPANY_INFO.overview}</p>
-              <p className="text-slate-600 text-sm leading-relaxed border-t border-slate-200 pt-4">
-                <strong className="text-slate-900">Mission:</strong> {COMPANY_INFO.mission}
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-2xs"
-                >
-                  Read Full Company Story →
-                </button>
-              </div>
-            </div>
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-              {CORE_VALUES.map((val) => (
-                <TiltCard
-                  key={val.index}
-                  className="p-5 rounded-2xl glass-card-elevated h-full overflow-hidden"
-                >
-                  <div className="tilt-inner">
-                    <div
-                      className={`h-1 w-10 rounded-full mb-3 ${
-                        val.accent === 'red'
-                          ? 'bg-gradient-to-r from-[#BC1823] to-[#E51922]'
-                          : 'bg-gradient-to-r from-[#5D297D] to-[#3F1A57]'
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <div
-                      className={`text-xs font-mono font-bold mb-1.5 tabular-nums ${
-                        val.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
-                      }`}
-                    >
-                      {val.index}. {val.title}
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">{val.description}</p>
-                  </div>
-                </TiltCard>
-              ))}
-            </div>
-          </div>
+        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <AboutPartnerShowcase />
+
+          <MissionVisionValues />
         </SmoothReveal>
       </section>
 
-      {/* HOME SECTION 3: CORE SERVICES & CAPABILITIES */}
-      <section id="home-services" className="scroll-mt-20 relative overflow-hidden py-20 bg-white/75 border-t border-slate-200/80">
-        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div className="max-w-3xl">
-              <div className="text-xs font-mono font-semibold text-[#5D297D]">
-                02. Core Engineering Capabilities
-              </div>
-              <h2
-                className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight"
-                style={{ textWrap: 'balance' }}
-              >
-                End-to-End Digital Product Engineering
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                From responsive website engineering and customized web apps to offline-first mobile applications,
-                technology consultancy, resource augmentation, and ISO-certified cloud operations.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#BC1823] to-[#5D297D] hover:opacity-95 text-white text-xs font-semibold transition-opacity self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
-            >
-              Request Consultation →
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-            {SERVICES_LIST.map((svc) => (
-              <TiltCard
-                key={svc.index}
-                onClick={() => setSelectedService(svc)}
-                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) flex flex-col justify-between h-full cursor-pointer group"
-              >
-                <div className="tilt-inner flex flex-col justify-between h-full">
-                  <div>
-                    <div
-                      className={`text-xs font-mono font-bold tabular-nums ${
-                        svc.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
-                      }`}
-                    >
-                      {svc.index}. {svc.category}
-                    </div>
-                    <h3 className="font-display font-bold text-xl text-slate-900 mt-2 mb-3 group-hover:text-[#5D297D] transition-colors">
-                      {svc.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{svc.description}</p>
-                    <ul className="space-y-1.5 text-xs text-slate-700 mb-5">
-                      {svc.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <CheckCircle2
-                            className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
-                    <span className="truncate">{svc.tags.join(' · ')}</span>
-                    <span className="text-[#5D297D] font-semibold opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                      Details →
-                    </span>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-        </SmoothReveal>
+      {/* HOME SECTION 3: OUR SERVICES (FULL-BLEED 100VH FIRST-PERSON POV) */}
+      <section id="home-services" className="scroll-mt-20 relative w-full bg-[#FAFAFC] border-t border-slate-200/80">
+        <OurServicesShowcase />
       </section>
 
       {/* HOME SECTION 3B / OUR PRODUCTS: FACILITY & FIELD MANAGEMENT SOLUTIONS */}
-      <section className="py-20 bg-slate-50/70 border-t border-slate-200/80">
+      <section className="py-20 overflow-x-clip bg-slate-50/70 border-t border-slate-200/80">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProductShowcases
             onOpenSandbox={(proto) => {
@@ -304,7 +64,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       </section>
 
       {/* HOME SECTION 4: LIVE PROJECTS */}
-      <section className="py-20 bg-white/75 border-t border-slate-200/80">
+      <section className="py-14 bg-white/75 border-t border-slate-200/80">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Live Deployed Projects Directory */}
           <LiveProjectsShowcase
@@ -324,7 +84,8 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             <div className="text-xs font-mono font-semibold text-[#5D297D]">
               05. Sector Deployments
             </div>
-            <h2
+            <SplitHeadline
+              as="h2"
               className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
@@ -332,14 +93,14 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 Industries
               </span>{' '}
               We Serve
-            </h2>
+            </SplitHeadline>
             <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
               Our solutions span across diverse industries, empowering businesses to operate smarter,
               faster, and more efficiently.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5 items-stretch">
+          <div className="bento-spotlight-grid grid grid-cols-2 md:grid-cols-4 gap-5 items-stretch">
             {(
               [
                 {
@@ -455,6 +216,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             ).map((sector) => (
               <TiltCard
                 key={sector.name}
+                cursorPill="explore"
                 onClick={() => {
                   onSelectPrototype(sector.proto);
                   onNavigate('work');
@@ -509,7 +271,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             </p>
           </div>
 
-          <div className="marquee-wrapper marquee-fade-mask relative overflow-hidden py-2 -mx-4 sm:-mx-6 lg:-mx-8">
+          <div className="marquee-wrapper marquee-fade-mask relative overflow-hidden py-4 -mx-4 sm:-mx-6 lg:-mx-8">
             <div className="marquee-track-left gap-8 sm:gap-10 items-center">
               {[0, 1].flatMap((loopIdx) =>
                 [
@@ -526,12 +288,13 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                   { id: 'achievers-school', name: 'The Achievers School', logo: '/assets/clients/achievers-school.png' },
                   { id: 'gayatri-vidya-peeth', name: 'J.L.M. Gayatri Vidya Peeth', logo: '/assets/clients/gayatri-vidya-peeth.png' },
                   { id: 'balaji-convent', name: 'Balaji Convent, Butibori', logo: '/assets/clients/balaji-convent.png' },
-                ].map((client) => (
+                ].map((client, idx) => (
                   <div
                     key={`${client.id}-${loopIdx}`}
                     title={client.name}
                     aria-label={client.name}
-                    className="group shrink-0 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center"
+                    style={{ animationDelay: `${(idx % 6) * 0.35}s` }}
+                    className="client-logo-float group shrink-0 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center"
                   >
                     <img
                       src={client.logo}
@@ -546,12 +309,6 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
           </div>
         </SmoothReveal>
       </section>
-      {/* Interactive Service Detail Modal */}
-      <ServiceDetailModal
-        service={selectedService}
-        onClose={() => setSelectedService(null)}
-        onNavigate={onNavigate}
-      />
     </main>
   );
 }

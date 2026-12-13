@@ -1,3 +1,5 @@
+'use client';
+
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Mail, Menu, X } from 'lucide-react';
 import {
@@ -8,18 +10,21 @@ import {
 } from './data/pugarchData';
 import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
+import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
-import { ThreeBackground } from './components/ThreeBackground';
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { WorkPage } from './pages/WorkPage';
-import { BlogsPage } from './pages/BlogsPage';
-import { CareersPage } from './pages/CareersPage';
-import { ContactPage } from './pages/ContactPage';
-import { PoliciesPage } from './pages/PoliciesPage';
+import { ContextCursorPill } from './components/ContextCursorPill';
+import { HomePage } from './views/HomePage';
+import { AboutPage } from './views/AboutPage';
+import { ServicesPage } from './views/ServicesPage';
+import { WorkPage } from './views/WorkPage';
+import { BlogsPage } from './views/BlogsPage';
+import { CareersPage } from './views/CareersPage';
+import { ContactPage } from './views/ContactPage';
+import { TalkToUsPage } from './views/TalkToUsPage';
+import { PoliciesPage } from './views/PoliciesPage';
 
 function parseHashRoute(): RouteKey {
+  if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash.replace('#', '') as RouteKey;
   return ROUTE_META[hash] ? hash : 'home';
 }
@@ -41,7 +46,7 @@ const NAV_LINKS: NavLinkItem[] = [
 ];
 
 export default function App() {
-  const [route, setRoute] = useState<RouteKey>(() => parseHashRoute());
+  const [route, setRoute] = useState<RouteKey>('home');
   const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
@@ -61,6 +66,13 @@ export default function App() {
 
     if (scrollTop) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  useEffect(() => {
+    const initialRoute = parseHashRoute();
+    if (initialRoute !== 'home') {
+      setRoute(initialRoute);
     }
   }, []);
 
@@ -197,8 +209,8 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Global Three.js Animated Background */}
-      <ThreeBackground />
+      {/* Context-Aware Cursor Pill for Interactive Solution & Portfolio Cards */}
+      <ContextCursorPill />
 
       {/* Global Fluid Cursor Spotlight */}
       <div
@@ -263,14 +275,13 @@ export default function App() {
 
           {/* Zone 3: Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
+            <MagneticButton
               onClick={() => navigate('contact')}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-brand-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
             >
               <span>Get in Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
+              <ArrowUpRight className="w-3.5 h-3.5 magnetic-arrow" aria-hidden="true" />
+            </MagneticButton>
 
             <button
               type="button"
@@ -364,6 +375,7 @@ export default function App() {
             <CareersPage onNavigate={navigate} focusJoinFormSignal={focusJoinFormSignal} />
           )}
           {route === 'contact' && <ContactPage onNavigate={navigate} />}
+          {route === 'talk-to-us' && <TalkToUsPage />}
           {(route === 'legal-about' ||
             route === 'legal-contact' ||
             route === 'terms' ||
