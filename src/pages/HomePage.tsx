@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
   COMPANY_INFO,
   CORE_VALUES,
@@ -52,8 +53,11 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-3 text-xs sm:text-sm font-medium text-[#525866]">
-                <span className="h-0.5 w-6 rounded-full bg-gradient-to-r from-[#BC1823] to-[#5D297D]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card-elevated text-xs font-medium text-[#525866]">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#BC1823] opacity-65" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#BC1823]" />
+                </span>
                 <span>Nagpur &amp; Mumbai · ISO 9001, 20000-1 &amp; 27001 Certified</span>
               </div>
 
@@ -78,15 +82,15 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('work')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#BC1823] hover:bg-[#E51922] text-white text-sm font-semibold shadow-(--shadow-elevated) transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl btn-brand-primary text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Explore Live Platforms</span>
-                  <span aria-hidden="true">→</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#F5F0F9] text-[#5D297D] border-[1.5px] border-[#5D297D] text-sm font-semibold shadow-(--shadow-soft) transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl btn-brand-secondary text-sm font-semibold cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Schedule Consultation</span>
                 </button>
@@ -128,8 +132,8 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
           </div>
 
           {/* Continuous Capability Marquee */}
-          <div className="mt-14 border-y border-slate-200/80 bg-white/95 rounded-2xl overflow-hidden shadow-2xs">
-            <div className="marquee-wrapper py-3.5 overflow-hidden">
+          <div className="mt-14 glass-card-elevated rounded-2xl overflow-hidden">
+            <div className="marquee-wrapper marquee-fade-mask py-3.5 overflow-hidden">
               <div className="marquee-track-left gap-10 text-xs font-semibold tracking-wide text-slate-600 px-4">
                 {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
                   <span
@@ -185,9 +189,17 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
               {CORE_VALUES.map((val) => (
                 <TiltCard
                   key={val.index}
-                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-(--shadow-soft) h-full"
+                  className="p-5 rounded-2xl glass-card-elevated h-full overflow-hidden"
                 >
                   <div className="tilt-inner">
+                    <div
+                      className={`h-1 w-10 rounded-full mb-3 ${
+                        val.accent === 'red'
+                          ? 'bg-gradient-to-r from-[#BC1823] to-[#E51922]'
+                          : 'bg-gradient-to-r from-[#5D297D] to-[#3F1A57]'
+                      }`}
+                      aria-hidden="true"
+                    />
                     <div
                       className={`text-xs font-mono font-bold mb-1.5 tabular-nums ${
                         val.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
@@ -255,9 +267,10 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                     <ul className="space-y-1.5 text-xs text-slate-700 mb-5">
                       {svc.deliverables.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="text-emerald-700 font-bold" aria-hidden="true">
-                            ✓
-                          </span>
+                          <CheckCircle2
+                            className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -446,15 +459,15 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                   onSelectPrototype(sector.proto);
                   onNavigate('work');
                 }}
-                className="p-6 rounded-3xl bg-white hover:border-blue-300 border border-slate-200 shadow-(--shadow-soft) flex flex-col items-center text-center group cursor-pointer transition-all h-full"
+                className="p-6 rounded-3xl glass-card-elevated hover:border-[#5D297D]/40 flex flex-col items-center text-center group cursor-pointer transition-all h-full"
               >
                 <div className="tilt-inner flex flex-col items-center justify-between h-full">
                   <div className="flex flex-col items-center">
                     <div
                       className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${
                         sector.accent === 'red'
-                          ? 'bg-red-50 text-[#BC1823]'
-                          : 'bg-blue-50 text-[#5D297D]'
+                          ? 'bg-[#FDF2F3] text-[#BC1823]'
+                          : 'bg-[#F5F0F9] text-[#5D297D]'
                       }`}
                     >
                       {sector.icon}
@@ -496,7 +509,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             </p>
           </div>
 
-          <div className="marquee-wrapper relative overflow-hidden py-2 -mx-4 sm:-mx-6 lg:-mx-8">
+          <div className="marquee-wrapper marquee-fade-mask relative overflow-hidden py-2 -mx-4 sm:-mx-6 lg:-mx-8">
             <div className="marquee-track-left gap-8 sm:gap-10 items-center">
               {[0, 1].flatMap((loopIdx) =>
                 [

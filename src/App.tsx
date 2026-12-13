@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Mail, Menu, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Mail, Menu, X } from 'lucide-react';
 import {
   COMPANY_INFO,
   PrototypeKey,
@@ -8,6 +8,7 @@ import {
 } from './data/pugarchData';
 import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
+import { SmoothScrollController } from './components/SmoothScrollController';
 import { ThreeBackground } from './components/ThreeBackground';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -186,6 +187,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
+      {/* Inertial Desktop Smooth Wheel Scrolling */}
+      <SmoothScrollController />
+
       {/* Global Whole-Website Background Image */}
       <div
         className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
@@ -210,7 +214,11 @@ export default function App() {
       />
 
       {/* Sticky 3-Zone Top Navigation Header */}
-      <header className="sticky top-0 z-40 glass-nav">
+      <header
+        className={`sticky top-0 z-40 glass-nav ${
+          scrollProgress > 1.5 ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-8">
           {/* Zone 1: Clean Brand Lockup */}
           <button
@@ -255,6 +263,14 @@ export default function App() {
 
           {/* Zone 3: Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => navigate('contact')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-brand-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
+            >
+              <span>Get in Touch</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
 
             <button
               type="button"
@@ -584,6 +600,18 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Back-to-Top Button */}
+      {scrollProgress > 18 && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Scroll back to top"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-[#5D297D] hover:text-white hover:bg-gradient-to-br hover:from-[#BC1823] hover:to-[#5D297D] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(93,41,125,0.28)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+        >
+          <ArrowUp className="w-4 h-4" aria-hidden="true" />
+        </button>
+      )}
 
       {/* Standalone .HTML Page Exporter Modal */}
       <PageExportModal

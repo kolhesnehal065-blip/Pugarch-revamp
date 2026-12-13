@@ -140,7 +140,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         type="text"
                         required
                         placeholder="e.g., Snehal Kulkarni"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-[#5D297D]/15"
                       />
                     </div>
                     <div>
@@ -152,7 +152,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         type="text"
                         required
                         placeholder="Company or Organization"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-[#5D297D]/15"
                       />
                     </div>
                   </div>
@@ -167,7 +167,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         type="email"
                         required
                         placeholder="name@organization.in"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-[#5D297D]/15"
                       />
                     </div>
                     <div>
@@ -179,7 +179,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         type="tel"
                         required
                         placeholder="+91 81800 XXXXX"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm transition-colors focus:bg-white focus:outline-none focus:border-[#5D297D] focus:ring-2 focus:ring-[#5D297D]/15"
                       />
                     </div>
                   </div>

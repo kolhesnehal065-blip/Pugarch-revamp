@@ -40,12 +40,20 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
                 <article
                   key={post.id}
                   onClick={() => setActiveArticle(post)}
-                  className={`group relative rounded-3xl bg-white p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 border hover-lift ${
+                  className={`group relative overflow-hidden rounded-3xl bg-white p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 border hover-lift ${
                     isFeatured
                       ? 'border-[#5D297D]/40 shadow-(--shadow-elevated) hover:border-[#5D297D]/70'
                       : 'border-slate-200 shadow-(--shadow-soft) hover:border-[#5D297D]/45'
                   }`}
                 >
+                  <div
+                    className={`absolute top-0 left-0 right-0 h-1 ${
+                      isFeatured
+                        ? 'bg-gradient-to-r from-[#BC1823] to-[#5D297D]'
+                        : 'bg-gradient-to-r from-[#5D297D]/40 to-[#BC1823]/40 opacity-0 group-hover:opacity-100 transition-opacity'
+                    }`}
+                    aria-hidden="true"
+                  />
                   <div>
                     {/* PugArch Full-Color Wordmark Header */}
                     <div className="h-24 flex items-center justify-center mb-6 overflow-hidden">

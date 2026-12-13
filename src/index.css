@@ -106,6 +106,55 @@ button:not(:disabled):active,
   box-shadow: 0 20px 40px -14px rgba(93, 41, 125, 0.14), 0 8px 18px -6px rgba(188, 24, 35, 0.06);
 }
 
+/* Brand UI Styling Utilities (Glassmorphism + Gradient CTAs + Edge-Fade Marquee) */
+.glass-card-elevated {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 10px 30px -10px rgba(24, 26, 32, 0.06), 0 4px 12px -4px rgba(93, 41, 125, 0.04);
+}
+
+.btn-brand-primary {
+  background: linear-gradient(135deg, #BC1823 0%, #9E1420 50%, #5D297D 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -8px rgba(188, 24, 35, 0.42), 0 4px 10px -4px rgba(93, 41, 125, 0.25);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-position 0.4s ease;
+}
+.btn-brand-primary:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: 0 16px 32px -10px rgba(188, 24, 35, 0.48), 0 6px 14px -4px rgba(93, 41, 125, 0.32);
+}
+
+.btn-brand-secondary {
+  background: rgba(255, 255, 255, 0.95);
+  color: #5D297D;
+  border: 1.5px solid rgba(93, 41, 125, 0.35);
+  box-shadow: 0 6px 18px -6px rgba(24, 26, 32, 0.06);
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.26s ease,
+    border-color 0.26s ease,
+    box-shadow 0.26s ease;
+}
+.btn-brand-secondary:hover {
+  transform: translateY(-2px);
+  background: #F5F0F9;
+  border-color: #5D297D;
+  box-shadow: 0 12px 24px -8px rgba(93, 41, 125, 0.16);
+}
+
+.marquee-fade-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
 /* Global Cursor-Following Ambient Spotlight */
 .ambient-cursor-glow {
   background: radial-gradient(
