@@ -313,6 +313,61 @@ button:not(:disabled):active,
   }
 }
 
+/* Readable Policy Document Typography & Section Cards */
+.policy-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: 0.96875rem;
+  line-height: 1.78;
+  color: #334155;
+}
+.policy-doc > section {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 8px 24px rgba(24, 26, 32, 0.035);
+  scroll-margin-top: 6.5rem;
+  transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 640px) {
+  .policy-doc > section {
+    padding: 1.85rem 2.25rem;
+  }
+}
+.policy-doc > section:hover {
+  border-color: rgba(93, 41, 125, 0.28);
+  box-shadow: 0 16px 36px -14px rgba(93, 41, 125, 0.1);
+}
+.policy-doc > section > h2 {
+  font-size: 1.22rem;
+  line-height: 1.35;
+  color: #0f172a;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.95rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.policy-doc > section h3 {
+  font-size: 0.975rem;
+  color: #5D297D;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+.policy-doc p {
+  max-width: 68ch;
+}
+.policy-doc ul {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 68ch;
+}
+.policy-doc li::marker {
+  color: #5D297D;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #F8FAFC; }

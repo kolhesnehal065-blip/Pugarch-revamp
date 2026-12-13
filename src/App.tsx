@@ -23,14 +23,20 @@ function parseHashRoute(): RouteKey {
   return ROUTE_META[hash] ? hash : 'home';
 }
 
-const NAV_LINKS: { key: RouteKey; label: string }[] = [
-  { key: 'home', label: 'Home' },
-  { key: 'about', label: 'About' },
-  { key: 'services', label: 'Services' },
-  { key: 'work', label: 'Our Work' },
-  { key: 'blogs', label: 'Blogs' },
-  { key: 'careers', label: 'Careers' },
-  { key: 'contact', label: 'Contact' },
+interface NavLinkItem {
+  id: string;
+  key: RouteKey;
+  label: string;
+  sectionId?: string;
+}
+
+const NAV_LINKS: NavLinkItem[] = [
+  { id: 'home', key: 'home', label: 'Home' },
+  { id: 'about', key: 'about', label: 'About Us' },
+  { id: 'products', key: 'work', label: 'Products' },
+  { id: 'services', key: 'home', label: 'Services', sectionId: 'home-services' },
+  { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
+  { id: 'blog', key: 'blogs', label: 'Blog' },
 ];
 
 export default function App() {
@@ -219,12 +225,24 @@ export default function App() {
           {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav className="hidden lg:flex items-center gap-7 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
-              const active = route === item.key;
+              const active = !item.sectionId && route === item.key;
               return (
                 <button
-                  key={item.key}
+                  key={item.id}
                   type="button"
-                  onClick={() => navigate(item.key)}
+                  onClick={() => {
+                    if (item.sectionId) {
+                      navigate(item.key, true, false);
+                      window.setTimeout(() => {
+                        document.getElementById(item.sectionId!)?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        });
+                      }, 60);
+                    } else {
+                      navigate(item.key);
+                    }
+                  }}
                   aria-current={active ? 'page' : undefined}
                   className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     active ? 'nav-active' : ''
@@ -254,19 +272,34 @@ export default function App() {
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
-            {NAV_LINKS.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => navigate(item.key)}
-                aria-current={route === item.key ? 'page' : undefined}
-                className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${
-                  route === item.key ? 'bg-[#FDF2F3] text-[#BC1823] font-semibold' : 'hover:bg-[#F8F9FC]'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const active = !item.sectionId && route === item.key;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    if (item.sectionId) {
+                      navigate(item.key, true, false);
+                      window.setTimeout(() => {
+                        document.getElementById(item.sectionId!)?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        });
+                      }, 60);
+                    } else {
+                      navigate(item.key);
+                    }
+                  }}
+                  aria-current={active ? 'page' : undefined}
+                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${
+                    active ? 'bg-[#FDF2F3] text-[#BC1823] font-semibold' : 'hover:bg-[#F8F9FC]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
             <div className="border-t border-slate-100 pt-2.5 mt-2 grid grid-cols-3 gap-2 text-xs">
               <button
                 type="button"
@@ -324,17 +357,18 @@ export default function App() {
       </div>
 
       {/* Global Corporate Footer — Deep Plum (#3F1A57) */}
-      <footer className="bg-[#3F1A57] text-white/80 pt-10 pb-10 border-t border-[#5D297D] relative z-20">
+      <footer className="bg-[#3F1A57] text-white/80 pt-7 pb-6 border-t border-[#5D297D] relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Call-to-Action Strip */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-10 border-b border-white/15">
-            <div className="space-y-0.5">
-              <div className="text-xs font-mono font-semibold text-[#F5F0F9]">
-                Careers &amp; Engineering Delivery
-              </div>
-              <div className="font-display font-bold text-base text-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-white/15">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-200">
+                Careers &amp; Delivery
+              </span>
+              <span className="hidden sm:inline text-white/25" aria-hidden="true">·</span>
+              <span className="font-display font-semibold text-sm text-white">
                 Build enterprise mobility, GIS, and digital communication platforms with us.
-              </div>
+              </span>
             </div>
             <button
               type="button"
@@ -342,88 +376,86 @@ export default function App() {
                 navigate('careers', true, false);
                 setFocusJoinFormSignal((prev) => prev + 1);
               }}
-              className="px-5 py-2.5 rounded-lg bg-[#BC1823] hover:bg-[#E51922] hover:-translate-y-0.5 hover:shadow-lg text-white text-xs font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="px-4 py-2 rounded-lg bg-[#BC1823] hover:bg-[#E51922] hover:-translate-y-0.5 hover:shadow-lg text-white text-xs font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               Join Our Team!
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 pb-6 border-b border-white/15">
             {/* Brand, Tagline & Follow Us On */}
-            <div className="lg:col-span-3 space-y-5">
+            <div className="lg:col-span-3 space-y-3">
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="text-left cursor-pointer inline-flex px-3 py-1.5 rounded-xl bg-white shadow-sm"
+                className="text-left cursor-pointer inline-flex px-2.5 py-1 rounded-lg bg-white shadow-sm"
                 aria-label="PugArch Home"
               >
                 <PugArchLogo variant="footer" />
               </button>
-              <p className="text-sm text-white/75 leading-relaxed">
-                PugArch - Shaping Tomorrow&apos;s Tech Landscape
+              <p className="text-xs text-white/75 leading-relaxed">
+                PugArch — Shaping Tomorrow&apos;s Tech Landscape
               </p>
 
-              <div className="space-y-2.5">
-                <div className="text-xs font-semibold text-white">Follow Us On</div>
-                <div className="flex items-center gap-2.5">
-                  <a
-                    href="https://www.linkedin.com/company/pugarch-technology-pvt-ltd/"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="PugArch LinkedIn"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
-                  >
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://www.facebook.com/pugarch"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="PugArch Facebook"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
-                  >
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="https://www.instagram.com/pugarch"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="PugArch Instagram"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                    </svg>
-                  </a>
-                  <a
-                    href={`mailto:${COMPANY_INFO.email}`}
-                    aria-label="Email PugArch"
-                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
-                  >
-                    <Mail className="w-4 h-4" />
-                  </a>
-                </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://www.linkedin.com/company/pugarch-technology-pvt-ltd/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="PugArch LinkedIn"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
+                >
+                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.facebook.com/pugarch"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="PugArch Facebook"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
+                >
+                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.instagram.com/pugarch"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="PugArch Instagram"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
+                >
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_INFO.email}`}
+                  aria-label="Email PugArch"
+                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-[#BC1823] hover:-translate-y-0.5 hover:scale-105 border border-white/15 flex items-center justify-center text-white transition-all"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setExportModalOpen(true)}
+                  className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-sans text-white/90 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Export .HTML
+                </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setExportModalOpen(true)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-mono text-white/90 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <span>Export Individual .HTML Pages</span>
-              </button>
             </div>
 
             {/* Quick Links */}
-            <div className="lg:col-span-3 space-y-3.5">
-              <h4 className="font-display font-bold text-sm text-white">Quick Links</h4>
-              <ul className="space-y-2.5 text-sm text-white/75">
+            <div className="lg:col-span-2 space-y-2.5">
+              <h4 className="font-display font-bold text-xs uppercase tracking-wider text-white/90">
+                Quick Links
+              </h4>
+              <ul className="space-y-1.5 text-xs text-white/75">
                 {(
                   [
                     { routeKey: 'home', label: 'Home' },
@@ -448,13 +480,13 @@ export default function App() {
             </div>
 
             {/* Legal & Compliance */}
-            <div className="lg:col-span-2 space-y-3.5">
-              <h4 className="font-display font-bold text-sm text-white">Legal &amp; Compliance</h4>
-              <ul className="space-y-2.5 text-sm text-white/75">
+            <div className="lg:col-span-2 space-y-2.5">
+              <h4 className="font-display font-bold text-xs uppercase tracking-wider text-white/90">
+                Legal &amp; Compliance
+              </h4>
+              <ul className="space-y-1.5 text-xs text-white/75">
                 {(
                   [
-                    { routeKey: 'about', label: 'About Us' },
-                    { routeKey: 'contact', label: 'Contact' },
                     { routeKey: 'privacy', label: 'Privacy Policy' },
                     { routeKey: 'terms', label: 'Terms & Conditions' },
                     { routeKey: 'whatsapp-policy', label: 'WhatsApp Policy' },
@@ -474,42 +506,41 @@ export default function App() {
             </div>
 
             {/* Contact Us */}
-            <div className="lg:col-span-4 space-y-3 text-xs">
-              <h4 className="font-display font-bold text-sm text-white">Contact Us</h4>
+            <div className="lg:col-span-5 space-y-2 text-xs">
+              <h4 className="font-display font-bold text-xs uppercase tracking-wider text-white/90">
+                Contact Us
+              </h4>
               <p className="text-white/75 leading-relaxed">
-                <strong className="text-white">Registered Office (Nagpur):</strong> L-18 LIG Mahada
-                Colony, Laxman Nagar, Manewada, Nagpur, Maharashtra - 440027
+                <strong className="text-white">Registered (Nagpur):</strong> L-18 LIG Mahada
+                Colony, Laxman Nagar, Manewada, Nagpur - 440027
               </p>
               <p className="text-white/75 leading-relaxed">
-                <strong className="text-white">Branch Office (Mumbai):</strong> W-31/2403, Lodha Amara,
-                Sandozbaugh, Thane-400607 &amp; Off No. 128, Raghuleela Mega Mall, Kandivali (W),
-                Mumbai-400067, Maharashtra, India
+                <strong className="text-white">Branch (Mumbai):</strong> W-31/2403, Lodha Amara,
+                Thane-400607 &amp; Off 128, Raghuleela Mega Mall, Kandivali (W), Mumbai-400067
               </p>
-              <ul className="space-y-1.5 pt-1 text-white/85">
-                <li>
-                  <span className="text-white/40 mr-1.5" aria-hidden="true">•</span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-0.5 text-white/85">
+                <span>
                   <strong className="text-white">Mail:</strong>{' '}
                   <a href={`mailto:${COMPANY_INFO.email}`} className="text-[#F5F0F9] font-medium hover:underline">
                     {COMPANY_INFO.email}
                   </a>
-                </li>
-                <li>
-                  <span className="text-white/40 mr-1.5" aria-hidden="true">•</span>
-                  <strong className="text-white">Contact No:</strong>{' '}
-                  <a href="tel:+918180006916" className="font-mono font-semibold text-white hover:text-[#F5F0F9]">
+                </span>
+                <span>
+                  <strong className="text-white">Phone:</strong>{' '}
+                  <a href="tel:+918180006916" className="font-semibold text-white hover:text-[#F5F0F9] tabular-nums">
                     8180006916
                   </a>
-                </li>
-              </ul>
+                </span>
+              </div>
             </div>
           </div>
 
           {/* Certifications & Standards Row */}
-          <div className="py-8 border-b border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="text-xs font-mono font-semibold text-white/70 tracking-wide shrink-0">
-              Certifications &amp; Standards
+          <div className="py-4 border-b border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-white/70 shrink-0">
+              Certifications
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1 lg:max-w-4xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 lg:max-w-4xl">
               {[
                 { code: 'ISO 9001:2015', subtitle: 'Quality Management', shortCode: '9001:2015' },
                 { code: 'ISO/IEC 20000-1:2018', subtitle: 'IT Service Management', shortCode: '20000-1:2018' },
@@ -517,21 +548,21 @@ export default function App() {
               ].map((iso) => (
                 <div
                   key={iso.code}
-                  className="p-3.5 rounded-xl bg-white/10 border border-white/15 flex items-center gap-3.5"
+                  className="px-3 py-2 rounded-xl bg-white/10 border border-white/15 flex items-center gap-2.5"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#F5F0F9] flex flex-col items-center justify-center shrink-0 px-1">
-                    <span className="font-display font-extrabold text-[11px] text-[#5D297D] leading-none">
+                  <div className="w-9 h-9 rounded-lg bg-[#F5F0F9] flex flex-col items-center justify-center shrink-0 px-0.5">
+                    <span className="font-display font-extrabold text-[9.5px] text-[#5D297D] leading-none">
                       ISO
                     </span>
-                    <span className="font-mono font-bold text-[7.5px] text-[#181A20] tabular-nums leading-tight mt-0.5">
+                    <span className="font-mono font-bold text-[6.5px] text-[#181A20] tabular-nums leading-tight mt-0.5">
                       {iso.shortCode}
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <div className="font-display font-bold text-sm text-white truncate tabular-nums">
+                    <div className="font-display font-bold text-xs text-white truncate tabular-nums">
                       {iso.code}
                     </div>
-                    <div className="text-xs text-white/70 mt-0.5 truncate">{iso.subtitle}</div>
+                    <div className="text-[11px] text-white/70 truncate">{iso.subtitle}</div>
                   </div>
                 </div>
               ))}
@@ -539,13 +570,12 @@ export default function App() {
           </div>
 
           {/* Bottom Copyright & Non-Government Authority Disclosure */}
-          <div className="pt-6 text-center space-y-1.5 text-xs">
-            <div className="text-white/90 font-medium">
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-center sm:text-left">
+            <div className="text-white/85 font-medium">
               © 2026 PugArch Technology Pvt Ltd. All rights reserved.
             </div>
             <div className="text-white/60">
-              PugArch Technology is a private technology service provider and is not a government
-              authority.
+              PugArch Technology is a private technology service provider and is not a government authority.
             </div>
           </div>
         </div>

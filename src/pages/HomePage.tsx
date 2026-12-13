@@ -1,14 +1,18 @@
+import { useState } from 'react';
 import {
   COMPANY_INFO,
-  CORE_VALUES,
   MARQUEE_ITEMS,
   PrototypeKey,
   RouteKey,
+  ServiceItem,
   SERVICES_LIST,
 } from '../data/pugarchData';
+import { AboutPartnerShowcase } from '../components/AboutPartnerShowcase';
 import { HeroMatrix3D } from '../components/HeroMatrix3D';
 import { LiveProjectsShowcase } from '../components/LiveProjectsShowcase';
+import { MissionVisionValues } from '../components/MissionVisionValues';
 import { ProductShowcases } from '../components/ProductShowcases';
+import { ServiceDetailModal } from '../components/ServiceDetailModal';
 import { SmoothReveal } from '../components/SmoothReveal';
 import { TiltCard } from '../components/TiltCard';
 
@@ -18,9 +22,9 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
-  const featuredServices = SERVICES_LIST.slice(0, 3);
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
- 
+
 
   return (
     <main className="relative z-10">
@@ -131,13 +135,12 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
                   <span
                     key={`${item.text}-${idx}`}
-                    className={`whitespace-nowrap ${
-                      item.tone === 'red'
-                        ? 'text-[#BC1823]'
-                        : item.tone === 'blue'
-                          ? 'text-[#5D297D]'
-                          : 'text-slate-700'
-                    }`}
+                    className={`whitespace-nowrap ${item.tone === 'red'
+                      ? 'text-[#BC1823]'
+                      : item.tone === 'blue'
+                        ? 'text-[#5D297D]'
+                        : 'text-slate-700'
+                      }`}
                   >
                     {item.text}
                   </span>
@@ -146,107 +149,82 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             </div>
           </div>
 
-         
+
         </div>
       </section>
 
       {/* HOME SECTION 2: ABOUT PUGARCH OVERVIEW */}
       <section className="relative overflow-hidden py-20 bg-slate-50/70 border-t border-slate-200/80">
-        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="text-xs font-mono font-semibold text-[#BC1823]">
-                01. About PugArch Technology
-              </div>
-              <h2
-                className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight"
-                style={{ textWrap: 'balance' }}
-              >
-                Built for Ground-Level Reliability &amp; Enterprise Scale
-              </h2>
-              <p className="text-slate-600 text-base leading-relaxed">{COMPANY_INFO.overview}</p>
-              <p className="text-slate-600 text-sm leading-relaxed border-t border-slate-200 pt-4">
-                <strong className="text-slate-900">Mission:</strong> {COMPANY_INFO.mission}
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-2xs"
-                >
-                  Read Full Company Story →
-                </button>
-              </div>
-            </div>
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-              {CORE_VALUES.map((val) => (
-                <TiltCard
-                  key={val.index}
-                  className="p-5 rounded-2xl bg-white border border-slate-200 shadow-(--shadow-soft) h-full"
-                >
-                  <div className="tilt-inner">
-                    <div
-                      className={`text-xs font-mono font-bold mb-1.5 tabular-nums ${
-                        val.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
-                      }`}
-                    >
-                      {val.index}. {val.title}
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">{val.description}</p>
-                  </div>
-                </TiltCard>
-              ))}
-            </div>
-          </div>
-        </SmoothReveal>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <SmoothReveal>
+            <AboutPartnerShowcase />
+          </SmoothReveal>
+          <MissionVisionValues />
+        </div>
       </section>
 
       {/* HOME SECTION 3: CORE SERVICES & CAPABILITIES */}
-      <section className="relative overflow-hidden py-20 bg-white/75 border-t border-slate-200/80">
+      <section id="home-services" className="scroll-mt-20 relative overflow-hidden py-20 bg-white/75 border-t border-slate-200/80">
         <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
+            <div className="max-w-3xl">
               <div className="text-xs font-mono font-semibold text-[#5D297D]">
-                02. Services &amp; Capabilities
+                02. Core Engineering Capabilities
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight">
-                Full-Spectrum Technology Engineering
+              <h2
+                className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight"
+                style={{ textWrap: 'balance' }}
+              >
+                End-to-End Digital Product Engineering
               </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                From responsive website engineering and customized web apps to offline-first mobile applications,
+                technology consultancy, resource augmentation, and ISO-certified cloud operations.
+              </p>
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('services')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#BC1823] to-[#5D297D] hover:opacity-95 text-white text-xs font-semibold transition-opacity self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
             >
-              Explore All 6 Capabilities →
+              Request Consultation →
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            {featuredServices.map((svc) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {SERVICES_LIST.map((svc) => (
               <TiltCard
                 key={svc.index}
-                onClick={() => onNavigate('services')}
-                className="p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) flex flex-col justify-between h-full cursor-pointer group"
+                onClick={() => setSelectedService(svc)}
+                className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) flex flex-col justify-between h-full cursor-pointer group"
               >
                 <div className="tilt-inner flex flex-col justify-between h-full">
                   <div>
                     <div
-                      className={`text-xs font-mono font-bold tabular-nums ${
-                        svc.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
-                      }`}
+                      className={`text-xs font-mono font-bold tabular-nums ${svc.accent === 'red' ? 'text-[#BC1823]' : 'text-[#5D297D]'
+                        }`}
                     >
                       {svc.index}. {svc.category}
                     </div>
-                    <h3 className="font-display font-bold text-lg text-slate-900 mt-2 group-hover:text-[#5D297D] transition-colors">
+                    <h3 className="font-display font-bold text-xl text-slate-900 mt-2 mb-3 group-hover:text-[#5D297D] transition-colors">
                       {svc.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-2 leading-relaxed">{svc.description}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-4">{svc.description}</p>
+                    <ul className="space-y-1.5 text-xs text-slate-700 mb-5">
+                      {svc.deliverables.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="text-emerald-700 font-bold" aria-hidden="true">
+                            ✓
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
                     <span className="truncate">{svc.tags.join(' · ')}</span>
-                    <span className="text-[#5D297D] font-semibold opacity-0 group-hover:opacity-100 transition-opacity shrink-0" aria-hidden="true">
-                      →
+                    <span className="text-[#5D297D] font-semibold opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                      Details →
                     </span>
                   </div>
                 </div>
@@ -431,11 +409,10 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                 <div className="tilt-inner flex flex-col items-center justify-between h-full">
                   <div className="flex flex-col items-center">
                     <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${
-                        sector.accent === 'red'
-                          ? 'bg-red-50 text-[#BC1823]'
-                          : 'bg-blue-50 text-[#5D297D]'
-                      }`}
+                      className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform group-hover:scale-105 ${sector.accent === 'red'
+                        ? 'bg-red-50 text-[#BC1823]'
+                        : 'bg-blue-50 text-[#5D297D]'
+                        }`}
                     >
                       {sector.icon}
                     </div>
@@ -455,9 +432,9 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       </section>
 
       {/* HOME SECTION 6: OUR CLIENTS */}
-      <section className="py-20 bg-white/75 border-t border-slate-200/80 overflow-hidden">
+      <section id="home-clients" className="scroll-mt-20 py-12 bg-white/75 border-t border-slate-200/80 overflow-hidden">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-7">
             <div className="text-xs font-mono font-semibold text-[#BC1823]">
               06. Trusted Collaborations
             </div>
@@ -476,8 +453,8 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
             </p>
           </div>
 
-          <div className="marquee-wrapper relative overflow-hidden py-5 -mx-4 sm:-mx-6 lg:-mx-8">
-            <div className="marquee-track-left gap-6 items-stretch">
+          <div className="marquee-wrapper relative overflow-hidden py-2 -mx-4 sm:-mx-6 lg:-mx-8">
+            <div className="marquee-track-left gap-8 sm:gap-10 items-center">
               {[0, 1].flatMap((loopIdx) =>
                 [
                   { id: 'jis', name: 'JIS Group', logo: '/assets/clients/jis.svg' },
@@ -488,22 +465,24 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
                   { id: 'meghe-group', name: 'Meghe Group of Institutions', logo: '/assets/clients/meghe-group.png' },
                   { id: 'vnit-nagpur', name: 'Visvesvaraya National Institute of Technology', logo: '/assets/clients/vnit-nagpur.jpeg' },
                   { id: 'sipna-coet', name: 'Sipna College of Engineering & Technology', logo: '/assets/clients/sipna-coet.png' },
+                  { id: 'ceinsys', name: 'Ceinsys Tech', logo: '/assets/clients/ceinsys.png' },
+                  { id: 'dmims', name: 'Datta Meghe Institute of Medical Sciences', logo: '/assets/clients/dmims.png' },
+                  { id: 'achievers-school', name: 'The Achievers School', logo: '/assets/clients/achievers-school.png' },
+                  { id: 'gayatri-vidya-peeth', name: 'J.L.M. Gayatri Vidya Peeth', logo: '/assets/clients/gayatri-vidya-peeth.png' },
+                  { id: 'balaji-convent', name: 'Balaji Convent, Butibori', logo: '/assets/clients/balaji-convent.png' },
                 ].map((client) => (
                   <div
                     key={`${client.id}-${loopIdx}`}
-                    className="group hover-lift shrink-0 px-6 py-4 sm:px-7 sm:py-5 rounded-2xl bg-white border border-slate-200 hover:border-[#5D297D]/40 shadow-(--shadow-soft) flex items-center gap-4"
+                    title={client.name}
+                    aria-label={client.name}
+                    className="group shrink-0 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center"
                   >
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-50 border border-slate-100 p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
-                      <img
-                        src={client.logo}
-                        alt={`${client.name} logo`}
-                        loading="lazy"
-                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
-                      />
-                    </div>
-                    <div className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-[#5D297D] tracking-tight whitespace-nowrap transition-colors">
-                      {client.name}
-                    </div>
+                    <img
+                      src={client.logo}
+                      alt={`${client.name} logo`}
+                      loading="lazy"
+                      className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                    />
                   </div>
                 )),
               )}
@@ -511,6 +490,12 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
           </div>
         </SmoothReveal>
       </section>
+      {/* Interactive Service Detail Modal */}
+      <ServiceDetailModal
+        service={selectedService}
+        onClose={() => setSelectedService(null)}
+        onNavigate={onNavigate}
+      />
     </main>
   );
 }

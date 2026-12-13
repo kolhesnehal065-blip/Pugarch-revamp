@@ -1,5 +1,6 @@
 import { COMPANY_INFO, CORE_VALUES, RouteKey } from '../data/pugarchData';
 import { AboutPartnerShowcase } from '../components/AboutPartnerShowcase';
+import { MissionVisionValues } from '../components/MissionVisionValues';
 import { SmoothReveal } from '../components/SmoothReveal';
 import { TiltCard } from '../components/TiltCard';
 
@@ -43,22 +44,13 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <main className="relative z-10 pt-12 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Breadcrumb & Primary Light-Theme Partner Showcase */}
+        {/* Primary Light-Theme Partner Showcase */}
         <div className="space-y-8">
-          <nav className="flex items-center gap-2 text-xs font-mono text-slate-500" aria-label="Breadcrumb">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hover:text-[#5D297D] cursor-pointer"
-            >
-              Home
-            </button>
-            <span aria-hidden="true">/</span>
-            <span className="text-slate-900 font-semibold">About Us</span>
-          </nav>
-
           <AboutPartnerShowcase />
         </div>
+
+        {/* Mission, Vision & Values */}
+        <MissionVisionValues />
 
         {/* Who We Are & Mission / Vision */}
         <section className="relative overflow-hidden pt-14 pb-6 border-t border-slate-200">

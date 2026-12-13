@@ -30,12 +30,78 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
+interface FeaturedProduct extends ProductTile {
+  features: string[];
+}
+
+const FEATURED_PRODUCTS: FeaturedProduct[] = [
+  {
+    ...(PRODUCT_TILES.find((p) => p.key === 'fsm') ?? PRODUCT_TILES[1]),
+    index: '01 / 03',
+    badge: 'Field Operations',
+    title: 'Field Management Solution',
+    subtitle: '"Revolutionizing On-Field Operations"',
+    description:
+      'Perfect for sales, service, and inspection teams needing real-time coordination and tracking.',
+    metricsLabel: 'Real-Time Field Suite',
+    tags: ['Face Recognition', 'Route Mapping', 'Offline Mode'],
+    features: [
+      'Attendance with face recognition',
+      'Route planning & mapping',
+      'Tour & marketing activity logging',
+      'Expense claim submission',
+      'Custom data collection forms',
+      'SOS emergency alerts',
+      'Offline mode functionality',
+    ],
+  },
+  {
+    ...(PRODUCT_TILES.find((p) => p.key === 'facility') ?? PRODUCT_TILES[3]),
+    index: '02 / 03',
+    badge: 'Facility Oversight',
+    title: 'Facility Management Solution',
+    subtitle: '"Effortless Facility Oversight"',
+    description:
+      'Manage workforce, assets, and maintenance schedules with one smart system.',
+    metricsLabel: 'Smart Asset Control',
+    tags: ['Workforce Tracking', 'Asset & Inventory', 'Multi-Location'],
+    features: [
+      'Real-time workforce tracking',
+      'Asset & inventory management',
+      'Maintenance scheduling & alerts',
+      'Incident reporting & tracking',
+      'Compliance & vendor management',
+      'Multi-location dashboards',
+    ],
+  },
+  {
+    ...(PRODUCT_TILES.find((p) => p.key === 'forest') ?? PRODUCT_TILES[2]),
+    index: '03 / 03',
+    badge: 'Conservation GIS',
+    title: 'Forest Management Solution',
+    subtitle: '"Smart Conservation Management"',
+    description:
+      'A dedicated platform for forest departments to manage operations, safety, and environmental monitoring.',
+    metricsLabel: 'Offline Sync & KML',
+    tags: ['Beat Attendance', 'KML Mapping', 'Wildlife Logs'],
+    features: [
+      'Beat-wise attendance with face recognition',
+      'Beat inspection logs',
+      'Wildlife monitoring',
+      'KML-based territory mapping',
+      'Foot patrolling logs',
+      'Incident reporting with photo/video proof',
+      'Offline sync-enabled dashboard',
+    ],
+  },
+];
+
 export function ProductShowcases({
   onOpenSandbox,
   onNavigate,
   sectionLabel = '03. Company Product Suite',
 }: ProductShowcasesProps) {
-  const [selectedProduct, setSelectedProduct] = useState<ProductTile | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<FeaturedProduct | null>(null);
   const [isClosing, setIsClosing] = useState(false);
 
   const reducedMotion = usePrefersReducedMotion();
@@ -184,7 +250,7 @@ export function ProductShowcases({
     },
   };
 
-  const carouselItems: Circular3DCarouselItem[] = PRODUCT_TILES.map((product, i) => {
+  const carouselItems: Circular3DCarouselItem[] = FEATURED_PRODUCTS.map((product, i) => {
     const theme = lightPlateThemes[product.key];
     return {
       id: product.key,
@@ -236,24 +302,25 @@ export function ProductShowcases({
               </span>
             </div>
 
-            {/* Center Product Summary & Capability Tags */}
-            <div className="relative z-10 space-y-[clamp(8px,3cqi,14px)] my-auto pt-3">
-              <div className="font-display font-semibold text-[clamp(13px,4.4cqi,16px)] text-slate-900 leading-snug">
+            {/* Center Product Summary & Feature Bullets */}
+            <div className="relative z-10 space-y-[clamp(8px,2.8cqi,12px)] my-auto pt-2">
+              <div className="font-display font-semibold text-[clamp(12.5px,4.1cqi,15px)] text-slate-900 leading-snug">
                 {product.subtitle}
               </div>
-              <p className="font-sans text-[clamp(11.5px,3.8cqi,13.5px)] text-slate-700 leading-relaxed line-clamp-3">
+              <p className="font-sans text-[clamp(11px,3.5cqi,13px)] text-slate-700 leading-relaxed line-clamp-2">
                 {product.description}
               </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {product.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-md bg-white/95 border border-slate-200/80 text-[clamp(10px,3cqi,11.5px)] font-sans font-medium text-slate-700"
+              <ul className="space-y-1 pt-0.5">
+                {product.features.slice(0, 4).map((feat) => (
+                  <li
+                    key={feat}
+                    className="flex items-center gap-2 text-[clamp(10.5px,3.2cqi,12px)] font-sans text-slate-700 truncate"
                   >
-                    {tag}
-                  </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#5D297D] shrink-0" aria-hidden="true" />
+                    <span className="truncate">{feat}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
 
@@ -304,8 +371,8 @@ export function ProductShowcases({
             </span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-            Spin through our 5 enterprise &amp; GovTech platforms in 3D, or expand any plate to
-            launch its interactive sandbox.
+            Spin through our 3 flagship solutions in 3D, or expand any plate to explore its full
+            capabilities and interactive sandbox.
           </p>
         </div>
 
@@ -315,14 +382,14 @@ export function ProductShowcases({
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
         >
           <Sparkles className="w-3.5 h-3.5 text-red-300" aria-hidden="true" />
-          <span>Explore All 5 Sandboxes →</span>
+          <span>Explore Sandboxes →</span>
         </button>
       </div>
 
       {/* 3D Circular Cylinder Carousel */}
       <Circular3DCarousel
         items={carouselItems}
-        onSelectFront={(idx) => setSelectedProduct(PRODUCT_TILES[idx])}
+        onSelectFront={(idx) => setSelectedProduct(FEATURED_PRODUCTS[idx])}
         reducedMotion={reducedMotion}
         ariaLabel="Our Products 3D Circular Carousel"
       />
@@ -378,16 +445,20 @@ export function ProductShowcases({
                 {selectedProduct.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
-                {selectedProduct.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className={`px-3 py-1 rounded-full text-xs font-mono font-semibold ${selectedProduct.badgeClasses}`}
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {selectedProduct.features.map((feat) => (
+                  <li
+                    key={feat}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                   >
-                    {tag}
-                  </span>
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-[#5D297D] mt-1.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{feat}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
               <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
                 <div className="flex flex-wrap items-center gap-2.5">

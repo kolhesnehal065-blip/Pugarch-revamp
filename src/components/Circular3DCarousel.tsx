@@ -56,19 +56,13 @@ export function Circular3DCarousel({
   // Repeat items around the drum when fewer than 10 so the 3D cylinder forms a full continuous ring
   const ringEntries = useMemo(() => {
     if (sourceCount === 0) return [];
-    const base =
-      sourceCount < 10
-        ? [...items, ...items].map((item, ringIdx) => ({
-            item,
-            sourceIndex: ringIdx % sourceCount,
-            ringKey: `${item.id}-ring-${ringIdx}`,
-          }))
-        : items.map((item, ringIdx) => ({
-            item,
-            sourceIndex: ringIdx,
-            ringKey: `${item.id}-ring-${ringIdx}`,
-          }));
-    return base;
+    const repeatCount = sourceCount < 10 ? Math.ceil(10 / sourceCount) : 1;
+    const expanded = Array.from({ length: repeatCount }, () => items).flat();
+    return expanded.map((item, ringIdx) => ({
+      item,
+      sourceIndex: ringIdx % sourceCount,
+      ringKey: `${item.id}-ring-${ringIdx}`,
+    }));
   }, [items, sourceCount]);
 
   const ringCount = ringEntries.length;

@@ -1,4 +1,6 @@
-import { RouteKey, SERVICES_LIST } from '../data/pugarchData';
+import { useState } from 'react';
+import { RouteKey, ServiceItem, SERVICES_LIST } from '../data/pugarchData';
+import { ServiceDetailModal } from '../components/ServiceDetailModal';
 import { TiltCard } from '../components/TiltCard';
 
 interface ServicesPageProps {
@@ -6,21 +8,11 @@ interface ServicesPageProps {
 }
 
 export function ServicesPage({ onNavigate }: ServicesPageProps) {
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+
   return (
     <main className="relative z-10 pt-12 pb-24 overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6" aria-label="Breadcrumb">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="hover:text-[#5D297D] cursor-pointer"
-          >
-            Home
-          </button>
-          <span aria-hidden="true">/</span>
-          <span className="text-slate-900 font-semibold">Services &amp; Capabilities</span>
-        </nav>
-
         <div className="max-w-3xl mb-14">
           <div className="text-xs font-mono font-semibold text-[#5D297D] mb-3">
             Core Engineering Capabilities
@@ -41,7 +33,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           {SERVICES_LIST.map((svc) => (
             <TiltCard
               key={svc.index}
-              className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) flex flex-col justify-between h-full"
+              onClick={() => setSelectedService(svc)}
+              className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) flex flex-col justify-between h-full cursor-pointer group"
             >
               <div className="tilt-inner flex flex-col justify-between h-full">
                 <div>
@@ -52,7 +45,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   >
                     {svc.index}. {svc.category}
                   </div>
-                  <h2 className="font-display font-bold text-xl text-slate-900 mt-2 mb-3">{svc.title}</h2>
+                  <h2 className="font-display font-bold text-xl text-slate-900 mt-2 mb-3 group-hover:text-[#5D297D] transition-colors">
+                    {svc.title}
+                  </h2>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">{svc.description}</p>
                   <ul className="space-y-1.5 text-xs text-slate-700 mb-5">
                     {svc.deliverables.map((item) => (
@@ -65,8 +60,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     ))}
                   </ul>
                 </div>
-                <div className="pt-4 border-t border-slate-100 text-[11px] font-mono text-slate-500">
-                  {svc.tags.join(' · ')}
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
+                  <span className="truncate">{svc.tags.join(' · ')}</span>
+                  <span className="text-[#5D297D] font-semibold opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                    Details →
+                  </span>
                 </div>
               </div>
             </TiltCard>
@@ -102,6 +100,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
         </div>
       </div>
+
+      {/* Interactive Service Detail Modal */}
+      <ServiceDetailModal
+        service={selectedService}
+        onClose={() => setSelectedService(null)}
+        onNavigate={onNavigate}
+      />
     </main>
   );
 }

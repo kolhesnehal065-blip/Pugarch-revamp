@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { COMPANY_INFO, RouteKey } from '../data/pugarchData';
 
 interface PoliciesPageProps {
@@ -5,31 +6,62 @@ interface PoliciesPageProps {
   onNavigate: (route: RouteKey) => void;
 }
 
-export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
-  return (
-    <main className="relative z-10 pt-12 pb-24">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6" aria-label="Breadcrumb">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="hover:text-[#5D297D] cursor-pointer"
-          >
-            Home
-          </button>
-          <span aria-hidden="true">/</span>
-          <span className="text-slate-900 font-semibold">
-            {policyType === 'terms'
-              ? 'Terms & Conditions'
-              : policyType === 'privacy'
-                ? 'Privacy Policy'
-                : 'WhatsApp Usage Policy'}
-          </span>
-        </nav>
+interface TocItem {
+  id: string;
+  label: string;
+}
 
+export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
+  const articleRef = useRef<HTMLDivElement>(null);
+  const [tocItems, setTocItems] = useState<TocItem[]>([]);
+  const [activeId, setActiveId] = useState<string>('');
+
+  useEffect(() => {
+    const root = articleRef.current;
+    if (!root) return;
+
+    const sections = Array.from(root.querySelectorAll('.policy-doc > section'));
+    const items: TocItem[] = sections.map((sec, idx) => {
+      const id = `policy-sec-${policyType}-${idx}`;
+      sec.id = id;
+      const heading = sec.querySelector('h2')?.textContent?.trim() || `Section ${idx + 1}`;
+      return { id, label: heading };
+    });
+
+    setTocItems(items);
+    setActiveId(items[0]?.id ?? '');
+
+    if (typeof IntersectionObserver === 'undefined' || items.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, [policyType]);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setActiveId(id);
+  };
+
+  return (
+    <main className="relative z-10 pt-10 sm:pt-12 pb-24 font-sans">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Policy Quick Switcher */}
         <div
-          className="flex flex-wrap gap-1.5 p-1.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl mb-6 w-fit"
+          className="flex flex-wrap gap-1.5 p-1.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl mb-8 w-fit"
           role="tablist"
           aria-label="Policy documents"
         >
@@ -49,7 +81,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 policyType === item.id
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
               }`}
             >
               {item.label}
@@ -57,21 +89,69 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           ))}
         </div>
 
-        {policyType === 'terms' && (
-          <article className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-6">
-            <header className="border-b border-slate-100 pb-6">
-              <div className="text-xs font-mono font-semibold text-[#5D297D] tracking-wide">
-                Legal Governance · Effective 2026
+        <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-8 items-start">
+          {/* Sticky Table of Contents Sidebar */}
+          <aside className="hidden lg:block sticky top-24 space-y-4">
+            <div className="p-5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-(--shadow-soft)">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">
+                On This Page
               </div>
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight">
-                Terms &amp; Conditions
-              </h1>
-              <p className="text-xs font-mono text-slate-500 mt-2 tabular-nums">
-                {COMPANY_INFO.name} · CIN: {COMPANY_INFO.cin}
+              <nav className="space-y-1 max-h-[58vh] overflow-y-auto pr-1" aria-label="Section navigation">
+                {tocItems.map((item) => {
+                  const isActive = activeId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs leading-snug transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#F5F0F9] text-[#5D297D] font-semibold border-l-2 border-[#5D297D]'
+                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50/95 border border-slate-200/80 text-xs space-y-1.5">
+              <div className="font-semibold text-slate-900">Need Clarification?</div>
+              <p className="text-slate-600 leading-relaxed">
+                Contact our compliance &amp; privacy team directly.
               </p>
+              <a
+                href="mailto:info@pugarch.in"
+                className="inline-block text-[#5D297D] font-semibold hover:underline pt-0.5"
+              >
+                info@pugarch.in →
+              </a>
+            </div>
+          </aside>
+
+          {/* Main Readable Policy Column */}
+          <div ref={articleRef} className="min-w-0">
+
+        {policyType === 'terms' && (
+          <article className="space-y-5">
+            <header className="rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) overflow-hidden">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#BC1823] to-[#5D297D]" />
+              <div className="p-6 sm:p-8">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#F5F0F9] text-xs font-semibold text-[#5D297D] tracking-wide">
+                  Legal Governance · Effective 2026
+                </span>
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+                  Terms &amp; Conditions
+                </h1>
+                <p className="text-xs font-sans text-slate-500 mt-2 tabular-nums">
+                  {COMPANY_INFO.name} · CIN: {COMPANY_INFO.cin}
+                </p>
+              </div>
             </header>
 
-            <div className="space-y-5 text-sm text-slate-600 leading-[1.7]">
+            <div className="policy-doc">
               <section>
                 <h2 className="font-display font-bold text-lg text-slate-900 mb-1.5">
                   1. Acceptance of Terms &amp; Private Entity Clarification
@@ -136,20 +216,23 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'privacy' && (
-          <article className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-8">
-            <header className="border-b border-slate-100 pb-6">
-              <div className="text-xs font-mono font-semibold text-[#BC1823] tracking-wide">
-                ISO/IEC 27001:2022 &amp; India IT Act Compliance
+          <article className="space-y-5">
+            <header className="rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) overflow-hidden">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#BC1823] to-[#5D297D]" />
+              <div className="p-6 sm:p-8">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#FDF2F3] text-xs font-semibold text-[#BC1823] tracking-wide">
+                  ISO/IEC 27001:2022 &amp; India IT Act Compliance
+                </span>
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+                  Privacy Policy
+                </h1>
+                <p className="text-xs font-sans text-slate-500 mt-2 tabular-nums">
+                  {COMPANY_INFO.name} · CIN: {COMPANY_INFO.cin} · Last Modified: 2026
+                </p>
               </div>
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight">
-                Privacy Policy
-              </h1>
-              <p className="text-xs font-mono text-slate-500 mt-2 tabular-nums">
-                {COMPANY_INFO.name} · CIN: {COMPANY_INFO.cin} · Last Modified: 2026
-              </p>
             </header>
 
-            <div className="space-y-7 text-sm text-slate-600 leading-[1.7]">
+            <div className="policy-doc">
               {/* 1. Introduction */}
               <section className="space-y-3">
                 <h2 className="font-display font-bold text-lg text-slate-900">
@@ -665,23 +748,26 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'whatsapp-policy' && (
-          <article className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-8">
-            <header className="border-b border-slate-100 pb-6">
-              <div className="text-xs font-mono font-semibold text-emerald-700 tracking-wide">
-                WhatsApp Business Platform Compliance
+          <article className="space-y-5">
+            <header className="rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) overflow-hidden">
+              <div className="h-1.5 w-full bg-gradient-to-r from-emerald-600 to-teal-600" />
+              <div className="p-6 sm:p-8">
+                <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-emerald-50 text-xs font-semibold text-emerald-700 tracking-wide">
+                  WhatsApp Business Platform Compliance
+                </span>
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+                  WhatsApp Usage Policy
+                </h1>
+                <p className="text-sm text-slate-600 mt-2 max-w-[65ch]">
+                  Transparent information about how we use WhatsApp Business API to communicate with you
+                </p>
+                <p className="text-xs font-sans text-slate-500 mt-2 tabular-nums">
+                  Last Updated: February 5, 2026 · {COMPANY_INFO.name}
+                </p>
               </div>
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight">
-                WhatsApp Usage Policy
-              </h1>
-              <p className="text-sm text-slate-600 mt-2">
-                Transparent information about how we use WhatsApp Business API to communicate with you
-              </p>
-              <p className="text-xs font-mono text-slate-500 mt-2 tabular-nums">
-                Last Updated: February 5, 2026 · {COMPANY_INFO.name}
-              </p>
             </header>
 
-            <div className="space-y-7 text-sm text-slate-600 leading-[1.7]">
+            <div className="policy-doc">
               {/* 1. Service Operator Identity */}
               <section className="space-y-3">
                 <h2 className="font-display font-bold text-lg text-slate-900">
@@ -1418,6 +1504,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             </div>
           </article>
         )}
+          </div>
+        </div>
       </div>
     </main>
   );

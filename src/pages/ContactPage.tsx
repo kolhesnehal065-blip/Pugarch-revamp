@@ -19,18 +19,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     <main className="relative z-10 pt-12 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div>
-          <nav className="flex items-center gap-2 text-xs font-mono text-slate-500 mb-6" aria-label="Breadcrumb">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="hover:text-[#5D297D] cursor-pointer"
-            >
-              Home
-            </button>
-            <span aria-hidden="true">/</span>
-            <span className="text-slate-900 font-semibold">Contact Us</span>
-          </nav>
-
           {/* Header */}
           <div className="max-w-3xl mb-10">
             <div className="text-xs font-mono font-semibold text-[#5D297D] mb-2">
