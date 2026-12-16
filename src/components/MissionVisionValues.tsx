@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Atom, Compass, Lightbulb } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface PillarItem {
   index: string;
@@ -167,7 +170,7 @@ function PillarCard({
       <span
         ref={watermarkRef}
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-3 -bottom-6 font-display font-black text-[110px] leading-none text-slate-900/[0.03] transition-transform duration-300 ease-out"
+        className="pointer-events-none select-none absolute -right-3 -bottom-6 font-display font-black text-[84px] sm:text-[110px] leading-none text-slate-900/[0.03] transition-transform duration-300 ease-out"
       >
         {pillar.index}
       </span>
@@ -175,7 +178,7 @@ function PillarCard({
       {/* Animated Top Accent Line */}
       <div data-mvv-bar className={`relative z-10 h-[3px] w-full ${pillar.accentBar}`} />
 
-      <div className="relative z-10 p-7 flex-1 flex flex-col justify-between space-y-6">
+      <div className="relative z-10 p-5 sm:p-7 flex-1 flex flex-col justify-between space-y-5 sm:space-y-6">
         <div>
           {/* Card Top Meta Row */}
           <div className="flex items-center justify-between gap-3">
@@ -233,6 +236,7 @@ function PillarCard({
 
 export function MissionVisionValues() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [activeIndex, setActiveIndex] = useState<string>('01');
 
@@ -246,70 +250,187 @@ export function MissionVisionValues() {
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    const grid = gridRef.current;
+    if (!container || !grid) return;
 
     const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const header = container.querySelector('[data-mvv-header]');
-    const cards = container.querySelectorAll('[data-mvv-card]');
-    const bars = container.querySelectorAll('[data-mvv-bar]');
+    const slots = Array.from(grid.querySelectorAll<HTMLElement>('[data-mvv-slot]'));
+    const bars = Array.from(grid.querySelectorAll<HTMLElement>('[data-mvv-bar]'));
 
-    if (isReduced) {
-      gsap.set([header, cards], { opacity: 1, y: 0, scale: 1 });
-      gsap.set(bars, { scaleX: 1 });
-      return;
-    }
-
-    gsap.set(header, { opacity: 0, y: 20 });
-    gsap.set(cards, { opacity: 0, y: 32, scale: 0.97 });
-    gsap.set(bars, { scaleX: 0, transformOrigin: 'left center' });
-
-    let hasRevealed = false;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting || hasRevealed) return;
-        hasRevealed = true;
-        observer.disconnect();
-
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.to(header, {
+    const ctx = gsap.context(() => {
+      if (isReduced) {
+        gsap.set([header, slots], {
           opacity: 1,
+          x: 0,
           y: 0,
-          duration: 0.55,
-        })
-          .to(
-            cards,
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.65,
-              stagger: 0.14,
-            },
-            '-=0.3'
-          )
-          .to(
-            bars,
-            {
-              scaleX: 1,
-              duration: 0.55,
-              stagger: 0.14,
-              ease: 'power2.out',
-            },
-            '-=0.45'
-          );
-      },
-      { threshold: 0.15 }
-    );
+          z: 0,
+          rotateX: 0,
+          rotateY: 0,
+          scale: 1,
+        });
+        gsap.set(bars, { scaleX: 1 });
+        return;
+      }
 
-    observer.observe(container);
-    return () => {
-      observer.disconnect();
-      gsap.killTweensOf([header, cards, bars]);
-    };
+      const [missionSlot, visionSlot, valuesSlot] = slots;
+
+      // Smooth bidirectional 3D scroll-scrubbed choreography (scroll down & scroll up)
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: container,
+          start: 'top 92%',
+          end: 'bottom 10%',
+          scrub: 0.65,
+        },
+      });
+
+      if (header) {
+        tl.fromTo(
+          header,
+          { opacity: 0.2, y: 24, rotateX: 6, transformPerspective: 1000 },
+          { opacity: 1, y: 0, rotateX: 0, duration: 0.35, ease: 'power2.out' },
+          0
+        ).to(
+          header,
+          { opacity: 0.85, y: -10, duration: 0.35, ease: 'power1.inOut' },
+          0.65
+        );
+      }
+
+      if (missionSlot) {
+        tl.fromTo(
+          missionSlot,
+          {
+            opacity: 0.2,
+            x: -36,
+            y: 38,
+            z: -120,
+            rotateY: 16,
+            rotateX: 8,
+            scale: 0.93,
+            transformPerspective: 1100,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            z: 0,
+            rotateY: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 0.42,
+            ease: 'power2.out',
+          },
+          0
+        ).to(
+          missionSlot,
+          {
+            y: -18,
+            z: -60,
+            rotateX: -7,
+            rotateY: -5,
+            scale: 0.97,
+            duration: 0.38,
+            ease: 'power1.inOut',
+          },
+          0.62
+        );
+      }
+
+      if (visionSlot) {
+        tl.fromTo(
+          visionSlot,
+          {
+            opacity: 0.18,
+            y: 48,
+            z: -180,
+            rotateX: 12,
+            scale: 0.9,
+            transformPerspective: 1100,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            z: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 0.44,
+            ease: 'power2.out',
+          },
+          0.03
+        ).to(
+          visionSlot,
+          {
+            y: -24,
+            z: -80,
+            rotateX: -9,
+            scale: 0.96,
+            duration: 0.38,
+            ease: 'power1.inOut',
+          },
+          0.62
+        );
+      }
+
+      if (valuesSlot) {
+        tl.fromTo(
+          valuesSlot,
+          {
+            opacity: 0.2,
+            x: 36,
+            y: 38,
+            z: -120,
+            rotateY: -16,
+            rotateX: 8,
+            scale: 0.93,
+            transformPerspective: 1100,
+          },
+          {
+            opacity: 1,
+            x: 0,
+            y: 0,
+            z: 0,
+            rotateY: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 0.42,
+            ease: 'power2.out',
+          },
+          0.06
+        ).to(
+          valuesSlot,
+          {
+            y: -18,
+            z: -60,
+            rotateX: -7,
+            rotateY: 5,
+            scale: 0.97,
+            duration: 0.38,
+            ease: 'power1.inOut',
+          },
+          0.62
+        );
+      }
+
+      if (bars.length > 0) {
+        tl.fromTo(
+          bars,
+          { scaleX: 0, transformOrigin: 'left center' },
+          { scaleX: 1, duration: 0.32, stagger: 0.04, ease: 'power2.out' },
+          0.14
+        );
+      }
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <div ref={containerRef} className="pt-14 border-t border-slate-200/80">
+    <div
+      ref={containerRef}
+      className="pt-10 sm:pt-14 border-t border-slate-200/80 overflow-x-hidden [perspective:1000px]"
+    >
       {/* Section Header */}
       <div
         data-mvv-header
@@ -334,15 +455,19 @@ export function MissionVisionValues() {
       </div>
 
       {/* 3-Column Architectural Card Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div
+        ref={gridRef}
+        className="grid grid-cols-1 lg:grid-cols-3 gap-6 [perspective:1000px] [transform-style:preserve-3d]"
+      >
         {PILLARS.map((pillar) => (
-          <PillarCard
-            key={pillar.index}
-            pillar={pillar}
-            reducedMotion={reducedMotion}
-            isActive={activeIndex === pillar.index}
-            onActivate={() => setActiveIndex(pillar.index)}
-          />
+          <div key={pillar.index} data-mvv-slot className="[transform-style:preserve-3d] will-change-transform">
+            <PillarCard
+              pillar={pillar}
+              reducedMotion={reducedMotion}
+              isActive={activeIndex === pillar.index}
+              onActivate={() => setActiveIndex(pillar.index)}
+            />
+          </div>
         ))}
       </div>
     </div>

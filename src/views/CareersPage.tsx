@@ -123,7 +123,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
             {visibleRoles.map((role) => (
               <TiltCard
                 key={role.id}
-                className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)"
+                className="p-5 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)"
               >
                 <div className="tilt-inner flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="space-y-2 max-w-3xl">
@@ -156,7 +156,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
           </div>
 
           {/* Industry-Academia Internship Highlight */}
-          <section className="mt-10 p-8 rounded-3xl bg-slate-50 border border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <section className="mt-10 p-5 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-8 space-y-2">
               <div className="text-xs font-mono font-bold text-[#5D297D]">
                 Campus &amp; Industry Collaboration
@@ -194,7 +194,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
           id="join-us-form"
           className="scroll-mt-24 pt-12 border-t border-slate-200"
         >
-          <div className="max-w-3xl mx-auto p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-elevated)">
+          <div className="max-w-3xl mx-auto p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-elevated)">
             <div className="mb-7">
               <div className="text-xs font-mono font-semibold text-[#5D297D]">Join Us</div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
@@ -328,7 +328,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                   </datalist>
                 </div>
 
-                <div className="flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-[#5D297D] focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/15 transition-colors">
+                <div className="min-w-0 flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-[#5D297D] focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/15 transition-colors">
                   <input
                     ref={fileInputRef}
                     id="join-resume"

@@ -79,7 +79,7 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
 
     let animationFrameId = 0;
     let lastTime = performance.now();
-    const speedPxPerSecond = 42;
+    const speedPxPerSecond = 85;
 
     virtualScrollRef.current = container.scrollLeft;
 
@@ -145,7 +145,7 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
   };
 
   return (
-    <main className="relative z-10 pt-12 pb-24">
+    <main className="relative z-10 pt-8 sm:pt-12 pb-16 sm:pb-24 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Detailed Product Showcases: Facility & Field Management Solutions */}
         <section>
@@ -311,7 +311,7 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
             </div>
 
             {/* Balanced Full-Width Inquiry Card */}
-            <TiltCard className="rounded-3xl bg-slate-50/90 border border-slate-200 shadow-(--shadow-soft) p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <TiltCard className="rounded-3xl bg-slate-50/90 border border-slate-200 shadow-(--shadow-soft) p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-6">
               <div className="space-y-2 max-w-xl">
                 <div className="text-xs font-mono font-bold text-[#5D297D]">
                   End-to-End Web &amp; Portal Delivery

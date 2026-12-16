@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ArrowUpRight } from 'lucide-react';
 import { RouteKey } from '../data/pugarchData';
 
@@ -100,6 +101,8 @@ export function HeroArchitecturalSection({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.pointerEvents = 'auto';
+    renderer.domElement.style.touchAction = 'pan-y';
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -107,6 +110,15 @@ export function HeroArchitecturalSection({
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
     camera.position.set(0, 2.6, 10.2);
     camera.lookAt(0, 0, 0);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.rotateSpeed = 0.72;
+    // Preserve vertical page scrolling on touch devices after OrbitControls init
+    renderer.domElement.style.touchAction = 'pan-y';
 
     // Clean Studio Lighting Rig (No neon glows or rainbow lighting)
     const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#E2E8F0', 1.25);
@@ -134,6 +146,8 @@ export function HeroArchitecturalSection({
     const assembly = new THREE.Group();
     scene.add(assembly);
 
+    const baseAssemblyPos = new THREE.Vector3(2.4, -0.1, 0);
+
     const updateFraming = () => {
       const rect = mount.getBoundingClientRect();
       const w = Math.max(1, rect.width);
@@ -143,11 +157,17 @@ export function HeroArchitecturalSection({
       camera.updateProjectionMatrix();
 
       if (w >= 1024) {
-        assembly.position.set(2.4, -0.1, 0);
+        baseAssemblyPos.set(2.4, -0.1, 0);
         assembly.scale.setScalar(1);
-      } else {
-        assembly.position.set(0, -1.35, -0.8);
+      } else if (w >= 640) {
+        baseAssemblyPos.set(0, -1.35, -0.8);
         assembly.scale.setScalar(0.76);
+      } else {
+        baseAssemblyPos.set(0, -1.5, -0.8);
+        assembly.scale.setScalar(0.66);
+      }
+      if (!isPointerInside) {
+        assembly.position.copy(baseAssemblyPos);
       }
     };
 
@@ -155,30 +175,34 @@ export function HeroArchitecturalSection({
     const blockGeo = new THREE.BoxGeometry(0.38, 0.68, 0.38);
     const blockEdgeGeo = new THREE.EdgesGeometry(blockGeo);
     const edgeMat = new THREE.LineBasicMaterial({
-      color: '#0F172A',
+      color: '#64748B',
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.1,
     });
 
     const matCeramicWhite = new THREE.MeshStandardMaterial({
       color: '#FFFFFF',
-      roughness: 0.55,
-      metalness: 0.04,
+      roughness: 0.42,
+      metalness: 0.06,
     });
     const matCeramicSlate = new THREE.MeshStandardMaterial({
-      color: '#F1F5F9',
-      roughness: 0.6,
-      metalness: 0.05,
+      color: '#E2E8F0',
+      roughness: 0.48,
+      metalness: 0.08,
     });
     const matRoyalBlue = new THREE.MeshStandardMaterial({
       color: '#2563EB',
-      roughness: 0.35,
-      metalness: 0.08,
+      emissive: '#1D4ED8',
+      emissiveIntensity: 0.14,
+      roughness: 0.3,
+      metalness: 0.12,
     });
     const matCrimson = new THREE.MeshStandardMaterial({
       color: '#E11D48',
-      roughness: 0.35,
-      metalness: 0.08,
+      emissive: '#BE123C',
+      emissiveIntensity: 0.12,
+      roughness: 0.3,
+      metalness: 0.12,
     });
 
     interface BlockItem {
@@ -188,8 +212,14 @@ export function HeroArchitecturalSection({
       gx: number;
       gz: number;
       currentPos: THREE.Vector3;
+      dispPos: THREE.Vector3;
+      dispVel: THREE.Vector3;
+      dispRotX: number;
+      dispRotZ: number;
       currentScaleY: number;
+      currentScaleXZ: number;
       currentRotY: number;
+      currentRipple: number;
     }
 
     const blocks: BlockItem[] = [];
@@ -214,14 +244,20 @@ export function HeroArchitecturalSection({
         gx,
         gz,
         currentPos: new THREE.Vector3((gx - 3.5) * 0.54, 0, (gz - 3.5) * 0.54),
+        dispPos: new THREE.Vector3(),
+        dispVel: new THREE.Vector3(),
+        dispRotX: 0,
+        dispRotZ: 0,
         currentScaleY: 1,
+        currentScaleXZ: 1,
         currentRotY: 0,
+        currentRipple: 0,
       });
     }
 
-    // Central Geometric Core for Formation C
+    // Central Geometric Core (Red Octahedron)
     const coreGeo = new THREE.OctahedronGeometry(0.36, 0);
-    const coreMesh = new THREE.Mesh(coreGeo, matRoyalBlue);
+    const coreMesh = new THREE.Mesh(coreGeo, matCrimson);
     coreMesh.castShadow = true;
     const coreEdges = new THREE.LineSegments(new THREE.EdgesGeometry(coreGeo), edgeMat);
     coreMesh.add(coreEdges);
@@ -229,14 +265,14 @@ export function HeroArchitecturalSection({
 
     // 3 Tilted Orbital Telemetry Rings (TorusGeometry hairline tubes)
     const ringConfigs = [
-      { radius: 2.55, tube: 0.012, tiltX: 0.48, tiltZ: 0.25, speed: 0.18 },
-      { radius: 2.95, tube: 0.01, tiltX: -0.62, tiltZ: 0.42, speed: -0.14 },
-      { radius: 3.3, tube: 0.01, tiltX: 0.28, tiltZ: -0.55, speed: 0.11 },
+      { radius: 2.35, tube: 0.007, tiltX: 0.48, tiltZ: 0.25, speed: 0.18 },
+      { radius: 2.72, tube: 0.006, tiltX: -0.62, tiltZ: 0.42, speed: -0.14 },
+      { radius: 3.08, tube: 0.006, tiltX: 0.28, tiltZ: -0.55, speed: 0.11 },
     ];
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#0F172A',
+      color: '#334155',
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.12,
     });
     const rings: { mesh: THREE.Mesh; geo: THREE.TorusGeometry; speed: number }[] = [];
     for (const cfg of ringConfigs) {
@@ -278,8 +314,8 @@ export function HeroArchitecturalSection({
       ),
     ];
 
-    const packetGeo = new THREE.BoxGeometry(0.11, 0.11, 0.11);
-    const packets: { mesh: THREE.Mesh; curveIdx: number; offset: number; speed: number }[] = [];
+    const packetGeo = new THREE.OctahedronGeometry(0.075, 0);
+    const packets: { mesh: THREE.Mesh; curveIdx: number; phase: number; speed: number }[] = [];
     for (let i = 0; i < 12; i++) {
       const isBlue = i % 2 === 0;
       const mesh = new THREE.Mesh(packetGeo, isBlue ? matRoyalBlue : matCrimson);
@@ -287,12 +323,115 @@ export function HeroArchitecturalSection({
       packets.push({
         mesh,
         curveIdx: i % splineCurves.length,
-        offset: (i / 12) % 1,
+        phase: (i / 12) % 1,
         speed: 0.11 + (i % 3) * 0.025,
       });
     }
 
+    // Crisp Red/Blue Spark Particle Pool radiating from central core on fast cursor sweeps
+    const SPARK_POOL_SIZE = 48;
+    const sparkGeo = new THREE.OctahedronGeometry(0.052, 0);
+    const sparkBlueMat = new THREE.MeshBasicMaterial({ color: '#2563EB' });
+    const sparkRedMat = new THREE.MeshBasicMaterial({ color: '#E11D48' });
+    const sparks: {
+      mesh: THREE.Mesh;
+      vel: THREE.Vector3;
+      life: number;
+      maxLife: number;
+      active: boolean;
+    }[] = [];
+    for (let i = 0; i < SPARK_POOL_SIZE; i++) {
+      const mesh = new THREE.Mesh(sparkGeo, i % 2 === 0 ? sparkRedMat : sparkBlueMat);
+      mesh.visible = false;
+      assembly.add(mesh);
+      sparks.push({
+        mesh,
+        vel: new THREE.Vector3(),
+        life: 0,
+        maxLife: 0.5,
+        active: false,
+      });
+    }
+
+    // Pointer interaction, Raycaster & Matrix-of-Leadership kinetic state
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2(0, 0);
+    const blockMeshes = blocks.map((b) => b.mesh);
+    const interactionPlaneGeo = new THREE.PlaneGeometry(28, 28);
+    const interactionPlaneMat = new THREE.MeshBasicMaterial({
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const interactionPlaneMesh = new THREE.Mesh(interactionPlaneGeo, interactionPlaneMat);
+    scene.add(interactionPlaneMesh);
+
+    const ripplePlane = new THREE.Plane();
+    const assemblyWorldPos = new THREE.Vector3();
+    const cameraDir = new THREE.Vector3();
+    const rippleWorldPoint = new THREE.Vector3();
+    const rippleLocalPoint = new THREE.Vector3();
+    const rippleDir = new THREE.Vector3();
+    const dispTarget = new THREE.Vector3();
+    const dispAccel = new THREE.Vector3();
+    const targetAssemblyPos = new THREE.Vector3();
+    const coreTargetPos = new THREE.Vector3();
+    const sparkDir = new THREE.Vector3();
+    const UP_VEC = new THREE.Vector3(0, 1, 0);
+
+    let isPointerInside = false;
+    let hasLastPointer = false;
+    let prevNdcX = 0;
+    let prevNdcY = 0;
+    let lastPointerTime = performance.now();
+    let currentTiltX = 0;
+    let currentTiltY = 0;
+    let currentTiltZ = 0;
+    let rippleStrength = 0;
+    let ringVelocityBoost = 0;
+    let coreEnergy = 0;
+    let pendingSparks = 0;
+
     updateFraming();
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (reducedMotion) return;
+      const rect = mount.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const ndcX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ndcY = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      pointerNDC.set(ndcX, ndcY);
+      isPointerInside = true;
+
+      const nowMs = performance.now();
+      if (hasLastPointer) {
+        const moveDt = Math.max((nowMs - lastPointerTime) / 1000, 0.008);
+        const dist = Math.hypot(ndcX - prevNdcX, ndcY - prevNdcY);
+        const instSpeed = Math.min(dist / moveDt, 14);
+
+        ringVelocityBoost = Math.min(1.8, ringVelocityBoost + instSpeed * 0.09);
+        coreEnergy = Math.min(1.0, coreEnergy + instSpeed * 0.07);
+
+        if (instSpeed > 1.65) {
+          pendingSparks = Math.min(12, pendingSparks + Math.ceil(instSpeed * 0.65));
+        }
+      }
+
+      prevNdcX = ndcX;
+      prevNdcY = ndcY;
+      lastPointerTime = nowMs;
+      hasLastPointer = true;
+    };
+
+    const handlePointerLeave = () => {
+      isPointerInside = false;
+      hasLastPointer = false;
+    };
+
+    section.addEventListener('pointermove', handlePointerMove, { passive: true });
+    section.addEventListener('pointerleave', handlePointerLeave);
 
     let rafId = 0;
     let isVisible = true;
@@ -302,20 +441,94 @@ export function HeroArchitecturalSection({
     const targetVec = new THREE.Vector3();
 
     const updateScene = (t: number, dt: number) => {
-      // Slow continuous Y-axis assembly rotation (0.12 rad/s)
-      assembly.rotation.y = t * 0.12;
+      controls.update();
+
+      // Whole-structure 3D magnetic follow & damped cursor tilt
+      const followAlpha = reducedMotion ? 1 : 1 - Math.exp(-5.5 * dt);
+      const targetPanX = isPointerInside ? pointerNDC.x * 0.65 : 0;
+      const targetPanY = isPointerInside ? pointerNDC.y * 0.45 : 0;
+      const targetPanZ = isPointerInside
+        ? (1 - Math.min(1, Math.hypot(pointerNDC.x, pointerNDC.y) * 0.35)) * 0.28
+        : 0;
+      targetAssemblyPos.set(
+        baseAssemblyPos.x + targetPanX,
+        baseAssemblyPos.y + targetPanY,
+        baseAssemblyPos.z + targetPanZ
+      );
+      assembly.position.lerp(targetAssemblyPos, followAlpha);
+
+      const tiltAlpha = reducedMotion ? 1 : 1 - Math.exp(-6.5 * dt);
+      const targetTiltX = isPointerInside ? -pointerNDC.y * 0.32 : 0;
+      const targetTiltY = isPointerInside ? pointerNDC.x * 0.42 : 0;
+      const targetTiltZ = isPointerInside ? -pointerNDC.x * 0.09 : 0;
+
+      currentTiltX = THREE.MathUtils.lerp(currentTiltX, targetTiltX, tiltAlpha);
+      currentTiltY = THREE.MathUtils.lerp(currentTiltY, targetTiltY, tiltAlpha);
+      currentTiltZ = THREE.MathUtils.lerp(currentTiltZ, targetTiltZ, tiltAlpha);
+
+      assembly.rotation.x = currentTiltX;
+      assembly.rotation.y = t * 0.12 + currentTiltY;
+      assembly.rotation.z = currentTiltZ;
+      assembly.updateMatrixWorld();
+
+      // Decay kinetic energy from cursor sweeps
+      ringVelocityBoost *= Math.exp(-2.6 * dt);
+      coreEnergy *= Math.exp(-3.2 * dt);
+
+      // Raycaster 3D cursor force-field projected onto invisible interaction plane
+      let hasRipplePoint = false;
+      let directHitMesh: THREE.Object3D | null = null;
+      if (isPointerInside && !reducedMotion) {
+        assembly.getWorldPosition(assemblyWorldPos);
+        interactionPlaneMesh.position.copy(assemblyWorldPos);
+        interactionPlaneMesh.quaternion.copy(camera.quaternion);
+        interactionPlaneMesh.updateMatrixWorld();
+
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(blockMeshes, false);
+        const planeHits = raycaster.intersectObject(interactionPlaneMesh, false);
+        if (planeHits.length > 0) {
+          rippleWorldPoint.copy(planeHits[0].point);
+          hasRipplePoint = true;
+        } else {
+          camera.getWorldDirection(cameraDir);
+          ripplePlane.setFromNormalAndCoplanarPoint(cameraDir, assemblyWorldPos);
+          hasRipplePoint = raycaster.ray.intersectPlane(ripplePlane, rippleWorldPoint) !== null;
+        }
+        if (hits.length > 0) {
+          directHitMesh = hits[0].object;
+          rippleWorldPoint.lerp(hits[0].point, 0.5);
+        }
+
+        if (hasRipplePoint) {
+          assembly.worldToLocal(rippleLocalPoint.copy(rippleWorldPoint));
+        }
+      }
+      rippleStrength = THREE.MathUtils.lerp(
+        rippleStrength,
+        hasRipplePoint ? 1 : 0,
+        reducedMotion ? 1 : 1 - Math.exp(-8 * dt)
+      );
 
       const cycle = t / FORMATION_DURATION_SEC;
       const formationIdx = Math.floor(cycle) % 3;
       const springAlpha = reducedMotion ? 1 : 1 - Math.exp(-3.6 * dt);
+      const rippleAlpha = reducedMotion ? 1 : 1 - Math.exp(-10 * dt);
 
-      // Core visibility & spin
-      coreMesh.rotation.y = -t * 0.65;
-      coreMesh.rotation.x = t * 0.35;
-      const coreTargetScale = formationIdx === 2 ? 1.15 : 0.45;
+      // Interactive central red octahedron core: shifts toward cursor & spins faster
+      const coreSpinBoost = 1 + coreEnergy * 4.2;
+      coreMesh.rotation.y -= 0.65 * coreSpinBoost * dt;
+      coreMesh.rotation.x += 0.35 * coreSpinBoost * dt;
+      const coreTargetScale = (formationIdx === 2 ? 1.15 : 0.48) * (1 + coreEnergy * 0.24);
       const nextCoreScale = THREE.MathUtils.lerp(coreMesh.scale.x, coreTargetScale, springAlpha);
       coreMesh.scale.setScalar(nextCoreScale);
-      coreMesh.material = Math.floor(t * 0.8) % 2 === 0 ? matRoyalBlue : matCrimson;
+
+      if (rippleStrength > 0.01 && !reducedMotion) {
+        coreTargetPos.copy(rippleLocalPoint).clampLength(0, 0.58).multiplyScalar(rippleStrength);
+      } else {
+        coreTargetPos.set(0, 0, 0);
+      }
+      coreMesh.position.lerp(coreTargetPos, followAlpha);
 
       for (let i = 0; i < BLOCK_COUNT; i++) {
         const b = blocks[i];
@@ -323,6 +536,7 @@ export function HeroArchitecturalSection({
         let ty = 0;
         let tz = 0;
         let tScaleY = 1;
+        let tScaleXZ = 1;
         let tRotY = 0;
         let activeMat: THREE.MeshStandardMaterial = b.baseMat;
 
@@ -367,31 +581,143 @@ export function HeroArchitecturalSection({
           }
         }
 
+        // 3D Cursor Force Field: spring-physics displacement + tilt + PugArch red/blue ripple
+        const distToCursor = b.currentPos.distanceTo(rippleLocalPoint);
+        const FORCE_RADIUS = 2.15;
+        let targetRipple = 0;
+        if (rippleStrength > 0.01 && distToCursor < FORCE_RADIUS) {
+          targetRipple = Math.pow(1 - distToCursor / FORCE_RADIUS, 1.4) * rippleStrength;
+        }
+        if (directHitMesh === b.mesh) {
+          targetRipple = Math.max(targetRipple, rippleStrength);
+        }
+        b.currentRipple = THREE.MathUtils.lerp(b.currentRipple, targetRipple, rippleAlpha);
+
+        let targetRotTiltX = 0;
+        let targetRotTiltZ = 0;
+        if (b.currentRipple > 0.015) {
+          rippleDir.subVectors(b.currentPos, rippleLocalPoint);
+          if (rippleDir.lengthSq() < 0.0001) {
+            rippleDir.set(0, 1, 0);
+          } else {
+            rippleDir.normalize();
+          }
+          const pushMagnitude =
+            1.15 * b.currentRipple +
+            0.14 * b.currentRipple * Math.sin(t * 8.5 - distToCursor * 4.2);
+          dispTarget.set(
+            rippleDir.x * pushMagnitude,
+            rippleDir.y * pushMagnitude + Math.sin(t * 6.5 + i * 0.4) * 0.06 * b.currentRipple,
+            rippleDir.z * pushMagnitude
+          );
+          targetRotTiltX = rippleDir.y * b.currentRipple * 0.55;
+          targetRotTiltZ = -rippleDir.x * b.currentRipple * 0.55;
+
+          const pulse = 1 + b.currentRipple * (0.24 + 0.1 * Math.sin(t * 10 + i * 0.35));
+          tScaleXZ *= pulse;
+          tScaleY *= pulse;
+
+          if (b.currentRipple > 0.18) {
+            activeMat = i % 2 === 0 ? matRoyalBlue : matCrimson;
+          }
+        } else {
+          dispTarget.set(0, 0, 0);
+        }
+
+        // Damped spring integration so blocks part physically and glide back smoothly
+        if (!reducedMotion && dt > 0) {
+          const springK = 115;
+          const dampingC = 14.5;
+          dispAccel
+            .subVectors(dispTarget, b.dispPos)
+            .multiplyScalar(springK)
+            .addScaledVector(b.dispVel, -dampingC);
+          b.dispVel.addScaledVector(dispAccel, dt);
+          b.dispPos.addScaledVector(b.dispVel, dt);
+        } else {
+          b.dispPos.copy(dispTarget);
+          b.dispVel.set(0, 0, 0);
+        }
+
+        b.dispRotX = THREE.MathUtils.lerp(b.dispRotX, targetRotTiltX, rippleAlpha);
+        b.dispRotZ = THREE.MathUtils.lerp(b.dispRotZ, targetRotTiltZ, rippleAlpha);
+
         targetVec.set(tx, ty, tz);
         b.currentPos.lerp(targetVec, springAlpha);
         b.currentScaleY = THREE.MathUtils.lerp(b.currentScaleY, tScaleY, springAlpha);
+        b.currentScaleXZ = THREE.MathUtils.lerp(b.currentScaleXZ, tScaleXZ, springAlpha);
         b.currentRotY = THREE.MathUtils.lerp(b.currentRotY, tRotY, springAlpha);
 
-        b.mesh.position.copy(b.currentPos);
-        b.mesh.scale.set(1, b.currentScaleY, 1);
-        b.mesh.rotation.y = b.currentRotY;
+        b.mesh.position.copy(b.currentPos).add(b.dispPos);
+        b.mesh.scale.set(b.currentScaleXZ, b.currentScaleY, b.currentScaleXZ);
+        b.mesh.rotation.set(b.dispRotX, b.currentRotY, b.dispRotZ);
         if (b.mesh.material !== activeMat) {
           b.mesh.material = activeMat;
         }
       }
 
-      // Orbital telemetry rings
+      // Orbital telemetry rings with velocity-based spin acceleration
+      const ringAccel = 1 + ringVelocityBoost * 4.8;
       for (const r of rings) {
-        r.mesh.rotation.y += r.speed * dt;
+        r.mesh.rotation.y += r.speed * ringAccel * dt;
+      }
+      ringMat.opacity = 0.12 + Math.min(0.18, ringVelocityBoost * 0.14);
+
+      // Spawn & update crisp red/blue spark particles radiating from central core
+      if (pendingSparks > 0 && !reducedMotion) {
+        for (let i = 0; i < SPARK_POOL_SIZE && pendingSparks > 0; i++) {
+          const s = sparks[i];
+          if (!s.active) {
+            s.active = true;
+            s.life = 0;
+            s.maxLife = 0.42 + Math.random() * 0.34;
+            s.mesh.position.copy(coreMesh.position);
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            const speed = 2.8 + Math.random() * 2.8;
+            s.vel.set(
+              Math.sin(phi) * Math.cos(theta) * speed,
+              Math.sin(phi) * Math.sin(theta) * speed,
+              Math.cos(phi) * speed
+            );
+            s.mesh.visible = true;
+            pendingSparks--;
+          }
+        }
+        pendingSparks = 0;
       }
 
-      // Autonomous data-packet pulses along splines
+      for (let i = 0; i < SPARK_POOL_SIZE; i++) {
+        const s = sparks[i];
+        if (!s.active) continue;
+        s.life += dt;
+        if (s.life >= s.maxLife) {
+          s.active = false;
+          s.mesh.visible = false;
+          continue;
+        }
+        const progress = s.life / s.maxLife;
+        s.mesh.position.addScaledVector(s.vel, dt);
+        s.vel.multiplyScalar(Math.exp(-1.8 * dt));
+        if (s.vel.lengthSq() > 0.0001) {
+          sparkDir.copy(s.vel).normalize();
+          s.mesh.quaternion.setFromUnitVectors(UP_VEC, sparkDir);
+        }
+        const taper = 1 - progress * progress;
+        s.mesh.scale.set(taper * 0.85, taper * 2.2, taper * 0.85);
+      }
+
+      // Floating red/blue micro-cubes: swirl faster & shift toward cursor on movement
+      const packetSwirlMult = 1 + coreEnergy * 3.8 + ringVelocityBoost * 1.4;
       for (const p of packets) {
-        const rawU = (p.offset + t * p.speed) % 1;
-        const u = Math.min(0.999999, Math.max(0, rawU < 0 ? rawU + 1 : rawU));
+        p.phase = (p.phase + p.speed * packetSwirlMult * dt) % 1;
+        const u = Math.min(0.999999, Math.max(0, p.phase < 0 ? p.phase + 1 : p.phase));
         splineCurves[p.curveIdx].getPointAt(u, p.mesh.position);
-        p.mesh.rotation.x = t * 1.4;
-        p.mesh.rotation.y = t * 1.1;
+        if (rippleStrength > 0.01 && !reducedMotion) {
+          p.mesh.position.lerp(rippleLocalPoint, 0.24 * rippleStrength);
+        }
+        p.mesh.rotation.x += 1.4 * packetSwirlMult * dt;
+        p.mesh.rotation.y += 1.1 * packetSwirlMult * dt;
       }
     };
 
@@ -440,6 +766,8 @@ export function HeroArchitecturalSection({
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      section.removeEventListener('pointermove', handlePointerMove);
+      section.removeEventListener('pointerleave', handlePointerLeave);
       ro.disconnect();
       io.disconnect();
 
@@ -448,15 +776,21 @@ export function HeroArchitecturalSection({
           obj.geometry.dispose();
         }
       });
+      controls.dispose();
       blockGeo.dispose();
       blockEdgeGeo.dispose();
       coreGeo.dispose();
       packetGeo.dispose();
+      sparkGeo.dispose();
+      interactionPlaneGeo.dispose();
       for (const r of rings) {
         r.geo.dispose();
       }
       edgeMat.dispose();
       ringMat.dispose();
+      sparkBlueMat.dispose();
+      sparkRedMat.dispose();
+      interactionPlaneMat.dispose();
       matCeramicWhite.dispose();
       matCeramicSlate.dispose();
       matRoyalBlue.dispose();
@@ -473,7 +807,7 @@ export function HeroArchitecturalSection({
     <section
       ref={sectionRef}
       aria-label="PugArch Technology Overview"
-      className="relative min-h-[92vh] bg-[#FAFAFC] border-b border-slate-900/[0.08] overflow-hidden flex flex-col justify-between"
+      className="relative min-h-[84vh] sm:min-h-[90vh] hero-mesh-bg border-b border-slate-900/[0.08] overflow-hidden flex flex-col justify-between"
     >
       {/* Organization + SoftwareApplication JSON-LD Structured Data */}
       <script
@@ -481,21 +815,34 @@ export function HeroArchitecturalSection({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_SCHEMA) }}
       />
 
-      {/* Full-Bleed Autonomous 3D WebGL Sculpture Layer */}
+      {/* Ambient Stage Aura behind 3D Sculpture */}
+      <div
+        className="pointer-events-none absolute right-[-6%] top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full opacity-60 blur-3xl hidden lg:block"
+        style={{
+          background:
+            'radial-gradient(circle at 45% 45%, rgba(37, 99, 235, 0.14), rgba(93, 41, 125, 0.08) 45%, rgba(225, 29, 72, 0.05) 70%, transparent 80%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Full-Bleed Interactive 3D WebGL Sculpture Layer */}
       <div
         ref={canvasMountRef}
-        className="pointer-events-none absolute inset-0 z-0 w-full h-full"
+        className="pointer-events-auto cursor-grab active:cursor-grabbing absolute inset-0 z-0 w-full h-full"
         aria-hidden="true"
       />
 
       {/* Editorial Foreground Content */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 pt-28 pb-20 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 flex flex-col items-start text-left">
+      <div className="pointer-events-none relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 flex-1 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="pointer-events-auto lg:col-span-7 flex flex-col items-start text-left">
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0]">
-              <span className="w-2 h-2 rounded-full bg-[#E11D48] shrink-0" aria-hidden="true" />
-              <span className="text-[10.5px] sm:text-[11px] font-mono font-semibold tracking-[0.12em] uppercase text-[#0F172A]">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs max-w-full">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[#E11D48] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E11D48]" />
+              </span>
+              <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-[0.08em] sm:tracking-[0.12em] uppercase text-[#0F172A] leading-snug">
                 PUGARCH TECHNOLOGY • ISO 9001, 20000-1 &amp; 27001 CERTIFIED • NAGPUR &amp; MUMBAI
               </span>
             </div>
@@ -503,26 +850,27 @@ export function HeroArchitecturalSection({
             {/* Primary H1 Headline */}
             <h1
               style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-              className="mt-6 font-extrabold text-4xl sm:text-5xl lg:text-[58px] text-[#0F172A] tracking-[-0.03em] leading-[1.06]"
+              className="mt-5 sm:mt-6 font-extrabold text-3xl sm:text-5xl lg:text-[56px] text-[#0F172A] tracking-[-0.025em] leading-[1.08] sm:leading-[1.06]"
             >
-              Enterprise Software,{' '}
-              <span className="text-[#2563EB]">GIS &amp; e-Procurement</span> Platforms Built in
-              India
+              Turning Ideas into{' '}
+              <span className="bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#5D297D] bg-clip-text text-transparent">
+                Intelligent Solutions
+              </span>{' '}
+              through advanced engineering.
             </h1>
 
             {/* Answer-First Subheadline */}
-            <p className="mt-6 max-w-xl text-base sm:text-lg text-[#475569] leading-relaxed">
-              PugArch Technology Pvt. Ltd. engineers custom ERP platforms, SHG e-procurement portals
-              (jsgSmile), AI face-recognition EMS, and offline GIS field software for government
-              agencies and enterprises.
+            <p className="mt-5 max-w-xl text-base sm:text-lg text-[#475569] leading-relaxed">
+              We architect enterprise-grade software, AI-driven platforms, and scalable digital
+              infrastructure for global leaders.
             </p>
 
-            {/* Clean CSS-Only CTAs */}
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-7 sm:mt-8 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => onNavigate('talk-to-us')}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0F172A] hover:bg-[#2563EB] text-white text-sm font-semibold transition-colors duration-200 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#2563EB] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(15,23,42,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(37,99,235,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 <span>Request a Demo</span>
                 <ArrowUpRight
@@ -534,17 +882,48 @@ export function HeroArchitecturalSection({
               <button
                 type="button"
                 onClick={onExploreSolutions}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white border border-[#CBD5E1] hover:border-[#0F172A] text-[#0F172A] text-sm font-semibold transition-colors duration-200 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/95 backdrop-blur-xs border border-[#CBD5E1] hover:border-[#0F172A] hover:bg-white text-[#0F172A] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 <span>Explore Platforms</span>
-                <ArrowUpRight className="w-4 h-4 text-[#475569]" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 text-[#475569] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </button>
+            </div>
+
+            {/* Architectural Trust & Capability Strip */}
+            <div className="mt-9 pt-6 border-t border-slate-200/80 w-full max-w-xl grid grid-cols-3 gap-4 sm:gap-6">
+              <div>
+                <div className="font-mono text-sm sm:text-base font-bold text-[#0F172A]">15+</div>
+                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  Enterprise &amp; GovTech Deployments
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-sm sm:text-base font-bold text-[#2563EB]">ISO Certified</div>
+                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  9001 · 20000-1 · 27001
+                </div>
+              </div>
+              <div>
+                <div className="font-mono text-sm sm:text-base font-bold text-[#BC1823]">GIS · AI · ERP</div>
+                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
+                  Offline-First Field Stack
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Mobile spacer so 3D sculpture framed below copy has breathing room */}
-          <div className="lg:col-span-5 h-64 sm:h-72 lg:h-0 pointer-events-none" aria-hidden="true" />
+          <div className="lg:col-span-5 h-52 sm:h-72 lg:h-0 pointer-events-none" aria-hidden="true" />
         </div>
+      </div>
+
+      {/* Subtle Interactive 3D Hint */}
+      <div className="pointer-events-none hidden lg:flex items-center gap-2 absolute bottom-5 right-8 z-10 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-slate-200/80 text-[11px] font-mono text-slate-500 shadow-xs">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+        <span>Drag to orbit · Interactive 3D Matrix</span>
       </div>
     </section>
   );

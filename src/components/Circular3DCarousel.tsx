@@ -4,15 +4,23 @@ import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 're
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+export interface Circular3DCarouselCardControls {
+  isPaused: boolean;
+  onScrollComplete: () => void;
+}
+
 export interface Circular3DCarouselItem {
   id: string;
-  renderCard: (isFront: boolean) => ReactNode;
+  title?: string;
+  accentColor?: string;
+  renderCard: (isFront: boolean, controls: Circular3DCarouselCardControls) => ReactNode;
 }
 
 interface Circular3DCarouselProps {
   items: Circular3DCarouselItem[];
   onSelectFront?: (index: number) => void;
   reducedMotion?: boolean;
+  autoDrift?: boolean;
   ariaLabel?: string;
 }
 
@@ -26,30 +34,31 @@ interface StageMetrics {
 function computeMetrics(viewportWidth: number, ringCount: number): StageMetrics {
   const safeCount = Math.max(ringCount, 10);
   if (viewportWidth < 640) {
-    const cardWidth = 290;
-    const cardHeight = 465;
+    const cardWidth = 280;
+    const cardHeight = 455;
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 40, viewportWidth * 0.72));
-    return { cardWidth, cardHeight, radius, perspective: 1100 };
+    const radius = Math.round(Math.max(minRadius + 48, viewportWidth * 0.78));
+    return { cardWidth, cardHeight, radius, perspective: 1200 };
   }
   if (viewportWidth < 1024) {
-    const cardWidth = 320;
-    const cardHeight = 495;
+    const cardWidth = 310;
+    const cardHeight = 485;
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 70, viewportWidth * 0.56));
-    return { cardWidth, cardHeight, radius, perspective: 1300 };
+    const radius = Math.round(Math.max(minRadius + 90, viewportWidth * 0.62));
+    return { cardWidth, cardHeight, radius, perspective: 1450 };
   }
   const cardWidth = 320;
   const cardHeight = 495;
   const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-  const radius = Math.round(Math.max(minRadius + 100, viewportWidth * 0.48));
-  return { cardWidth, cardHeight, radius, perspective: 1400 };
+  const radius = Math.round(Math.max(minRadius + 140, viewportWidth * 0.58));
+  return { cardWidth, cardHeight, radius, perspective: 1650 };
 }
 
 export function Circular3DCarousel({
   items,
   onSelectFront,
   reducedMotion = false,
+  autoDrift = false,
   ariaLabel = '3D Circular Carousel',
 }: Circular3DCarouselProps) {
   const sourceCount = items.length;
@@ -71,6 +80,7 @@ export function Circular3DCarousel({
 
   const [activeRingIndex, setActiveRingIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isSpinning, setIsSpinning] = useState(false);
   const [metrics, setMetrics] = useState<StageMetrics>(() =>
     computeMetrics(1280, ringCount)
   );
@@ -196,14 +206,16 @@ export function Circular3DCarousel({
       }
 
       isTweening.current = true;
+      setIsSpinning(true);
       gsap.to(rotState.current, {
         angle: targetBaseAngle,
-        duration: 0.72,
-        ease: 'power3.out',
+        duration: 0.95,
+        ease: 'power2.inOut',
         overwrite: 'auto',
         onUpdate: () => applyTransform(rotState.current.angle),
         onComplete: () => {
           isTweening.current = false;
+          setIsSpinning(false);
         },
       });
     },
@@ -226,7 +238,7 @@ export function Circular3DCarousel({
     const onTick = (_time: number, deltaMs: number) => {
       const dt = Math.min(deltaMs / 1000, 0.05);
 
-      if (!isHovered.current && !isDragging && !isTweening.current) {
+      if (autoDrift && !isHovered.current && !isDragging && !isTweening.current) {
         rotState.current.angle += speedDegPerSec * dt;
       }
 
@@ -247,7 +259,7 @@ export function Circular3DCarousel({
     return () => {
       gsap.ticker.remove(onTick);
     };
-  }, [applyTransform, isDragging, reducedMotion, ringCount]);
+  }, [applyTransform, autoDrift, isDragging, reducedMotion, ringCount]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button, a')) return;
@@ -264,14 +276,6 @@ export function Circular3DCarousel({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (stageRef.current && !reducedMotion) {
-      const rect = stageRef.current.getBoundingClientRect();
-      if (rect.width && rect.height) {
-        parallaxRef.current.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        parallaxRef.current.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      }
-    }
-
     if (!isDragging) return;
     const now = performance.now();
     const dt = Math.max(now - lastDragTime.current, 1);
@@ -303,6 +307,7 @@ export function Circular3DCarousel({
     }
 
     isTweening.current = true;
+    setIsSpinning(true);
     gsap.to(rotState.current, {
       angle: targetBase,
       duration: 0.7,
@@ -311,27 +316,26 @@ export function Circular3DCarousel({
       onUpdate: () => applyTransform(rotState.current.angle),
       onComplete: () => {
         isTweening.current = false;
+        setIsSpinning(false);
       },
     });
   };
 
   const activeSourceIndex = ringEntries[activeRingIndex]?.sourceIndex ?? 0;
+  const isPaused = isDragging || isSpinning;
+
+  const handleScrollComplete = useCallback(() => {
+    if (isDragging || isTweening.current) return;
+    stepBy(1);
+  }, [isDragging, stepBy]);
 
   return (
     <div
       ref={wrapperRef}
-      className="relative select-none w-screen left-1/2 -translate-x-1/2"
+      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip"
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
-      onMouseEnter={() => {
-        isHovered.current = true;
-      }}
-      onMouseLeave={() => {
-        isHovered.current = false;
-        parallaxRef.current.targetX = 0;
-        parallaxRef.current.targetY = 0;
-      }}
     >
       {/* 3D Drum Stage */}
       <div
@@ -350,11 +354,11 @@ export function Circular3DCarousel({
       >
         {/* Soft Edge Vignettes for Seamless Full-Bleed Entry/Exit */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 z-30 bg-gradient-to-r from-white/90 via-white/35 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 z-30 bg-gradient-to-r from-white/85 via-white/25 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 z-30 bg-gradient-to-l from-white/90 via-white/35 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 z-30 bg-gradient-to-l from-white/85 via-white/25 to-transparent"
           aria-hidden="true"
         />
 
@@ -393,54 +397,21 @@ export function Circular3DCarousel({
                   width: `${metrics.cardWidth}px`,
                   height: `${metrics.cardHeight}px`,
                   backfaceVisibility: 'hidden',
+                  transformStyle: 'preserve-3d',
                 }}
-                className="group absolute inset-0 rounded-[46px] cursor-pointer will-change-transform"
+                className="absolute inset-0 rounded-[46px] cursor-pointer will-change-transform"
               >
-                {entry.item.renderCard(isFront)}
+                {entry.item.renderCard(isFront, {
+                  isPaused,
+                  onScrollComplete: handleScrollComplete,
+                })}
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Carousel Controls & Plate Indicators */}
-      <div className="mt-12 flex justify-center px-4">
-        <div className="inline-flex items-center gap-3 px-2.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-sm">
-          <button
-            type="button"
-            onClick={() => stepBy(-1)}
-            aria-label="Previous item"
-            className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 active:scale-95 border border-slate-200/90 text-slate-700 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-
-          <div className="flex items-center gap-1.5 px-1">
-            {items.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => spinToRingIndex(idx)}
-                aria-label={`Focus item ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeSourceIndex
-                    ? 'w-7 bg-gradient-to-r from-[#BC1823] to-[#5D297D]'
-                    : 'w-2 bg-slate-300 hover:bg-slate-400'
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => stepBy(1)}
-            aria-label="Next item"
-            className="w-8 h-8 rounded-full bg-white hover:bg-slate-100 active:scale-95 border border-slate-200/90 text-slate-700 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
+     
     </div>
   );
 }
