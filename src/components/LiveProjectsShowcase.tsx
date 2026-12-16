@@ -11,6 +11,59 @@ interface LiveProjectsShowcaseProps {
   onOpenSandbox: (proto: PrototypeKey) => void;
 }
 
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/#';
+
+function ScrambleTitle({
+  text,
+  isHovered,
+  reducedMotion,
+}: {
+  text: string;
+  isHovered: boolean;
+  reducedMotion: boolean;
+}) {
+  const [display, setDisplay] = useState(text);
+
+  useEffect(() => {
+    if (!isHovered || reducedMotion) {
+      setDisplay(text);
+      return;
+    }
+
+    let frame = 0;
+    const totalFrames = 14;
+    let timer = 0;
+
+    const step = () => {
+      frame++;
+      const revealCount = Math.floor((frame / totalFrames) * text.length);
+      const next = text
+        .split('')
+        .map((ch, idx) => {
+          if (ch === ' ') return ' ';
+          if (idx < revealCount) return ch;
+          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        })
+        .join('');
+      setDisplay(next);
+
+      if (frame < totalFrames) {
+        timer = window.setTimeout(step, 24);
+      } else {
+        setDisplay(text);
+      }
+    };
+
+    step();
+    return () => {
+      window.clearTimeout(timer);
+      setDisplay(text);
+    };
+  }, [isHovered, text, reducedMotion]);
+
+  return <>{display}</>;
+}
+
 function ProjectThreeCanvas({
   accent,
   reducedMotion,
@@ -46,8 +99,8 @@ function ProjectThreeCanvas({
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
     camera.position.set(0, 0, 8.5);
 
-    const primaryHex = accent === 'red' ? 0xf43f5e : 0xa855f7;
-    const secondaryHex = accent === 'red' ? 0xa855f7 : 0x38bdf8;
+    const primaryHex = accent === 'red' ? 0xdc2626 : 0x2563eb;
+    const secondaryHex = accent === 'red' ? 0x2563eb : 0xdc2626;
 
     const group = new THREE.Group();
     scene.add(group);
@@ -169,20 +222,27 @@ export function LiveProjectsShowcase({
   const [isClosing, setIsClosing] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
+  const [hoveredFacetIdx, setHoveredFacetIdx] = useState<number | null>(null);
 
   const modalBackdropRef = useRef<HTMLDivElement>(null);
   const modalCardRef = useRef<HTMLDivElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const waveProgressRef = useRef(0);
+  const waveTargetOffsetRef = useRef(0);
+  const waveDirectionRef = useRef<1 | -1>(-1);
+  const waveSpeedRef = useRef(0.045);
+  const hoveredIdxRef = useRef<number | null>(null);
   const manualPauseTimeoutRef = useRef<number | null>(null);
 
-  const scrollProjects = useCallback((direction: 'left' | 'right') => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+  useEffect(() => {
+    hoveredIdxRef.current = hoveredFacetIdx;
+  }, [hoveredFacetIdx]);
 
-    const halfWidth = container.scrollWidth / 2;
-    if (direction === 'left' && container.scrollLeft <= 16 && halfWidth > 0) {
-      container.scrollLeft += halfWidth;
-    }
+  const scrollProjects = useCallback((direction: 'left' | 'right') => {
+    const step = (direction === 'left' ? 1 : -1) / LIVE_PROJECTS.length;
+    waveDirectionRef.current = direction === 'left' ? 1 : -1;
+    waveTargetOffsetRef.current += step;
 
     setIsAutoScrollPaused(true);
     if (manualPauseTimeoutRef.current !== null) {
@@ -190,13 +250,8 @@ export function LiveProjectsShowcase({
     }
     manualPauseTimeoutRef.current = window.setTimeout(() => {
       setIsAutoScrollPaused(false);
-    }, 1400);
-
-    container.scrollBy({
-      left: direction === 'left' ? -376 : 376,
-      behavior: reducedMotion ? 'auto' : 'smooth',
-    });
-  }, [reducedMotion]);
+    }, 1100);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -214,37 +269,67 @@ export function LiveProjectsShowcase({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Seamless infinite horizontal auto-scrolling (pauses on hover, focus, modal, or reduced motion)
+  // Continuous horizontal Figure-8 / S-curve wave motion with smooth hover pause
   useEffect(() => {
-    if (reducedMotion || isAutoScrollPaused || selectedProject !== null) {
+    const count = LIVE_PROJECTS.length;
+
+    const layoutCards = () => {
+      const stage = stageRef.current;
+      const stageW = stage ? stage.clientWidth : window.innerWidth;
+      const cardW = Math.min(340, stageW * 0.84);
+      const minStep = cardW + 44;
+      const trackSpan = Math.max(stageW + cardW + 88, count * minStep);
+      const amplitude = stageW < 640 ? 38 : 55;
+      const maxVisibleX = Math.max(0, stageW / 2 - cardW / 2 - 20);
+
+      for (let i = 0; i < count; i++) {
+        const el = cardRefs.current[i];
+        if (!el) continue;
+
+        const rawT = (i / count + waveProgressRef.current) % 1;
+        const t = rawT < 0 ? rawT + 1 : rawT;
+        let x = (t - 0.5) * trackSpan;
+        const theta = t * Math.PI * 2;
+        const y = Math.sin(theta) * amplitude;
+        const depthNorm = (Math.cos(theta) + 1) * 0.5;
+        const baseScale = 0.92 + depthNorm * 0.1;
+        const isHovered = hoveredIdxRef.current === i;
+        if (isHovered && maxVisibleX > 0) {
+          x = Math.max(-maxVisibleX, Math.min(maxVisibleX, x));
+        }
+        const scale = isHovered ? 1.04 : baseScale;
+        const zIndex = isHovered ? 50 : Math.round(10 + depthNorm * 20);
+
+        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px), 0) scale(${scale.toFixed(4)})`;
+        el.style.zIndex = String(zIndex);
+      }
+    };
+
+    if (reducedMotion) {
+      layoutCards();
       return;
     }
 
     let rafId = 0;
     let lastTime = performance.now();
-    let carry = 0;
-    const speedPxPerSec = 38;
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const container = scrollContainerRef.current;
-      if (container) {
-        const halfWidth = container.scrollWidth / 2;
-        if (halfWidth > container.clientWidth) {
-          carry += speedPxPerSec * dt;
-          if (carry >= 1) {
-            const step = Math.floor(carry);
-            carry -= step;
-            container.scrollLeft += step;
-            if (container.scrollLeft >= halfWidth) {
-              container.scrollLeft -= halfWidth;
-            }
-          }
-        }
+      const shouldPause = isAutoScrollPaused || selectedProject !== null;
+      const targetSpeed = shouldPause ? 0 : 0.045 * waveDirectionRef.current;
+      waveSpeedRef.current += (targetSpeed - waveSpeedRef.current) * (1 - Math.exp(-6.5 * dt));
+
+      waveProgressRef.current += waveSpeedRef.current * dt;
+
+      if (Math.abs(waveTargetOffsetRef.current) > 0.0002) {
+        const stepDelta = waveTargetOffsetRef.current * (1 - Math.exp(-9 * dt));
+        waveProgressRef.current += stepDelta;
+        waveTargetOffsetRef.current -= stepDelta;
       }
 
+      layoutCards();
       rafId = requestAnimationFrame(tick);
     };
 
@@ -329,16 +414,16 @@ export function LiveProjectsShowcase({
   }, [selectedProject, handleCloseModal]);
 
   return (
-    <div>
+    <div className="bg-[#FAFAFC] rounded-2xl p-1 sm:p-2">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-mono font-semibold tracking-wider uppercase shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#be185d] to-[#7e22ce]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB]" />
             <span>Live Client Portals &amp; Deployed Applications</span>
           </div>
           <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0f172a] tracking-tight mt-2.5">
             Projects Engineered{' '}
-            <span className="bg-gradient-to-r from-[#be185d] to-[#7e22ce] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#DC2626] to-[#2563EB] bg-clip-text text-transparent">
               &amp; Live on the Web
             </span>
           </h3>
@@ -346,13 +431,13 @@ export function LiveProjectsShowcase({
             Auto-scrolling live client portals — click any card to inspect in 3D or visit live.
           </p>
         </div>
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex items-center gap-2 self-start sm:self-auto relative z-30">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => scrollProjects('left')}
               aria-label="Scroll projects left"
-              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#7e22ce] hover:text-[#7e22ce] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#2563EB] hover:text-[#2563EB] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -360,7 +445,7 @@ export function LiveProjectsShowcase({
               type="button"
               onClick={() => scrollProjects('right')}
               aria-label="Scroll projects right"
-              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#7e22ce] hover:text-[#7e22ce] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#2563EB] hover:text-[#2563EB] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -376,102 +461,190 @@ export function LiveProjectsShowcase({
         </div>
       </div>
 
-      {/* Light-Theme Seamless Auto-Scrolling Horizontal Track */}
-      <div className="relative -mx-1">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-white/90 to-transparent z-20"
+      {/* Light-Theme Full-Width (100vw) Horizontal Figure-8 / S-Curve Wave Carousel */}
+      <div
+        ref={stageRef}
+        className="relative w-screen left-1/2 -translate-x-1/2 overflow-x-clip py-6 sm:py-8 bg-[#FAFAFC]"
+        onMouseLeave={() => {
+          setIsAutoScrollPaused(false);
+          setHoveredFacetIdx(null);
+        }}
+        onFocusCapture={() => setIsAutoScrollPaused(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsAutoScrollPaused(false);
+          }
+        }}
+      >
+        {/* Glowing PugArch Red-to-Blue SVG S-Curve Guide Track */}
+        <svg
+          viewBox="0 0 1200 340"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full z-0"
           aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-white/90 to-transparent z-20"
-          aria-hidden="true"
-        />
-
-        <div
-          ref={scrollContainerRef}
-          onMouseEnter={() => setIsAutoScrollPaused(true)}
-          onMouseLeave={() => setIsAutoScrollPaused(false)}
-          onFocusCapture={() => setIsAutoScrollPaused(true)}
-          onBlurCapture={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-              setIsAutoScrollPaused(false);
-            }
-          }}
-          className="flex gap-4 overflow-x-auto py-4 px-1 no-scrollbar"
         >
-          {[...LIVE_PROJECTS, ...LIVE_PROJECTS].map((project, idx) => (
-            <div
-              key={`${project.id}-${idx}`}
-              onClick={() => setSelectedProject(project)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelectedProject(project);
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              aria-label={`${project.name} — inspect project details`}
-              className="group flex-none w-[360px] max-w-[86vw] h-[212px] rounded-[16px] overflow-hidden border border-[#e2e8f0] hover:border-[#7e22ce]/40 bg-[#ffffff] flex flex-col justify-between shadow-[0_4px_20px_-4px_rgba(15,23,42,0.08)] hover:shadow-[0_12px_28px_-8px_rgba(126,34,206,0.16)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7e22ce]"
-            >
-              <div className="h-[3px] w-full bg-gradient-to-r from-[#be185d] to-[#7e22ce] shrink-0" />
+          <defs>
+            <linearGradient id="pugarch-scurve-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#DC2626" />
+              <stop offset="50%" stopColor="#2563EB" />
+              <stop offset="100%" stopColor="#DC2626" />
+            </linearGradient>
+            <filter id="pugarch-scurve-glow" x="-10%" y="-30%" width="120%" height="160%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          {/* Soft glowing under-rail */}
+          <path
+            d="M -40 170 C 180 40, 420 40, 600 170 C 780 300, 1020 300, 1240 170"
+            fill="none"
+            stroke="url(#pugarch-scurve-grad)"
+            strokeWidth="4"
+            strokeOpacity="0.22"
+            filter="url(#pugarch-scurve-glow)"
+          />
+          {/* Crisp primary S-curve telemetry rail */}
+          <path
+            d="M -40 170 C 180 40, 420 40, 600 170 C 780 300, 1020 300, 1240 170"
+            fill="none"
+            stroke="url(#pugarch-scurve-grad)"
+            strokeWidth="1.75"
+            strokeOpacity="0.45"
+          />
+          {/* Secondary dashed counter-loop forming the Figure-8 infinity rail */}
+          <path
+            d="M -40 170 C 180 300, 420 300, 600 170 C 780 40, 1020 40, 1240 170"
+            fill="none"
+            stroke="url(#pugarch-scurve-grad)"
+            strokeWidth="1.25"
+            strokeOpacity="0.2"
+            strokeDasharray="6 8"
+          />
+        </svg>
 
-              <div className="relative flex-1 p-4 flex flex-col justify-between overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(190,24,93,0.04),transparent_65%)] pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div
-                  className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
-                  aria-hidden="true"
-                />
+        <div className="relative min-h-[440px] h-[440px] sm:h-[460px] w-full">
+          {LIVE_PROJECTS.map((project, idx) => {
+            const sysTag = `SYS_0${idx + 1} // LIVE`;
+            const isFacetHovered = hoveredFacetIdx === idx;
+            const isNeighborDimmed = hoveredFacetIdx !== null && !isFacetHovered;
+            const isRed = idx % 2 === 0;
 
-                <div className="relative z-10 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-mono uppercase tracking-wider truncate font-semibold text-[#9333ea]">
-                      {project.category}
+            return (
+              <div
+                key={project.id}
+                ref={(el) => {
+                  cardRefs.current[idx] = el;
+                }}
+                onClick={() => setSelectedProject(project)}
+                onMouseEnter={() => {
+                  setIsAutoScrollPaused(true);
+                  setHoveredFacetIdx(idx);
+                }}
+                onMouseLeave={() => {
+                  setIsAutoScrollPaused(false);
+                  setHoveredFacetIdx((prev) => (prev === idx ? null : prev));
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`${project.name} — inspect project details`}
+                style={{
+                  left: '50%',
+                  top: '50%',
+                  opacity: isNeighborDimmed ? 0.75 : 1,
+                  pointerEvents: 'auto',
+                  willChange: 'transform, opacity',
+                }}
+                className={`group pointer-events-auto absolute w-[340px] max-w-[84vw] h-[212px] rounded-[16px] overflow-hidden border bg-[#ffffff] flex flex-col justify-between transition-[border-color,box-shadow,opacity] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${isFacetHovered
+                  ? 'border-[#2563EB]/60 shadow-[0_20px_40px_-10px_rgba(37,99,235,0.24)]'
+                  : 'border-[#e2e8f0] shadow-[0_6px_24px_-6px_rgba(15,23,42,0.1)]'
+                  }`}
+              >
+                <div className="h-[3px] w-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] shrink-0" />
+
+                <div className="relative flex-1 p-4 flex flex-col justify-between overflow-hidden">
+                  <div
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(220,38,38,0.04),transparent_65%)] pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div
+                        className={`text-[10px] font-mono uppercase tracking-wider truncate font-semibold ${isRed ? 'text-[#DC2626]' : 'text-[#2563EB]'
+                          }`}
+                      >
+                        {project.category}
+                      </div>
+                      <h4 className="font-display font-bold text-base text-[#0f172a] truncate mt-0.5">
+                        <ScrambleTitle
+                          text={project.name}
+                          isHovered={isFacetHovered}
+                          reducedMotion={reducedMotion}
+                        />
+                      </h4>
                     </div>
-                    <h4 className="font-display font-bold text-base text-[#0f172a] truncate mt-0.5">
-                      {project.name}
-                    </h4>
+                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FAFAFC] border border-[#e2e8f0] text-[10px] font-mono font-semibold text-[#0F172A] uppercase tracking-wider shrink-0">
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
+                          }`}
+                      />
+                      {sysTag}
+                    </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ecfdf5] border border-[#a7f3d0] text-[10px] font-mono font-semibold text-[#059669] uppercase tracking-wider shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" />
-                    LIVE
-                  </span>
+
+                  <p className="relative z-10 text-xs text-[#64748b] leading-relaxed line-clamp-2 mt-2">
+                    {project.description}
+                  </p>
                 </div>
 
-                <p className="relative z-10 text-xs text-[#64748b] leading-relaxed line-clamp-2 mt-2">
-                  {project.description}
-                </p>
+                <div className="relative z-10 bg-[#f8fafc] px-4 py-2.5 border-t border-[#e2e8f0] flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#e2e8f0] text-[11px] font-mono text-[#0F172A] min-w-0 truncate">
+                    <Globe className="w-3.5 h-3.5 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                    <span className="truncate">{project.domain}</span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedProject(project);
+                      }}
+                      aria-label={`Inspect ${project.name} in 3D`}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-[#64748b] hover:text-[#2563EB] group-hover:text-[#2563EB] transition-colors cursor-pointer"
+                    >
+                      <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                      <span>3D</span>
+                    </button>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Visit ${project.name}`}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-90 text-white text-[11px] font-semibold shadow-2xs transition-opacity"
+                    >
+                      <span>Visit</span>
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
-
-              <div className="relative z-10 bg-[#f8fafc] px-4 py-2.5 border-t border-[#e2e8f0] flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#e2e8f0] text-[11px] font-mono text-[#0f172a] min-w-0 truncate">
-                  <Globe className="w-3.5 h-3.5 shrink-0 text-[#be185d]" aria-hidden="true" />
-                  <span className="truncate">{project.domain}</span>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-[#64748b] group-hover:text-[#7e22ce] transition-colors">
-                    <Maximize2 className="w-3 h-3" aria-hidden="true" />
-                    <span>3D</span>
-                  </span>
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label={`Visit ${project.name}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#be185d] to-[#7e22ce] hover:opacity-90 text-white text-[11px] font-semibold shadow-2xs transition-opacity"
-                  >
-                    <span>Visit</span>
-                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -488,15 +661,14 @@ export function LiveProjectsShowcase({
           <div
             ref={modalCardRef}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl rounded-3xl bg-slate-950 border border-white/15 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] overflow-hidden text-slate-100"
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl bg-slate-950 border border-white/15 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] text-slate-100"
           >
             {/* Three.js Interactive 3D Header Canvas */}
             <div
-              className={`relative h-48 sm:h-52 overflow-hidden border-b border-white/10 ${
-                selectedProject.accent === 'red'
-                  ? 'bg-gradient-to-br from-rose-950/60 via-slate-950 to-purple-950/50'
-                  : 'bg-gradient-to-br from-indigo-950/60 via-slate-950 to-purple-950/50'
-              }`}
+              className={`relative h-48 sm:h-52 overflow-hidden border-b border-white/10 ${selectedProject.accent === 'red'
+                ? 'bg-gradient-to-br from-red-950/60 via-slate-950 to-blue-950/50'
+                : 'bg-gradient-to-br from-blue-950/60 via-slate-950 to-red-950/40'
+                }`}
             >
               <ProjectThreeCanvas
                 accent={selectedProject.accent}
@@ -515,9 +687,8 @@ export function LiveProjectsShowcase({
               <div className="relative z-10 h-full p-6 flex flex-col justify-between pointer-events-none">
                 <div
                   data-modal-stagger
-                  className={`inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-900/80 backdrop-blur-md border border-white/15 ${
-                    selectedProject.accent === 'red' ? 'text-rose-300' : 'text-purple-300'
-                  }`}
+                  className={`inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-900/80 backdrop-blur-md border border-white/15 ${selectedProject.accent === 'red' ? 'text-red-300' : 'text-blue-300'
+                    }`}
                 >
                   <span>
                     {selectedProject.index} · {selectedProject.category}
@@ -527,9 +698,8 @@ export function LiveProjectsShowcase({
                 <div data-modal-stagger>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-md border border-white/15 text-xs font-mono text-slate-200">
                     <Globe
-                      className={`w-3.5 h-3.5 ${
-                        selectedProject.accent === 'red' ? 'text-rose-400' : 'text-purple-400'
-                      }`}
+                      className={`w-3.5 h-3.5 ${selectedProject.accent === 'red' ? 'text-red-400' : 'text-blue-400'
+                        }`}
                       aria-hidden="true"
                     />
                     <span>{selectedProject.domain}</span>
@@ -561,11 +731,10 @@ export function LiveProjectsShowcase({
                     href={selectedProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg transition-colors whitespace-nowrap ${
-                      selectedProject.accent === 'red'
-                        ? 'bg-gradient-to-r from-[#BC1823] to-rose-600 hover:from-rose-600 hover:to-rose-500'
-                        : 'bg-gradient-to-r from-[#5D297D] to-indigo-600 hover:from-purple-600 hover:to-indigo-500'
-                    }`}
+                    className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg transition-colors whitespace-nowrap ${selectedProject.accent === 'red'
+                      ? 'bg-gradient-to-r from-[#DC2626] to-red-600 hover:from-red-600 hover:to-red-500'
+                      : 'bg-gradient-to-r from-[#2563EB] to-blue-600 hover:from-blue-600 hover:to-blue-500'
+                      }`}
                   >
                     <span>Open Live Website</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

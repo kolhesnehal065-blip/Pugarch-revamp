@@ -37,7 +37,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             <TiltCard
               key={svc.index}
               onClick={() => setSelectedService(svc)}
-              className="p-7 rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) flex flex-col justify-between h-full cursor-pointer group"
+              className="p-5 sm:p-7 rounded-3xl bg-white border border-slate-200/90 shadow-(--shadow-soft) flex flex-col justify-between h-full cursor-pointer group"
             >
               <div className="tilt-inner flex flex-col justify-between h-full">
                 <div>
@@ -66,7 +66,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </div>
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
                   <span className="truncate">{svc.tags.join(' · ')}</span>
-                  <span className="text-[#5D297D] font-semibold opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                  <span className="text-[#5D297D] font-semibold opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shrink-0">
                     Details →
                   </span>
                 </div>
@@ -76,7 +76,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 p-8 sm:p-10 rounded-3xl glass-card-elevated flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="mt-12 sm:mt-16 p-6 sm:p-10 rounded-3xl glass-card-elevated flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="font-display font-extrabold text-2xl text-slate-900">
               Need Dedicated Engineering Capacity or Custom Architecture?

@@ -81,7 +81,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Legal & Compliance Quick Switcher */}
         <div
-          className="flex flex-wrap gap-1.5 p-1.5 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl mb-8 w-fit shadow-(--shadow-soft)"
+          className="flex flex-wrap gap-1.5 p-1.5 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl mb-8 w-full sm:w-fit shadow-(--shadow-soft)"
           role="tablist"
           aria-label="Legal and compliance documents"
         >

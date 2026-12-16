@@ -42,7 +42,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             {/* Left Office Locations & Direct Contact Channels */}
             <div className="lg:col-span-5 space-y-5">
               {/* Registered Office */}
-              <TiltCard className="p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)">
+              <TiltCard className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)">
                 <div className="tilt-inner space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono">
                     <span className="font-bold text-[#BC1823]">Registered Office</span>
@@ -64,7 +64,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </TiltCard>
 
               {/* Branch Office */}
-              <TiltCard className="p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)">
+              <TiltCard className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)">
                 <div className="tilt-inner space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono">
                     <span className="font-bold text-[#5D297D]">Branch Office</span>
@@ -123,7 +123,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
             {/* Right Project Inquiry Form */}
             <div className="lg:col-span-7">
-              <div className="p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-elevated)">
+              <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-elevated)">
                 <h2 className="font-display font-extrabold text-2xl text-slate-900 mb-2">
                   Send a Project or Support Inquiry
                 </h2>
