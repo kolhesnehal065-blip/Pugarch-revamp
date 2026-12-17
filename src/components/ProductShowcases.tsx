@@ -672,9 +672,8 @@ function PhoneScreenScroller({
 
       {/* Synchronized Virtual Hand Touch Gesture Overlay */}
       <div
-        className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-300 ${
-          showVirtualHand ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-300 ${showVirtualHand ? 'opacity-100' : 'opacity-0'
+          }`}
         aria-hidden="true"
       >
         <div ref={handRef} className="relative will-change-transform">
@@ -826,9 +825,8 @@ export function ProductShowcases({
       <div className="relative w-full h-full mx-auto" style={{ transformStyle: 'preserve-3d' }}>
         {/* Dynamic Ambient Ground Contact Shadow */}
         <div
-          className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[84%] h-7 rounded-full blur-md transition-all duration-300 ${
-            isFront ? 'scale-100 opacity-85' : 'scale-75 opacity-45'
-          }`}
+          className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[84%] h-7 rounded-full blur-md transition-all duration-300 ${isFront ? 'scale-100 opacity-85' : 'scale-75 opacity-45'
+            }`}
           style={{
             background: 'radial-gradient(ellipse at center, rgba(15,23,42,0.34) 0%, rgba(15,23,42,0.12) 48%, transparent 75%)',
           }}
@@ -867,11 +865,10 @@ export function ProductShowcases({
 
         {/* 4px Metallic Outer Rim + Crisp Inner Black Screen Bezel */}
         <div
-          className={`relative w-full h-full rounded-[46px] p-[4px] bg-gradient-to-br from-slate-500 via-slate-800 to-slate-950 transition-all duration-300 ${
-            isFront
-              ? 'shadow-[0_30px_65px_-16px_rgba(15,23,42,0.34),0_12px_28px_-10px_rgba(37,99,235,0.16)]'
-              : 'shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] opacity-95'
-          }`}
+          className={`relative w-full h-full rounded-[46px] p-[4px] bg-gradient-to-br from-slate-500 via-slate-800 to-slate-950 transition-all duration-300 ${isFront
+            ? 'shadow-[0_30px_65px_-16px_rgba(15,23,42,0.34),0_12px_28px_-10px_rgba(37,99,235,0.16)]'
+            : 'shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] opacity-95'
+            }`}
         >
           <div className="relative w-full h-full rounded-[42px] p-[7px] bg-slate-950">
             <div className="relative w-full h-full rounded-[35px] overflow-hidden bg-white font-sans">

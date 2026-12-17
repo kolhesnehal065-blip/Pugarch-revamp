@@ -34,11 +34,11 @@ interface StageMetrics {
 function computeMetrics(viewportWidth: number, ringCount: number): StageMetrics {
   const safeCount = Math.max(ringCount, 10);
   if (viewportWidth < 640) {
-    const cardWidth = 280;
-    const cardHeight = 455;
+    const cardWidth = Math.min(280, Math.max(236, Math.round(viewportWidth - 64)));
+    const cardHeight = Math.round(cardWidth * 1.625);
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 48, viewportWidth * 0.78));
-    return { cardWidth, cardHeight, radius, perspective: 1200 };
+    const radius = Math.round(Math.max(minRadius + 36, viewportWidth * 0.72));
+    return { cardWidth, cardHeight, radius, perspective: 1100 };
   }
   if (viewportWidth < 1024) {
     const cardWidth = 310;
@@ -95,6 +95,8 @@ export function Circular3DCarousel({
   const smoothVelRef = useRef(0);
   const parallaxRef = useRef({ targetX: 0, targetY: 0, currentX: 0, currentY: 0 });
   const dragStartX = useRef(0);
+  const dragStartY = useRef(0);
+  const dragLock = useRef<'none' | 'pending' | 'horizontal' | 'vertical'>('none');
   const dragStartAngle = useRef(0);
   const dragVelocity = useRef(0);
   const lastDragX = useRef(0);
@@ -103,11 +105,13 @@ export function Circular3DCarousel({
   const isHovered = useRef(false);
   const isTweening = useRef(false);
   const activeRingIdxRef = useRef(0);
+  const isMobileRef = useRef(false);
 
   // Responsive ResizeObserver
   useEffect(() => {
     const update = () => {
       const w = stageRef.current?.clientWidth || window.innerWidth;
+      isMobileRef.current = w < 640 || window.matchMedia('(pointer: coarse)').matches;
       setMetrics(computeMetrics(w, ringCount));
     };
     update();
@@ -167,7 +171,10 @@ export function Circular3DCarousel({
 
         const opacity =
           facing >= 0.15 ? 0.42 + facing * 0.58 : Math.max(0, (facing + 0.15) * 1.5);
-        const blurPx = reducedMotion || facing > 0.88 ? 0 : (1 - Math.max(0, facing)) * 1.5;
+        const blurPx =
+          reducedMotion || isMobileRef.current || facing > 0.88
+            ? 0
+            : (1 - Math.max(0, facing)) * 1.5;
         el.style.opacity = opacity.toFixed(3);
         el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
         el.style.zIndex = String(Math.round((facing + 1) * 50));
@@ -238,7 +245,17 @@ export function Circular3DCarousel({
     const onTick = (_time: number, deltaMs: number) => {
       const dt = Math.min(deltaMs / 1000, 0.05);
 
-      if (autoDrift && !isHovered.current && !isDragging && !isTweening.current) {
+      const p = parallaxRef.current;
+      const shouldDrift = autoDrift && !isHovered.current && !isDragging && !isTweening.current;
+      const hasParallaxDelta =
+        Math.abs(p.targetX - p.currentX) > 0.002 || Math.abs(p.targetY - p.currentY) > 0.002;
+      const hasVelocity = Math.abs(smoothVelRef.current) > 0.05;
+
+      if (!shouldDrift && !isDragging && !isTweening.current && !hasParallaxDelta && !hasVelocity) {
+        return;
+      }
+
+      if (shouldDrift) {
         rotState.current.angle += speedDegPerSec * dt;
       }
 
@@ -246,9 +263,11 @@ export function Circular3DCarousel({
       const rawVel = dt > 0 ? (rotState.current.angle - prevAngleRef.current) / dt : 0;
       prevAngleRef.current = rotState.current.angle;
       smoothVelRef.current += (rawVel - smoothVelRef.current) * 0.14;
+      if (Math.abs(smoothVelRef.current) < 0.01 && !shouldDrift && !isDragging && !isTweening.current) {
+        smoothVelRef.current = 0;
+      }
 
       // Smoothly lerp pointer 3D camera parallax
-      const p = parallaxRef.current;
       p.currentX += (p.targetX - p.currentX) * 0.08;
       p.currentY += (p.targetY - p.currentY) * 0.08;
 
@@ -263,20 +282,48 @@ export function Circular3DCarousel({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button, a')) return;
-    setIsDragging(true);
     isTweening.current = false;
     didDrag.current = false;
     dragStartX.current = e.clientX;
+    dragStartY.current = e.clientY;
     lastDragX.current = e.clientX;
     lastDragTime.current = performance.now();
     dragVelocity.current = 0;
     dragStartAngle.current = rotState.current.angle;
     gsap.killTweensOf(rotState.current);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') {
+      dragLock.current = 'horizontal';
+      setIsDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } else {
+      dragLock.current = 'pending';
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
+    if (dragLock.current === 'none' || dragLock.current === 'vertical') return;
+
+    const dx = e.clientX - dragStartX.current;
+    const dy = e.clientY - dragStartY.current;
+
+    if (dragLock.current === 'pending') {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        dragLock.current = 'vertical';
+        return;
+      }
+      if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy)) {
+        dragLock.current = 'horizontal';
+        setIsDragging(true);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if pointer already released
+        }
+      } else {
+        return;
+      }
+    }
+
     const now = performance.now();
     const dt = Math.max(now - lastDragTime.current, 1);
     const stepDx = e.clientX - lastDragX.current;
@@ -284,7 +331,6 @@ export function Circular3DCarousel({
     lastDragX.current = e.clientX;
     lastDragTime.current = now;
 
-    const dx = e.clientX - dragStartX.current;
     if (Math.abs(dx) > 6) {
       didDrag.current = true;
     }
@@ -294,7 +340,9 @@ export function Circular3DCarousel({
   };
 
   const handlePointerUp = () => {
-    if (!isDragging) return;
+    const wasHorizontal = dragLock.current === 'horizontal';
+    dragLock.current = 'none';
+    if (!wasHorizontal) return;
     setIsDragging(false);
 
     const momentum = Math.max(-28, Math.min(28, dragVelocity.current * 1.1));
@@ -345,10 +393,10 @@ export function Circular3DCarousel({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         style={{
-          minHeight: `${metrics.cardHeight + 120}px`,
+          minHeight: `${metrics.cardHeight + (metrics.cardWidth < 300 ? 72 : 120)}px`,
           perspective: `${metrics.perspective}px`,
         }}
-        className={`relative w-full py-12 flex items-center justify-center touch-pan-y bg-gradient-to-b from-slate-50/40 via-[#F5F3FA]/60 to-slate-100/50 ${
+        className={`relative w-full py-8 sm:py-12 flex items-center justify-center touch-pan-y bg-gradient-to-b from-slate-50/40 via-[#F5F3FA]/60 to-slate-100/50 ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >

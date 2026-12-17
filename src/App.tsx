@@ -41,7 +41,7 @@ interface NavLinkItem {
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'home', key: 'home', label: 'Home' },
   { id: 'about', key: 'home', label: 'About Us', sectionId: 'home-about' },
-  { id: 'products', key: 'work', label: 'Products' },
+  { id: 'products', key: 'home', label: 'Products', sectionId: 'home-products' },
   { id: 'services', key: 'home', label: 'Services', sectionId: 'home-services' },
   { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
   { id: 'blog', key: 'blogs', label: 'Blog' },
@@ -52,9 +52,11 @@ export default function App() {
   const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
   const pageContainerRef = useRef<HTMLDivElement>(null);
+  const scrollBarRef = useRef<HTMLDivElement>(null);
 
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
     const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
@@ -92,12 +94,30 @@ export default function App() {
   }, [navigate]);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
       const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
-      setScrollProgress(Math.min(100, (window.scrollY / maxScroll) * 100));
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (scrollBarRef.current) {
+        scrollBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      const nextScrolled = window.scrollY > 24;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      const nextShowTop = ratio > 0.18;
+      setShowScrollTop((prev) => (prev === nextShowTop ? prev : nextShowTop));
     };
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -214,23 +234,24 @@ export default function App() {
       {/* Context-Aware Cursor Pill for Interactive Solution & Portfolio Cards */}
       <ContextCursorPill />
 
-      {/* Global Fluid Cursor Spotlight */}
+      {/* Global Fluid Cursor Spotlight (desktop only) */}
       <div
-        className="fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
+        className="hidden md:block fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
         aria-hidden="true"
       />
 
       {/* Top Scroll Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 transition-all duration-100"
-        style={{ width: `${scrollProgress}%` }}
+        ref={scrollBarRef}
+        className="fixed top-0 left-0 w-full origin-left h-[2.5px] bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
 
       {/* Sticky 3-Zone Top Navigation Header */}
       <header
         className={`sticky top-0 z-40 glass-nav ${
-          scrollProgress > 1.5 ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
+          isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
@@ -698,7 +719,7 @@ export default function App() {
       </footer>
 
       {/* Floating Back-to-Top Button */}
-      {scrollProgress > 18 && (
+      {showScrollTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

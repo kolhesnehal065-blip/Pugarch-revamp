@@ -51,7 +51,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       </section>
 
       {/* HOME SECTION 3B / OUR PRODUCTS: FACILITY & FIELD MANAGEMENT SOLUTIONS */}
-      <section className="py-14 sm:py-20 overflow-x-clip bg-slate-50/70 border-t border-slate-200/80">
+      <section id="home-products" className="scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-slate-50/70 border-t border-slate-200/80">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProductShowcases
             onOpenSandbox={(proto) => {

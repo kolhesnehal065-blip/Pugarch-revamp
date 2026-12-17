@@ -131,9 +131,10 @@ export function HeroArchitecturalSection({
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmallMobile = window.innerWidth < 640;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
+    renderer.shadowMap.enabled = !isSmallMobile;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.style.pointerEvents = 'auto';
@@ -188,7 +189,7 @@ export function HeroArchitecturalSection({
       const w = Math.max(1, rect.width);
       const h = Math.max(1, rect.height);
       const aspect = w / h;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2));
       renderer.setSize(w, h, false);
       camera.aspect = aspect;
       camera.clearViewOffset();
@@ -958,7 +959,7 @@ export function HeroArchitecturalSection({
 
           {/* Right Column: Centered Interactive 3D Matrix & Orbit Badge */}
           <div className="flex flex-col items-center justify-center w-full">
-            <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[min(62vh,580px)] xl:h-[min(68vh,640px)] flex items-center justify-center">
+            <div className="relative w-full h-[310px] sm:h-[460px] lg:h-[min(62vh,580px)] xl:h-[min(68vh,640px)] flex items-center justify-center">
               {/* Ambient Stage Aura behind 3D Sculpture */}
               <div
                 className="pointer-events-none absolute inset-0 m-auto w-[340px] sm:w-[440px] lg:w-[520px] aspect-square rounded-full opacity-60 blur-3xl"

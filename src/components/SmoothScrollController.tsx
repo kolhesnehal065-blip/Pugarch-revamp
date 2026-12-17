@@ -16,7 +16,9 @@ export function SmoothScrollController() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) return;
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+    // Preserve native hardware-accelerated touch momentum scrolling on mobile/tablet
+    if (reducedMotion.matches || coarsePointer.matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,

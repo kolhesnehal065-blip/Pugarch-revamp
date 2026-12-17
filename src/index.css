@@ -1129,3 +1129,71 @@ button:not(:disabled):active,
     animation: none;
   }
 }
+
+@keyframes hero-bg-kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1.5%, 1%, 0);
+  }
+}
+
+@keyframes hero-orb-drift-a {
+  0% {
+    transform: translate3d(-8%, -6%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(10%, 8%, 0) scale(1.16);
+  }
+}
+
+@keyframes hero-orb-drift-b {
+  0% {
+    transform: translate3d(8%, 6%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-10%, -8%, 0) scale(0.95);
+  }
+}
+
+@keyframes hero-ring-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.hero-bg-kenburns {
+  animation: hero-bg-kenburns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-orb-drift-a {
+  animation: hero-orb-drift-a 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-orb-drift-b {
+  animation: hero-orb-drift-b 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-ring-spin {
+  animation: hero-ring-spin 42s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-kenburns,
+  .hero-orb-drift-a,
+  .hero-orb-drift-b,
+  .hero-ring-spin {
+    animation: none;
+  }
+}

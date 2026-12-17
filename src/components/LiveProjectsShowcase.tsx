@@ -95,7 +95,8 @@ function ProjectThreeCanvas({
     const width = container.clientWidth || 640;
     const height = container.clientHeight || 200;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const isMobile = window.innerWidth < 768;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
@@ -254,19 +255,29 @@ export function LiveProjectsShowcase({
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const orbitAngleRef = useRef(0.35);
   const orbitTargetOffsetRef = useRef(0);
+  const dragTargetDeltaRef = useRef(0);
   const orbitDirectionRef = useRef<1 | -1>(1);
   const orbitSpeedRef = useRef(0.34);
   const orbitMomentumRef = useRef(0);
+  const smoothedDtRef = useRef(1 / 60);
   const isDraggingRef = useRef(false);
   const didDragRef = useRef(false);
   const dragStartXRef = useRef(0);
   const lastDragXRef = useRef(0);
+  const dragStartYRef = useRef(0);
+  const dragLockRef = useRef<'none' | 'pending' | 'horizontal' | 'vertical'>('none');
   const lastDragTimeRef = useRef(0);
   const dragVelocityRef = useRef(0);
   const parallaxRef = useRef({ targetX: 0, targetY: 0, currentX: 0, currentY: 0 });
   const hoveredIdxRef = useRef<number | null>(null);
   const hoverBoostsRef = useRef<number[]>([]);
   const frontHalfRef = useRef<boolean[]>([]);
+  const stageSizeRef = useRef({ width: 1280, height: 680 });
+  const isAutoScrollPausedRef = useRef(false);
+  const selectedProjectRef = useRef<LiveProject | null>(null);
+  const lastCardStateRef = useRef<
+    Array<{ zIndex: number; pointerEvents: string }>
+  >([]);
   const manualPauseTimeoutRef = useRef<number | null>(null);
 
   const openProjectLightbox = useCallback((project: LiveProject, sourceEl?: HTMLElement | null) => {
@@ -277,6 +288,14 @@ export function LiveProjectsShowcase({
   useEffect(() => {
     hoveredIdxRef.current = hoveredFacetIdx;
   }, [hoveredFacetIdx]);
+
+  useEffect(() => {
+    isAutoScrollPausedRef.current = isAutoScrollPaused;
+  }, [isAutoScrollPaused]);
+
+  useEffect(() => {
+    selectedProjectRef.current = selectedProject;
+  }, [selectedProject]);
 
   const scrollProjects = useCallback((direction: 'left' | 'right') => {
     const step = ((direction === 'left' ? -1 : 1) * (Math.PI * 2)) / orbitalItems.length;
@@ -373,14 +392,31 @@ export function LiveProjectsShowcase({
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  // Continuous 3D orbital cloud around centered headline with depth-of-field blur & z-layering
+  // Continuous 3D orbital cloud around centered headline with smooth depth-of-field & z-layering
   useEffect(() => {
     const count = orbitalItems.length;
+    const stageEl = stageRef.current;
+
+    const updateStageSize = () => {
+      if (!stageEl) return;
+      stageSizeRef.current = {
+        width: stageEl.clientWidth || window.innerWidth,
+        height: stageEl.clientHeight || 680,
+      };
+    };
+    updateStageSize();
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && stageEl) {
+      ro = new ResizeObserver(updateStageSize);
+      ro.observe(stageEl);
+    } else {
+      window.addEventListener('resize', updateStageSize, { passive: true });
+    }
 
     const layoutCards = (dt = 0.016) => {
-      const stage = stageRef.current;
-      const stageW = stage ? stage.clientWidth : window.innerWidth;
-      const stageH = stage ? stage.clientHeight : 680;
+      const stageW = stageSizeRef.current.width;
+      const stageH = stageSizeRef.current.height;
       const isMobile = stageW < 640;
       const rx = isMobile ? stageW * 0.43 : Math.min(stageW * 0.45, 620);
       const ry = isMobile ? stageH * 0.36 : stageH * 0.37;
@@ -405,14 +441,20 @@ export function LiveProjectsShowcase({
           Math.sin(theta * 2 + i * 1.15) * (isMobile ? 10 : 16) +
           py * (6 + depth01 * 12);
 
-        // Keep a clear elliptical safe zone around the center heading
+        // Smooth C1-continuous elliptical safe-zone push around the center heading (blended cleanly with smoothstep)
         const normX = x / safeRx;
         const normY = y / safeRy;
         const radialSq = normX * normX + normY * normY;
-        if (radialSq < 1) {
+        if (radialSq < 1.45) {
           const minY = safeRy * Math.sqrt(Math.max(0, 1 - normX * normX));
           const signY = y >= 0 ? 1 : -1;
-          y = signY * Math.max(Math.abs(y), minY);
+          const absY = Math.abs(y);
+          const softness = 32;
+          const diff = absY - minY;
+          const smoothMaxY = 0.5 * (absY + minY + Math.sqrt(diff * diff + softness * softness));
+          const t = Math.max(0, Math.min(1, (1.45 - radialSq) / 0.55));
+          const blend = t * t * (3 - 2 * t);
+          y = y * (1 - blend) + signY * smoothMaxY * blend;
         }
 
         const baseScale = (isMobile ? 0.56 : 0.58) + depth01 * 0.48;
@@ -434,9 +476,7 @@ export function LiveProjectsShowcase({
 
         const scale = baseScale * (1 + hoverBoost * 0.14);
 
-        // Stronger 3D depth-of-field blur: crisp in foreground, softly blurred behind the centered text
-        const blurPx = reducedMotion || isFrontHalf ? 0 : Math.max(0, (0.62 - depth01) / 0.62) * 6.5;
-        const baseOpacity = 0.36 + depth01 * 0.64;
+        const baseOpacity = 0.34 + depth01 * 0.66;
         const opacity = baseOpacity + (1 - baseOpacity) * hoverBoost;
 
         // Strict depth-sorted layering: back half (0..49) behind center heading (50), front half (51..100) in front, hovered card on top (110)
@@ -447,49 +487,92 @@ export function LiveProjectsShowcase({
               ? Math.max(51, Math.round(depth01 * 100))
               : Math.min(49, Math.round(depth01 * 100));
 
-        el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px), 0) scale(${scale.toFixed(4)})`;
-        el.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+        const nextPointerEvents = isFrontHalf ? 'auto' : 'none';
+
+        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(4)})`;
         el.style.opacity = opacity.toFixed(3);
-        el.style.zIndex = String(zIndex);
-        el.style.pointerEvents = isFrontHalf ? 'auto' : 'none';
-        el.tabIndex = isFrontHalf ? 0 : -1;
+
+        const prev = lastCardStateRef.current[i];
+        if (!prev || prev.zIndex !== zIndex) {
+          el.style.zIndex = String(zIndex);
+        }
+        if (!prev || prev.pointerEvents !== nextPointerEvents) {
+          el.style.pointerEvents = nextPointerEvents;
+          el.tabIndex = isFrontHalf ? 0 : -1;
+        }
+        lastCardStateRef.current[i] = {
+          zIndex,
+          pointerEvents: nextPointerEvents,
+        };
       }
     };
 
     if (reducedMotion) {
       layoutCards();
-      return;
+      return () => {
+        ro?.disconnect();
+        window.removeEventListener('resize', updateStageSize);
+      };
     }
 
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
+    let isStageVisible = true;
+
+    const onWheelNative = (e: WheelEvent) => {
+      const horizontalDelta =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+      if (Math.abs(horizontalDelta) < 1.5) return;
+      e.preventDefault();
+      orbitTargetOffsetRef.current -= horizontalDelta * 0.0024;
+    };
+
+    stageEl?.addEventListener('wheel', onWheelNative, { passive: false });
 
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      if (!isStageVisible) {
+        rafId = 0;
+        return;
+      }
+      if (lastTime === 0) lastTime = now;
+      const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      const shouldPause = isAutoScrollPaused || isDraggingRef.current || selectedProject !== null;
-      const targetSpeed = shouldPause ? 0 : 0.34 * orbitDirectionRef.current;
-      orbitSpeedRef.current += (targetSpeed - orbitSpeedRef.current) * (1 - Math.exp(-5.5 * dt));
+      // Damped frame delta eliminates micro-jitter from vsync variance
+      smoothedDtRef.current += (rawDt - smoothedDtRef.current) * 0.22;
+      const dt = smoothedDtRef.current;
 
-      if (!isDraggingRef.current && selectedProject === null) {
+      const shouldPause =
+        isAutoScrollPausedRef.current ||
+        isDraggingRef.current ||
+        selectedProjectRef.current !== null;
+      const targetSpeed = shouldPause ? 0 : 0.28 * orbitDirectionRef.current;
+      orbitSpeedRef.current += (targetSpeed - orbitSpeedRef.current) * (1 - Math.exp(-4.0 * dt));
+
+      if (!isDraggingRef.current && selectedProjectRef.current === null) {
         orbitAngleRef.current += orbitSpeedRef.current * dt;
+      }
+
+      if (Math.abs(dragTargetDeltaRef.current) > 0.0001) {
+        const dragStep = dragTargetDeltaRef.current * (1 - Math.exp(-28 * dt));
+        orbitAngleRef.current += dragStep;
+        dragTargetDeltaRef.current -= dragStep;
       }
 
       if (Math.abs(orbitMomentumRef.current) > 0.001) {
         orbitAngleRef.current += orbitMomentumRef.current * dt;
-        orbitMomentumRef.current *= Math.exp(-4.5 * dt);
+        orbitMomentumRef.current *= Math.exp(-3.2 * dt);
       } else {
         orbitMomentumRef.current = 0;
       }
 
-      if (Math.abs(orbitTargetOffsetRef.current) > 0.0005) {
-        const stepDelta = orbitTargetOffsetRef.current * (1 - Math.exp(-8 * dt));
+      if (Math.abs(orbitTargetOffsetRef.current) > 0.0003) {
+        const stepDelta = orbitTargetOffsetRef.current * (1 - Math.exp(-7.0 * dt));
         orbitAngleRef.current += stepDelta;
         orbitTargetOffsetRef.current -= stepDelta;
       }
 
-      const parallaxEase = 1 - Math.exp(-6 * dt);
+      const parallaxEase = 1 - Math.exp(-6.5 * dt);
       parallaxRef.current.currentX +=
         (parallaxRef.current.targetX - parallaxRef.current.currentX) * parallaxEase;
       parallaxRef.current.currentY +=
@@ -499,9 +582,30 @@ export function LiveProjectsShowcase({
       rafId = requestAnimationFrame(tick);
     };
 
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined' && stageEl) {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          isStageVisible = entry.isIntersecting;
+          if (isStageVisible && !rafId) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(tick);
+          }
+        },
+        { threshold: 0.01 }
+      );
+      io.observe(stageEl);
+    }
+
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [orbitalItems.length, reducedMotion, isAutoScrollPaused, selectedProject]);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      io?.disconnect();
+      stageEl?.removeEventListener('wheel', onWheelNative);
+      ro?.disconnect();
+      window.removeEventListener('resize', updateStageSize);
+    };
+  }, [orbitalItems.length, reducedMotion]);
 
   // GSAP FLIP-style Zoom-In Animation when selectedProject mounts (00:05-00:06 in reference)
   useEffect(() => {
@@ -684,54 +788,84 @@ export function LiveProjectsShowcase({
         }`}
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest('button, a')) return;
-          isDraggingRef.current = true;
           didDragRef.current = false;
-          setIsDragging(true);
           dragStartXRef.current = e.clientX;
+          dragStartYRef.current = e.clientY;
           lastDragXRef.current = e.clientX;
           lastDragTimeRef.current = performance.now();
           dragVelocityRef.current = 0;
           orbitMomentumRef.current = 0;
-          e.currentTarget.setPointerCapture(e.pointerId);
+          if (e.pointerType === 'mouse') {
+            dragLockRef.current = 'horizontal';
+            isDraggingRef.current = true;
+            setIsDragging(true);
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } else {
+            dragLockRef.current = 'pending';
+          }
         }}
         onPointerMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          if (rect.width && rect.height) {
-            parallaxRef.current.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-            parallaxRef.current.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          if (e.pointerType !== 'touch') {
+            const rect = e.currentTarget.getBoundingClientRect();
+            if (rect.width && rect.height) {
+              parallaxRef.current.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+              parallaxRef.current.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            }
+          }
+
+          if (dragLockRef.current === 'none' || dragLockRef.current === 'vertical') return;
+
+          const totalDx = e.clientX - dragStartXRef.current;
+          const totalDy = e.clientY - dragStartYRef.current;
+
+          if (dragLockRef.current === 'pending') {
+            if (Math.abs(totalDy) > 8 && Math.abs(totalDy) > Math.abs(totalDx)) {
+              dragLockRef.current = 'vertical';
+              return;
+            }
+            if (Math.abs(totalDx) > 8 && Math.abs(totalDx) >= Math.abs(totalDy)) {
+              dragLockRef.current = 'horizontal';
+              isDraggingRef.current = true;
+              setIsDragging(true);
+              try {
+                e.currentTarget.setPointerCapture(e.pointerId);
+              } catch {
+                // Ignore if pointer already released
+              }
+            } else {
+              return;
+            }
           }
 
           if (!isDraggingRef.current) return;
+          const rect = e.currentTarget.getBoundingClientRect();
           const now = performance.now();
           const dt = Math.max(now - lastDragTimeRef.current, 1);
           const stepDx = e.clientX - lastDragXRef.current;
-          const totalDx = e.clientX - dragStartXRef.current;
           if (Math.abs(totalDx) > 6) {
             didDragRef.current = true;
           }
 
           const rx = rect.width < 640 ? rect.width * 0.36 : Math.min(rect.width * 0.4, 540);
           const angleStep = (stepDx / Math.max(rx, 200)) * 1.35;
-          orbitAngleRef.current += angleStep;
-          dragVelocityRef.current = (angleStep / dt) * 1000;
+          dragTargetDeltaRef.current += angleStep;
+          const instVel = (angleStep / Math.max(dt, 4)) * 1000;
+          dragVelocityRef.current = dragVelocityRef.current * 0.65 + instVel * 0.35;
           lastDragXRef.current = e.clientX;
           lastDragTimeRef.current = now;
         }}
         onPointerUp={() => {
-          if (!isDraggingRef.current) return;
+          const wasHorizontal = dragLockRef.current === 'horizontal';
+          dragLockRef.current = 'none';
+          if (!wasHorizontal && !isDraggingRef.current) return;
           isDraggingRef.current = false;
           setIsDragging(false);
           orbitMomentumRef.current = Math.max(-2.6, Math.min(2.6, dragVelocityRef.current * 0.65));
         }}
         onPointerCancel={() => {
+          dragLockRef.current = 'none';
           isDraggingRef.current = false;
           setIsDragging(false);
-        }}
-        onWheel={(e) => {
-          const horizontalDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
-          if (Math.abs(horizontalDelta) < 2) return;
-          e.preventDefault();
-          orbitTargetOffsetRef.current -= horizontalDelta * 0.0022;
         }}
         onMouseLeave={() => {
           setIsAutoScrollPaused(false);
@@ -804,10 +938,8 @@ export function LiveProjectsShowcase({
             </div>
           </div>
 
-          {orbitalItems.map(({ project, projIdx, slotKey }, idx) => {
-            const sysTag = `SYS_0${projIdx + 1} // LIVE`;
+          {orbitalItems.map(({ project, slotKey }, idx) => {
             const isFacetHovered = hoveredFacetIdx === idx;
-            const isRed = projIdx % 2 === 0;
 
             return (
               <div
@@ -849,112 +981,66 @@ export function LiveProjectsShowcase({
                 style={{
                   left: '50%',
                   top: '50%',
-                  willChange: 'transform, opacity, filter',
+                  willChange: 'transform, opacity',
+                  backfaceVisibility: 'hidden',
+                  contain: 'layout style paint',
                 }}
-                className={`group absolute w-[285px] sm:w-[320px] h-[196px] sm:h-[210px] rounded-[20px] overflow-hidden border bg-white/95 backdrop-blur-md ring-1 ring-inset ring-white flex flex-col justify-between transition-[border-color,box-shadow] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${isFacetHovered
-                  ? isRed
-                    ? 'border-[#DC2626]/50 shadow-[0_28px_56px_-12px_rgba(220,38,38,0.24),0_10px_24px_-6px_rgba(37,99,235,0.12)]'
-                    : 'border-[#2563EB]/50 shadow-[0_28px_56px_-12px_rgba(37,99,235,0.26),0_10px_24px_-6px_rgba(220,38,38,0.10)]'
-                  : 'border-slate-200/85 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.14),0_4px_10px_-2px_rgba(15,23,42,0.05)]'
-                  }`}
+                className={`group absolute w-[285px] sm:w-[320px] h-[190px] sm:h-[210px] rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-900 flex flex-col justify-end transition-[border-color,box-shadow] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                  isFacetHovered
+                    ? 'shadow-[0_24px_50px_-12px_rgba(37,99,235,0.24),0_12px_28px_-8px_rgba(220,38,38,0.18)]'
+                    : 'shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.06)]'
+                }`}
               >
-                {/* Sleek top accent hairline */}
+                {/* Full-bleed Project Image */}
+                {project.image && (
+                  <img
+                    src={project.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="eager"
+                    decoding="async"
+                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
+                  />
+                )}
+
+                {/* Soft red-to-blue gradient accent only on hover (front-facing cards) */}
                 <div
-                  className={`h-[2.5px] w-full shrink-0 transition-opacity duration-300 ${isRed
-                    ? 'bg-gradient-to-r from-[#DC2626] via-[#9333EA] to-[#2563EB]'
-                    : 'bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#DC2626]'
-                    } ${isFacetHovered ? 'opacity-100' : 'opacity-85'}`}
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] z-20 bg-gradient-to-r from-[#DC2626] via-[#7C3AED] to-[#2563EB] transition-opacity duration-300 ${
+                    isFacetHovered ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  aria-hidden="true"
                 />
 
                 {/* Subtle hover sheen */}
                 <div
-                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/45 to-transparent z-20"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent z-20"
                   aria-hidden="true"
                 />
 
-                <div className="relative flex-1 px-4 pt-3.5 pb-3 flex flex-col justify-between overflow-hidden">
-                  {/* Ambient accent corner glow */}
-                  <div
-                    className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${isRed
-                      ? 'bg-[radial-gradient(ellipse_85%_65%_at_90%_-10%,rgba(220,38,38,0.08),transparent_65%)]'
-                      : 'bg-[radial-gradient(ellipse_85%_65%_at_90%_-10%,rgba(37,99,235,0.09),transparent_65%)]'
-                      } ${isFacetHovered ? 'opacity-100' : 'opacity-70'}`}
-                    aria-hidden="true"
-                  />
-                  {/* Soft masked micro-dot texture */}
-                  <div
-                    className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.045)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)] pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  {/* Full-bleed AI-generated aesthetic glassmorphism background */}
-                  {project.image && (
-                    <>
-                      <img
-                        src={project.image}
-                        alt=""
-                        aria-hidden="true"
-                        loading="lazy"
-                        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/60 to-transparent"
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
+                {/* Top-Left Frosted Category Pill */}
+                <span className="absolute top-3 left-3 z-10 inline-flex items-center bg-white/92 text-[10px] font-medium text-slate-800 border border-white/70 rounded-full px-2.5 py-0.5 shadow-2xs">
+                  {project.category}
+                </span>
 
-                  <div className="relative z-10 flex items-start justify-between gap-2.5">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`w-2.5 h-[2px] rounded-full shrink-0 ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'}`}
-                          aria-hidden="true"
-                        />
-                        <span
-                          className={`text-[10px] font-mono uppercase tracking-[0.14em] truncate font-semibold ${isRed ? 'text-[#DC2626]' : 'text-[#2563EB]'
-                            }`}
-                        >
-                          {project.category}
-                        </span>
-                      </div>
-                      <h4 className="font-display font-bold text-[17px] leading-snug tracking-tight text-slate-900 truncate mt-1">
-                        <ScrambleTitle
-                          text={project.name}
-                          isHovered={isFacetHovered}
-                          reducedMotion={reducedMotion}
-                        />
-                      </h4>
+                {/* Bottom Dark/Transparent Gradient Scrim */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent z-[5]"
+                  aria-hidden="true"
+                />
+
+                {/* Slim Floating Glass Bottom Bar */}
+                <div className="relative z-10 px-3.5 py-3 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <h4 className="font-display font-semibold text-sm tracking-tight text-white leading-tight truncate">
+                      <ScrambleTitle
+                        text={project.name}
+                        isHovered={isFacetHovered}
+                        reducedMotion={reducedMotion}
+                      />
+                    </h4>
+                    <div className="text-[10px] font-mono text-white/75 leading-tight truncate mt-0.5">
+                      {project.domain}
                     </div>
-
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/[0.035] border border-slate-200/90 text-[9.5px] font-mono font-semibold text-slate-700 uppercase tracking-[0.1em] shrink-0">
-                      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                        {!reducedMotion && (
-                          <span
-                            className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
-                              }`}
-                          />
-                        )}
-                        <span
-                          className={`relative inline-flex rounded-full h-1.5 w-1.5 ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
-                            }`}
-                        />
-                      </span>
-                      {sysTag}
-                    </span>
-                  </div>
-
-                  <p className="relative z-10 text-[12.5px] text-slate-500 leading-[1.55] line-clamp-2 mt-2.5">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="relative z-10 bg-slate-50/80 backdrop-blur-sm px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-[11px] font-mono text-slate-700 min-w-0 truncate">
-                    <Globe
-                      className={`w-3 h-3 shrink-0 ${isRed ? 'text-[#DC2626]' : 'text-[#2563EB]'}`}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{project.domain}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -965,7 +1051,7 @@ export function LiveProjectsShowcase({
                         openProjectLightbox(project, e.currentTarget.closest('[role="button"]') as HTMLElement | null);
                       }}
                       aria-label={`Inspect ${project.name} in 3D`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-[11px] font-semibold text-slate-600 hover:border-[#2563EB]/40 hover:bg-blue-50/70 hover:text-[#2563EB] group-hover:text-[#2563EB] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/55 hover:bg-slate-900/75 text-white border border-white/30 text-[11px] font-semibold transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3" aria-hidden="true" />
                       <span>3D</span>
@@ -976,7 +1062,7 @@ export function LiveProjectsShowcase({
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Visit ${project.name}`}
-                      className="group/visit inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.32)] hover:shadow-[0_6px_16px_-2px_rgba(37,99,235,0.42)] transition-all"
+                      className="group/visit inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.4)] transition-all"
                     >
                       <span>Visit</span>
                       <ArrowUpRight

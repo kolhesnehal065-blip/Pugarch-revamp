@@ -174,7 +174,7 @@ export function OurServicesShowcase() {
         {/* HUD Overlay Layer */}
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 lg:p-8">
           {/* Top Studio Header & Wayfinder */}
-          <div className="pt-20 sm:pt-20 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="pt-18 sm:pt-20 flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3">
             {/* Top-Left Live Status Pill */}
             <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-slate-200 shadow-2xs self-start">
               <span
@@ -203,8 +203,8 @@ export function OurServicesShowcase() {
             </div>
 
             {/* Top-Right Quick-Jump Station Pills & Skip Button */}
-            <div className="pointer-events-auto flex items-center gap-2 self-start md:self-auto max-w-full">
-              <div className="inline-flex items-center gap-1.5 p-1 rounded-full bg-white/85 backdrop-blur-md border border-slate-200 shadow-2xs overflow-x-auto no-scrollbar">
+            <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 w-full md:w-auto max-w-full">
+              <div className="flex-1 md:flex-initial inline-flex items-center gap-1 sm:gap-1.5 p-1 rounded-full bg-white/85 backdrop-blur-md border border-slate-200 shadow-2xs overflow-x-auto no-scrollbar">
                 {SERVICE_ROWS.map((row, idx) => {
                   const isActive = activeStationIndex === idx;
                   return (
@@ -261,7 +261,7 @@ export function OurServicesShowcase() {
           <article
             className={`${
               activeService ? 'pointer-events-auto' : 'pointer-events-none'
-            } rounded-2xl overflow-hidden bg-white/94 backdrop-blur-xl border border-[#e2e8f0] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] max-h-[48vh] md:max-h-none overflow-y-auto`}
+            } rounded-2xl overflow-hidden bg-white/94 backdrop-blur-xl border border-[#e2e8f0] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] max-h-[44vh] md:max-h-none overflow-y-auto`}
           >
             <div className="h-[3px] w-full bg-gradient-to-r from-[#be185d] to-[#7e22ce]" />
             <div className="p-4 sm:p-6">
