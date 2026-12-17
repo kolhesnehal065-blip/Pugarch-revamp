@@ -37,7 +37,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       />
 
       {/* HOME SECTION 2: ABOUT US & MISSION / VISION / VALUES */}
-      <section id="home-about" className="scroll-mt-20 relative overflow-hidden py-14 sm:py-20 bg-slate-50/70 border-t border-slate-200/80">
+      <section id="home-about" className="scroll-mt-20 relative overflow-hidden py-14 sm:py-20 bg-[#F4EFE8]/70 border-t border-[#E8DFD5]">
         <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
           <AboutPartnerShowcase />
 
@@ -46,12 +46,12 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       </section>
 
       {/* HOME SECTION 3: OUR SERVICES (FULL-BLEED 100VH FIRST-PERSON POV) */}
-      <section id="home-services" className="scroll-mt-20 relative w-full bg-[#FAFAFC] border-t border-slate-200/80">
+      <section id="home-services" className="scroll-mt-20 relative w-full bg-[#FAF7F2] border-t border-[#E8DFD5]">
         <OurServicesShowcase />
       </section>
 
       {/* HOME SECTION 3B / OUR PRODUCTS: FACILITY & FIELD MANAGEMENT SOLUTIONS */}
-      <section id="home-products" className="scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-slate-50/70 border-t border-slate-200/80">
+      <section id="home-products" className="scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-[#F4EFE8]/70 border-t border-[#E8DFD5]">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProductShowcases
             onOpenSandbox={(proto) => {
@@ -65,7 +65,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       </section>
 
       {/* HOME SECTION 4: LIVE PROJECTS */}
-      <section className="py-14 bg-white/75 border-t border-slate-200/80">
+      <section className="py-14 bg-[#FAF7F2]/85 border-t border-[#E8DFD5]">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Live Deployed Projects Directory */}
           <LiveProjectsShowcase
@@ -82,24 +82,24 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       <SectorTelemetryGrid />
 
       {/* HOME SECTION 6: OUR CLIENTS */}
-      <section id="home-clients" className="scroll-mt-20 py-12 bg-white/75 border-t border-slate-200/80 overflow-x-clip">
+      <section id="home-clients" className="scroll-mt-20 py-12 bg-[#FAF7F2]/85 border-t border-[#E8DFD5] overflow-x-clip">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <StaggerReveal className="text-center max-w-2xl mx-auto mb-7" stagger={0.1}>
-            <div data-reveal className="text-xs font-mono font-semibold text-[#DC2626]">
+            <div data-reveal className="text-xs font-mono font-semibold text-[#641B34]">
               06. Trusted Collaborations
             </div>
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight"
+              className="font-display font-extrabold text-3xl sm:text-4xl text-[#1A1115] mt-2 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
               Our{' '}
-              <span className="bg-gradient-to-r from-[#DC2626] to-[#2563EB] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#641B34] to-[#8C6A58] bg-clip-text text-transparent">
                 Clients
               </span>
             </SplitHeadline>
-            <p data-reveal className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            <p data-reveal className="text-sm sm:text-base text-[#5B4E53] mt-3 leading-relaxed">
               We&apos;re proud to collaborate with industry-leading organizations that trust us to deliver
               innovation and results.
             </p>

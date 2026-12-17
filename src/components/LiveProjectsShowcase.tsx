@@ -15,59 +15,6 @@ interface LiveProjectsShowcaseProps {
   onOpenSandbox: (proto: PrototypeKey) => void;
 }
 
-const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_/#';
-
-function ScrambleTitle({
-  text,
-  isHovered,
-  reducedMotion,
-}: {
-  text: string;
-  isHovered: boolean;
-  reducedMotion: boolean;
-}) {
-  const [display, setDisplay] = useState(text);
-
-  useEffect(() => {
-    if (!isHovered || reducedMotion) {
-      setDisplay(text);
-      return;
-    }
-
-    let frame = 0;
-    const totalFrames = 14;
-    let timer = 0;
-
-    const step = () => {
-      frame++;
-      const revealCount = Math.floor((frame / totalFrames) * text.length);
-      const next = text
-        .split('')
-        .map((ch, idx) => {
-          if (ch === ' ') return ' ';
-          if (idx < revealCount) return ch;
-          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
-        })
-        .join('');
-      setDisplay(next);
-
-      if (frame < totalFrames) {
-        timer = window.setTimeout(step, 24);
-      } else {
-        setDisplay(text);
-      }
-    };
-
-    step();
-    return () => {
-      window.clearTimeout(timer);
-      setDisplay(text);
-    };
-  }, [isHovered, text, reducedMotion]);
-
-  return <>{display}</>;
-}
-
 function ProjectThreeCanvas({
   accent,
   reducedMotion,
@@ -152,16 +99,6 @@ function ProjectThreeCanvas({
     const points = new THREE.Points(ptsGeom, ptsMat);
     group.add(points);
 
-    let targetX = 0;
-    let targetY = 0;
-    const onPointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.8;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.6;
-    };
-    container.addEventListener('pointermove', onPointerMove, { passive: true });
-
     const onResize = () => {
       const w = container.clientWidth;
       const h = container.clientHeight;
@@ -185,9 +122,6 @@ function ProjectThreeCanvas({
         globeMesh.rotation.x = Math.sin(t * 0.35) * 0.15;
         ringMesh.rotation.z = t * 0.18;
         points.rotation.y = -t * 0.16;
-
-        group.rotation.y += (targetX - group.rotation.y) * 0.08;
-        group.rotation.x += (targetY - group.rotation.x) * 0.08;
       }
 
       renderer.render(scene, camera);
@@ -201,7 +135,6 @@ function ProjectThreeCanvas({
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
-      container.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
       globeGeom.dispose();
       globeMat.dispose();
@@ -232,7 +165,6 @@ export function LiveProjectsShowcase({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const [hoveredFacetIdx, setHoveredFacetIdx] = useState<number | null>(null);
 
   // Build 12 orbital slots (2 passes of LIVE_PROJECTS) for a full 360° 3D cloud around the center text
   const orbitalItems = useMemo(
@@ -268,9 +200,6 @@ export function LiveProjectsShowcase({
   const dragLockRef = useRef<'none' | 'pending' | 'horizontal' | 'vertical'>('none');
   const lastDragTimeRef = useRef(0);
   const dragVelocityRef = useRef(0);
-  const parallaxRef = useRef({ targetX: 0, targetY: 0, currentX: 0, currentY: 0 });
-  const hoveredIdxRef = useRef<number | null>(null);
-  const hoverBoostsRef = useRef<number[]>([]);
   const frontHalfRef = useRef<boolean[]>([]);
   const stageSizeRef = useRef({ width: 1280, height: 680 });
   const isAutoScrollPausedRef = useRef(false);
@@ -284,10 +213,6 @@ export function LiveProjectsShowcase({
     originRectRef.current = sourceEl ? sourceEl.getBoundingClientRect() : null;
     setSelectedProject(project);
   }, []);
-
-  useEffect(() => {
-    hoveredIdxRef.current = hoveredFacetIdx;
-  }, [hoveredFacetIdx]);
 
   useEffect(() => {
     isAutoScrollPausedRef.current = isAutoScrollPaused;
@@ -414,7 +339,7 @@ export function LiveProjectsShowcase({
       window.addEventListener('resize', updateStageSize, { passive: true });
     }
 
-    const layoutCards = (dt = 0.016) => {
+    const layoutCards = () => {
       const stageW = stageSizeRef.current.width;
       const stageH = stageSizeRef.current.height;
       const isMobile = stageW < 640;
@@ -422,9 +347,6 @@ export function LiveProjectsShowcase({
       const ry = isMobile ? stageH * 0.36 : stageH * 0.37;
       const safeRx = isMobile ? Math.min(stageW * 0.42, 230) : 390;
       const safeRy = isMobile ? 145 : 175;
-      const px = parallaxRef.current.currentX;
-      const py = parallaxRef.current.currentY;
-      const hoverEase = 1 - Math.exp(-11 * dt);
 
       for (let i = 0; i < count; i++) {
         const el = cardRefs.current[i];
@@ -435,11 +357,10 @@ export function LiveProjectsShowcase({
         const depth01 = (zNorm + 1) * 0.5; // 0 .. 1
 
         const tier = ORBIT_TIER_OFFSETS[i % ORBIT_TIER_OFFSETS.length];
-        const x = Math.sin(theta) * rx + px * (10 + depth01 * 18);
+        const x = Math.sin(theta) * rx;
         let y =
           tier * ry +
-          Math.sin(theta * 2 + i * 1.15) * (isMobile ? 10 : 16) +
-          py * (6 + depth01 * 12);
+          Math.sin(theta * 2 + i * 1.15) * (isMobile ? 10 : 16);
 
         // Smooth C1-continuous elliptical safe-zone push around the center heading (blended cleanly with smoothstep)
         const normX = x / safeRx;
@@ -457,35 +378,16 @@ export function LiveProjectsShowcase({
           y = y * (1 - blend) + signY * smoothMaxY * blend;
         }
 
-        const baseScale = (isMobile ? 0.56 : 0.58) + depth01 * 0.48;
-        const isFrontHalf = zNorm >= 0 && baseScale >= 0.82;
+        const scale = (isMobile ? 0.56 : 0.58) + depth01 * 0.48;
+        const isFrontHalf = zNorm >= 0 && scale >= 0.82;
         frontHalfRef.current[i] = isFrontHalf;
 
-        const isHovered = hoveredIdxRef.current === i;
-        if (isHovered && !isFrontHalf) {
-          hoveredIdxRef.current = null;
-          setHoveredFacetIdx((prev) => (prev === i ? null : prev));
-        }
-        const allowHover = isFrontHalf && isHovered;
-        const prevBoost = hoverBoostsRef.current[i] ?? 0;
-        const targetBoost = allowHover ? 1 : 0;
-        const hoverBoost = reducedMotion
-          ? targetBoost
-          : prevBoost + (targetBoost - prevBoost) * hoverEase;
-        hoverBoostsRef.current[i] = hoverBoost;
+        const opacity = 0.34 + depth01 * 0.66;
 
-        const scale = baseScale * (1 + hoverBoost * 0.14);
-
-        const baseOpacity = 0.34 + depth01 * 0.66;
-        const opacity = baseOpacity + (1 - baseOpacity) * hoverBoost;
-
-        // Strict depth-sorted layering: back half (0..49) behind center heading (50), front half (51..100) in front, hovered card on top (110)
-        const zIndex =
-          allowHover || hoverBoost > 0.05
-            ? 110
-            : isFrontHalf
-              ? Math.max(51, Math.round(depth01 * 100))
-              : Math.min(49, Math.round(depth01 * 100));
+        // Strict depth-sorted layering: back half (0..49) behind center heading (50), front half (51..100) in front
+        const zIndex = isFrontHalf
+          ? Math.max(51, Math.round(depth01 * 100))
+          : Math.min(49, Math.round(depth01 * 100));
 
         const nextPointerEvents = isFrontHalf ? 'auto' : 'none';
 
@@ -572,13 +474,7 @@ export function LiveProjectsShowcase({
         orbitTargetOffsetRef.current -= stepDelta;
       }
 
-      const parallaxEase = 1 - Math.exp(-6.5 * dt);
-      parallaxRef.current.currentX +=
-        (parallaxRef.current.targetX - parallaxRef.current.currentX) * parallaxEase;
-      parallaxRef.current.currentY +=
-        (parallaxRef.current.targetY - parallaxRef.current.currentY) * parallaxEase;
-
-      layoutCards(dt);
+      layoutCards();
       rafId = requestAnimationFrame(tick);
     };
 
@@ -805,14 +701,6 @@ export function LiveProjectsShowcase({
           }
         }}
         onPointerMove={(e) => {
-          if (e.pointerType !== 'touch') {
-            const rect = e.currentTarget.getBoundingClientRect();
-            if (rect.width && rect.height) {
-              parallaxRef.current.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-              parallaxRef.current.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-            }
-          }
-
           if (dragLockRef.current === 'none' || dragLockRef.current === 'vertical') return;
 
           const totalDx = e.clientX - dragStartXRef.current;
@@ -869,9 +757,6 @@ export function LiveProjectsShowcase({
         }}
         onMouseLeave={() => {
           setIsAutoScrollPaused(false);
-          setHoveredFacetIdx(null);
-          parallaxRef.current.targetX = 0;
-          parallaxRef.current.targetY = 0;
         }}
         onFocusCapture={() => setIsAutoScrollPaused(true)}
         onBlurCapture={(e) => {
@@ -939,8 +824,6 @@ export function LiveProjectsShowcase({
           </div>
 
           {orbitalItems.map(({ project, slotKey }, idx) => {
-            const isFacetHovered = hoveredFacetIdx === idx;
-
             return (
               <div
                 key={slotKey}
@@ -954,19 +837,6 @@ export function LiveProjectsShowcase({
                     return;
                   }
                   openProjectLightbox(project, e.currentTarget);
-                }}
-                onMouseEnter={() => {
-                  if (!frontHalfRef.current[idx]) return;
-                  hoveredIdxRef.current = idx;
-                  setIsAutoScrollPaused(true);
-                  setHoveredFacetIdx(idx);
-                }}
-                onMouseLeave={() => {
-                  if (hoveredIdxRef.current === idx) {
-                    hoveredIdxRef.current = null;
-                  }
-                  setIsAutoScrollPaused(false);
-                  setHoveredFacetIdx((prev) => (prev === idx ? null : prev));
                 }}
                 onKeyDown={(e) => {
                   if (!frontHalfRef.current[idx]) return;
@@ -985,11 +855,7 @@ export function LiveProjectsShowcase({
                   backfaceVisibility: 'hidden',
                   contain: 'layout style paint',
                 }}
-                className={`group absolute w-[285px] sm:w-[320px] h-[190px] sm:h-[210px] rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-900 flex flex-col justify-end transition-[border-color,box-shadow] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
-                  isFacetHovered
-                    ? 'shadow-[0_24px_50px_-12px_rgba(37,99,235,0.24),0_12px_28px_-8px_rgba(220,38,38,0.18)]'
-                    : 'shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.06)]'
-                }`}
+                className="absolute w-[285px] sm:w-[320px] h-[190px] sm:h-[210px] rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-900 flex flex-col justify-end shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.06)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               >
                 {/* Full-bleed Project Image */}
                 {project.image && (
@@ -999,23 +865,9 @@ export function LiveProjectsShowcase({
                     aria-hidden="true"
                     loading="eager"
                     decoding="async"
-                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
+                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-[1.12]"
                   />
                 )}
-
-                {/* Soft red-to-blue gradient accent only on hover (front-facing cards) */}
-                <div
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] z-20 bg-gradient-to-r from-[#DC2626] via-[#7C3AED] to-[#2563EB] transition-opacity duration-300 ${
-                    isFacetHovered ? 'opacity-100' : 'opacity-0'
-                  }`}
-                  aria-hidden="true"
-                />
-
-                {/* Subtle hover sheen */}
-                <div
-                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/30 to-transparent z-20"
-                  aria-hidden="true"
-                />
 
                 {/* Top-Left Frosted Category Pill */}
                 <span className="absolute top-3 left-3 z-10 inline-flex items-center bg-white/92 text-[10px] font-medium text-slate-800 border border-white/70 rounded-full px-2.5 py-0.5 shadow-2xs">
@@ -1032,11 +884,7 @@ export function LiveProjectsShowcase({
                 <div className="relative z-10 px-3.5 py-3 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <h4 className="font-display font-semibold text-sm tracking-tight text-white leading-tight truncate">
-                      <ScrambleTitle
-                        text={project.name}
-                        isHovered={isFacetHovered}
-                        reducedMotion={reducedMotion}
-                      />
+                      {project.name}
                     </h4>
                     <div className="text-[10px] font-mono text-white/75 leading-tight truncate mt-0.5">
                       {project.domain}

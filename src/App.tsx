@@ -220,7 +220,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative">
       {/* Inertial Desktop Smooth Wheel Scrolling */}
       <SmoothScrollController />
 
@@ -243,7 +243,7 @@ export default function App() {
       {/* Top Scroll Progress Bar */}
       <div
         ref={scrollBarRef}
-        className="fixed top-0 left-0 w-full origin-left h-[2.5px] bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 will-change-transform"
+        className="fixed top-0 left-0 w-full origin-left h-[2.5px] bg-gradient-to-r from-[#641B34] via-[#882546] to-[#3B0D1D] z-50 will-change-transform"
         style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
@@ -341,7 +341,7 @@ export default function App() {
                     }
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${active ? 'bg-[#FDF2F3] text-[#BC1823] font-semibold' : 'hover:bg-[#F8F9FC]'
+                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${active ? 'bg-[#F7ECF0] text-[#641B34] font-semibold' : 'hover:bg-[#FAF7F2]'
                     }`}
                 >
                   {item.label}
@@ -724,7 +724,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-[#5D297D] hover:text-white hover:bg-gradient-to-br hover:from-[#BC1823] hover:to-[#5D297D] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(93,41,125,0.28)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFFDFA]/95 backdrop-blur-md border border-[#E8DFD5] text-[#641B34] hover:text-white hover:bg-gradient-to-br hover:from-[#641B34] hover:to-[#3B0D1D] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(100,27,52,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

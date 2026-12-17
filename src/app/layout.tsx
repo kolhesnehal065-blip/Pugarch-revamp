@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
+import { Dancing_Script, Inter, JetBrains_Mono, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
 
 const inter = Inter({
@@ -31,6 +31,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const dancingScript = Dancing_Script({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-script',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',
   description:
@@ -54,9 +61,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable}`}
     >
-      <body className="bg-white text-[#181A20] antialiased selection:bg-[#5D297D] selection:text-white">
+      <body className="bg-[#FAF7F2] text-[#1A1115] antialiased selection:bg-[#641B34] selection:text-white">
         {children}
       </body>
     </html>
