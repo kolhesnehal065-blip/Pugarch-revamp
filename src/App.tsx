@@ -15,15 +15,17 @@ import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
 import { FooterTelemetryBackground } from './components/backgrounds/FooterTelemetryBackground';
 import { FloatingFooterPanel } from './components/FloatingFooterPanel';
+import dynamic from 'next/dynamic';
 import { HomePage } from './views/HomePage';
-import { AboutPage } from './views/AboutPage';
-import { ServicesPage } from './views/ServicesPage';
-import { WorkPage } from './views/WorkPage';
-import { BlogsPage } from './views/BlogsPage';
-import { CareersPage } from './views/CareersPage';
-import { ContactPage } from './views/ContactPage';
-import { TalkToUsPage } from './views/TalkToUsPage';
-import { PoliciesPage } from './views/PoliciesPage';
+
+const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
+const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
+const WorkPage = dynamic(() => import('./views/WorkPage').then((m) => m.WorkPage));
+const BlogsPage = dynamic(() => import('./views/BlogsPage').then((m) => m.BlogsPage));
+const CareersPage = dynamic(() => import('./views/CareersPage').then((m) => m.CareersPage));
+const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
+const TalkToUsPage = dynamic(() => import('./views/TalkToUsPage').then((m) => m.TalkToUsPage));
+const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
 
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
@@ -52,9 +54,12 @@ export default function App() {
   const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
   const pageContainerRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
     const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
@@ -92,12 +97,25 @@ export default function App() {
   }, [navigate]);
 
   useEffect(() => {
+    let rafId: number | null = null;
     const handleScroll = () => {
-      const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
-      setScrollProgress(Math.min(100, (window.scrollY / maxScroll) * 100));
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        const pct = Math.min(100, (window.scrollY / maxScroll) * 100);
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${pct / 100})`;
+        }
+        setIsScrolled((prev) => (prev === (pct > 1.5) ? prev : pct > 1.5));
+        setShowBackToTop((prev) => (prev === (pct > 18) ? prev : pct > 18));
+      });
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -109,8 +127,10 @@ export default function App() {
       const y = e.clientY;
       if (rafId !== null) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--cursor-x', `${x}px`);
-        document.documentElement.style.setProperty('--cursor-y', `${y}px`);
+        const el = glowRef.current;
+        if (!el) return;
+        el.style.setProperty('--cursor-x', `${x}px`);
+        el.style.setProperty('--cursor-y', `${y}px`);
       });
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -216,21 +236,23 @@ export default function App() {
 
       {/* Global Fluid Cursor Spotlight */}
       <div
+        ref={glowRef}
         className="fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
         aria-hidden="true"
       />
 
       {/* Top Scroll Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 transition-all duration-100"
-        style={{ width: `${scrollProgress}%` }}
+        ref={progressBarRef}
+        className="fixed top-0 left-0 w-full h-[2.5px] origin-left bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 will-change-transform"
+        style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
 
       {/* Sticky 3-Zone Top Navigation Header */}
       <header
         className={`sticky top-0 z-40 glass-nav ${
-          scrollProgress > 1.5 ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
+          isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
@@ -698,7 +720,7 @@ export default function App() {
       </footer>
 
       {/* Floating Back-to-Top Button */}
-      {scrollProgress > 18 && (
+      {showBackToTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
