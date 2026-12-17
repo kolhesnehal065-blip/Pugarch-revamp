@@ -90,12 +90,15 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
   const oakAlbedoCanvas = document.createElement('canvas');
   const oakBumpCanvas = document.createElement('canvas');
   const oakRoughCanvas = document.createElement('canvas');
-  oakAlbedoCanvas.width = oakBumpCanvas.width = oakRoughCanvas.width = 1024;
-  oakAlbedoCanvas.height = oakBumpCanvas.height = oakRoughCanvas.height = 1024;
+  oakAlbedoCanvas.width = oakBumpCanvas.width = oakRoughCanvas.width = 256;
+  oakAlbedoCanvas.height = oakBumpCanvas.height = oakRoughCanvas.height = 256;
 
   const aCtx = oakAlbedoCanvas.getContext('2d')!;
   const bCtx = oakBumpCanvas.getContext('2d')!;
   const rCtx = oakRoughCanvas.getContext('2d')!;
+  aCtx.scale(0.25, 0.25);
+  bCtx.scale(0.25, 0.25);
+  rCtx.scale(0.25, 0.25);
 
   const oakPalette = ['#C8A986', '#BFA07A', '#D1B492', '#B5946E'];
   const cols = 6;
@@ -194,11 +197,13 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
   // 2. American Walnut Tabletop Texture (1024x1024: Albedo + Bump)
   const walnutAlbedoCanvas = document.createElement('canvas');
   const walnutBumpCanvas = document.createElement('canvas');
-  walnutAlbedoCanvas.width = walnutBumpCanvas.width = 1024;
-  walnutAlbedoCanvas.height = walnutBumpCanvas.height = 1024;
+  walnutAlbedoCanvas.width = walnutBumpCanvas.width = 256;
+  walnutAlbedoCanvas.height = walnutBumpCanvas.height = 256;
 
   const waCtx = walnutAlbedoCanvas.getContext('2d')!;
   const wbCtx = walnutBumpCanvas.getContext('2d')!;
+  waCtx.scale(0.25, 0.25);
+  wbCtx.scale(0.25, 0.25);
 
   const walnutGrad = waCtx.createLinearGradient(0, 0, 1024, 0);
   walnutGrad.addColorStop(0, '#4E3220');
@@ -251,12 +256,13 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
 
   // 3. Architectural Lime-Plaster Micro-Grain Bump (1024x1024)
   const plasterCanvas = document.createElement('canvas');
-  plasterCanvas.width = 1024;
-  plasterCanvas.height = 1024;
+  plasterCanvas.width = 256;
+  plasterCanvas.height = 256;
   const pCtx = plasterCanvas.getContext('2d')!;
+  pCtx.scale(0.25, 0.25);
   pCtx.fillStyle = '#909090';
   pCtx.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 4500; i++) {
+  for (let i = 0; i < 600; i++) {
     const x = rand() * 1024;
     const y = rand() * 1024;
     const v = Math.floor(115 + rand() * 70);
@@ -271,9 +277,10 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
 
   // 4. Acoustic Wood-Slat Feature Wall Texture (1024x1024: #B89670 oak slats over #18181B felt)
   const slatCanvas = document.createElement('canvas');
-  slatCanvas.width = 1024;
-  slatCanvas.height = 1024;
+  slatCanvas.width = 256;
+  slatCanvas.height = 256;
   const sCtx = slatCanvas.getContext('2d')!;
+  sCtx.scale(0.25, 0.25);
   sCtx.fillStyle = '#18181B';
   sCtx.fillRect(0, 0, 1024, 1024);
 
@@ -305,10 +312,12 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
   // 5. Fine Cotton-Oxford & Merino-Knit Fabric Weave Bump + Roughness (512x512)
   const fabricBumpCanvas = document.createElement('canvas');
   const fabricRoughCanvas = document.createElement('canvas');
-  fabricBumpCanvas.width = fabricRoughCanvas.width = 512;
-  fabricBumpCanvas.height = fabricRoughCanvas.height = 512;
+  fabricBumpCanvas.width = fabricRoughCanvas.width = 128;
+  fabricBumpCanvas.height = fabricRoughCanvas.height = 128;
   const fbCtx = fabricBumpCanvas.getContext('2d')!;
   const frCtx = fabricRoughCanvas.getContext('2d')!;
+  fbCtx.scale(0.25, 0.25);
+  frCtx.scale(0.25, 0.25);
 
   fbCtx.fillStyle = '#808080';
   fbCtx.fillRect(0, 0, 512, 512);
@@ -337,9 +346,10 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
 
   // 6. Hair Strand Micro-Bump Texture (512x512)
   const hairBumpCanvas = document.createElement('canvas');
-  hairBumpCanvas.width = 512;
-  hairBumpCanvas.height = 512;
+  hairBumpCanvas.width = 128;
+  hairBumpCanvas.height = 128;
   const hbCtx = hairBumpCanvas.getContext('2d')!;
+  hbCtx.scale(0.25, 0.25);
   hbCtx.fillStyle = '#808080';
   hbCtx.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 650; i++) {
@@ -522,9 +532,8 @@ export function ServiceOfficeCanvas({
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -547,7 +556,7 @@ export function ServiceOfficeCanvas({
 
     const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.15);
     keyLight.position.set(10, 18, 8);
-    keyLight.castShadow = true;
+    keyLight.castShadow = false;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 2;
     keyLight.shadow.camera.far = 65;
@@ -2998,7 +3007,10 @@ export function ServiceOfficeCanvas({
       return masked.tracks.length > 0 ? masked : null;
     };
 
-    void (async () => {
+    // Flip to true after compressing business-woman.glb & man-in-t-shirt-rigged.glb (<2MB)
+    const ENABLE_GLB_AVATARS = false;
+
+    if (ENABLE_GLB_AVATARS) void (async () => {
       const [manRiggedGltf, womanGltf] = await Promise.all([
         loadOptionalGltf('/assets/service/man-in-t-shirt-rigged.glb'),
         loadOptionalGltf('/assets/service/business-woman.glb'),
@@ -3556,22 +3568,37 @@ export function ServiceOfficeCanvas({
       rafId = requestAnimationFrame(tick);
     };
 
+    let isTabVisible = !document.hidden;
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible && isVisible && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else if (!isTabVisible && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     const io = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible && !rafId) {
+        if (isVisible && isTabVisible && !rafId) {
           lastTime = performance.now();
           rafId = requestAnimationFrame(tick);
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
         }
       },
       { threshold: 0.01 }
     );
     io.observe(mount);
 
-    rafId = requestAnimationFrame(tick);
-
     return () => {
       isDisposed = true;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       jumpHandlerRef.current = null;
       gsap.killTweensOf(camera.position);
       gsap.killTweensOf(currentLookAt);

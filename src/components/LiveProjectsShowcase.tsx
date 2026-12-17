@@ -269,13 +269,15 @@ export function LiveProjectsShowcase({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Continuous horizontal Figure-8 / S-curve wave motion with smooth hover pause
+  // Continuous horizontal Figure-8 / S-curve wave motion with cached layout & visibility gating
   useEffect(() => {
     const count = LIVE_PROJECTS.length;
+    const stage = stageRef.current;
+    let cachedStageW = stage ? stage.clientWidth : window.innerWidth;
+    const lastZIndices = new Array<number>(count).fill(-1);
 
     const layoutCards = () => {
-      const stage = stageRef.current;
-      const stageW = stage ? stage.clientWidth : window.innerWidth;
+      const stageW = cachedStageW || window.innerWidth;
       const cardW = Math.min(340, stageW * 0.84);
       const minStep = cardW + 44;
       const trackSpan = Math.max(stageW + cardW + 88, count * minStep);
@@ -301,19 +303,42 @@ export function LiveProjectsShowcase({
         const zIndex = isHovered ? 50 : Math.round(10 + depthNorm * 20);
 
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${y.toFixed(2)}px), 0) scale(${scale.toFixed(4)})`;
-        el.style.zIndex = String(zIndex);
+        if (lastZIndices[i] !== zIndex) {
+          lastZIndices[i] = zIndex;
+          el.style.zIndex = String(zIndex);
+        }
       }
     };
 
+    const ro =
+      stage && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver((entries) => {
+            const w = entries[0]?.contentRect.width;
+            if (w && w > 0) {
+              cachedStageW = w;
+              layoutCards();
+            }
+          })
+        : null;
+    if (ro && stage) ro.observe(stage);
+
+    layoutCards();
     if (reducedMotion) {
-      layoutCards();
-      return;
+      return () => {
+        ro?.disconnect();
+      };
     }
 
     let rafId = 0;
+    let isVisible = false;
+    let isTabVisible = !document.hidden;
     let lastTime = performance.now();
 
     const tick = (now: number) => {
+      if (!isVisible || !isTabVisible) {
+        rafId = 0;
+        return;
+      }
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -333,8 +358,52 @@ export function LiveProjectsShowcase({
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const startIfActive = () => {
+      if (isVisible && isTabVisible && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) {
+        startIfActive();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const io =
+      stage && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = entry.isIntersecting;
+              if (isVisible) {
+                startIfActive();
+              } else if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { rootMargin: '120px 0px', threshold: 0.01 }
+          )
+        : null;
+    if (io && stage) {
+      io.observe(stage);
+    } else {
+      isVisible = true;
+      startIfActive();
+    }
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      io?.disconnect();
+      ro?.disconnect();
+    };
   }, [reducedMotion, isAutoScrollPaused, selectedProject]);
 
   // GSAP Open Animation when selectedProject mounts

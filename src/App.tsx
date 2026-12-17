@@ -11,7 +11,6 @@ import {
 import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
 import { MagneticButton } from './components/MagneticButton';
-import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
 import { FooterTelemetryBackground } from './components/backgrounds/FooterTelemetryBackground';
 import { FloatingFooterPanel } from './components/FloatingFooterPanel';
@@ -58,7 +57,6 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
   const pageContainerRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
@@ -98,11 +96,23 @@ export default function App() {
 
   useEffect(() => {
     let rafId: number | null = null;
+    let maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+
+    const updateMaxScroll = () => {
+      maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    };
+
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(updateMaxScroll)
+        : null;
+    ro?.observe(document.documentElement);
+    window.addEventListener('resize', updateMaxScroll, { passive: true });
+
     const handleScroll = () => {
       if (rafId !== null) return;
       rafId = requestAnimationFrame(() => {
         rafId = null;
-        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
         const pct = Math.min(100, (window.scrollY / maxScroll) * 100);
         if (progressBarRef.current) {
           progressBarRef.current.style.transform = `scaleX(${pct / 100})`;
@@ -114,28 +124,8 @@ export default function App() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let rafId: number | null = null;
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
-      const x = e.clientX;
-      const y = e.clientY;
-      if (rafId !== null) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const el = glowRef.current;
-        if (!el) return;
-        el.style.setProperty('--cursor-x', `${x}px`);
-        el.style.setProperty('--cursor-y', `${y}px`);
-      });
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('resize', updateMaxScroll);
+      ro?.disconnect();
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, []);
@@ -221,25 +211,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 relative">
-      {/* Inertial Desktop Smooth Wheel Scrolling */}
-      <SmoothScrollController />
-
-      {/* Global Whole-Website Background Image */}
-      <div
-        className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/assets/site-background.jpg')" }}
-        aria-hidden="true"
-      />
-
       {/* Context-Aware Cursor Pill for Interactive Solution & Portfolio Cards */}
       <ContextCursorPill />
-
-      {/* Global Fluid Cursor Spotlight */}
-      <div
-        ref={glowRef}
-        className="fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
-        aria-hidden="true"
-      />
 
       {/* Top Scroll Progress Bar */}
       <div

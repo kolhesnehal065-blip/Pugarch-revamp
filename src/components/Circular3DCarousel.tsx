@@ -103,6 +103,23 @@ export function Circular3DCarousel({
   const isHovered = useRef(false);
   const isTweening = useRef(false);
   const activeRingIdxRef = useRef(0);
+  const [isInView, setIsInView] = useState(false);
+  const lastCardZRef = useRef<number[]>([]);
+  const lastCardPeRef = useRef<string[]>([]);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { rootMargin: '120px 0px', threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Responsive ResizeObserver
   useEffect(() => {
@@ -167,11 +184,17 @@ export function Circular3DCarousel({
 
         const opacity =
           facing >= 0.15 ? 0.42 + facing * 0.58 : Math.max(0, (facing + 0.15) * 1.5);
-        const blurPx = reducedMotion || facing > 0.88 ? 0 : (1 - Math.max(0, facing)) * 1.5;
         el.style.opacity = opacity.toFixed(3);
-        el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
-        el.style.zIndex = String(Math.round((facing + 1) * 50));
-        el.style.pointerEvents = facing > 0 ? 'auto' : 'none';
+        const nextZ = Math.round((facing + 1) * 50);
+        if (lastCardZRef.current[i] !== nextZ) {
+          lastCardZRef.current[i] = nextZ;
+          el.style.zIndex = String(nextZ);
+        }
+        const nextPe = facing > 0 ? 'auto' : 'none';
+        if (lastCardPeRef.current[i] !== nextPe) {
+          lastCardPeRef.current[i] = nextPe;
+          el.style.pointerEvents = nextPe;
+        }
       }
 
       const nextFront = computeFrontRingIndex(totalAngle);
@@ -230,12 +253,13 @@ export function Circular3DCarousel({
     [ringCount, spinToRingIndex]
   );
 
-  // Continuous 60fps GSAP ticker: orbital drift + smooth 3D parallax & velocity banking
+  // Continuous 60fps GSAP ticker: only runs while carousel is visible in viewport
   useEffect(() => {
-    if (reducedMotion || ringCount <= 1) return;
+    if (reducedMotion || ringCount <= 1 || !isInView) return;
 
     const speedDegPerSec = -8.5;
     const onTick = (_time: number, deltaMs: number) => {
+      if (document.hidden) return;
       const dt = Math.min(deltaMs / 1000, 0.05);
 
       if (autoDrift && !isHovered.current && !isDragging && !isTweening.current) {
@@ -259,7 +283,7 @@ export function Circular3DCarousel({
     return () => {
       gsap.ticker.remove(onTick);
     };
-  }, [applyTransform, autoDrift, isDragging, reducedMotion, ringCount]);
+  }, [applyTransform, autoDrift, isDragging, isInView, reducedMotion, ringCount]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button, a')) return;
@@ -322,7 +346,7 @@ export function Circular3DCarousel({
   };
 
   const activeSourceIndex = ringEntries[activeRingIndex]?.sourceIndex ?? 0;
-  const isPaused = isDragging || isSpinning;
+  const isPaused = isDragging || isSpinning || !isInView;
 
   const handleScrollComplete = useCallback(() => {
     if (isDragging || isTweening.current) return;

@@ -35,7 +35,8 @@ export function ThreeSectionCanvas({
   className = '',
 }: ThreeSectionCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  const [isVisible, setIsVisible] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [webglSupported, setWebglSupported] = useState(false);
   const [tier, setTier] = useState<ResponsiveTier>({
@@ -78,6 +79,9 @@ export function ThreeSectionCanvas({
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setHasEntered(true);
+        }
       },
       { rootMargin: '120px 0px' }
     );
@@ -95,6 +99,7 @@ export function ThreeSectionCanvas({
       className={`absolute inset-0 pointer-events-none overflow-hidden select-none z-0 ${className}`}
       aria-hidden="true"
     >
+      {hasEntered && (
       <Canvas
         frameloop={isVisible ? 'always' : 'never'}
         dpr={tier.isMobile ? [1, 1.25] : [1, 1.75]}
@@ -110,6 +115,7 @@ export function ThreeSectionCanvas({
       >
         {children(tier)}
       </Canvas>
+      )}
     </div>
   );
 }

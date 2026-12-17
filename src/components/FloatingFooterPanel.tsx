@@ -51,6 +51,7 @@ export function FloatingFooterPanel({
       repeat: -1,
       yoyo: true,
       ease: 'sine.inOut',
+      paused: true,
     });
 
     if (!isCoarsePointer) {
@@ -59,7 +60,27 @@ export function FloatingFooterPanel({
       hoverYTo.current = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
     }
 
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              if (entry.isIntersecting) {
+                floatTweenRef.current?.play();
+              } else {
+                floatTweenRef.current?.pause();
+              }
+            },
+            { rootMargin: '80px 0px', threshold: 0.01 }
+          )
+        : null;
+    if (io) {
+      io.observe(el);
+    } else {
+      floatTweenRef.current.play();
+    }
+
     return () => {
+      io?.disconnect();
       floatTweenRef.current?.kill();
       gsap.killTweensOf(el);
     };
@@ -103,7 +124,7 @@ export function FloatingFooterPanel({
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`will-change-transform ${className}`}
+      className={className}
     >
       {children}
     </div>
