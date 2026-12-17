@@ -49,6 +49,7 @@ const NAV_LINKS: NavLinkItem[] = [
 
 export default function App() {
   const [route, setRoute] = useState<RouteKey>('home');
+  const [activeNav, setActiveNav] = useState('home');
   const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
@@ -235,45 +236,50 @@ export default function App() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Clean Brand Lockup */}
-          <button
-            type="button"
-            onClick={() => navigate('home')}
-            className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg hover:scale-[1.03] transition-transform duration-300"
-            aria-label="PugArch Technology Home"
-          >
-            <PugArchLogo variant="header" />
-          </button>
+         <button
+  type="button"
+  onClick={() => {
+    setActiveNav('home');
+    navigate('home');
+  }}
+  className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg transition-opacity duration-200 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D297D]/40 focus-visible:ring-offset-2"
+  aria-label="PugArch Technology Home"
+>
+  <PugArchLogo variant="header" />
+</button>
 
           {/* Zone 2: Clean Single-Line Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
-            {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    if (item.sectionId) {
-                      navigate(item.key, true, false);
-                      window.setTimeout(() => {
-                        document.getElementById(item.sectionId!)?.scrollIntoView({
-                          behavior: 'smooth',
-                          block: 'start',
-                        });
-                      }, 60);
-                    } else {
-                      navigate(item.key);
-                    }
-                  }}
-                  aria-current={active ? 'page' : undefined}
-                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${active ? 'nav-active' : ''
-                    }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
+<nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
+  {NAV_LINKS.map((item) => {
+    const active = activeNav === item.id;
+
+    return (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => {
+          setActiveNav(item.id);
+
+          if (item.sectionId) {
+            navigate(item.key, true, false);
+            window.setTimeout(() => {
+              document.getElementById(item.sectionId!)?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+              });
+            }, 60);
+          } else {
+            navigate(item.key);
+          }
+        }}
+        aria-current={active ? 'page' : undefined}
+        className={`nav-link relative py-2 hover:text-[#BC1823] transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D297D]/40 focus-visible:ring-offset-4 rounded-sm ${active ? 'nav-active text-[#BC1823]' : ''}`}
+      >
+        {item.label}
+      </button>
+    );
+  })}
+</nav>
 
           {/* Zone 3: Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
@@ -301,12 +307,13 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
             {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
+              const active = activeNav === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
+                    setActiveNav(item.id);
                     if (item.sectionId) {
                       navigate(item.key, true, false);
                       window.setTimeout(() => {

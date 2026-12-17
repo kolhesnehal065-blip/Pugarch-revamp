@@ -850,7 +850,7 @@ export function HeroArchitecturalSection({
             {/* Primary H1 Headline */}
             <h1
               style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-              className="mt-5 sm:mt-6 font-extrabold text-3xl sm:text-5xl lg:text-[56px] text-[#0F172A] tracking-[-0.025em] leading-[1.08] sm:leading-[1.06]"
+             className="mt-5 sm:mt-6 font-extrabold text-3xl sm:text-5xl lg:text-[56px] text-[#0F172A] tracking-[-0.03em] leading-[1.12] sm:leading-[1.08] lg:leading-[1.06] max-w-3xl"
             >
               Turning Ideas into{' '}
               <span className="bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#5D297D] bg-clip-text text-transparent">
@@ -892,28 +892,31 @@ export function HeroArchitecturalSection({
               </button>
             </div>
 
-            {/* Architectural Trust & Capability Strip */}
-            <div className="mt-9 pt-6 border-t border-slate-200/80 w-full max-w-xl grid grid-cols-3 gap-4 sm:gap-6">
-              <div>
-                <div className="font-mono text-sm sm:text-base font-bold text-[#0F172A]">15+</div>
-                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
-                  Enterprise &amp; GovTech Deployments
-                </div>
-              </div>
-              <div>
-                <div className="font-mono text-sm sm:text-base font-bold text-[#2563EB]">ISO Certified</div>
-                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
-                  9001 · 20000-1 · 27001
-                </div>
-              </div>
-              <div>
-                <div className="font-mono text-sm sm:text-base font-bold text-[#BC1823]">GIS · AI · ERP</div>
-                <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
-                  Offline-First Field Stack
-                </div>
-              </div>
-            </div>
-          </div>
+            
+{/* Architectural Trust & Capability Strip */}
+<div className="mt-10 pt-6 border-t border-slate-200/80 w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <div className="rounded-xl border border-slate-200 bg-white/90 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <div className="font-mono text-xl font-bold text-[#0F172A]">15+</div>
+    <div className="text-xs font-medium text-slate-600 mt-2 leading-relaxed">
+      Enterprise &amp; GovTech Deployments
+    </div>
+  </div>
+
+  <div className="rounded-xl border border-blue-100 bg-blue-50/70 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <div className="font-mono text-lg font-bold text-[#2563EB]">ISO Certified</div>
+    <div className="text-xs font-medium text-slate-600 mt-2 leading-relaxed">
+      9001 · 20000-1 · 27001
+    </div>
+  </div>
+
+  <div className="rounded-xl border border-rose-100 bg-rose-50/60 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <div className="font-mono text-lg font-bold text-[#BC1823]">GIS · AI · ERP</div>
+    <div className="text-xs font-medium text-slate-600 mt-2 leading-relaxed">
+      Offline-First Field Stack
+    </div>
+  </div>
+</div>
+</div>
 
           {/* Mobile spacer so 3D sculpture framed below copy has breathing room */}
           <div className="lg:col-span-5 h-52 sm:h-72 lg:h-0 pointer-events-none" aria-hidden="true" />

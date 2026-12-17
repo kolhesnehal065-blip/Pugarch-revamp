@@ -238,7 +238,7 @@ button:not(:disabled):active,
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -6px;
+  bottom: -5px;
   left: 0;
   right: 0;
   height: 2px;
@@ -246,7 +246,7 @@ button:not(:disabled):active,
   background: linear-gradient(90deg, #BC1823, #5D297D);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s ease;
 }
 
 .nav-link:hover::after {
