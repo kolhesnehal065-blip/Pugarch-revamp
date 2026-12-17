@@ -252,7 +252,7 @@ export function LiveProjectsShowcase({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Multi-directional word arrival animation for centered heading + subtext
+  // Bidirectional scroll-triggered word landing animation for centered heading + subtext
   useEffect(() => {
     const container = centerHeadingRef.current;
     if (!container || reducedMotion) return;
@@ -261,56 +261,45 @@ export function LiveProjectsShowcase({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
-          start: 'top 84%',
-          once: true,
+          start: 'top 85%',
+          end: 'bottom 15%',
+          toggleActions: 'play reverse play reverse',
         },
         defaults: {
-          duration: 0.75,
+          duration: 0.72,
           ease: 'power3.out',
         },
       });
 
       tl.fromTo(
-        '[data-hero-projects]',
-        { x: -60, opacity: 0, filter: 'blur(6px)' },
-        { x: 0, opacity: 1, filter: 'blur(0px)', clearProps: 'filter,transform' },
+        '[data-hero-eyebrow]',
+        { y: -14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55 },
         0
       )
         .fromTo(
-          '[data-hero-engineered]',
-          { x: 35, y: -35, opacity: 0 },
-          { x: 0, y: 0, opacity: 1, clearProps: 'transform' },
-          0.08
+          '[data-hero-projects]',
+          { x: -55, opacity: 0, filter: 'blur(6px)' },
+          { x: 0, opacity: 1, filter: 'blur(0px)' },
+          0.06
         )
         .fromTo(
-          '[data-hero-amp]',
-          { scale: 0.4, rotation: -18, opacity: 0 },
-          { scale: 1, rotation: 0, opacity: 1, clearProps: 'transform' },
-          0.16
+          '[data-hero-engineered]',
+          { x: 35, y: -30, opacity: 0 },
+          { x: 0, y: 0, opacity: 1 },
+          0.14
         )
         .fromTo(
           '[data-hero-live]',
-          { x: -35, y: 35, opacity: 0 },
-          { x: 0, y: 0, opacity: 1, clearProps: 'transform' },
-          0.24
-        )
-        .fromTo(
-          '[data-hero-on-the]',
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, clearProps: 'transform' },
-          0.32
-        )
-        .fromTo(
-          '[data-hero-web]',
-          { x: 60, opacity: 0 },
-          { x: 0, opacity: 1, clearProps: 'transform' },
-          0.4
+          { x: -30, y: 32, opacity: 0 },
+          { x: 0, y: 0, opacity: 1 },
+          0.22
         )
         .fromTo(
           '[data-hero-subtext]',
           { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform' },
-          '>+0.45'
+          { y: 0, opacity: 1, duration: 0.6 },
+          0.34
         );
     }, container);
 
@@ -635,14 +624,14 @@ export function LiveProjectsShowcase({
   }, [selectedProject, handleCloseModal]);
 
   return (
-    <div className="bg-[#FAFAFC] rounded-2xl p-1 sm:p-2">
+    <div className="bg-transparent rounded-2xl p-1 sm:p-2">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 relative z-40">
         <StaggerReveal stagger={0.08}>
           <div
             data-reveal
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-mono font-semibold tracking-wider uppercase shadow-xs"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFDFA]/80 border border-[#641B34]/20 text-[#641B34] text-[11px] font-mono font-semibold tracking-wider uppercase shadow-2xs"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#641B34]" />
             <span>Live Client Portals &amp; Deployed Applications</span>
           </div>
         </StaggerReveal>
@@ -652,7 +641,7 @@ export function LiveProjectsShowcase({
               type="button"
               onClick={() => scrollProjects('left')}
               aria-label="Scroll projects left"
-              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#2563EB] hover:text-[#2563EB] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[#FFFDFA]/85 border border-[#D4BC96] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -660,7 +649,7 @@ export function LiveProjectsShowcase({
               type="button"
               onClick={() => scrollProjects('right')}
               aria-label="Scroll projects right"
-              className="w-9 h-9 rounded-full bg-white border border-[#e2e8f0] text-[#0f172a] hover:border-[#2563EB] hover:text-[#2563EB] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[#FFFDFA]/85 border border-[#D4BC96] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -668,7 +657,7 @@ export function LiveProjectsShowcase({
           <button
             type="button"
             onClick={() => onNavigate('work')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#641B34] hover:bg-[#4E1428] text-[#FFFDFA] text-xs font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap"
           >
             <span>View All Work &amp; Sandboxes</span>
             <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -676,10 +665,10 @@ export function LiveProjectsShowcase({
         </div>
       </div>
 
-      {/* Light-Theme Full-Width (100vw) 3D Orbital Depth-of-Field Cloud */}
+      {/* Warm Champagne Full-Width (100vw) 3D Orbital Depth-of-Field Cloud */}
       <div
         ref={stageRef}
-        className={`relative w-screen left-1/2 -translate-x-1/2 overflow-x-clip overflow-y-visible bg-[#FAFAFC] touch-pan-y select-none ${
+        className={`relative w-screen left-1/2 -translate-x-1/2 overflow-x-clip overflow-y-visible bg-transparent touch-pan-y select-none ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
         onPointerDown={(e) => {
@@ -765,11 +754,17 @@ export function LiveProjectsShowcase({
           }
         }}
       >
-        {/* Subtle ambient center glow */}
+        {/* Subtle warm ivory center glow & architectural ring */}
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(37,99,235,0.05),rgba(220,38,38,0.03)_45%,transparent_75%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(255,253,250,0.48),rgba(100,27,52,0.06)_50%,transparent_76%)]"
           aria-hidden="true"
         />
+        <div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          aria-hidden="true"
+        >
+          <div className="w-[420px] sm:w-[520px] aspect-square rounded-full border border-[#641B34]/15" />
+        </div>
 
         <div className="relative h-[600px] sm:h-[680px] lg:h-[740px] w-full">
           {/* Centered Hero Typography (unobstructed safe zone at z-50: above rear cards 0..49, below front cards 51..100) */}
@@ -778,47 +773,38 @@ export function LiveProjectsShowcase({
               ref={centerHeadingRef}
               className="flex flex-col items-center overflow-visible"
             >
-              <h3 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] text-[#0f172a] tracking-[-0.025em] leading-[1.18] max-w-2xl overflow-visible [text-wrap:balance]">
-                <span className="block sm:inline">
+              <div
+                data-hero-eyebrow
+                className="text-[10.5px] font-mono font-semibold tracking-[0.22em] uppercase text-[#5B4E53] mb-3 will-change-transform"
+              >
+                THE PUGARCH MINDSET
+              </div>
+              <h3
+                style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
+                className="font-extrabold text-4xl sm:text-5xl lg:text-[3.6rem] tracking-[-0.03em] leading-[1.06] max-w-2xl overflow-visible [text-wrap:balance]"
+              >
+                <span className="block text-[#1A1115]">
                   <span data-hero-projects className="inline-block will-change-transform">
-                    Projects
+                    Think
                   </span>{' '}
                   <span data-hero-engineered className="inline-block will-change-transform">
-                    Engineered
+                    beyond
                   </span>
-                </span>{' '}
-                <span className="block">
-                  <span
-                    data-hero-amp
-                    className="inline-block font-serif italic font-bold text-[#DC2626] pr-0.5 will-change-transform"
-                  >
-                    &amp;
-                  </span>{' '}
+                </span>
+                <span className="block mt-1">
                   <span
                     data-hero-live
-                    className="inline-block bg-gradient-to-r from-[#DC2626] via-[#7C3AED] to-[#2563EB] bg-clip-text text-transparent live-gradient-shimmer pb-0.5 will-change-transform"
+                    className="inline-block font-script font-bold text-[#641B34] text-[1.22em] leading-[0.88] tracking-normal pr-1 will-change-transform"
                   >
-                    Live
-                  </span>{' '}
-                  <span
-                    data-hero-on-the
-                    className="inline-block bg-gradient-to-r from-[#DC2626] via-[#7C3AED] to-[#2563EB] bg-clip-text text-transparent live-gradient-shimmer pb-0.5 will-change-transform"
-                  >
-                    on the
-                  </span>{' '}
-                  <span
-                    data-hero-web
-                    className="inline-block bg-gradient-to-r from-[#DC2626] via-[#7C3AED] to-[#2563EB] bg-clip-text text-transparent live-gradient-shimmer pb-0.5 will-change-transform"
-                  >
-                    Web
+                    the expected.
                   </span>
                 </span>
               </h3>
               <p
                 data-hero-subtext
-                className="text-xs sm:text-sm font-medium text-slate-600 mt-3.5 max-w-lg leading-relaxed [text-wrap:balance]"
+                className="text-xs sm:text-sm font-medium text-[#4A3D42] mt-4 max-w-lg leading-relaxed [text-wrap:balance] will-change-transform"
               >
-                Auto-scrolling live client portals — click any card to inspect in 3D or visit live.
+                Ideas deserve the freedom to become something extraordinary.
               </p>
             </div>
           </div>

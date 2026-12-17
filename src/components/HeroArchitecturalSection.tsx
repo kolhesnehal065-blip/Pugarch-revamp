@@ -4,7 +4,12 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ArrowUpRight } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import { RouteKey } from '../data/pugarchData';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 interface HeroArchitecturalSectionProps {
   onNavigate: (route: RouteKey) => void;
@@ -363,6 +368,89 @@ export function HeroArchitecturalSection({
     };
   }, []);
 
+  const heroTextRef = useRef<HTMLDivElement>(null);
+
+  // First-page editorial GSAP + SplitText + ScrollTrigger landing choreography
+  useEffect(() => {
+    const section = sectionRef.current;
+    const textRoot = heroTextRef.current;
+    if (!section || !textRoot) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const splits: SplitText[] = [];
+
+    const ctx = gsap.context(() => {
+      const splitTargets = textRoot.querySelectorAll<HTMLElement>('[data-hero-split]');
+      const allChars: Element[] = [];
+
+      splitTargets.forEach((el) => {
+        const split = new SplitText(el, { type: 'chars' });
+        splits.push(split);
+        allChars.push(...split.chars);
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          toggleActions: 'play reverse play reverse',
+        },
+        defaults: {
+          ease: 'expo.out',
+        },
+      });
+
+      tl.fromTo(
+        '[data-hero-rule]',
+        { scaleX: 0, transformOrigin: 'left center' },
+        { scaleX: 1, duration: 0.55 },
+        0
+      )
+        .fromTo(
+          '[data-hero-eyebrow]',
+          { x: -14, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.55 },
+          0.06
+        )
+        .fromTo(
+          allChars,
+          { y: 26, rotateX: -45, opacity: 0, transformOrigin: '50% 100%' },
+          { y: 0, rotateX: 0, opacity: 1, duration: 0.65, stagger: 0.02 },
+          0.12
+        )
+        .fromTo(
+          '[data-hero-script]',
+          { y: 24, rotateZ: -3, scale: 0.92, opacity: 0, filter: 'blur(4px)' },
+          { y: 0, rotateZ: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.72 },
+          0.32
+        )
+        .fromTo(
+          '[data-hero-dot]',
+          { scale: 0, opacity: 0, transformOrigin: 'center center' },
+          { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(2.2)' },
+          0.56
+        )
+        .fromTo(
+          '[data-hero-sub]',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
+          0.48
+        )
+        .fromTo(
+          '[data-hero-cta]',
+          { y: 16, scale: 0.96, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.09, ease: 'power3.out' },
+          0.6
+        );
+    }, textRoot);
+
+    return () => {
+      splits.forEach((s) => s.revert());
+      ctx.revert();
+    };
+  }, []);
+
   return (
     <section
       ref={sectionRef}
@@ -387,56 +475,64 @@ export function HeroArchitecturalSection({
       {/* Editorial Foreground Content */}
       <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          <div className="flex flex-col items-start text-left">
+          <div ref={heroTextRef} className="flex flex-col items-start text-left">
             {/* Editorial Eyebrow */}
-            <div
-              style={{ animationDelay: '0ms' }}
-              className="hero-anim-badge inline-flex items-center gap-3 max-w-full"
-            >
-              <span className="w-7 h-[1.5px] bg-[#641B34]/75 shrink-0" aria-hidden="true" />
-              <span className="text-[10.5px] sm:text-[11px] font-mono font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#5B4E53]">
+            <div className="inline-flex items-center gap-3 max-w-full">
+              <span
+                data-hero-rule
+                className="w-7 h-[1.5px] bg-[#641B34]/75 shrink-0 will-change-transform"
+                aria-hidden="true"
+              />
+              <span
+                data-hero-eyebrow
+                className="text-[10.5px] sm:text-[11px] font-mono font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#5B4E53] will-change-transform"
+              >
                 TECHNOLOGY WITH INTENTION
               </span>
             </div>
 
             {/* Primary H1 Headline — Minimal Editorial Sans + Burgundy Script */}
             <h1
-              style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
+              style={{
+                fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
+                perspective: '600px',
+              }}
               className="mt-5 sm:mt-6 font-extrabold text-4xl sm:text-6xl lg:text-[68px] text-[#1A1115] tracking-[-0.038em] leading-[1.02]"
             >
               <span className="block">
-                <span
-                  style={{ animationDelay: '120ms' }}
-                  className="hero-anim-line-left block"
-                >
+                <span data-hero-split className="block">
                   Ideas that
                 </span>
               </span>
               <span className="block">
-                <span
-                  style={{ animationDelay: '240ms' }}
-                  className="hero-anim-line-right block"
-                >
-                  move{' '}
-                  <span className="font-script font-bold text-[#641B34] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1">
+                <span className="block">
+                  <span data-hero-split className="inline-block">
+                    move
+                  </span>{' '}
+                  <span
+                    data-hero-script
+                    className="font-script font-bold text-[#641B34] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1 will-change-transform"
+                  >
                     beyond
                   </span>
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-                <span
-                  style={{ animationDelay: '360ms' }}
-                  className="hero-anim-line-bottom block"
-                >
-                  boundaries<span className="text-[#641B34]">.</span>
+                <span className="block">
+                  <span data-hero-split className="inline-block">
+                    boundaries
+                  </span>
+                  <span data-hero-dot className="text-[#641B34] inline-block will-change-transform">
+                    .
+                  </span>
                 </span>
               </span>
             </h1>
 
             {/* Answer-First Subheadline */}
             <p
-              style={{ animationDelay: '480ms' }}
-              className="hero-anim-sub mt-5 max-w-xl text-base sm:text-lg text-[#5B4E53] leading-relaxed"
+              data-hero-sub
+              className="mt-5 max-w-xl text-base sm:text-lg text-[#5B4E53] leading-relaxed will-change-transform"
             >
               We turn ambitious ideas into meaningful digital experiences — enterprise software,
               AI-driven platforms, and scalable infrastructure built with precision.
@@ -446,9 +542,9 @@ export function HeroArchitecturalSection({
             <div className="mt-7 sm:mt-8 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <button
                 type="button"
-                style={{ animationDelay: '600ms' }}
+                data-hero-cta
                 onClick={() => onNavigate('talk-to-us')}
-                className="hero-anim-btn-left group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1A1115] hover:bg-[#641B34] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(26,17,21,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(100,27,52,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1A1115] hover:bg-[#641B34] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(26,17,21,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(100,27,52,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
               >
                 <span>Request a Demo</span>
                 <ArrowUpRight
@@ -459,9 +555,9 @@ export function HeroArchitecturalSection({
 
               <button
                 type="button"
-                style={{ animationDelay: '600ms' }}
+                data-hero-cta
                 onClick={onExploreSolutions}
-                className="hero-anim-btn-right group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFDFA]/95 backdrop-blur-xs border border-[#D9CFC5] hover:border-[#641B34] hover:bg-white text-[#1A1115] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFDFA]/95 backdrop-blur-xs border border-[#D9CFC5] hover:border-[#641B34] hover:bg-white text-[#1A1115] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
               >
                 <span>Explore Platforms</span>
                 <ArrowUpRight
