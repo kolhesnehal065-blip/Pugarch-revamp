@@ -3,7 +3,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Layers, Sparkles, Wifi, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Bell,
+  CheckCircle2,
+  ClipboardList,
+  Compass,
+  FileText,
+  Home,
+  Layers,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  User,
+  Wifi,
+  X,
+} from 'lucide-react';
 import { PRODUCT_TILES, ProductTile, PrototypeKey, RouteKey } from '../data/pugarchData';
 import {
   Circular3DCarousel,
@@ -133,172 +148,395 @@ const FEATURED_PRODUCTS: FeaturedProduct[] = [
 function DistinctProductMobileUI({ product }: { product: FeaturedProduct }) {
   const isRed = product.accentColor === '#DC2626';
   const accentBg = isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]';
-  const accentText = isRed ? 'text-[#DC2626]' : 'text-[#2563EB]';
-  const accentSoft = isRed ? 'bg-red-50 border-red-200/70' : 'bg-blue-50 border-blue-200/70';
+  const accentText = isRed ? 'text-[#B91C1C]' : 'text-[#1D4ED8]';
+  const accentSoft = isRed ? 'bg-red-50/90 border-red-200' : 'bg-blue-50/90 border-blue-200';
+  const accentBar = isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]';
 
-  const cardsByKind: Record<
+  const screensByKind: Record<
     FeaturedProduct['uiKind'],
     {
-      headerTag: string;
-      heroTitle: string;
+      appName: string;
+      userInitials: string;
+      contextLine: string;
+      statusPill: string;
+      heroLabel: string;
       heroMetric: string;
+      heroBadge: string;
+      progressPct: number;
       heroSub: string;
       miniMetrics: { label: string; value: string }[];
-      items: { title: string; meta: string; status: string }[];
+      quickActions: { label: string; kind: 'pin' | 'clip' | 'file' | 'shield' }[];
+      feedTitle: string;
+      items: {
+        initials: string;
+        title: string;
+        meta: string;
+        status: string;
+        tone: 'emerald' | 'blue' | 'amber' | 'slate';
+      }[];
+      nextCardTitle: string;
+      nextCardHeading: string;
+      nextCardMeta: string;
+      nextCardCta: string;
     }
   > = {
     fsm: {
-      headerTag: 'FIELD OPS TELEMETRY',
-      heroTitle: 'Wardha Territory · Route 04',
+      appName: 'FieldPulse',
+      userInitials: 'RM',
+      contextLine: 'Rohan Mehta · Wardha Beat 04',
+      statusPill: 'GPS Live',
+      heroLabel: "Today's Beat Progress",
       heroMetric: '18 / 22',
-      heroSub: 'Outlets Covered · Offline Queue Synced',
+      heroBadge: '82% Done',
+      progressPct: 82,
+      heroSub: 'Outlets covered · Offline queue synced',
       miniMetrics: [
-        { label: 'Visits', value: '94%' },
-        { label: 'Claims', value: '₹12.4k' },
-        { label: 'SOS', value: '0 Alerts' },
+        { label: 'Sales', value: '₹1.42L' },
+        { label: 'Orders', value: '14' },
+        { label: 'Claims', value: '₹2.4k' },
       ],
+      quickActions: [
+        { label: 'Check-In', kind: 'pin' },
+        { label: 'New Order', kind: 'clip' },
+        { label: 'Expense', kind: 'file' },
+        { label: 'SOS Alert', kind: 'shield' },
+      ],
+      feedTitle: 'Recent Outlet Visits',
       items: [
-        { title: 'Mahalaxmi Distributors', meta: 'Order #FSM-4092 · ₹42,800', status: 'SYNCED' },
-        { title: 'Vidarbha AgroMart', meta: 'GPS Check-in · 14 mins ago', status: 'VISITED' },
-        { title: 'Kisan Kendra Store', meta: 'Custom Form + Photo Proof', status: 'SYNCED' },
+        {
+          initials: 'MD',
+          title: 'Mahalaxmi Distributors',
+          meta: '10:42 AM · Order #4092 · ₹42,800',
+          status: 'Synced',
+          tone: 'emerald',
+        },
+        {
+          initials: 'VA',
+          title: 'Vidarbha AgroMart',
+          meta: '10:15 AM · GPS Check-in (12m)',
+          status: 'Verified',
+          tone: 'blue',
+        },
+        {
+          initials: 'KK',
+          title: 'Kisan Kendra Store',
+          meta: '09:38 AM · Stock Audit + Photo',
+          status: 'Done',
+          tone: 'slate',
+        },
       ],
+      nextCardTitle: 'Next Scheduled Stop',
+      nextCardHeading: 'Shree Ganesh Traders · 1.8 km',
+      nextCardMeta: 'Due 11:30 AM · ₹18,500 collection pending',
+      nextCardCta: 'Start Route',
     },
     facility: {
-      headerTag: 'FACILITY COMMAND',
-      heroTitle: 'Mumbai Tech Park · Tower B',
+      appName: 'FacilityOps',
+      userInitials: 'TB',
+      contextLine: 'Mumbai Tech Park · Tower B',
+      statusPill: 'Shift 1',
+      heroLabel: 'Active SLA Compliance',
       heroMetric: '99.1%',
-      heroSub: 'SLA Compliance · 348 Assets Active',
+      heroBadge: 'On Track',
+      progressPct: 99,
+      heroSub: '348 assets monitored · 86 staff on-site',
       miniMetrics: [
-        { label: 'Staff', value: '86 On-Site' },
-        { label: 'Assets', value: '348 OK' },
+        { label: 'On-Site', value: '86' },
+        { label: 'Assets OK', value: '348' },
         { label: 'Tickets', value: '3 Open' },
       ],
-      items: [
-        { title: 'HVAC Chiller Unit #04', meta: 'Preventive Check · Verified OK', status: 'HEALTHY' },
-        { title: 'Floor 7 Restroom Audit', meta: 'Housekeeping · 10 mins ago', status: 'PASSED' },
-        { title: 'Ticket #SLA-1904', meta: 'Access Card Reader · 18m SLA', status: 'ASSIGNED' },
+      quickActions: [
+        { label: 'Scan QR', kind: 'shield' },
+        { label: 'Ticket', kind: 'clip' },
+        { label: 'Audit', kind: 'file' },
+        { label: 'Zone Map', kind: 'pin' },
       ],
+      feedTitle: 'Live Work Orders',
+      items: [
+        {
+          initials: 'HV',
+          title: 'HVAC Chiller Unit #04',
+          meta: '10:30 AM · Check OK',
+          status: 'Healthy',
+          tone: 'emerald',
+        },
+        {
+          initials: 'F7',
+          title: 'Floor 7 Restroom Audit',
+          meta: '10:05 AM · Checklist 12/12',
+          status: 'Passed',
+          tone: 'blue',
+        },
+        {
+          initials: 'G2',
+          title: 'Gate 2 Card Reader',
+          meta: '09:48 AM · Ticket #1904',
+          status: 'Assigned',
+          tone: 'amber',
+        },
+      ],
+      nextCardTitle: 'Scheduled Maintenance',
+      nextCardHeading: 'DG Set #02 Oil & Load Test',
+      nextCardMeta: 'Today 02:00 PM · Assigned to Vikram S.',
+      nextCardCta: 'View Checklist',
     },
     ems: {
-      headerTag: 'UNIFIED WORKFORCE',
-      heroTitle: 'HQ Nagpur · Shift A Roster',
-      heroMetric: '98.4%',
-      heroSub: '142 / 144 Checked In via Face-ID',
+      appName: 'Workforce360',
+      userInitials: 'HQ',
+      contextLine: 'Nagpur HQ · Shift A Roster',
+      statusPill: 'Face-ID On',
+      heroLabel: 'Shift Attendance',
+      heroMetric: '142 / 144',
+      heroBadge: '98.6%',
+      progressPct: 98,
+      heroSub: 'Verified via Face-ID & Geofence',
       miniMetrics: [
-        { label: 'GPS In', value: '142' },
-        { label: 'Field Visits', value: '24' },
-        { label: 'Payroll', value: 'Synced' },
+        { label: 'On Time', value: '136' },
+        { label: 'Field', value: '24' },
+        { label: 'On Leave', value: '2' },
       ],
+      quickActions: [
+        { label: 'Face-ID', kind: 'shield' },
+        { label: 'Leave', kind: 'file' },
+        { label: 'Roster', kind: 'clip' },
+        { label: 'Check-In', kind: 'pin' },
+      ],
+      feedTitle: 'Team Activity',
       items: [
-        { title: 'Aarav Deshmukh', meta: '08:58 AM · GPS + Face-ID Verified', status: 'ON DUTY' },
-        { title: 'Priya Kulkarni', meta: '09:01 AM · Field Visit #FV-208', status: 'VERIFIED' },
-        { title: 'Q4 Appraisal Cycle', meta: 'Self-Service & Docs Updated', status: 'ACTIVE' },
+        {
+          initials: 'AD',
+          title: 'Aarav Deshmukh',
+          meta: '08:58 AM · HQ Gate · Face-ID',
+          status: 'On Duty',
+          tone: 'emerald',
+        },
+        {
+          initials: 'PK',
+          title: 'Priya Kulkarni',
+          meta: '09:01 AM · Client Visit #208',
+          status: 'Field',
+          tone: 'blue',
+        },
+        {
+          initials: 'SJ',
+          title: 'Sneha Joshi',
+          meta: '09:14 AM · Casual Leave (1d)',
+          status: 'Pending',
+          tone: 'amber',
+        },
       ],
+      nextCardTitle: 'Action Required',
+      nextCardHeading: '2 Expense Claims · ₹4,850',
+      nextCardMeta: 'Plus 1 leave request awaiting approval',
+      nextCardCta: 'Review Now',
     },
     forest: {
-      headerTag: 'GIS PATROL & KML',
-      heroTitle: 'Pench Range · Beat 11',
+      appName: 'VanRakshak GIS',
+      userInitials: 'PR',
+      contextLine: 'Pench Range · Beat 11',
+      statusPill: 'Offline OK',
+      heroLabel: 'Patrol Distance',
       heroMetric: '14.6 km',
-      heroSub: 'KML Foot Patrol · Offline Topo Cached',
+      heroBadge: '84% Beat',
+      progressPct: 84,
+      heroSub: 'KML topo cached · 10/12 checkpoints',
       miniMetrics: [
         { label: 'Beats', value: '12 / 12' },
-        { label: 'Wildlife', value: '6 Logs' },
-        { label: 'Sync', value: 'Offline OK' },
+        { label: 'Sightings', value: '4 Logs' },
+        { label: 'Alerts', value: '0' },
       ],
+      quickActions: [
+        { label: 'KML Map', kind: 'pin' },
+        { label: 'Sighting', kind: 'clip' },
+        { label: 'Incident', kind: 'shield' },
+        { label: 'Sync Log', kind: 'file' },
+      ],
+      feedTitle: 'Patrol & Sensor Logs',
       items: [
-        { title: 'Compartment C-42 Boundary', meta: 'KML Polygon · No Encroachment', status: 'CLEAR' },
-        { title: 'Waterhole #07 Sensor', meta: 'Wildlife Sighting · Geo-tagged', status: 'LOGGED' },
-        { title: 'Watchtower North', meta: 'Beat Guard Face-ID Check-in', status: 'ON PATROL' },
+        {
+          initials: 'C4',
+          title: 'Compartment C-42',
+          meta: '07:45 AM · Boundary clear',
+          status: 'Verified',
+          tone: 'emerald',
+        },
+        {
+          initials: 'W7',
+          title: 'Waterhole #07 Cam',
+          meta: '07:12 AM · Pugmark geo-tagged',
+          status: 'Logged',
+          tone: 'blue',
+        },
+        {
+          initials: 'WN',
+          title: 'Watchtower North',
+          meta: '06:30 AM · Guard relief check-in',
+          status: 'On Duty',
+          tone: 'slate',
+        },
       ],
+      nextCardTitle: 'Offline Cache & Sync',
+      nextCardHeading: '42 MB Topo Map Ready',
+      nextCardMeta: '3 geo-tagged photos queued for upload',
+      nextCardCta: 'Sync Queue',
     },
   };
 
-  const data = cardsByKind[product.uiKind];
+  const data = screensByKind[product.uiKind];
+
+  const statusClasses: Record<'emerald' | 'blue' | 'amber' | 'slate', string> = {
+    emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    blue: 'bg-blue-50 text-blue-800 border-blue-200',
+    amber: 'bg-amber-50 text-amber-800 border-amber-200',
+    slate: 'bg-slate-100 text-slate-800 border-slate-200',
+  };
+
+  const renderActionIcon = (kind: 'pin' | 'clip' | 'file' | 'shield') => {
+    const cls = `w-4 h-4 ${accentText}`;
+    if (kind === 'pin') return <MapPin className={cls} aria-hidden="true" />;
+    if (kind === 'clip') return <ClipboardList className={cls} aria-hidden="true" />;
+    if (kind === 'file') return <FileText className={cls} aria-hidden="true" />;
+    return <ShieldCheck className={cls} aria-hidden="true" />;
+  };
 
   return (
-    <div className="p-3.5 space-y-3 bg-[#FAFAFC] text-slate-900">
-      {/* Aesthetic Product App Header */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-3 shadow-2xs">
-        <div className="flex items-center justify-between gap-2">
-          <span className={`text-[9px] font-mono font-bold tracking-wider uppercase ${accentText}`}>
-            {product.badge}
-          </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9px] font-mono font-semibold text-emerald-700 shrink-0">
+    <div className="px-3.5 pt-4 pb-20 space-y-3 bg-[#F8FAFC] text-slate-900 font-sans antialiased tracking-[-0.01em]">
+      {/* Realistic App Top Bar */}
+      <div className="flex items-center justify-between gap-2 pt-0.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div
+            className={`w-9 h-9 rounded-xl ${accentBg} text-white font-jakarta font-bold text-xs flex items-center justify-center shrink-0 shadow-xs`}
+          >
+            {data.userInitials}
+          </div>
+          <div className="min-w-0">
+            <div className="font-jakarta font-bold text-[14.5px] leading-tight tracking-[-0.015em] text-slate-900 truncate">
+              {data.appName}
+            </div>
+            <div className="text-[11px] font-medium text-slate-500 truncate mt-0.5">
+              {data.contextLine}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10.5px] font-semibold text-emerald-800">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            LIVE
+            {data.statusPill}
           </span>
+          <div className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-700">
+            <Bell className="w-3.5 h-3.5" aria-hidden="true" />
+          </div>
         </div>
-        <div className="font-display font-extrabold text-[15px] leading-tight text-slate-900 tracking-tight mt-1">
-          {product.title}
-        </div>
-        <div className="text-[10px] text-slate-500 mt-0.5 truncate">{data.headerTag}</div>
       </div>
 
-      {/* Hero Metric Widget */}
-      <div className={`rounded-2xl p-3.5 border ${accentSoft}`}>
-        <div className="text-[11px] font-semibold text-slate-600">{data.heroTitle}</div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className="text-2xl font-extrabold tracking-tight text-slate-900">{data.heroMetric}</span>
-          <span className={`px-2 py-0.5 rounded-md text-white text-[9px] font-mono font-semibold ${accentBg}`}>
-            ACTIVE
+      {/* Primary KPI Card */}
+      <div className={`rounded-2xl p-3.5 border ${accentSoft} shadow-2xs`}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-slate-700">{data.heroLabel}</span>
+          <span className={`px-2 py-0.5 rounded-md text-white text-[10.5px] font-semibold ${accentBg}`}>
+            {data.heroBadge}
           </span>
         </div>
-        <div className="text-[10px] text-slate-600 mt-1">{data.heroSub}</div>
-        <div className="grid grid-cols-3 gap-1.5 mt-2.5 pt-2.5 border-t border-slate-200/60">
+
+        <div className="text-[26px] leading-none font-jakarta font-extrabold tracking-[-0.025em] text-slate-900 tabular-nums mt-2">
+          {data.heroMetric}
+        </div>
+
+        {/* Progress Bar */}
+        <div className="w-full h-1.5 rounded-full bg-white/90 overflow-hidden mt-2.5 border border-slate-200/60">
+          <div
+            className={`h-full rounded-full ${accentBar}`}
+            style={{ width: `${data.progressPct}%` }}
+          />
+        </div>
+
+        <div className="text-[11.5px] font-medium text-slate-700 mt-2">{data.heroSub}</div>
+
+        <div className="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-slate-200/80">
           {data.miniMetrics.map((m) => (
-            <div key={m.label} className="rounded-lg bg-white/85 px-2 py-1 text-center">
-              <div className="text-[8px] font-mono text-slate-500 uppercase">{m.label}</div>
-              <div className="text-[10px] font-bold text-slate-900">{m.value}</div>
+            <div key={m.label} className="rounded-xl bg-white px-2 py-1.5 text-center border border-slate-200/70">
+              <div className="text-[10.5px] font-medium text-slate-600">{m.label}</div>
+              <div className="text-xs font-bold text-slate-900 tabular-nums mt-0.5">{m.value}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Live Status Cards */}
-      <div className="space-y-1.5">
-        <div className="text-[9px] font-mono font-semibold text-slate-500 uppercase tracking-wider">
-          Live Activity Feed
+      {/* Quick Actions */}
+      <div className="grid grid-cols-4 gap-1.5">
+        {data.quickActions.map((act) => (
+          <div
+            key={act.label}
+            className="rounded-xl bg-white border border-slate-200/90 py-2 px-1 flex flex-col items-center justify-center gap-1 shadow-2xs"
+          >
+            <div className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200/70 flex items-center justify-center">
+              {renderActionIcon(act.kind)}
+            </div>
+            <span className="text-[10.5px] font-semibold text-slate-800 truncate max-w-full">
+              {act.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Live Activity Feed */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <span className="font-jakarta text-[12px] font-semibold tracking-[-0.01em] text-slate-900">
+            {data.feedTitle}
+          </span>
+          <span className={`text-[11px] font-semibold ${accentText}`}>View all</span>
         </div>
+
         {data.items.map((item) => (
           <div
             key={item.title}
-            className="rounded-xl bg-white border border-slate-200/80 p-2.5 shadow-2xs flex items-center justify-between gap-2"
+            className="rounded-xl bg-white border border-slate-200/90 p-2.5 shadow-2xs flex items-center justify-between gap-2"
           >
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold text-slate-900 truncate">{item.title}</div>
-              <div className="text-[9px] text-slate-500 truncate mt-0.5">{item.meta}</div>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-jakarta text-[11px] font-semibold flex items-center justify-center shrink-0">
+                {item.initials}
+              </div>
+              <div className="min-w-0">
+                <div className="font-jakarta text-[12px] font-semibold leading-[1.3] tracking-[-0.01em] text-slate-900 truncate">
+                  {item.title}
+                </div>
+                <div className="text-[11px] font-normal leading-[1.35] text-slate-500 tabular-nums truncate mt-0.5">
+                  {item.meta}
+                </div>
+              </div>
             </div>
-            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[9px] font-mono font-semibold text-slate-700 shrink-0">
+            <span
+              className={`px-2 py-0.5 rounded-md border text-[10.5px] font-semibold tracking-[0.01em] shrink-0 ${statusClasses[item.tone]}`}
+            >
               {item.status}
             </span>
           </div>
         ))}
       </div>
 
-      {/* Complete Capabilities List */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-3 space-y-2 shadow-2xs">
+      {/* Actionable Bottom Card */}
+      <div className="rounded-2xl bg-slate-900 text-white p-3.5 space-y-1.5 shadow-sm">
         <div className="flex items-center justify-between">
-          <span className="text-[9px] font-mono font-bold text-slate-800 uppercase tracking-wider">
-            Core Capabilities
+          <span className="text-[11px] font-medium tracking-[0.01em] text-slate-300">
+            {data.nextCardTitle}
           </span>
-          <span className="text-[9px] font-mono text-slate-400">{product.features.length} Modules</span>
+          <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
         </div>
-        <ul className="space-y-1.5">
-          {product.features.map((feat) => (
-            <li key={feat} className="flex items-center gap-2 text-[10.5px] text-slate-700 leading-snug">
-              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${accentBg}`} />
-              <span>{feat}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="rounded-xl bg-slate-900 text-white p-3 flex items-center justify-between">
-        <div>
-          <div className="text-[9px] font-mono text-slate-400 uppercase">PugArch Cloud</div>
-          <div className="text-[11px] font-semibold">ISO 27001 Encrypted Sync</div>
+        <div className="font-jakarta text-[13px] font-semibold leading-snug tracking-[-0.01em]">
+          {data.nextCardHeading}
         </div>
-        <span className={`w-2.5 h-2.5 rounded-full ${accentBg}`} />
+        <div className="text-[11.5px] font-normal text-slate-300 leading-snug tabular-nums">
+          {data.nextCardMeta}
+        </div>
+        <div className="pt-1">
+          <span
+            className={`inline-flex items-center px-3 py-1.5 rounded-lg text-[11px] font-semibold text-white ${accentBg}`}
+          >
+            {data.nextCardCta} →
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -402,6 +640,7 @@ function PhoneScreenScroller({
         });
       }
 
+      tl.timeScale(1.65);
       timelineRef.current = tl;
     });
 
@@ -424,7 +663,7 @@ function PhoneScreenScroller({
   const showVirtualHand = isActive && !isPaused && !reducedMotion;
 
   return (
-    <div ref={viewportRef} className="absolute inset-x-0 top-[36px] bottom-0 overflow-hidden bg-white">
+    <div ref={viewportRef} className="absolute inset-x-0 top-[44px] bottom-[56px] overflow-hidden bg-[#F8FAFC]">
       <div ref={trackRef} className="relative z-0 flex flex-col w-full will-change-transform">
         <DistinctProductMobileUI product={product} />
       </div>
@@ -582,7 +821,7 @@ export function ProductShowcases({
     title: product.title,
     accentColor: product.accentColor,
     renderCard: (isFront: boolean, controls: Circular3DCarouselCardControls) => (
-      <div className="relative w-[290px] sm:w-[320px] h-[465px] sm:h-[495px] mx-auto" style={{ transformStyle: 'preserve-3d' }}>
+      <div className="relative w-full h-full mx-auto" style={{ transformStyle: 'preserve-3d' }}>
         {/* Dynamic Ambient Ground Contact Shadow */}
         <div
           className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[84%] h-7 rounded-full blur-md transition-all duration-300 ${
@@ -634,8 +873,8 @@ export function ProductShowcases({
         >
           <div className="relative w-full h-full rounded-[42px] p-[7px] bg-slate-950">
             <div className="relative w-full h-full rounded-[35px] overflow-hidden bg-white font-sans">
-              {/* Solid Top Status Bar (36px safe-area) & Dynamic Island */}
-              <div className="pointer-events-none absolute top-0 inset-x-0 h-[36px] z-20 px-4 bg-white/95 backdrop-blur-md border-b border-slate-100 flex items-center justify-between">
+              {/* Solid Top Status Bar (44px safe-area) & Dynamic Island */}
+              <div className="pointer-events-none absolute top-0 inset-x-0 h-[44px] z-20 px-4 pt-1 bg-white/95 backdrop-blur-md border-b border-slate-100 flex items-center justify-between">
                 <span className="text-[10px] font-semibold text-slate-900 tabular-nums tracking-tight">
                   9:41
                 </span>
@@ -665,11 +904,34 @@ export function ProductShowcases({
                 onComplete={controls.onScrollComplete}
               />
 
-              {/* Diagonal Screen Glass Reflection Sheen */}
+              {/* Realistic App Bottom Tab Bar */}
+              <div
+                className="pointer-events-none absolute bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-4 pt-2 pb-3.5 grid grid-cols-4 gap-1"
+                aria-hidden="true"
+              >
+                <div className={`flex flex-col items-center gap-0.5 ${product.accentColor === '#DC2626' ? 'text-[#DC2626]' : 'text-[#2563EB]'}`}>
+                  <Home className="w-4 h-4" />
+                  <span className="text-[10px] font-semibold tracking-[0.01em]">Home</span>
+                </div>
+                <div className="flex flex-col items-center gap-0.5 text-slate-500">
+                  <ClipboardList className="w-4 h-4" />
+                  <span className="text-[10px] font-medium tracking-[0.01em]">Tasks</span>
+                </div>
+                <div className="flex flex-col items-center gap-0.5 text-slate-500">
+                  <Compass className="w-4 h-4" />
+                  <span className="text-[10px] font-medium tracking-[0.01em]">Map</span>
+                </div>
+                <div className="flex flex-col items-center gap-0.5 text-slate-500">
+                  <User className="w-4 h-4" />
+                  <span className="text-[10px] font-medium tracking-[0.01em]">Profile</span>
+                </div>
+              </div>
+
+              {/* Subtle Diagonal Screen Glass Reflection Sheen */}
               <div
                 className="pointer-events-none absolute inset-0 z-30 rounded-[35px]"
                 style={{
-                  background: 'linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 45%)',
+                  background: 'linear-gradient(125deg, rgba(255,255,255,0.10) 0%, transparent 42%)',
                 }}
                 aria-hidden="true"
               />

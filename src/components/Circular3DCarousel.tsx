@@ -345,26 +345,73 @@ export function Circular3DCarousel({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         style={{
-          height: `${metrics.cardHeight + 96}px`,
+          minHeight: `${metrics.cardHeight + 120}px`,
           perspective: `${metrics.perspective}px`,
         }}
-        className={`relative w-full flex items-center justify-center touch-pan-y bg-[radial-gradient(ellipse_75%_60%_at_50%_50%,rgba(93,41,125,0.055),rgba(188,24,35,0.025)_55%,transparent_80%)] ${
+        className={`relative w-full py-12 flex items-center justify-center touch-pan-y bg-gradient-to-b from-slate-50/40 via-[#F5F3FA]/60 to-slate-100/50 ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
+        {/* Clipped Background Stage Layers (keeps glows/grid contained without clipping 3D phones) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Architectural Dot-Matrix Grid (fades out toward edges) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.14) 1px, transparent 1px)',
+              backgroundSize: '26px 26px',
+              maskImage: 'radial-gradient(ellipse 78% 72% at 50% 50%, black 35%, transparent 85%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 78% 72% at 50% 50%, black 35%, transparent 85%)',
+            }}
+          />
+
+          {/* Dual-Tone Brand Ambient Glows (Royal Purple & Crimson) */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-[62%] -translate-y-1/2 w-[540px] h-[420px] rounded-full blur-3xl opacity-75"
+            style={{
+              background: 'radial-gradient(circle, rgba(93,41,125,0.14) 0%, transparent 70%)',
+            }}
+          />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-[36%] -translate-y-[45%] w-[520px] h-[400px] rounded-full blur-3xl opacity-70"
+            style={{
+              background: 'radial-gradient(circle, rgba(188,24,35,0.11) 0%, transparent 70%)',
+            }}
+          />
+
+          {/* Concentric Orbital Halo Rings Echoing the 3D Drum */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(780px,90vw)] aspect-square rounded-full border border-[#5D297D]/12" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(560px,68vw)] aspect-square rounded-full border border-dashed border-slate-400/30" />
+
+          {/* Subtle Perspective Studio Floor Grid & Horizon */}
+          <div className="absolute inset-x-0 bottom-0 h-[150px] overflow-hidden">
+            <div
+              className="w-full h-[260px] origin-bottom opacity-45"
+              style={{
+                transform: 'perspective(520px) rotateX(68deg)',
+                backgroundImage:
+                  'linear-gradient(to right, rgba(93,41,125,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(93,41,125,0.12) 1px, transparent 1px)',
+                backgroundSize: '44px 44px',
+                maskImage: 'radial-gradient(ellipse 75% 85% at 50% 85%, black 25%, transparent 80%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 75% 85% at 50% 85%, black 25%, transparent 80%)',
+              }}
+            />
+          </div>
+        </div>
+
         {/* Soft Edge Vignettes for Seamless Full-Bleed Entry/Exit */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 z-30 bg-gradient-to-r from-white/85 via-white/25 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-30 bg-gradient-to-r from-white/90 via-white/30 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 z-30 bg-gradient-to-l from-white/85 via-white/25 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-30 bg-gradient-to-l from-white/90 via-white/30 to-transparent"
           aria-hidden="true"
         />
 
         {/* Grounded 3D Orbital Floor Shadow */}
         <div
-          className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-[min(520px,70vw)] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,41,125,0.16),rgba(188,24,35,0.06)_50%,transparent_75%)] blur-md"
+          className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 w-[min(560px,74vw)] h-12 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,41,125,0.20),rgba(188,24,35,0.08)_50%,transparent_75%)] blur-md"
           aria-hidden="true"
         />
 
@@ -375,7 +422,7 @@ export function Circular3DCarousel({
             height: `${metrics.cardHeight}px`,
             transformStyle: 'preserve-3d',
           }}
-          className="relative translate-y-6 will-change-transform"
+          className="relative will-change-transform"
         >
           {ringEntries.map((entry, idx) => {
             const isFront = idx === activeRingIndex;

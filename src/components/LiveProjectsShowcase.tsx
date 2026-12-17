@@ -563,32 +563,57 @@ export function LiveProjectsShowcase({
                   pointerEvents: 'auto',
                   willChange: 'transform, opacity',
                 }}
-                className={`group pointer-events-auto absolute w-[340px] max-w-[84vw] h-[212px] rounded-[16px] overflow-hidden border bg-[#ffffff] flex flex-col justify-between transition-[border-color,box-shadow,opacity] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${isFacetHovered
-                  ? 'border-[#2563EB]/60 shadow-[0_20px_40px_-10px_rgba(37,99,235,0.24)]'
-                  : 'border-[#e2e8f0] shadow-[0_6px_24px_-6px_rgba(15,23,42,0.1)]'
+                className={`group pointer-events-auto absolute w-[340px] max-w-[84vw] h-[222px] rounded-[20px] overflow-hidden border bg-white/95 backdrop-blur-md ring-1 ring-inset ring-white flex flex-col justify-between transition-[border-color,box-shadow,opacity] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${isFacetHovered
+                  ? isRed
+                    ? 'border-[#DC2626]/45 shadow-[0_24px_48px_-12px_rgba(220,38,38,0.20),0_8px_20px_-6px_rgba(37,99,235,0.10)]'
+                    : 'border-[#2563EB]/45 shadow-[0_24px_48px_-12px_rgba(37,99,235,0.24),0_8px_20px_-6px_rgba(220,38,38,0.08)]'
+                  : 'border-slate-200/85 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.10),0_2px_6px_-1px_rgba(15,23,42,0.04)]'
                   }`}
               >
-                <div className="h-[3px] w-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] shrink-0" />
+                {/* Sleek top accent hairline */}
+                <div
+                  className={`h-[2.5px] w-full shrink-0 transition-opacity duration-300 ${isRed
+                    ? 'bg-gradient-to-r from-[#DC2626] via-[#9333EA] to-[#2563EB]'
+                    : 'bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#DC2626]'
+                    } ${isFacetHovered ? 'opacity-100' : 'opacity-85'}`}
+                />
 
-                <div className="relative flex-1 p-4 flex flex-col justify-between overflow-hidden">
+                {/* Subtle hover sheen */}
+                <div
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/45 to-transparent z-20"
+                  aria-hidden="true"
+                />
+
+                <div className="relative flex-1 px-4 pt-3.5 pb-3 flex flex-col justify-between overflow-hidden">
+                  {/* Ambient accent corner glow */}
                   <div
-                    className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(220,38,38,0.04),transparent_65%)] pointer-events-none"
+                    className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${isRed
+                      ? 'bg-[radial-gradient(ellipse_85%_65%_at_90%_-10%,rgba(220,38,38,0.08),transparent_65%)]'
+                      : 'bg-[radial-gradient(ellipse_85%_65%_at_90%_-10%,rgba(37,99,235,0.09),transparent_65%)]'
+                      } ${isFacetHovered ? 'opacity-100' : 'opacity-70'}`}
                     aria-hidden="true"
                   />
+                  {/* Soft masked micro-dot texture */}
                   <div
-                    className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.055)_1px,transparent_1px)] [background-size:14px_14px] pointer-events-none"
+                    className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.045)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)] pointer-events-none"
                     aria-hidden="true"
                   />
 
-                  <div className="relative z-10 flex items-start justify-between gap-2">
+                  <div className="relative z-10 flex items-start justify-between gap-2.5">
                     <div className="min-w-0">
-                      <div
-                        className={`text-[10px] font-mono uppercase tracking-wider truncate font-semibold ${isRed ? 'text-[#DC2626]' : 'text-[#2563EB]'
-                          }`}
-                      >
-                        {project.category}
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`w-2.5 h-[2px] rounded-full shrink-0 ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'}`}
+                          aria-hidden="true"
+                        />
+                        <span
+                          className={`text-[10px] font-mono uppercase tracking-[0.14em] truncate font-semibold ${isRed ? 'text-[#DC2626]' : 'text-[#2563EB]'
+                            }`}
+                        >
+                          {project.category}
+                        </span>
                       </div>
-                      <h4 className="font-display font-bold text-base text-[#0f172a] truncate mt-0.5">
+                      <h4 className="font-display font-bold text-[17px] leading-snug tracking-tight text-slate-900 truncate mt-1">
                         <ScrambleTitle
                           text={project.name}
                           isHovered={isFacetHovered}
@@ -596,23 +621,35 @@ export function LiveProjectsShowcase({
                         />
                       </h4>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FAFAFC] border border-[#e2e8f0] text-[10px] font-mono font-semibold text-[#0F172A] uppercase tracking-wider shrink-0">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
-                          }`}
-                      />
+
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/[0.035] border border-slate-200/90 text-[9.5px] font-mono font-semibold text-slate-700 uppercase tracking-[0.1em] shrink-0">
+                      <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                        {!reducedMotion && (
+                          <span
+                            className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
+                              }`}
+                          />
+                        )}
+                        <span
+                          className={`relative inline-flex rounded-full h-1.5 w-1.5 ${isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
+                            }`}
+                        />
+                      </span>
                       {sysTag}
                     </span>
                   </div>
 
-                  <p className="relative z-10 text-xs text-[#64748b] leading-relaxed line-clamp-2 mt-2">
+                  <p className="relative z-10 text-[12.5px] text-slate-500 leading-[1.55] line-clamp-2 mt-2.5">
                     {project.description}
                   </p>
                 </div>
 
-                <div className="relative z-10 bg-[#f8fafc] px-4 py-2.5 border-t border-[#e2e8f0] flex items-center justify-between gap-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#e2e8f0] text-[11px] font-mono text-[#0F172A] min-w-0 truncate">
-                    <Globe className="w-3.5 h-3.5 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                <div className="relative z-10 bg-slate-50/80 backdrop-blur-sm px-4 py-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-[11px] font-mono text-slate-700 min-w-0 truncate">
+                    <Globe
+                      className={`w-3 h-3 shrink-0 ${isRed ? 'text-[#DC2626]' : 'text-[#2563EB]'}`}
+                      aria-hidden="true"
+                    />
                     <span className="truncate">{project.domain}</span>
                   </div>
 
@@ -624,7 +661,7 @@ export function LiveProjectsShowcase({
                         setSelectedProject(project);
                       }}
                       aria-label={`Inspect ${project.name} in 3D`}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-[#64748b] hover:text-[#2563EB] group-hover:text-[#2563EB] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] text-[11px] font-semibold text-slate-600 hover:border-[#2563EB]/40 hover:bg-blue-50/70 hover:text-[#2563EB] group-hover:text-[#2563EB] transition-colors cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3" aria-hidden="true" />
                       <span>3D</span>
@@ -635,10 +672,13 @@ export function LiveProjectsShowcase({
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Visit ${project.name}`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-90 text-white text-[11px] font-semibold shadow-2xs transition-opacity"
+                      className="group/visit inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.32)] hover:shadow-[0_6px_16px_-2px_rgba(37,99,235,0.42)] transition-all"
                     >
                       <span>Visit</span>
-                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="w-3 h-3 transition-transform duration-200 group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 </div>
