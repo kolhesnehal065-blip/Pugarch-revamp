@@ -6,6 +6,41 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ArrowUpRight } from 'lucide-react';
 import { RouteKey } from '../data/pugarchData';
 
+interface HeadlineLine {
+  text: string;
+  className?: string;
+  animClass: string;
+  delayMs: number;
+  masked?: boolean;
+}
+
+const HERO_HEADLINE_LINES: HeadlineLine[] = [
+  {
+    text: 'Turning Ideas into',
+    animClass: 'hero-anim-line-left',
+    delayMs: 120,
+  },
+  {
+    text: 'Intelligent Solutions',
+    className:
+      'bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#5D297D] bg-clip-text text-transparent',
+    animClass: 'hero-anim-line-right',
+    delayMs: 240,
+  },
+  {
+    text: 'through advanced',
+    animClass: 'hero-anim-line-mask-left',
+    delayMs: 360,
+    masked: true,
+  },
+  {
+    text: 'engineering.',
+    animClass: 'hero-anim-line-bottom',
+    delayMs: 480,
+    masked: true,
+  },
+];
+
 interface HeroArchitecturalSectionProps {
   onNavigate: (route: RouteKey) => void;
   onExploreSolutions: () => void;
@@ -108,7 +143,7 @@ export function HeroArchitecturalSection({
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
-    camera.position.set(0, 2.6, 10.2);
+    camera.position.set(0, 2.35, 9.6);
     camera.lookAt(0, 0, 0);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -142,30 +177,35 @@ export function HeroArchitecturalSection({
     fillLight.position.set(-6, 3, -4);
     scene.add(fillLight);
 
-    // Root assembly framed on right half on desktop (x: +2.4) and centered below on mobile
+    // Root assembly stays centered at origin within the right-column stage
     const assembly = new THREE.Group();
     scene.add(assembly);
 
-    const baseAssemblyPos = new THREE.Vector3(2.4, -0.1, 0);
+    const baseAssemblyPos = new THREE.Vector3(0, 0, 0);
 
     const updateFraming = () => {
       const rect = mount.getBoundingClientRect();
       const w = Math.max(1, rect.width);
       const h = Math.max(1, rect.height);
+      const aspect = w / h;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      camera.aspect = aspect;
+      camera.clearViewOffset();
 
-      if (w >= 1024) {
-        baseAssemblyPos.set(2.4, -0.1, 0);
-        assembly.scale.setScalar(1);
-      } else if (w >= 640) {
-        baseAssemblyPos.set(0, -1.35, -0.8);
-        assembly.scale.setScalar(0.76);
-      } else {
-        baseAssemblyPos.set(0, -1.5, -0.8);
-        assembly.scale.setScalar(0.66);
-      }
+      baseAssemblyPos.set(0, 0, 0);
+      const baseScale =
+        window.innerWidth >= 1280
+          ? 1.08
+          : window.innerWidth >= 1024
+            ? 1.02
+            : window.innerWidth >= 640
+              ? 0.98
+              : 0.92;
+      // Fit cleanly within narrow/portrait containers while maximizing presence on wide windows
+      const aspectFit = aspect < 1 ? Math.max(0.76, aspect * 1.05) : 1;
+      assembly.scale.setScalar(baseScale * aspectFit);
+      camera.updateProjectionMatrix();
       if (!isPointerInside) {
         assembly.position.copy(baseAssemblyPos);
       }
@@ -430,8 +470,8 @@ export function HeroArchitecturalSection({
       hasLastPointer = false;
     };
 
-    section.addEventListener('pointermove', handlePointerMove, { passive: true });
-    section.addEventListener('pointerleave', handlePointerLeave);
+    mount.addEventListener('pointermove', handlePointerMove, { passive: true });
+    mount.addEventListener('pointerleave', handlePointerLeave);
 
     let rafId = 0;
     let isVisible = true;
@@ -445,10 +485,10 @@ export function HeroArchitecturalSection({
 
       // Whole-structure 3D magnetic follow & damped cursor tilt
       const followAlpha = reducedMotion ? 1 : 1 - Math.exp(-5.5 * dt);
-      const targetPanX = isPointerInside ? pointerNDC.x * 0.65 : 0;
-      const targetPanY = isPointerInside ? pointerNDC.y * 0.45 : 0;
+      const targetPanX = isPointerInside ? pointerNDC.x * 0.25 : 0;
+      const targetPanY = isPointerInside ? pointerNDC.y * 0.18 : 0;
       const targetPanZ = isPointerInside
-        ? (1 - Math.min(1, Math.hypot(pointerNDC.x, pointerNDC.y) * 0.35)) * 0.28
+        ? (1 - Math.min(1, Math.hypot(pointerNDC.x, pointerNDC.y) * 0.35)) * 0.24
         : 0;
       targetAssemblyPos.set(
         baseAssemblyPos.x + targetPanX,
@@ -750,7 +790,7 @@ export function HeroArchitecturalSection({
         renderer.render(scene, camera);
       }
     });
-    ro.observe(section);
+    ro.observe(mount);
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -766,8 +806,8 @@ export function HeroArchitecturalSection({
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      section.removeEventListener('pointermove', handlePointerMove);
-      section.removeEventListener('pointerleave', handlePointerLeave);
+      mount.removeEventListener('pointermove', handlePointerMove);
+      mount.removeEventListener('pointerleave', handlePointerLeave);
       ro.disconnect();
       io.disconnect();
 
@@ -815,29 +855,15 @@ export function HeroArchitecturalSection({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_SCHEMA) }}
       />
 
-      {/* Ambient Stage Aura behind 3D Sculpture */}
-      <div
-        className="pointer-events-none absolute right-[-6%] top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full opacity-60 blur-3xl hidden lg:block"
-        style={{
-          background:
-            'radial-gradient(circle at 45% 45%, rgba(37, 99, 235, 0.14), rgba(93, 41, 125, 0.08) 45%, rgba(225, 29, 72, 0.05) 70%, transparent 80%)',
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Full-Bleed Interactive 3D WebGL Sculpture Layer */}
-      <div
-        ref={canvasMountRef}
-        className="pointer-events-auto cursor-grab active:cursor-grabbing absolute inset-0 z-0 w-full h-full"
-        aria-hidden="true"
-      />
-
       {/* Editorial Foreground Content */}
-      <div className="pointer-events-none relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="pointer-events-auto lg:col-span-7 flex flex-col items-start text-left">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 flex-1 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="flex flex-col items-start text-left">
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs max-w-full">
+            <div
+              style={{ animationDelay: '0ms' }}
+              className="hero-anim-badge inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xs max-w-full"
+            >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-[#E11D48] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E11D48]" />
@@ -847,20 +873,33 @@ export function HeroArchitecturalSection({
               </span>
             </div>
 
-            {/* Primary H1 Headline */}
+            {/* Primary H1 Headline — Multi-Directional Editorial Reveal */}
             <h1
               style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
               className="mt-5 sm:mt-6 font-extrabold text-3xl sm:text-5xl lg:text-[56px] text-[#0F172A] tracking-[-0.025em] leading-[1.08] sm:leading-[1.06]"
             >
-              Turning Ideas into{' '}
-              <span className="bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#5D297D] bg-clip-text text-transparent">
-                Intelligent Solutions
-              </span>{' '}
-              through advanced engineering.
+              {HERO_HEADLINE_LINES.map((line) => (
+                <span
+                  key={line.text}
+                  className={
+                    line.masked ? 'block overflow-hidden pb-[0.08em] -mb-[0.08em]' : 'block'
+                  }
+                >
+                  <span
+                    style={{ animationDelay: `${line.delayMs}ms` }}
+                    className={`${line.animClass} block ${line.className ?? ''}`}
+                  >
+                    {line.text}
+                  </span>
+                </span>
+              ))}
             </h1>
 
             {/* Answer-First Subheadline */}
-            <p className="mt-5 max-w-xl text-base sm:text-lg text-[#475569] leading-relaxed">
+            <p
+              style={{ animationDelay: '600ms' }}
+              className="hero-anim-sub mt-5 max-w-xl text-base sm:text-lg text-[#475569] leading-relaxed"
+            >
               We architect enterprise-grade software, AI-driven platforms, and scalable digital
               infrastructure for global leaders.
             </p>
@@ -869,8 +908,9 @@ export function HeroArchitecturalSection({
             <div className="mt-7 sm:mt-8 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <button
                 type="button"
+                style={{ animationDelay: '720ms' }}
                 onClick={() => onNavigate('talk-to-us')}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#2563EB] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(15,23,42,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(37,99,235,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="hero-anim-btn-left group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#2563EB] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(15,23,42,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(37,99,235,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 <span>Request a Demo</span>
                 <ArrowUpRight
@@ -881,8 +921,9 @@ export function HeroArchitecturalSection({
 
               <button
                 type="button"
+                style={{ animationDelay: '720ms' }}
                 onClick={onExploreSolutions}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/95 backdrop-blur-xs border border-[#CBD5E1] hover:border-[#0F172A] hover:bg-white text-[#0F172A] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                className="hero-anim-btn-right group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/95 backdrop-blur-xs border border-[#CBD5E1] hover:border-[#0F172A] hover:bg-white text-[#0F172A] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
               >
                 <span>Explore Platforms</span>
                 <ArrowUpRight
@@ -894,19 +935,19 @@ export function HeroArchitecturalSection({
 
             {/* Architectural Trust & Capability Strip */}
             <div className="mt-9 pt-6 border-t border-slate-200/80 w-full max-w-xl grid grid-cols-3 gap-4 sm:gap-6">
-              <div>
+              <div className="hero-anim-stat" style={{ animationDelay: '850ms' }}>
                 <div className="font-mono text-sm sm:text-base font-bold text-[#0F172A]">15+</div>
                 <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                   Enterprise &amp; GovTech Deployments
                 </div>
               </div>
-              <div>
+              <div className="hero-anim-stat" style={{ animationDelay: '930ms' }}>
                 <div className="font-mono text-sm sm:text-base font-bold text-[#2563EB]">ISO Certified</div>
                 <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                   9001 · 20000-1 · 27001
                 </div>
               </div>
-              <div>
+              <div className="hero-anim-stat" style={{ animationDelay: '1010ms' }}>
                 <div className="font-mono text-sm sm:text-base font-bold text-[#BC1823]">GIS · AI · ERP</div>
                 <div className="text-[11px] sm:text-xs text-slate-500 mt-0.5 leading-snug">
                   Offline-First Field Stack
@@ -915,15 +956,34 @@ export function HeroArchitecturalSection({
             </div>
           </div>
 
-          {/* Mobile spacer so 3D sculpture framed below copy has breathing room */}
-          <div className="lg:col-span-5 h-52 sm:h-72 lg:h-0 pointer-events-none" aria-hidden="true" />
-        </div>
-      </div>
+          {/* Right Column: Centered Interactive 3D Matrix & Orbit Badge */}
+          <div className="flex flex-col items-center justify-center w-full">
+            <div className="relative w-full h-[380px] sm:h-[460px] lg:h-[min(62vh,580px)] xl:h-[min(68vh,640px)] flex items-center justify-center">
+              {/* Ambient Stage Aura behind 3D Sculpture */}
+              <div
+                className="pointer-events-none absolute inset-0 m-auto w-[340px] sm:w-[440px] lg:w-[520px] aspect-square rounded-full opacity-60 blur-3xl"
+                style={{
+                  background:
+                    'radial-gradient(circle at 45% 45%, rgba(37, 99, 235, 0.14), rgba(93, 41, 125, 0.08) 45%, rgba(225, 29, 72, 0.05) 70%, transparent 80%)',
+                }}
+                aria-hidden="true"
+              />
 
-      {/* Subtle Interactive 3D Hint */}
-      <div className="pointer-events-none hidden lg:flex items-center gap-2 absolute bottom-5 right-8 z-10 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-slate-200/80 text-[11px] font-mono text-slate-500 shadow-xs">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        <span>Drag to orbit · Interactive 3D Matrix</span>
+              {/* Interactive 3D WebGL Sculpture Layer */}
+              <div
+                ref={canvasMountRef}
+                className="relative z-10 w-full h-full cursor-grab active:cursor-grabbing"
+                aria-hidden="true"
+              />
+            </div>
+
+            {/* Subtle Interactive 3D Hint */}
+            <div className="pointer-events-none mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 text-[11px] font-mono text-slate-500 shadow-xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+              <span>Drag to orbit · Interactive 3D Matrix</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

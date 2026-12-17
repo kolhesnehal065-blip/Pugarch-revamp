@@ -12,6 +12,8 @@ import { OurServicesShowcase } from '../components/OurServicesShowcase';
 import { ProductShowcases } from '../components/ProductShowcases';
 import { SectorTelemetryGrid } from '../components/SectorTelemetryGrid';
 import { SmoothReveal } from '../components/SmoothReveal';
+import { SplitHeadline } from '../components/SplitHeadline';
+import { StaggerReveal } from '../components/StaggerReveal';
 
 interface HomePageProps {
   onNavigate: (route: RouteKey) => void;
@@ -82,11 +84,13 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
       {/* HOME SECTION 6: OUR CLIENTS */}
       <section id="home-clients" className="scroll-mt-20 py-12 bg-white/75 border-t border-slate-200/80 overflow-x-clip">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-7">
-            <div className="text-xs font-mono font-semibold text-[#DC2626]">
+          <StaggerReveal className="text-center max-w-2xl mx-auto mb-7" stagger={0.1}>
+            <div data-reveal className="text-xs font-mono font-semibold text-[#DC2626]">
               06. Trusted Collaborations
             </div>
-            <h2
+            <SplitHeadline
+              as="h2"
+              mode="words"
               className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
@@ -94,12 +98,12 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
               <span className="bg-gradient-to-r from-[#DC2626] to-[#2563EB] bg-clip-text text-transparent">
                 Clients
               </span>
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+            </SplitHeadline>
+            <p data-reveal className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
               We&apos;re proud to collaborate with industry-leading organizations that trust us to deliver
               innovation and results.
             </p>
-          </div>
+          </StaggerReveal>
         </SmoothReveal>
 
         <div className="marquee-wrapper relative w-full overflow-hidden py-4">

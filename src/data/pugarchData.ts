@@ -436,6 +436,7 @@ export interface LiveProject {
   category: string;
   description: string;
   accent: 'red' | 'blue';
+  image?: string;
   protoKey?: PrototypeKey;
 }
 
@@ -450,6 +451,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     description:
       'Responsive corporate websites, institutional portals, and SEO-ready web builds engineered with fast asset delivery and clean accessibility.',
     accent: 'blue',
+    image: '/assets/projects/website-development.jpg',
   },
   {
     id: 'bhulekh',
@@ -461,6 +463,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     description:
       'Digital land-record indexing and operational workflow platform built for structured record search, verification, and spatial data access.',
     accent: 'red',
+    image: '/assets/projects/bhulekh.jpg',
   },
   {
     id: 'fsm-live',
@@ -472,6 +475,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     description:
       'Live field force management portal supporting GPS beat tracking, offline mobile synchronization, order capture, and expense claim audits.',
     accent: 'blue',
+    image: '/assets/projects/fsm-live.jpg',
     protoKey: 'fsm',
   },
   {
@@ -484,6 +488,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     description:
       'Streamlined operational web application simplifying multi-step citizen and organizational service workflows with role-based controls.',
     accent: 'red',
+    image: '/assets/projects/sahaj.jpg',
   },
   {
     id: 'jsgsmile-live',
@@ -495,6 +500,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     description:
       'Live SHG marketplace and institutional e-procurement portal featuring verified vendor onboarding, RFQ bidding, and auditable order tracking.',
     accent: 'blue',
+    image: '/assets/projects/jsgsmile-live.jpg',
     protoKey: 'jsgsmile',
   },
   {
@@ -507,6 +513,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     description:
       'Production command and login portal for forest patrol operations, KML compartment boundaries, waterhole checks, and field telemetry.',
     accent: 'red',
+    image: '/assets/projects/forest-live.png',
     protoKey: 'forest',
   },
 ];

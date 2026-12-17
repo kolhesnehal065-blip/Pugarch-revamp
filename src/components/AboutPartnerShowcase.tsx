@@ -18,6 +18,8 @@ import {
   Users,
 } from 'lucide-react';
 import { TiltCard } from './TiltCard';
+import { SplitHeadline } from './SplitHeadline';
+import { StaggerReveal } from './StaggerReveal';
 
 type ConsoleTab = 'Dashboard' | 'Departments' | 'Location Tracker' | 'Reports';
 
@@ -92,8 +94,11 @@ export function AboutPartnerShowcase() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       {/* Left Editorial Copy */}
-      <div className="lg:col-span-6 space-y-6">
-        <div className="inline-flex items-center gap-3 text-xs font-mono font-bold tracking-wider uppercase text-[#DC2626]">
+      <StaggerReveal className="lg:col-span-6 space-y-6" stagger={0.11}>
+        <div
+          data-reveal
+          className="inline-flex items-center gap-3 text-xs font-mono font-bold tracking-wider uppercase text-[#DC2626]"
+        >
           <span
             className="h-0.5 w-6 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB]"
             aria-hidden="true"
@@ -101,7 +106,9 @@ export function AboutPartnerShowcase() {
           <span>ABOUT US</span>
         </div>
 
-        <h1
+        <SplitHeadline
+          as="h2"
+          mode="words"
           className="font-display font-extrabold text-3xl sm:text-5xl text-[#0F172A] tracking-tight leading-[1.08]"
           style={{ textWrap: 'balance' }}
         >
@@ -109,19 +116,19 @@ export function AboutPartnerShowcase() {
           <span className="bg-gradient-to-r from-[#DC2626] to-[#2563EB] bg-clip-text text-transparent">
             Future
           </span>
-        </h1>
+        </SplitHeadline>
 
         <div className="space-y-4 text-slate-600 text-base sm:text-[17px] leading-relaxed">
-          <p>
+          <p data-reveal>
             <strong className="font-semibold text-[#0F172A]">PugArch Technology Pvt. Ltd.</strong> is an
             IT solutions provider specializing in website and application development, technology
             consultancy, and resource augmentation.
           </p>
-          <p>
+          <p data-reveal>
             Founded to build reliable, scalable, and practical software, we help organizations across
             industries modernize their daily operations and public-facing portals.
           </p>
-          <p>
+          <p data-reveal>
             Every project we ship is held to strict standards for performance, ISO-aligned security,
             and long-term maintainability.
           </p>
@@ -129,20 +136,29 @@ export function AboutPartnerShowcase() {
 
         {/* Clean Trust & Delivery Proof Strip */}
         <div className="pt-2 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-[#0F172A]">
+          <span
+            data-reveal
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-[#0F172A]"
+          >
             <ShieldCheck className="w-3.5 h-3.5 text-[#DC2626]" aria-hidden="true" />
             <span>ISO 9001 · 20000-1 · 27001</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-[#0F172A]">
+          <span
+            data-reveal
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-[#0F172A]"
+          >
             <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
             <span>Enterprise &amp; GovTech Ready</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600">
+          <span
+            data-reveal
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-2xs text-xs font-medium text-slate-600"
+          >
             <MapPin className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
             <span>Nagpur &amp; Mumbai</span>
           </span>
         </div>
-      </div>
+      </StaggerReveal>
 
       {/* Right Light-Themed Interactive Tablet Dashboard Mockup */}
       <div className="lg:col-span-6">

@@ -25,6 +25,8 @@ import {
   Circular3DCarouselCardControls,
   Circular3DCarouselItem,
 } from './Circular3DCarousel';
+import { SplitHeadline } from './SplitHeadline';
+import { StaggerReveal } from './StaggerReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -954,24 +956,26 @@ export function ProductShowcases({
     <div ref={rootRef} className="min-h-[540px] sm:min-h-[600px] pt-4 sm:pt-8 pb-10 sm:pb-16 space-y-6 sm:space-y-8 relative">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <div className="text-xs font-mono font-semibold text-[#BC1823]">{sectionLabel}</div>
-          <h2
-            className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 mt-2 tracking-tight overflow-hidden"
+        <StaggerReveal className="max-w-2xl" stagger={0.12}>
+          <div data-reveal className="text-xs font-mono font-semibold text-[#BC1823]">
+            {sectionLabel}
+          </div>
+          <SplitHeadline
+            as="h2"
+            mode="words"
+            className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 mt-2 tracking-tight"
             style={{ textWrap: 'balance' }}
           >
-            <span ref={headlineLineRef} className="inline-block">
-              Our{' '}
-              <span className="bg-gradient-to-r from-[#BC1823] to-[#5D297D] bg-clip-text text-transparent">
-                Products
-              </span>
+            Our{' '}
+            <span ref={headlineLineRef} className="bg-gradient-to-r from-[#BC1823] to-[#5D297D] bg-clip-text text-transparent">
+              Products
             </span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          </SplitHeadline>
+          <p data-reveal className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
             Spin through our 4 core solutions in 3D, or expand any phone to explore its full
             capabilities and interactive sandbox.
           </p>
-        </div>
+        </StaggerReveal>
 
         <button
           type="button"

@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { LIVE_PROJECTS, PrototypeKey, RouteKey } from '../data/pugarchData';
+import { DesignResourcesSection } from '../components/DesignResourcesSection';
 import { ProductShowcases } from '../components/ProductShowcases';
 import { SmoothReveal } from '../components/SmoothReveal';
 import { SplitHeadline } from '../components/SplitHeadline';
@@ -333,6 +334,8 @@ export function WorkPage({ onSelectPrototype, onNavigate }: WorkPageProps) {
             </TiltCard>
           </SmoothReveal>
         </section>
+
+        <DesignResourcesSection />
       </div>
     </main>
   );
