@@ -2,7 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, CheckCircle2, SkipForward } from 'lucide-react';
-import { ServiceOfficeCanvas } from './ServiceOfficeCanvas';
+import dynamic from 'next/dynamic';
+
+const ServiceOfficeCanvas = dynamic(
+  () => import('./ServiceOfficeCanvas').then((m) => m.ServiceOfficeCanvas),
+  { ssr: false }
+);
 
 interface ServiceShowcaseRow {
   id: string;
@@ -156,6 +161,28 @@ export function OurServicesShowcase() {
     }
   }, [activeStationIndex]);
 
+  const [shouldMountCanvas, setShouldMountCanvas] = useState(false);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || shouldMountCanvas) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldMountCanvas(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMountCanvas(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [shouldMountCanvas]);
+
   const activeService =
     activeStationIndex !== null ? SERVICE_ROWS[activeStationIndex] ?? null : null;
   const displayedService = SERVICE_ROWS[displayedStationIndex] ?? SERVICE_ROWS[0];
@@ -164,12 +191,14 @@ export function OurServicesShowcase() {
     <div ref={wrapperRef} className="relative w-full h-[245vh] bg-[#f6f4f0]">
       {/* Sticky Full-Bleed 100vh First-Person POV Viewport */}
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <ServiceOfficeCanvas
-          scrollProgressRef={scrollProgressRef}
-          onStationArrivalChange={setActiveStationIndex}
-          onWalkingStateChange={setIsWalking}
-          jumpTarget={jumpTarget}
-        />
+        {shouldMountCanvas && (
+          <ServiceOfficeCanvas
+            scrollProgressRef={scrollProgressRef}
+            onStationArrivalChange={setActiveStationIndex}
+            onWalkingStateChange={setIsWalking}
+            jumpTarget={jumpTarget}
+          />
+        )}
 
         {/* HUD Overlay Layer */}
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 lg:p-8">

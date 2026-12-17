@@ -522,7 +522,7 @@ export function ServiceOfficeCanvas({
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -2999,20 +2999,16 @@ export function ServiceOfficeCanvas({
     };
 
     void (async () => {
-      const [primaryDevGltf, primaryTeamGltf, manRiggedGltf, womanGltf, studioFallbackGltf] =
-        await Promise.all([
-          loadOptionalGltf('/assets/service/dev-typing.glb'),
-          loadOptionalGltf('/assets/service/team-sitting.glb'),
-          loadOptionalGltf('/assets/service/man-in-t-shirt-rigged.glb'),
-          loadOptionalGltf('/assets/service/business-woman.glb'),
-          loadOptionalGltf('/assets/service/studio-person.glb'),
-        ]);
+      const [manRiggedGltf, womanGltf] = await Promise.all([
+        loadOptionalGltf('/assets/service/man-in-t-shirt-rigged.glb'),
+        loadOptionalGltf('/assets/service/business-woman.glb'),
+      ]);
 
       if (isDisposed) return;
 
-      const devGltf = primaryDevGltf ?? manRiggedGltf ?? studioFallbackGltf ?? womanGltf;
-      const teamPrimary = primaryTeamGltf ?? womanGltf ?? devGltf;
-      const teamSecondary = primaryTeamGltf ?? manRiggedGltf ?? teamPrimary;
+      const devGltf = manRiggedGltf ?? womanGltf;
+      const teamPrimary = womanGltf ?? devGltf;
+      const teamSecondary = manRiggedGltf ?? teamPrimary;
       const box = new THREE.Box3();
       const size = new THREE.Vector3();
       const hipsWorldPos = new THREE.Vector3();
