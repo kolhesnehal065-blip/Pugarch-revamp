@@ -233,11 +233,21 @@ export function LiveProjectsShowcase({
   const waveDirectionRef = useRef<1 | -1>(-1);
   const waveSpeedRef = useRef(0.045);
   const hoveredIdxRef = useRef<number | null>(null);
+  const isPausedRef = useRef(false);
+  const hasModalRef = useRef(false);
   const manualPauseTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     hoveredIdxRef.current = hoveredFacetIdx;
   }, [hoveredFacetIdx]);
+
+  useEffect(() => {
+    isPausedRef.current = isAutoScrollPaused;
+  }, [isAutoScrollPaused]);
+
+  useEffect(() => {
+    hasModalRef.current = selectedProject !== null;
+  }, [selectedProject]);
 
   const scrollProjects = useCallback((direction: 'left' | 'right') => {
     const step = (direction === 'left' ? 1 : -1) / LIVE_PROJECTS.length;
@@ -282,7 +292,6 @@ export function LiveProjectsShowcase({
       const minStep = cardW + 44;
       const trackSpan = Math.max(stageW + cardW + 88, count * minStep);
       const amplitude = stageW < 640 ? 38 : 55;
-      const maxVisibleX = Math.max(0, stageW / 2 - cardW / 2 - 20);
 
       for (let i = 0; i < count; i++) {
         const el = cardRefs.current[i];
@@ -290,15 +299,12 @@ export function LiveProjectsShowcase({
 
         const rawT = (i / count + waveProgressRef.current) % 1;
         const t = rawT < 0 ? rawT + 1 : rawT;
-        let x = (t - 0.5) * trackSpan;
+        const x = (t - 0.5) * trackSpan;
         const theta = t * Math.PI * 2;
         const y = Math.sin(theta) * amplitude;
         const depthNorm = (Math.cos(theta) + 1) * 0.5;
         const baseScale = 0.92 + depthNorm * 0.1;
         const isHovered = hoveredIdxRef.current === i;
-        if (isHovered && maxVisibleX > 0) {
-          x = Math.max(-maxVisibleX, Math.min(maxVisibleX, x));
-        }
         const scale = isHovered ? 1.04 : baseScale;
         const zIndex = isHovered ? 50 : Math.round(10 + depthNorm * 20);
 
@@ -342,7 +348,7 @@ export function LiveProjectsShowcase({
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const shouldPause = isAutoScrollPaused || selectedProject !== null;
+      const shouldPause = isPausedRef.current || hasModalRef.current;
       const targetSpeed = shouldPause ? 0 : 0.045 * waveDirectionRef.current;
       waveSpeedRef.current += (targetSpeed - waveSpeedRef.current) * (1 - Math.exp(-6.5 * dt));
 
@@ -404,7 +410,7 @@ export function LiveProjectsShowcase({
       io?.disconnect();
       ro?.disconnect();
     };
-  }, [reducedMotion, isAutoScrollPaused, selectedProject]);
+  }, [reducedMotion]);
 
   // GSAP Open Animation when selectedProject mounts
   useEffect(() => {
@@ -631,6 +637,7 @@ export function LiveProjectsShowcase({
                   opacity: isNeighborDimmed ? 0.75 : 1,
                   pointerEvents: 'auto',
                   willChange: 'transform, opacity',
+                  transitionProperty: 'border-color, box-shadow, opacity',
                 }}
                 className={`group pointer-events-auto absolute w-[340px] max-w-[84vw] h-[212px] rounded-[16px] overflow-hidden border bg-[#ffffff] flex flex-col justify-between transition-[border-color,box-shadow,opacity] duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${isFacetHovered
                   ? 'border-[#2563EB]/60 shadow-[0_20px_40px_-10px_rgba(37,99,235,0.24)]'
