@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
@@ -165,6 +166,11 @@ export function LiveProjectsShowcase({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isAutoScrollPaused, setIsAutoScrollPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [hoveredCardKey, setHoveredCardKey] = useState<string | null>(null);
+  const cardsTrackRef = useRef<HTMLDivElement>(null);
+  const floatScrollRef = useRef(0);
+  const cardDragRef = useRef({ isDown: false, startX: 0, scrollLeft: 0, didDrag: false });
 
   // Build 12 orbital slots (2 passes of LIVE_PROJECTS) for a full 360° 3D cloud around the center text
   const orbitalItems = useMemo(
@@ -222,19 +228,65 @@ export function LiveProjectsShowcase({
     selectedProjectRef.current = selectedProject;
   }, [selectedProject]);
 
-  const scrollProjects = useCallback((direction: 'left' | 'right') => {
-    const step = ((direction === 'left' ? -1 : 1) * (Math.PI * 2)) / orbitalItems.length;
-    orbitDirectionRef.current = direction === 'left' ? -1 : 1;
-    orbitTargetOffsetRef.current += step;
-
-    setIsAutoScrollPaused(true);
-    if (manualPauseTimeoutRef.current !== null) {
-      window.clearTimeout(manualPauseTimeoutRef.current);
+  const scrollToCardIndex = useCallback((nextIdx: number) => {
+    const clamped = ((nextIdx % LIVE_PROJECTS.length) + LIVE_PROJECTS.length) % LIVE_PROJECTS.length;
+    setActiveCardIndex(clamped);
+    const track = cardsTrackRef.current;
+    const child = track?.children[clamped] as HTMLElement | undefined;
+    if (track && child) {
+      const targetLeft = child.offsetLeft - Math.max(0, (track.clientWidth - child.offsetWidth) / 2);
+      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
     }
-    manualPauseTimeoutRef.current = window.setTimeout(() => {
-      setIsAutoScrollPaused(false);
-    }, 1100);
-  }, [orbitalItems.length]);
+  }, []);
+
+  const scrollProjects = useCallback(
+    (direction: 'left' | 'right') => {
+      const next =
+        direction === 'left'
+          ? (activeCardIndex - 1 + LIVE_PROJECTS.length) % LIVE_PROJECTS.length
+          : (activeCardIndex + 1) % LIVE_PROJECTS.length;
+      scrollToCardIndex(next);
+
+      setIsAutoScrollPaused(true);
+      if (manualPauseTimeoutRef.current !== null) {
+        window.clearTimeout(manualPauseTimeoutRef.current);
+      }
+      manualPauseTimeoutRef.current = window.setTimeout(() => {
+        setIsAutoScrollPaused(false);
+      }, 2600);
+    },
+    [activeCardIndex, scrollToCardIndex]
+  );
+
+  // Continuous smooth automatic horizontal scrolling loop (subpixel-safe)
+  useEffect(() => {
+    const track = cardsTrackRef.current;
+    if (!track || reducedMotion || isDragging || isAutoScrollPaused || selectedProject) return;
+
+    floatScrollRef.current = track.scrollLeft;
+    let rafId = 0;
+    let lastTs: number | null = null;
+    const speedPxPerSec = 62;
+
+    const tick = (ts: number) => {
+      if (lastTs === null) lastTs = ts;
+      const dt = Math.min((ts - lastTs) / 1000, 0.05);
+      lastTs = ts;
+
+      const halfWidth = track.scrollWidth / 2;
+      if (halfWidth > 0) {
+        floatScrollRef.current += speedPxPerSec * dt;
+        if (floatScrollRef.current >= halfWidth) {
+          floatScrollRef.current -= halfWidth;
+        }
+        track.scrollLeft = floatScrollRef.current;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isAutoScrollPaused, isDragging, reducedMotion, selectedProject]);
 
   useEffect(() => {
     return () => {
@@ -654,261 +706,261 @@ export function LiveProjectsShowcase({
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('work')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#641B34] hover:bg-[#4E1428] text-[#FFFDFA] text-xs font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap"
-          >
-            <span>View All Work &amp; Sandboxes</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </button>
+          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#641B34]/8 border border-[#641B34]/20 text-[#641B34] text-xs font-mono font-semibold whitespace-nowrap">
+            <span>Deployed Portals &amp; Live Systems</span>
+          </div>
         </div>
       </div>
 
-      {/* Warm Champagne Full-Width (100vw) 3D Orbital Depth-of-Field Cloud */}
+      {/* 2-Column Split: Mindset Typography (Left) + Fanned Card Stack (Center-to-Left) */}
       <div
-        ref={stageRef}
-        className={`relative w-screen left-1/2 -translate-x-1/2 overflow-x-clip overflow-y-visible bg-transparent touch-pan-y select-none ${
-          isDragging ? 'cursor-grabbing' : 'cursor-grab'
-        }`}
-        onPointerDown={(e) => {
-          if ((e.target as HTMLElement).closest('button, a')) return;
-          didDragRef.current = false;
-          dragStartXRef.current = e.clientX;
-          dragStartYRef.current = e.clientY;
-          lastDragXRef.current = e.clientX;
-          lastDragTimeRef.current = performance.now();
-          dragVelocityRef.current = 0;
-          orbitMomentumRef.current = 0;
-          if (e.pointerType === 'mouse') {
-            dragLockRef.current = 'horizontal';
-            isDraggingRef.current = true;
-            setIsDragging(true);
-            e.currentTarget.setPointerCapture(e.pointerId);
-          } else {
-            dragLockRef.current = 'pending';
-          }
-        }}
-        onPointerMove={(e) => {
-          if (dragLockRef.current === 'none' || dragLockRef.current === 'vertical') return;
-
-          const totalDx = e.clientX - dragStartXRef.current;
-          const totalDy = e.clientY - dragStartYRef.current;
-
-          if (dragLockRef.current === 'pending') {
-            if (Math.abs(totalDy) > 8 && Math.abs(totalDy) > Math.abs(totalDx)) {
-              dragLockRef.current = 'vertical';
-              return;
-            }
-            if (Math.abs(totalDx) > 8 && Math.abs(totalDx) >= Math.abs(totalDy)) {
-              dragLockRef.current = 'horizontal';
-              isDraggingRef.current = true;
-              setIsDragging(true);
-              try {
-                e.currentTarget.setPointerCapture(e.pointerId);
-              } catch {
-                // Ignore if pointer already released
-              }
-            } else {
-              return;
-            }
-          }
-
-          if (!isDraggingRef.current) return;
-          const rect = e.currentTarget.getBoundingClientRect();
-          const now = performance.now();
-          const dt = Math.max(now - lastDragTimeRef.current, 1);
-          const stepDx = e.clientX - lastDragXRef.current;
-          if (Math.abs(totalDx) > 6) {
-            didDragRef.current = true;
-          }
-
-          const rx = rect.width < 640 ? rect.width * 0.36 : Math.min(rect.width * 0.4, 540);
-          const angleStep = (stepDx / Math.max(rx, 200)) * 1.35;
-          dragTargetDeltaRef.current += angleStep;
-          const instVel = (angleStep / Math.max(dt, 4)) * 1000;
-          dragVelocityRef.current = dragVelocityRef.current * 0.65 + instVel * 0.35;
-          lastDragXRef.current = e.clientX;
-          lastDragTimeRef.current = now;
-        }}
-        onPointerUp={() => {
-          const wasHorizontal = dragLockRef.current === 'horizontal';
-          dragLockRef.current = 'none';
-          if (!wasHorizontal && !isDraggingRef.current) return;
-          isDraggingRef.current = false;
-          setIsDragging(false);
-          orbitMomentumRef.current = Math.max(-2.6, Math.min(2.6, dragVelocityRef.current * 0.65));
-        }}
-        onPointerCancel={() => {
-          dragLockRef.current = 'none';
-          isDraggingRef.current = false;
-          setIsDragging(false);
-        }}
-        onMouseLeave={() => {
-          setIsAutoScrollPaused(false);
-        }}
-        onFocusCapture={() => setIsAutoScrollPaused(true)}
-        onBlurCapture={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setIsAutoScrollPaused(false);
-          }
-        }}
+        className="mt-3 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center pt-2 pb-4 sm:pt-3 sm:pb-6"
       >
-        {/* Subtle warm ivory center glow & architectural ring */}
+        {/* Left: Mindset Typography & Card Stepper */}
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_50%,rgba(255,253,250,0.48),rgba(100,27,52,0.06)_50%,transparent_76%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          aria-hidden="true"
+          ref={centerHeadingRef}
+          className="lg:col-span-4 lg:pl-10 xl:pl-16 flex flex-col items-start text-left overflow-visible"
         >
-          <div className="w-[420px] sm:w-[520px] aspect-square rounded-full border border-[#641B34]/15" />
+          <div
+            data-hero-eyebrow
+            className="text-[10.5px] font-mono font-semibold tracking-[0.22em] uppercase text-[#5B4E53] mb-3 will-change-transform"
+          >
+            THE PUGARCH MINDSET
+          </div>
+          <h3
+            style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
+            className="font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.06] overflow-visible [text-wrap:balance]"
+          >
+            <span className="block text-[#1A1115]">
+              <span data-hero-projects className="inline-block will-change-transform">
+                Think
+              </span>{' '}
+              <span data-hero-engineered className="inline-block will-change-transform">
+                beyond
+              </span>
+            </span>
+            <span className="block mt-1">
+              <span
+                data-hero-live
+                className="inline-block font-script font-bold text-[#641B34] text-[1.22em] leading-[0.88] tracking-normal pr-1 will-change-transform"
+              >
+                the expected.
+              </span>
+            </span>
+          </h3>
+          <p
+            data-hero-subtext
+            className="text-sm sm:text-base font-medium text-[#4A3D42] mt-4 max-w-md leading-relaxed [text-wrap:balance] will-change-transform"
+          >
+            Ideas deserve the freedom to become something extraordinary.
+          </p>
+
+          <div className="mt-7 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollProjects('right')}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1A1115] hover:bg-[#641B34] text-white text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <span>Next Card</span>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <div className="relative h-[600px] sm:h-[680px] lg:h-[740px] w-full">
-          {/* Centered Hero Typography (unobstructed safe zone at z-50: above rear cards 0..49, below front cards 51..100) */}
-          <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-6 text-center">
-            <div
-              ref={centerHeadingRef}
-              className="flex flex-col items-center overflow-visible"
-            >
-              <div
-                data-hero-eyebrow
-                className="text-[10.5px] font-mono font-semibold tracking-[0.22em] uppercase text-[#5B4E53] mb-3 will-change-transform"
-              >
-                THE PUGARCH MINDSET
-              </div>
-              <h3
-                style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-                className="font-extrabold text-4xl sm:text-5xl lg:text-[3.6rem] tracking-[-0.03em] leading-[1.06] max-w-2xl overflow-visible [text-wrap:balance]"
-              >
-                <span className="block text-[#1A1115]">
-                  <span data-hero-projects className="inline-block will-change-transform">
-                    Think
-                  </span>{' '}
-                  <span data-hero-engineered className="inline-block will-change-transform">
-                    beyond
-                  </span>
-                </span>
-                <span className="block mt-1">
-                  <span
-                    data-hero-live
-                    className="inline-block font-script font-bold text-[#641B34] text-[1.22em] leading-[0.88] tracking-normal pr-1 will-change-transform"
-                  >
-                    the expected.
-                  </span>
-                </span>
-              </h3>
-              <p
-                data-hero-subtext
-                className="text-xs sm:text-sm font-medium text-[#4A3D42] mt-4 max-w-lg leading-relaxed [text-wrap:balance] will-change-transform"
-              >
-                Ideas deserve the freedom to become something extraordinary.
-              </p>
-            </div>
-          </div>
+        {/* Right: Horizontal Scrolling Cards One by One */}
+        <div className="lg:col-span-8 min-w-0 relative">
+          {/* Left Progressive Blur Overlay */}
+          <div
+            aria-hidden="true"
+            style={{
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              maskImage: 'linear-gradient(to right, black 0%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to right, black 0%, transparent 100%)',
+            }}
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[90px]"
+          />
 
-          {orbitalItems.map(({ project, slotKey }, idx) => {
-            return (
-              <div
-                key={slotKey}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                onClick={(e) => {
-                  if (!frontHalfRef.current[idx]) return;
-                  if (didDragRef.current) {
-                    didDragRef.current = false;
-                    return;
-                  }
-                  openProjectLightbox(project, e.currentTarget);
-                }}
-                onKeyDown={(e) => {
-                  if (!frontHalfRef.current[idx]) return;
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedProject(project);
-                  }
-                }}
-                role="button"
-                tabIndex={0}
-                aria-label={`${project.name} — inspect project details`}
-                style={{
-                  left: '50%',
-                  top: '50%',
-                  willChange: 'transform, opacity',
-                  backfaceVisibility: 'hidden',
-                  contain: 'layout style paint',
-                }}
-                className="absolute w-[285px] sm:w-[320px] h-[190px] sm:h-[210px] rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-900 flex flex-col justify-end shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18),0_4px_10px_-2px_rgba(15,23,42,0.06)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
-              >
-                {/* Full-bleed Project Image */}
-                {project.image && (
-                  <img
-                    src={project.image}
-                    alt=""
+          {/* Right Progressive Blur Overlay */}
+          <div
+            aria-hidden="true"
+            style={{
+              backdropFilter: 'blur(10px)',
+              WebkitBackdropFilter: 'blur(10px)',
+              maskImage: 'linear-gradient(to left, black 0%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to left, black 0%, transparent 100%)',
+            }}
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[90px]"
+          />
+
+          <div
+            style={{
+              maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
+            }}
+          >
+          <div
+            ref={cardsTrackRef}
+            onScroll={() => {
+              const track = cardsTrackRef.current;
+              if (!track) return;
+              const center = track.scrollLeft + track.clientWidth / 2;
+              let closest = 0;
+              let minDist = Infinity;
+              Array.from(track.children).forEach((child, idx) => {
+                const el = child as HTMLElement;
+                const elCenter = el.offsetLeft + el.offsetWidth / 2;
+                const dist = Math.abs(elCenter - center);
+                if (dist < minDist) {
+                  minDist = dist;
+                  closest = idx;
+                }
+              });
+              setActiveCardIndex(closest);
+            }}
+            onPointerDown={(e) => {
+              if ((e.target as HTMLElement).closest('button, a')) return;
+              const track = cardsTrackRef.current;
+              if (!track) return;
+              cardDragRef.current = {
+                isDown: true,
+                startX: e.clientX,
+                scrollLeft: track.scrollLeft,
+                didDrag: false,
+              };
+              setIsDragging(true);
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }}
+            onPointerMove={(e) => {
+              if (!cardDragRef.current.isDown || !cardsTrackRef.current) return;
+              const dx = e.clientX - cardDragRef.current.startX;
+              if (Math.abs(dx) > 5) cardDragRef.current.didDrag = true;
+              cardsTrackRef.current.scrollLeft = cardDragRef.current.scrollLeft - dx;
+            }}
+            onPointerUp={() => {
+              cardDragRef.current.isDown = false;
+              setIsDragging(false);
+            }}
+            onPointerCancel={() => {
+              cardDragRef.current.isDown = false;
+              setIsDragging(false);
+            }}
+            onMouseLeave={() => {
+              setHoveredCardKey(null);
+              setIsAutoScrollPaused(false);
+            }}
+            className={`flex items-center gap-5 overflow-x-auto py-8 px-3 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
+          >
+            {[...LIVE_PROJECTS, ...LIVE_PROJECTS].map((project, rawIdx) => {
+              const idx = rawIdx % LIVE_PROJECTS.length;
+              const cardKey = `${project.id}-${rawIdx}`;
+              const isCurrent = idx === activeCardIndex;
+              const isHovered = hoveredCardKey === cardKey;
+
+              return (
+                <motion.div
+                  key={cardKey}
+                  onMouseEnter={() => {
+                    setHoveredCardKey(cardKey);
+                    setIsAutoScrollPaused(true);
+                  }}
+                  onMouseLeave={() => {
+                    setHoveredCardKey((prev) => (prev === cardKey ? null : prev));
+                    setIsAutoScrollPaused(false);
+                  }}
+                  style={{
+                    zIndex: isHovered ? 30 : isCurrent ? 10 : 1,
+                  }}
+                  animate={{
+                    scale: isHovered ? 1.07 : isCurrent ? 1 : 0.96,
+                    y: isHovered ? -6 : 0,
+                    opacity: 1,
+                  }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => {
+                    if (cardDragRef.current.didDrag) return;
+                    if (!isCurrent) {
+                      scrollToCardIndex(idx);
+                    } else {
+                      openProjectLightbox(project, e.currentTarget);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${project.name} — inspect project details`}
+                  className={`relative w-[260px] sm:w-[310px] h-[270px] sm:h-[310px] shrink-0 rounded-3xl overflow-hidden border border-white/60 bg-slate-900 flex flex-col justify-between cursor-pointer transition-shadow duration-300 ${
+                    isHovered
+                      ? 'shadow-[0_28px_60px_-14px_rgba(15,23,42,0.42)] ring-2 ring-[#641B34]/35'
+                      : 'shadow-[0_18px_42px_-14px_rgba(15,23,42,0.24)]'
+                  }`}
+                >
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      loading="eager"
+                      decoding="async"
+                      className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover"
+                    />
+                  )}
+
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-slate-950/15"
                     aria-hidden="true"
-                    loading="eager"
-                    decoding="async"
-                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-[1.12]"
                   />
-                )}
 
-                {/* Top-Left Frosted Category Pill */}
-                <span className="absolute top-3 left-3 z-10 inline-flex items-center bg-white/92 text-[10px] font-medium text-slate-800 border border-white/70 rounded-full px-2.5 py-0.5 shadow-2xs">
-                  {project.category}
-                </span>
+                  <div className="relative z-10 p-5 flex items-center justify-start gap-2">
+                    <span className="inline-flex items-center bg-white/92 text-[11px] font-semibold text-slate-800 border border-white/70 rounded-full px-3 py-1 shadow-2xs">
+                      {project.category}
+                    </span>
+                  </div>
 
-                {/* Bottom Dark/Transparent Gradient Scrim */}
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent z-[5]"
-                  aria-hidden="true"
-                />
+                  {/* Bottom Row: Title + Domain + 3D / Visit Actions */}
+                  <div className="relative z-10 p-4 sm:p-5 flex items-end justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <h4 className="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-snug line-clamp-2">
+                        {project.name}
+                      </h4>
+                      <div className="text-[11px] font-mono text-white/80 leading-tight truncate mt-0.5">
+                        {project.domain}
+                      </div>
+                    </div>
 
-                {/* Slim Floating Glass Bottom Bar */}
-                <div className="relative z-10 px-3.5 py-3 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <h4 className="font-display font-semibold text-sm tracking-tight text-white leading-tight truncate">
-                      {project.name}
-                    </h4>
-                    <div className="text-[10px] font-mono text-white/75 leading-tight truncate mt-0.5">
-                      {project.domain}
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openProjectLightbox(project, e.currentTarget.closest('[role="button"]') as HTMLElement | null);
+                        }}
+                        aria-label={`Inspect ${project.name} in 3D`}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-900/65 hover:bg-slate-900/85 text-white border border-white/30 text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                        <span>3D</span>
+                      </button>
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Visit ${project.name}`}
+                        className="group/visit inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.4)] transition-all"
+                      >
+                        <span>Visit</span>
+                        <ArrowUpRight
+                          className="w-3 h-3 transition-transform duration-200 group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        openProjectLightbox(project, e.currentTarget.closest('[role="button"]') as HTMLElement | null);
-                      }}
-                      aria-label={`Inspect ${project.name} in 3D`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/55 hover:bg-slate-900/75 text-white border border-white/30 text-[11px] font-semibold transition-colors cursor-pointer"
-                    >
-                      <Maximize2 className="w-3 h-3" aria-hidden="true" />
-                      <span>3D</span>
-                    </button>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`Visit ${project.name}`}
-                      className="group/visit inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.4)] transition-all"
-                    >
-                      <span>Visit</span>
-                      <ArrowUpRight
-                        className="w-3 h-3 transition-transform duration-200 group-hover/visit:translate-x-0.5 group-hover/visit:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+                </motion.div>
+              );
+            })}
+          </div>
+          </div>
         </div>
       </div>
 
@@ -935,9 +987,8 @@ export function LiveProjectsShowcase({
                 </span>
                 <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-semibold text-slate-600 uppercase tracking-wider shrink-0">
                   <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      selectedProject.accent === 'red' ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
-                    }`}
+                    className={`w-1.5 h-1.5 rounded-full ${selectedProject.accent === 'red' ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
+                      }`}
                   />
                   {selectedProject.category}
                 </span>
@@ -957,11 +1008,10 @@ export function LiveProjectsShowcase({
             <div className="relative w-full overflow-hidden rounded-[24px] bg-white border border-slate-200/90 shadow-[0_32px_90px_-20px_rgba(15,23,42,0.22)]">
               {/* Visual Header: Project Image + Subtle Three.js 3D Overlay */}
               <div
-                className={`relative h-64 sm:h-80 overflow-hidden ${
-                  selectedProject.accent === 'red'
-                    ? 'bg-gradient-to-br from-slate-900 via-slate-950 to-red-950/80'
-                    : 'bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950/80'
-                }`}
+                className={`relative h-64 sm:h-80 overflow-hidden ${selectedProject.accent === 'red'
+                  ? 'bg-gradient-to-br from-slate-900 via-slate-950 to-red-950/80'
+                  : 'bg-gradient-to-br from-slate-900 via-slate-950 to-blue-950/80'
+                  }`}
               >
                 {selectedProject.image && (
                   <img
@@ -994,9 +1044,8 @@ export function LiveProjectsShowcase({
                   <div data-modal-stagger>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/92 backdrop-blur-md border border-white/60 text-xs font-mono text-slate-800 shadow-xs">
                       <Globe
-                        className={`w-3.5 h-3.5 ${
-                          selectedProject.accent === 'red' ? 'text-[#DC2626]' : 'text-[#2563EB]'
-                        }`}
+                        className={`w-3.5 h-3.5 ${selectedProject.accent === 'red' ? 'text-[#DC2626]' : 'text-[#2563EB]'
+                          }`}
                         aria-hidden="true"
                       />
                       <span>{selectedProject.domain}</span>

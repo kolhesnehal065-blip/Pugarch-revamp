@@ -4,6 +4,11 @@
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-jakarta: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: var(--font-outfit), "Outfit", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-bebas: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --color-gold: #D4A95F;
+  --color-champagne: #E7C98B;
   --font-script: var(--font-script), "Dancing Script", cursive;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-brand-red: #641B34;
@@ -70,6 +75,17 @@ h4,
 
 .font-script {
   font-family: var(--font-script);
+}
+
+.font-bebas {
+  font-family: var(--font-bebas);
+}
+
+.glass {
+  background: #00000047;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #ffffff4d;
 }
 
 .font-mono {

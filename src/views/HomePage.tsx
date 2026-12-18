@@ -64,20 +64,6 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
         </SmoothReveal>
       </section>
 
-      {/* HOME SECTION 4: LIVE PROJECTS */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-[#FAF5EC] via-[#F6EEE0] to-[#F2E7D4] border-t border-[#E8DBC5]">
-        <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Live Deployed Projects Directory */}
-          <LiveProjectsShowcase
-            onNavigate={onNavigate}
-            onOpenSandbox={(proto) => {
-              onSelectPrototype(proto);
-              onNavigate('work');
-            }}
-          />
-        </SmoothReveal>
-      </section>
-
       {/* HOME SECTION 5: OUR CLIENTS */}
       <section id="home-clients" className="scroll-mt-20 py-14 bg-[#FBF8F3] border-t border-[#E8DBC2] overflow-x-clip">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -196,6 +182,19 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
 
       {/* HOME SECTION 6: INDUSTRIES WE SERVE (Live Sector Telemetry & Neural Circuit Grid) */}
       <SectorTelemetryGrid />
+
+      {/* HOME SECTION 7: LIVE PROJECTS (Before Footer) */}
+      <section className="py-6 sm:py-8 bg-gradient-to-b from-[#FAF5EC] via-[#F6EEE0] to-[#F2E7D4] border-t border-[#E8DBC5]">
+        <SmoothReveal className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
+          <LiveProjectsShowcase
+            onNavigate={onNavigate}
+            onOpenSandbox={(proto) => {
+              onSelectPrototype(proto);
+              onNavigate('work');
+            }}
+          />
+        </SmoothReveal>
+      </section>
     </main>
   );
 }

@@ -280,6 +280,35 @@ export function Circular3DCarousel({
     };
   }, [applyTransform, autoDrift, isDragging, reducedMotion, ringCount]);
 
+  // Horizontal wheel / trackpad swipe scrolling on the 3D carousel stage
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    const onWheel = (e: WheelEvent) => {
+      const horiz =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY)
+          ? e.deltaX
+          : e.shiftKey
+            ? e.deltaY
+            : 0;
+
+      if (Math.abs(horiz) < 2) return;
+
+      e.preventDefault();
+      gsap.killTweensOf(rotState.current);
+      isTweening.current = false;
+      setIsSpinning(false);
+
+      const nextAngle = rotState.current.angle - horiz * 0.18;
+      rotState.current.angle = nextAngle;
+      applyTransform(nextAngle);
+    };
+
+    stage.addEventListener('wheel', onWheel, { passive: false });
+    return () => stage.removeEventListener('wheel', onWheel);
+  }, [applyTransform]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button, a')) return;
     isTweening.current = false;
@@ -380,7 +409,17 @@ export function Circular3DCarousel({
   return (
     <div
       ref={wrapperRef}
-      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepBy(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepBy(1);
+        }
+      }}
+      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip focus-visible:outline-none"
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}

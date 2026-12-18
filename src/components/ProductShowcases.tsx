@@ -24,6 +24,10 @@ import {
 } from './Circular3DCarousel';
 import { SplitHeadline } from './SplitHeadline';
 import { StaggerReveal } from './StaggerReveal';
+import { AgencyLaptopSite } from './agency/AgencyLaptopSite';
+import { LuxonnLaptopSite } from './luxonn/LuxonnLaptopSite';
+import { BasilicoLaptopSite } from './basilico/BasilicoLaptopSite';
+import { NorthlineLaptopSite } from './northline/NorthlineLaptopSite';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -174,7 +178,7 @@ function LaptopProductScreen({
     timelineRef.current?.kill();
     timelineRef.current = null;
 
-    if (!isActive || reducedMotion) return;
+    if (!isActive || reducedMotion || product.uiKind === 'fsm') return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -304,11 +308,10 @@ function LaptopProductScreen({
               {product.tags.slice(0, 3).map((tag, i) => (
                 <div
                   key={tag}
-                  className={`px-2 py-1 rounded-md text-[9px] font-medium truncate ${
-                    i === 0
-                      ? 'bg-white text-slate-900 border border-slate-200/90 shadow-2xs'
-                      : 'text-slate-500'
-                  }`}
+                  className={`px-2 py-1 rounded-md text-[9px] font-medium truncate ${i === 0
+                    ? 'bg-white text-slate-900 border border-slate-200/90 shadow-2xs'
+                    : 'text-slate-500'
+                    }`}
                 >
                   {tag}
                 </div>
@@ -625,6 +628,11 @@ export function ProductShowcases({
 }: ProductShowcasesProps) {
   const [selectedProduct, setSelectedProduct] = useState<FeaturedProduct | null>(null);
   const [isClosing, setIsClosing] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const reducedMotion = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -731,151 +739,100 @@ export function ProductShowcases({
     title: product.title,
     accentColor: product.accentColor,
     renderCard: (isFront: boolean, controls: Circular3DCarouselCardControls) => (
-      <div className="relative w-full h-full mx-auto flex flex-col justify-end" style={{ transformStyle: 'preserve-3d' }}>
-        {/* Dynamic Ambient Ground Contact Shadow */}
+      <div
+        className="relative w-full h-full mx-auto flex flex-col justify-end transition-transform duration-500"
+        style={{
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        {/* Soft Studio Desk Contact Shadow */}
         <div
-          className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[92%] h-7 rounded-full blur-md transition-all duration-300 ${
-            isFront ? 'scale-100 opacity-85' : 'scale-75 opacity-45'
-          }`}
+          className={`pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[98%] h-8 rounded-full blur-lg transition-all duration-300 ${isFront ? 'scale-100 opacity-90' : 'scale-80 opacity-45'
+            }`}
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(15,23,42,0.34) 0%, rgba(15,23,42,0.12) 48%, transparent 75%)',
+              'radial-gradient(ellipse at center, rgba(10,12,18,0.48) 0%, rgba(10,12,18,0.18) 52%, transparent 78%)',
           }}
           aria-hidden="true"
         />
 
-        {/* Open Laptop Lid (Anodized Aluminum Shell + Dark Glass Bezel + Camera Notch) */}
+        {/* Open MacBook Lid (Slim Space Gray Aluminum Rim + Pure Black Glass Bezel + Edge-to-Edge Screen) */}
         <div
-          className={`relative w-full flex-1 min-h-0 rounded-t-[16px] sm:rounded-t-[20px] p-[2.5px] bg-gradient-to-b from-[#E2E8F0] via-[#94A3B8] to-[#64748B] transition-all duration-300 ${
-            isFront
-              ? 'shadow-[0_26px_55px_-14px_rgba(15,23,42,0.34),0_10px_24px_-8px_rgba(100,27,52,0.14)]'
-              : 'shadow-[0_16px_34px_-12px_rgba(15,23,42,0.22)] opacity-95'
-          }`}
+          className={`relative w-full flex-1 min-h-0 rounded-t-[13px] sm:rounded-t-[16px] p-[2px] bg-gradient-to-b from-[#525866] via-[#2B303B] to-[#1A1D24] transition-all duration-300 ${isFront
+            ? 'shadow-[0_28px_60px_-14px_rgba(10,12,18,0.58)]'
+            : 'shadow-[0_16px_34px_-12px_rgba(10,12,18,0.35)] opacity-95'
+            }`}
         >
-          {/* Extruded Aluminum Lid Backplate */}
+          {/* Extruded Space Gray Aluminum Lid Thickness */}
           <div
-            className="pointer-events-none absolute inset-0 rounded-t-[16px] sm:rounded-t-[20px] bg-gradient-to-b from-[#CBD5E1] to-[#64748B]"
+            className="pointer-events-none absolute inset-0 rounded-t-[13px] sm:rounded-t-[16px] bg-gradient-to-b from-[#3E4451] to-[#1A1D24]"
             style={{ transform: 'translateZ(-4px)' }}
             aria-hidden="true"
           />
 
-          <div className="relative w-full h-full rounded-t-[14px] sm:rounded-t-[17px] p-[6px] sm:p-[8px] pb-[6px] bg-[#0B0F17] flex flex-col">
-            {/* Realistic MacBook Camera Housing & Sensor Dot */}
-            <div
-              className="pointer-events-none absolute top-[5px] sm:top-[6px] left-1/2 -translate-x-1/2 z-30 w-14 sm:w-16 h-[11px] sm:h-[13px] rounded-b-[7px] bg-[#0B0F17] flex items-center justify-center gap-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
-              aria-hidden="true"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1E293B] ring-1 ring-[#334155]/80 flex items-center justify-center">
-                <span className="w-[2px] h-[2px] rounded-full bg-[#38BDF8]/65" />
-              </span>
-              <span className="w-[3px] h-[3px] rounded-full bg-emerald-400/75" />
-            </div>
-
-            {/* Laptop Screen Viewport */}
-            <div className="relative flex-1 rounded-[7px] sm:rounded-[9px] overflow-hidden bg-[#FFFDFA] flex flex-col ring-1 ring-white/10">
-              {/* Minimal Browser Chrome */}
-              <div className="h-[22px] sm:h-[24px] px-2.5 bg-[#F8FAFC] border-b border-slate-200/80 flex items-center justify-between shrink-0">
-                <div className="flex items-center gap-1" aria-hidden="true">
-                  <span className="w-2 h-2 rounded-full bg-rose-400/80" />
-                  <span className="w-2 h-2 rounded-full bg-amber-400/80" />
-                  <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
-                </div>
-                <span className="px-2 py-0.5 rounded bg-white border border-slate-200/70 text-[8.5px] font-mono text-slate-500 truncate max-w-[160px]">
-                  pugarch.in/products/{product.key}
-                </span>
-                <span className="inline-flex items-center gap-1 text-[8px] font-mono font-semibold text-emerald-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  DEMO
-                </span>
-              </div>
-
-              {/* Animated SaaS Product Demo */}
+          <div className="relative w-full h-full rounded-t-[11px] sm:rounded-t-[14px] p-[5px] sm:p-[6px] pb-[11px] sm:pb-[13px] bg-[#060709] flex flex-col">
+            {/* Full-Bleed Edge-to-Edge Laptop Screen Viewport */}
+            <div className="relative flex-1 rounded-[4px] sm:rounded-[5px] overflow-hidden bg-[#050505] flex flex-col ring-1 ring-white/5">
+              {/* Animated Website / Product Demo */}
               <div className="relative flex-1 min-h-0">
-                <LaptopProductScreen
-                  product={product}
-                  isActive={isFront}
-                  isPaused={controls.isPaused}
-                  reducedMotion={reducedMotion}
-                  onComplete={controls.onScrollComplete}
-                />
+                {!hasMounted ? (
+                  <div className="w-full h-full bg-[#070912]" />
+                ) : product.uiKind === 'fsm' ? (
+                  <AgencyLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : product.uiKind === 'facility' ? (
+                  <LuxonnLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : product.uiKind === 'ems' ? (
+                  <BasilicoLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : product.uiKind === 'forest' ? (
+                  <NorthlineLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : (
+                  <LaptopProductScreen
+                    product={product}
+                    isActive={isFront}
+                    isPaused={controls.isPaused}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                )}
               </div>
 
-              {/* Subtle Diagonal Screen Glass Reflection */}
+              {/* Subtle Diagonal Glass Screen Reflection */}
               <div
                 className="pointer-events-none absolute inset-0 z-20"
                 style={{
-                  background: 'linear-gradient(120deg, rgba(255,255,255,0.09) 0%, transparent 40%)',
+                  background:
+                    'linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 38%)',
                 }}
                 aria-hidden="true"
               />
             </div>
-          </div>
-        </div>
 
-        {/* Realistic Clutch Hinge + Open Aluminum Keyboard Deck + Front Chassis Lip */}
-        <div className="relative w-full shrink-0" aria-hidden="true">
-          {/* Dark Clutch Hinge Bar */}
-          <div className="w-[92%] mx-auto h-[5px] bg-gradient-to-b from-[#090D16] via-[#273244] to-[#0F172A] rounded-b-[2px] shadow-inner" />
-
-          {/* Perspective-Foreshortened Aluminum Keyboard & Trackpad Deck */}
-          <div className="relative w-[114%] -ml-[7%] overflow-visible">
+            {/* Bottom Chin Bezel MacBook Wordmark */}
             <div
-              className="w-full h-[52px] sm:h-[62px] rounded-b-[8px] bg-gradient-to-b from-[#E2E8F0] via-[#CBD5E1] to-[#B0BAC9] border-t border-white/85 px-3 sm:px-4 pt-1.5 pb-2 flex flex-col justify-between shadow-[inset_0_2px_4px_rgba(255,255,255,0.6)]"
-              style={{
-                transform: 'perspective(540px) rotateX(58deg)',
-                transformOrigin: 'top center',
-              }}
+              className="pointer-events-none absolute bottom-[2px] sm:bottom-[3px] left-1/2 -translate-x-1/2 text-[6.5px] sm:text-[7.5px] font-medium tracking-[0.16em] text-slate-400/70 select-none"
+              aria-hidden="true"
             >
-              {/* Speaker Grilles + Recessed Keyboard Well */}
-              <div className="flex items-stretch gap-1.5 sm:gap-2 flex-1 min-h-0">
-                {/* Left Speaker Grille */}
-                <div
-                  className="w-2.5 sm:w-3.5 rounded-[2px] opacity-40"
-                  style={{
-                    backgroundImage: 'radial-gradient(#1E293B 0.75px, transparent 0.75px)',
-                    backgroundSize: '2.5px 2.5px',
-                  }}
-                />
-
-                {/* Dark Keyboard Well with 4 Chiclet Key Rows */}
-                <div className="flex-1 rounded-[3px] bg-[#1E2430] p-[2px] sm:p-[3px] flex flex-col justify-between gap-[1.5px] shadow-[inset_0_1px_2px_rgba(0,0,0,0.65)]">
-                  {[12, 12, 11].map((keyCount, rowIdx) => (
-                    <div key={`kb-row-${rowIdx}`} className="flex gap-[1.5px] flex-1">
-                      {Array.from({ length: keyCount }).map((_, kIdx) => (
-                        <span
-                          key={`k-${rowIdx}-${kIdx}`}
-                          className="flex-1 rounded-[1px] bg-[#0B0F17] border-t border-slate-600/35"
-                        />
-                      ))}
-                    </div>
-                  ))}
-                  {/* Bottom Row with Wide Spacebar */}
-                  <div className="flex gap-[1.5px] flex-1">
-                    <span className="w-[10%] rounded-[1px] bg-[#0B0F17] border-t border-slate-600/35" />
-                    <span className="w-[10%] rounded-[1px] bg-[#0B0F17] border-t border-slate-600/35" />
-                    <span className="flex-1 rounded-[1px] bg-[#0B0F17] border-t border-slate-600/35" />
-                    <span className="w-[10%] rounded-[1px] bg-[#0B0F17] border-t border-slate-600/35" />
-                    <span className="w-[14%] rounded-[1px] bg-[#0B0F17] border-t border-slate-600/35" />
-                  </div>
-                </div>
-
-                {/* Right Speaker Grille */}
-                <div
-                  className="w-2.5 sm:w-3.5 rounded-[2px] opacity-40"
-                  style={{
-                    backgroundImage: 'radial-gradient(#1E293B 0.75px, transparent 0.75px)',
-                    backgroundSize: '2.5px 2.5px',
-                  }}
-                />
-              </div>
-
-              {/* Centered Glass Force-Touch Trackpad */}
-              <div className="w-[34%] h-[13px] sm:h-[15px] mx-auto mt-1 rounded-[3px] bg-gradient-to-b from-[#CBD5E1] to-[#BCC6D4] border border-slate-400/55 shadow-[inset_0_1px_1px_rgba(15,23,42,0.12)]" />
-            </div>
-
-            {/* Solid Front Anodized Aluminum Base Edge + Thumb-Lift Notch */}
-            <div className="relative -mt-[22px] sm:-mt-[26px] w-full h-[7px] sm:h-[8px] rounded-b-[10px] bg-gradient-to-b from-[#F1F5F9] via-[#CBD5E1] to-[#64748B] border-t border-white/80 shadow-[0_10px_22px_-4px_rgba(15,23,42,0.38)] flex items-start justify-center">
-              <div className="w-14 sm:w-20 h-[3px] rounded-b-full bg-[#475569]/65 shadow-inner" />
+              MacBook
             </div>
           </div>
         </div>
@@ -908,14 +865,10 @@ export function ProductShowcases({
           </p>
         </StaggerReveal>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('work')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#641B34] hover:bg-[#4E1428] text-[#FFFDFA] text-xs font-semibold transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-[#E6D3B3]" aria-hidden="true" />
-          <span>Explore Sandboxes →</span>
-        </button>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#641B34]/8 border border-[#641B34]/20 text-[#641B34] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
+          <Sparkles className="w-3.5 h-3.5 text-[#641B34]" aria-hidden="true" />
+          <span>4 Interactive Product Demos</span>
+        </div>
       </div>
 
       {/* 3D Circular Cylinder Carousel */}

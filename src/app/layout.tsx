@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Dancing_Script, Inter, JetBrains_Mono, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
+import { Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
 
 const inter = Inter({
@@ -28,6 +28,28 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['500'],
   variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-bebas',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -61,9 +83,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable}`}
+      suppressHydrationWarning
+      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
     >
-      <body className="bg-[#FAF7F2] text-[#1A1115] antialiased selection:bg-[#641B34] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="bg-[#FAF7F2] text-[#1A1115] antialiased selection:bg-[#641B34] selection:text-white"
+      >
         {children}
       </body>
     </html>

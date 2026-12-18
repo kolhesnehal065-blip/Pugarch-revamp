@@ -1,0 +1,148 @@
+'use client';
+
+import { RefObject } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Globe, Instagram, Linkedin, Sparkles, Twitter } from 'lucide-react';
+
+interface FooterProps {
+  scrollContainerRef?: RefObject<HTMLDivElement | null>;
+}
+
+const NAV_LINKS = ['Services', 'Work', 'Agency', 'Contact'];
+const CAPABILITY_LINKS = ['UI/UX Design', 'Visual Graphic', 'Brand Strategy', 'Growth Systems'];
+
+const SOCIALS = [
+  { label: 'Instagram', Icon: Instagram },
+  { label: 'Twitter', Icon: Twitter },
+  { label: 'LinkedIn', Icon: Linkedin },
+  { label: 'Website', Icon: Globe },
+];
+
+export function Footer({ scrollContainerRef }: FooterProps) {
+  return (
+    <footer
+      id="agency-footer"
+      className="relative w-full pt-24 pb-12 border-t border-white/10 bg-[#0c1128]"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Massive Bold CTA Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{
+            once: true,
+            ...(scrollContainerRef ? { root: scrollContainerRef } : { margin: '-100px' }),
+          }}
+          transition={{ duration: 0.8 }}
+          className="pb-20 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-8"
+        >
+          <div className="max-w-2xl">
+            <span className="inline-block mb-4 text-xs font-bold uppercase tracking-widest text-[#00f0ff]">
+              Ready to Launch
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[1.05] text-white">
+              Let&apos;s create something{' '}
+              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                epic.
+              </span>
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            className="inline-flex items-center gap-2.5 self-start md:self-auto rounded-full bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-black shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <span>Start a Project</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </motion.div>
+
+        {/* 4-Column Links Area */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-14">
+          {/* Column 1: Brand Info */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2.5 text-white font-black tracking-tighter text-xl">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-purple-500">
+                <Sparkles className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+              </span>
+              <span>
+                AETHER<span className="text-[#00f0ff]">.</span>
+              </span>
+            </div>
+            <p className="text-sm font-light leading-relaxed text-[#9ca3af]">
+              Award-winning digital product &amp; brand studio crafting
+              high-converting web experiences.
+            </p>
+          </div>
+
+          {/* Column 2: Navigation */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
+              Navigation
+            </h3>
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((link) => (
+                <li key={link}>
+                  <a
+                    href={`#agency-${link.toLowerCase()}`}
+                    className="text-sm font-light text-[#9ca3af] hover:text-white transition-colors"
+                  >
+                    {link}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Capabilities */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
+              Capabilities
+            </h3>
+            <ul className="space-y-2.5">
+              {CAPABILITY_LINKS.map((item) => (
+                <li key={item}>
+                  <span className="text-sm font-light text-[#9ca3af]">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Socials */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-4">
+              Connect
+            </h3>
+            <div className="flex items-center gap-3">
+              {SOCIALS.map(({ label, Icon }) => (
+                <a
+                  key={label}
+                  href="#agency-footer"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#d1d5db] hover:border-[#00f0ff]/50 hover:text-white hover:scale-105 transition-all"
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4b5563]">
+          <p>© {new Date().getFullYear()} Aether Digital Studio. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <a href="#agency-footer" className="hover:text-[#9ca3af] transition-colors">
+              Privacy Policy
+            </a>
+            <a href="#agency-footer" className="hover:text-[#9ca3af] transition-colors">
+              Terms of Service
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
