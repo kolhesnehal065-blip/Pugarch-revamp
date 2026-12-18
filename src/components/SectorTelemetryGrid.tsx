@@ -253,7 +253,7 @@ export function SectorTelemetryGrid() {
       <section
         ref={sectionRef}
         aria-label="Industries We Serve"
-        className="relative py-10 sm:py-14 bg-[#FAF7F2] border-t border-[#E8DFD5] overflow-hidden"
+        className="relative py-8 sm:py-11 bg-[#EFE7DC] border-t border-[#DFD4C6] overflow-hidden"
       >
         {/* Subtle Champagne-to-Burgundy Radial Ambient Glow */}
         <div
@@ -271,37 +271,43 @@ export function SectorTelemetryGrid() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+          <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7">
             <div
               data-sector-eyebrow
-              className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase"
+              className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-[#641B34] tracking-[0.2em] uppercase"
             >
-              06. Sector Deployments
+              <span className="w-4 h-px bg-[#641B34]/40" aria-hidden="true" />
+              <span>06. Sector Deployments</span>
+              <span className="w-4 h-px bg-[#641B34]/40" aria-hidden="true" />
             </div>
             <SplitHeadline
               as="h2"
-              className="font-display font-extrabold text-3xl sm:text-4xl text-[#1A1115] mt-1.5 tracking-tight"
+              className="font-display font-extrabold text-3xl sm:text-[2.5rem] text-[#1A1115] mt-2 tracking-tight leading-[1.1]"
               style={{ textWrap: 'balance' }}
             >
               <span
                 data-sector-script
-                className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.88] inline-block pr-1"
+                className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.88] inline-block pr-1.5"
               >
                 Industries
               </span>{' '}
               We Serve
             </SplitHeadline>
-            <p data-sector-subtitle className="text-sm text-[#5B4E53] mt-2 leading-relaxed">
+            <p
+              data-sector-subtitle
+              className="text-sm sm:text-[15px] text-[#5B4E53] mt-2.5 leading-relaxed max-w-xl mx-auto"
+              style={{ textWrap: 'balance' }}
+            >
               Our solutions span across diverse industries, empowering businesses to operate smarter,
               faster, and more efficiently.
             </p>
           </div>
 
           {/* Aesthetic Split Layout: Left Compact 2x4 Sector Grid + Right Stacked Vertical Card Deck */}
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Column (Desktop): Compact 2-Column Sector Index */}
             <div
-              className="hidden lg:grid lg:col-span-5 grid-cols-2 gap-2.5"
+              className="hidden lg:grid lg:col-span-5 grid-cols-2 lg:grid-rows-4 lg:h-[248px] gap-2.5"
               role="tablist"
               aria-orientation="vertical"
               aria-label="Choose an industry"
@@ -318,7 +324,7 @@ export function SectorTelemetryGrid() {
                     aria-selected={isSelected}
                     data-sector-tab
                     onClick={() => handleSelectSector(idx)}
-                    className={`group relative w-full text-left px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer flex items-center gap-2.5 ${
+                    className={`group relative w-full text-left px-3 py-2 rounded-xl transition-all duration-300 cursor-pointer flex items-center gap-2.5 ${
                       isSelected
                         ? 'bg-[#FFFDFA] shadow-[0_12px_28px_-10px_rgba(100,27,52,0.14)] border border-[#D4BC96]'
                         : 'bg-[#FFFDFA]/60 hover:bg-[#FFFDFA] border border-[#E8DFD5]/80 hover:border-[#D4BC96]/70'
@@ -350,14 +356,14 @@ export function SectorTelemetryGrid() {
 
                     <div className="min-w-0 flex-1">
                       <div
-                        className={`font-display text-xs font-bold truncate transition-colors ${
-                          isSelected ? 'text-[#1A1115]' : 'text-[#5B4E53] group-hover:text-[#1A1115]'
+                        className={`font-display text-[12.5px] font-semibold tracking-[-0.01em] truncate transition-colors ${
+                          isSelected ? 'text-[#1A1115]' : 'text-[#4A3E43] group-hover:text-[#1A1115]'
                         }`}
                       >
                         {sector.name}
                       </div>
                       <div
-                        className={`font-mono text-[10px] font-semibold transition-colors ${
+                        className={`font-mono text-[10px] tracking-wider font-medium transition-colors ${
                           isSelected
                             ? isBurgundy
                               ? 'text-[#641B34]'
@@ -406,7 +412,7 @@ export function SectorTelemetryGrid() {
                 tabIndex={0}
                 aria-roledescription="carousel"
                 aria-label="Industries stacked card showcase"
-                className="relative h-[340px] sm:h-[295px] w-full select-none touch-pan-x cursor-grab active:cursor-grabbing focus:outline-none"
+                className="relative h-[320px] sm:h-[274px] w-full select-none touch-pan-x cursor-grab active:cursor-grabbing focus:outline-none"
               >
                 <AnimatePresence initial={false} mode="popLayout">
                   {stackOffsets
@@ -418,7 +424,7 @@ export function SectorTelemetryGrid() {
                       const isBurgundy = sector.accent === 'red';
                       const isFront = offset === 0;
 
-                      const yOffset = offset * 12;
+                      const yOffset = offset * 10;
                       const scale = 1 - offset * 0.04;
                       const opacity = isFront ? 1 : offset === 1 ? 0.78 : 0.45;
                       const zIndex = 30 - offset * 10;
@@ -449,55 +455,55 @@ export function SectorTelemetryGrid() {
                           onClick={() => {
                             if (!isFront) stepSector(1);
                           }}
-                          className={`absolute inset-x-0 top-0 h-[310px] sm:h-[265px] rounded-3xl bg-[#FFFDFA] border overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-shadow duration-300 ${
+                          className={`absolute inset-x-0 top-0 h-[290px] sm:h-[248px] rounded-3xl bg-[#FFFDFA] border overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-shadow duration-300 ${
                             isFront
                               ? 'border-[#E8DFD5] shadow-[0_24px_56px_-16px_rgba(26,17,21,0.14),0_8px_24px_-8px_rgba(100,27,52,0.08)]'
                               : 'border-[#E8DFD5]/80 shadow-[0_12px_26px_-12px_rgba(26,17,21,0.08)] cursor-pointer'
                           }`}
                         >
                           {/* Left Half: Sector Details */}
-                          <div className="sm:col-span-6 p-4 sm:p-6 flex flex-col justify-between relative">
-                            <div>
-                              <div className="flex items-center justify-between gap-2">
+                          <div className="sm:col-span-6 p-5 sm:p-6 flex flex-col justify-between relative">
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold tracking-wider border ${
+                                  isBurgundy
+                                    ? 'bg-[#641B34]/8 text-[#641B34] border-[#641B34]/20'
+                                    : 'bg-[#FAF6F0] text-[#7C5C3E] border-[#DFD1C0]'
+                                }`}
+                              >
                                 <span
-                                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border ${
-                                    isBurgundy
-                                      ? 'bg-[#641B34]/8 text-[#641B34] border-[#641B34]/20'
-                                      : 'bg-[#FAF6F0] text-[#7C5C3E] border-[#DFD1C0]'
+                                  className={`w-1.5 h-1.5 rounded-full ${
+                                    isBurgundy ? 'bg-[#641B34]' : 'bg-[#C49B76]'
                                   }`}
-                                >
-                                  <span
-                                    className={`w-1.5 h-1.5 rounded-full ${
-                                      isBurgundy ? 'bg-[#641B34]' : 'bg-[#C49B76]'
-                                    }`}
-                                    aria-hidden="true"
-                                  />
-                                  {String(idx + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-                                </span>
+                                  aria-hidden="true"
+                                />
+                                {String(idx + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+                              </span>
 
-                                <div
-                                  className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
-                                    isBurgundy
-                                      ? 'bg-[#641B34]/8 text-[#641B34] border-[#641B34]/15'
-                                      : 'bg-[#FAF6F0] text-[#7C5C3E] border-[#E8DFD5]'
-                                  }`}
-                                >
-                                  <div className="scale-75">{sector.icon}</div>
-                                </div>
+                              <div
+                                className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
+                                  isBurgundy
+                                    ? 'bg-[#641B34]/8 text-[#641B34] border-[#641B34]/15'
+                                    : 'bg-[#FAF6F0] text-[#7C5C3E] border-[#E8DFD5]'
+                                }`}
+                              >
+                                <div className="scale-75">{sector.icon}</div>
                               </div>
+                            </div>
 
+                            <div className="my-auto py-2">
                               <h3
                                 style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-                                className="font-extrabold text-xl sm:text-2xl text-[#1A1115] tracking-tight mt-3.5"
+                                className="font-extrabold text-xl sm:text-[1.6rem] text-[#1A1115] tracking-[-0.02em] leading-tight"
                               >
                                 {sector.name}
                               </h3>
-                              <p className="text-xs sm:text-sm text-[#5B4E53] mt-1 leading-relaxed">
+                              <p className="text-xs sm:text-[13.5px] text-[#6B5D62] mt-1.5 leading-relaxed">
                                 {sector.subtitle}
                               </p>
                             </div>
 
-                            <div className="pt-3 border-t border-[#E8DFD5] flex items-center gap-2 text-xs font-medium text-[#1A1115]">
+                            <div className="pt-3 border-t border-[#E8DFD5] flex items-center gap-2 text-xs font-medium text-[#2A1E22]">
                               <CheckCircle2
                                 className={`w-4 h-4 shrink-0 ${
                                   isBurgundy ? 'text-[#641B34]' : 'text-[#8C6239]'
@@ -547,7 +553,7 @@ export function SectorTelemetryGrid() {
               </div>
 
               {/* Compact Bottom Controls (Quick Step + Mobile Sector Pills) */}
-              <div data-sector-controls className="mt-4 flex items-center justify-between gap-4">
+              <div data-sector-controls className="mt-3 flex items-center justify-between gap-4">
                 <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
                   {SECTORS.map((sector, idx) => {
                     const isSelected = idx === activeIndex;
