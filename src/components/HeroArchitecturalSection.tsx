@@ -178,6 +178,16 @@ export function HeroArchitecturalSection({
     const assembly = new THREE.Group();
     scene.add(assembly);
 
+    let baseScale = 1;
+    const animState = {
+      introScale: reducedMotion ? 1 : 0.68,
+      introSpin: reducedMotion ? 0 : Math.PI * 0.65,
+      ringExpand: 0,
+      scrollRotY: 0,
+      scrollRotX: 0,
+      scrollY: 0,
+    };
+
     const updateFraming = () => {
       const rect = mount.getBoundingClientRect();
       const w = Math.max(1, rect.width);
@@ -187,7 +197,7 @@ export function HeroArchitecturalSection({
       camera.aspect = w / h;
       camera.clearViewOffset();
 
-      const baseScale =
+      baseScale =
         window.innerWidth >= 1280
           ? 1.06
           : window.innerWidth >= 1024
@@ -195,7 +205,7 @@ export function HeroArchitecturalSection({
             : window.innerWidth >= 640
               ? 0.94
               : 0.88;
-      assembly.scale.setScalar(baseScale);
+      assembly.scale.setScalar(baseScale * animState.introScale);
       camera.updateProjectionMatrix();
     };
 
@@ -244,7 +254,7 @@ export function HeroArchitecturalSection({
       },
     ];
 
-    const ringEntries = ringConfigs.map((cfg) => {
+    const ringEntries = ringConfigs.map((cfg, index) => {
       const geo = createSculptedRingGeometry(cfg.outer, cfg.inner, cfg.depth);
       const mat = new THREE.MeshStandardMaterial({
         color: cfg.color,
@@ -256,10 +266,80 @@ export function HeroArchitecturalSection({
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       assembly.add(mesh);
-      return { mesh, geo, mat, baseRot: cfg.rot.clone(), speed: cfg.speed };
+      return {
+        mesh,
+        geo,
+        mat,
+        baseRot: cfg.rot.clone(),
+        speed: cfg.speed,
+        introScale: reducedMotion ? 1 : 0.4,
+        index,
+      };
     });
 
     updateFraming();
+
+    // Landing & Vertical Scroll-Down / Scroll-Up Choreography for the 3D Sculpture
+    let gsapCtx: gsap.Context | null = null;
+    if (!reducedMotion) {
+      gsapCtx = gsap.context(() => {
+        // 1. Landing entrance + replay when scrolling back into view
+        const landingTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            toggleActions: 'play reverse play reverse',
+          },
+          defaults: { ease: 'expo.out' },
+        });
+
+        landingTl
+          .fromTo(
+            mount,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.95 },
+            0
+          )
+          .fromTo(
+            animState,
+            { introScale: 0.68, introSpin: Math.PI * 0.65 },
+            { introScale: 1, introSpin: 0, duration: 1.25 },
+            0
+          )
+          .fromTo(
+            pearlSphere.scale,
+            { x: 0.01, y: 0.01, z: 0.01 },
+            { x: 1, y: 1, z: 1, duration: 0.9, ease: 'back.out(1.6)' },
+            0.08
+          )
+          .to(
+            ringEntries,
+            {
+              introScale: 1,
+              duration: 1.05,
+              stagger: 0.12,
+              ease: 'back.out(1.25)',
+            },
+            0.12
+          );
+
+        // 2. Scrubbed vertical scroll-down / scroll-up orbital rotation & ring expansion
+        gsap.to(animState, {
+          scrollRotY: Math.PI * 0.85,
+          scrollRotX: -0.32,
+          ringExpand: 0.16,
+          scrollY: -0.45,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+      }, section);
+    }
 
     // Gentle Pointer Parallax
     let targetTiltX = 0;
@@ -292,15 +372,25 @@ export function HeroArchitecturalSection({
       pearlSphere.position.y = Math.sin(t * 1.15) * 0.065;
 
       for (const ring of ringEntries) {
-        ring.mesh.rotation.x = ring.baseRot.x + Math.sin(t * 0.55 + ring.baseRot.z) * 0.09 + t * ring.speed.x * 0.35;
-        ring.mesh.rotation.y = ring.baseRot.y + t * ring.speed.y * 0.45;
-        ring.mesh.rotation.z = ring.baseRot.z + Math.cos(t * 0.48 + ring.baseRot.x) * 0.07;
+        const expandFactor = 1 + animState.ringExpand * (ring.index * 0.35 + 0.4);
+        ring.mesh.scale.setScalar(ring.introScale * expandFactor);
+        ring.mesh.rotation.x =
+          ring.baseRot.x +
+          Math.sin(t * 0.55 + ring.baseRot.z) * 0.09 +
+          t * ring.speed.x * 0.35 +
+          animState.introSpin * (ring.index % 2 === 0 ? 0.35 : -0.35);
+        ring.mesh.rotation.y =
+          ring.baseRot.y + t * ring.speed.y * 0.45 + animState.introSpin;
+        ring.mesh.rotation.z =
+          ring.baseRot.z + Math.cos(t * 0.48 + ring.baseRot.x) * 0.07;
       }
 
       currentTiltX += (targetTiltX - currentTiltX) * 0.06;
       currentTiltY += (targetTiltY - currentTiltY) * 0.06;
-      assembly.rotation.x = currentTiltX;
-      assembly.rotation.y = currentTiltY;
+      assembly.scale.setScalar(baseScale * animState.introScale);
+      assembly.position.y = animState.scrollY;
+      assembly.rotation.x = currentTiltX + animState.scrollRotX;
+      assembly.rotation.y = currentTiltY + animState.scrollRotY;
     };
 
     const renderLoop = (now: number) => {
@@ -349,6 +439,7 @@ export function HeroArchitecturalSection({
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      gsapCtx?.revert();
       mount.removeEventListener('pointermove', handlePointerMove);
       mount.removeEventListener('pointerleave', handlePointerLeave);
       ro.disconnect();

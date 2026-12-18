@@ -3,7 +3,11 @@
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitHeadline } from './SplitHeadline';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SectorItem {
   name: string;
@@ -180,15 +184,74 @@ export function SectorTelemetryGrid() {
     return () => window.clearInterval(timer);
   }, [isPaused, reducedMotion, stepSector]);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const activeSector = SECTORS[activeIndex];
   const isRed = activeSector.accent === 'red';
 
   // Build visible 3-card vertical stack (front, +1, +2)
   const stackOffsets = [0, 1, 2];
 
+  // Editorial GSAP ScrollTrigger landing & scroll-re-entry choreography
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          end: 'bottom 15%',
+          toggleActions: 'play reverse play reverse',
+        },
+        defaults: { ease: 'expo.out' },
+      });
+
+      tl.fromTo(
+        '[data-sector-eyebrow]',
+        { y: 14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55 },
+        0
+      )
+        .fromTo(
+          '[data-sector-script]',
+          { y: 20, rotateZ: -2.5, scale: 0.94, opacity: 0, filter: 'blur(3px)' },
+          { y: 0, rotateZ: 0, scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.68 },
+          0.08
+        )
+        .fromTo(
+          '[data-sector-subtitle]',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
+          0.18
+        )
+        .fromTo(
+          '[data-sector-tab]',
+          { y: 18, x: -12, opacity: 0 },
+          { y: 0, x: 0, opacity: 1, duration: 0.55, stagger: 0.045, ease: 'power3.out' },
+          0.22
+        )
+        .fromTo(
+          '[data-sector-deck]',
+          { y: 28, scale: 0.96, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power3.out' },
+          0.24
+        )
+        .fromTo(
+          '[data-sector-controls]',
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+          0.42
+        );
+    }, section);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   return (
     <MotionConfig reducedMotion="user">
       <section
+        ref={sectionRef}
         aria-label="Industries We Serve"
         className="relative py-10 sm:py-14 bg-[#FAF7F2] border-t border-[#E8DFD5] overflow-hidden"
       >
@@ -209,7 +272,10 @@ export function SectorTelemetryGrid() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-            <div className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase">
+            <div
+              data-sector-eyebrow
+              className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase"
+            >
               06. Sector Deployments
             </div>
             <SplitHeadline
@@ -217,12 +283,15 @@ export function SectorTelemetryGrid() {
               className="font-display font-extrabold text-3xl sm:text-4xl text-[#1A1115] mt-1.5 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              <span className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.88] inline-block pr-1">
+              <span
+                data-sector-script
+                className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.88] inline-block pr-1"
+              >
                 Industries
               </span>{' '}
               We Serve
             </SplitHeadline>
-            <p className="text-sm text-[#5B4E53] mt-2 leading-relaxed">
+            <p data-sector-subtitle className="text-sm text-[#5B4E53] mt-2 leading-relaxed">
               Our solutions span across diverse industries, empowering businesses to operate smarter,
               faster, and more efficiently.
             </p>
@@ -247,6 +316,7 @@ export function SectorTelemetryGrid() {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    data-sector-tab
                     onClick={() => handleSelectSector(idx)}
                     className={`group relative w-full text-left px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer flex items-center gap-2.5 ${
                       isSelected
@@ -304,7 +374,7 @@ export function SectorTelemetryGrid() {
             </div>
 
             {/* Right Column: Vertical Stacked Card Deck (Shows 1 Hero Card + Depth Layers Below) */}
-            <div className="lg:col-span-7">
+            <div data-sector-deck className="lg:col-span-7">
               <div
                 onPointerDown={(e) => {
                   if (e.button !== 0 && e.pointerType === 'mouse') return;
@@ -477,7 +547,7 @@ export function SectorTelemetryGrid() {
               </div>
 
               {/* Compact Bottom Controls (Quick Step + Mobile Sector Pills) */}
-              <div className="mt-4 flex items-center justify-between gap-4">
+              <div data-sector-controls className="mt-4 flex items-center justify-between gap-4">
                 <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
                   {SECTORS.map((sector, idx) => {
                     const isSelected = idx === activeIndex;

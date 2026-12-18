@@ -34,24 +34,24 @@ interface StageMetrics {
 function computeMetrics(viewportWidth: number, ringCount: number): StageMetrics {
   const safeCount = Math.max(ringCount, 10);
   if (viewportWidth < 640) {
-    const cardWidth = Math.min(280, Math.max(236, Math.round(viewportWidth - 64)));
-    const cardHeight = Math.round(cardWidth * 1.625);
+    const cardWidth = Math.min(330, Math.max(270, Math.round(viewportWidth - 40)));
+    const cardHeight = Math.round(cardWidth * 0.68);
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 36, viewportWidth * 0.72));
-    return { cardWidth, cardHeight, radius, perspective: 1100 };
+    const radius = Math.round(Math.max(minRadius + 30, viewportWidth * 0.72));
+    return { cardWidth, cardHeight, radius, perspective: 1200 };
   }
   if (viewportWidth < 1024) {
-    const cardWidth = 310;
-    const cardHeight = 485;
+    const cardWidth = 440;
+    const cardHeight = 300;
     const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 90, viewportWidth * 0.62));
-    return { cardWidth, cardHeight, radius, perspective: 1450 };
+    const radius = Math.round(Math.max(minRadius + 90, viewportWidth * 0.68));
+    return { cardWidth, cardHeight, radius, perspective: 1550 };
   }
-  const cardWidth = 320;
-  const cardHeight = 495;
+  const cardWidth = 500;
+  const cardHeight = 340;
   const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-  const radius = Math.round(Math.max(minRadius + 140, viewportWidth * 0.58));
-  return { cardWidth, cardHeight, radius, perspective: 1650 };
+  const radius = Math.round(Math.max(minRadius + 130, viewportWidth * 0.64));
+  return { cardWidth, cardHeight, radius, perspective: 1800 };
 }
 
 export function Circular3DCarousel({
@@ -393,7 +393,7 @@ export function Circular3DCarousel({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         style={{
-          minHeight: `${metrics.cardHeight + (metrics.cardWidth < 300 ? 72 : 120)}px`,
+          minHeight: `${metrics.cardHeight + (metrics.cardWidth < 360 ? 110 : 150)}px`,
           perspective: `${metrics.perspective}px`,
         }}
         className={`relative w-full py-8 sm:py-12 flex items-center justify-center touch-pan-y bg-gradient-to-b from-slate-50/40 via-[#F5F3FA]/60 to-slate-100/50 ${
