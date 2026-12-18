@@ -5,7 +5,7 @@ export const SOCIAL = {
   instagram: 'https://www.instagram.com/pugarchtechnology',
   mail: 'mailto:info@pugarch.in',
 }
-export const NAV = [['Home','#home'],['About','#about'],['Services','#services'],['Products','#products'],['Clients','#clients'],['Industries','#industries'],['Contact','#contact']]
+export const NAV = [['Home','#home'],['About','#about'],['Services','#services'],['Products','#products'],['Clients','#clients'],['Industries','#industries'],['Contact','#contact'],['Join Us','/join-us'],['Blog','/blog']]
 export const ABOUT = {
   title: 'Your Technology Partner for the Future',
   paras: [
@@ -23,7 +23,7 @@ export const SERVICES = [
   { icon: 'Globe', title: 'Website Development', img: IMG + 'website development dashboard.png', text: 'Responsive, visually stunning, performance-optimized websites that elevate your brand’s online presence.', points: ['Modern, interactive UI/UX design','SEO-friendly architecture','Fast loading speeds','Secure hosting integration','E-commerce-ready solutions'] },
   { icon: 'Smartphone', title: 'Mobile Application Development', img: IMG + 'Mobile app mob.png', text: 'From Android to iOS and cross-platform, mobile apps that are engaging, reliable, and built for scale.', points: ['Native & cross-platform apps','Smooth performance & scalability','Secure payment gateway integration','Backend system integration','User-centric design with offline mode'] },
   { icon: 'LayoutDashboard', title: 'Customized Web App Development', img: IMG + 'customised web app dashboard.png', text: 'Tailored to your workflows, our web apps improve efficiency, automate processes, and adapt as you grow.', points: ['Fully customized functionality','Scalable architecture','API & third-party integrations','Role-based access control','High-level security & optimization'] },
-  { icon: 'Users', title: 'Resource Provider', img: IMG + '999.png', text: 'Skilled developers, designers, and tech professionals without long-term hiring commitments.', points: ['Experienced technology experts','Flexible hiring (short/long-term)','Transparent pricing','Quick onboarding process'], cta: ['Join Our Team!', 'https://www.pugarch.in/join-us'] },
+  { icon: 'Users', title: 'Resource Provider', img: IMG + '999.png', text: 'Skilled developers, designers, and tech professionals without long-term hiring commitments.', points: ['Experienced technology experts','Flexible hiring (short/long-term)','Transparent pricing','Quick onboarding process'], cta: ['Join Our Team!', '/join-us'] },
   { icon: 'MessageSquare', title: 'APIs and Messaging', text: 'WhatsApp Business API, SMS, email and payment APIs.', points: ['WhatsApp Business API','SMS & email gateways','Payment API integration'] },
   { icon: 'ScanFace', title: 'AI, GIS and Security', text: 'Face-ID, KML and PostGIS layers, VAPT hardening.', points: ['Anti-spoof face recognition','KML & PostGIS layers','VAPT hardening'] },
 ]
@@ -43,14 +43,18 @@ export const CLIENTS = [
   { name: 'PugArch FSM', url: 'https://fsm.pugarch.in/', icon: 'MapPinned' },
   { name: 'PugArch', url: 'https://www.pugarch.in/', icon: 'Globe' },
 ]
+
 export const INDUSTRIES = [
-  { icon: 'GraduationCap', name: 'Education', text: 'Portals, learning tools and campus systems.' },
-  { icon: 'Landmark', name: 'Government', text: 'GovTech, land records, citizen services and GIS.' },
-  { icon: 'Factory', name: 'Industry', text: 'Field service, workforce and facility platforms.' },
-  { icon: 'Trees', name: 'Forestry & Environment', text: 'Offline GIS, patrol logs and SOS alerts.' },
-  { icon: 'ShoppingCart', name: 'Retail & Marketplaces', text: 'E-commerce and e-procurement.' },
-  { icon: 'Cpu', name: 'Enterprise IT', text: 'Custom platforms, APIs and consultancy.' },
+  { icon: 'Landmark', name: 'Government', text: 'Digital governance, land records, citizen services and GIS-based solutions.' },
+  { icon: 'GraduationCap', name: 'School', text: 'Smart education portals, student management and digital campus solutions.' },
+  { icon: 'Pickaxe', name: 'Mining', text: 'Industrial operations, workforce management and field monitoring solutions.' },
+  { icon: 'ShoppingCart', name: 'FMCG', text: 'Inventory management, distribution tracking and streamlined business operations.' },
+  { icon: 'ShieldCheck', name: 'Security Guard', text: 'Personnel tracking, guard attendance, deployment and security management.' },
+  { icon: 'Building2', name: 'Facility Management', text: 'Smart facility operations, maintenance workflows and resource management.' },
+  { icon: 'Sprout', name: 'Agriculture', text: 'GIS-enabled farming, field monitoring and intelligent agricultural solutions.' },
+  { icon: 'Truck', name: 'Logistics', text: 'Fleet tracking, delivery management and route optimization solutions.' },
 ]
+
 export const ISO = [
   { code: 'ISO 9001', year: '2015', area: 'Quality Management', text: 'A standard software delivery lifecycle with continuous QA governance.', img: IMG + 'iso-9001-2015.png' },
   { code: 'ISO 20000-1', year: '2018', area: 'IT Service Management', text: 'Structured SLAs, incident response and multi-year managed support.', img: IMG + 'iso-20000-1-2018.png' },
@@ -66,4 +70,11 @@ export const OFFICES = [
   ['Branch office, Mumbai', 'Office 128, 1st Floor, Raghuleela Mega Mall, Boraspada Road, Kandivali (W), Mumbai 400067'],
   ['Delivery hub, Thane West', 'W-31/2403, Lodha Amara, Kolshet Road, Thane West, Maharashtra 400607'],
 ]
-export const LINKS = [['Privacy Policy','https://www.pugarch.in/privacy-policy'],['Terms & Conditions','https://www.pugarch.in/terms'],['WhatsApp Policy','https://www.pugarch.in/whatsapp'],['Blog','https://www.pugarch.in/blog']]
+
+export const LINKS = [
+  ['Privacy Policy', '/privacy-policy'],
+  ['Terms & Conditions', '/terms'],
+  ['WhatsApp Usage Policy', '/whatsapp'],
+  ['Blog', '/blog'],
+  ['Join Us', '/join-us'],
+]
