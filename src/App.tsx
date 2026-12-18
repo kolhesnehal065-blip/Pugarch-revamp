@@ -13,8 +13,6 @@ import { PageExportModal } from './components/PageExportModal';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
-import { FooterTelemetryBackground } from './components/backgrounds/FooterTelemetryBackground';
-import { FloatingFooterPanel } from './components/FloatingFooterPanel';
 import { HomePage } from './views/HomePage';
 import { AboutPage } from './views/AboutPage';
 import { ServicesPage } from './views/ServicesPage';
@@ -419,52 +417,29 @@ export default function App() {
         </div>
       </div>
 
-      {/* Global Corporate Footer — Brand-Matched Light Architectural Surface */}
-      <footer className="relative z-20 bg-[#FAFBFD]/95 backdrop-blur-md text-slate-600 border-t border-slate-200/90 overflow-hidden">
-        {/* Interactive Three.js GIS Topographic Telemetry Background */}
-        <FooterTelemetryBackground />
-
-        {/* Subtle Brand-Colored Top Accent Line & Ambient Tints */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#BC1823]/75 via-[#5D297D]/80 to-[#BC1823]/75 z-10"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -top-24 left-1/4 w-80 h-80 rounded-full bg-[#5D297D]/[0.04] blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-[#BC1823]/[0.04] blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-8 pb-5">
-          {/* Compact Top Enterprise & Careers Strip */}
-          <FloatingFooterPanel
-            floatAmplitude={3.5}
-            floatDuration={4.2}
-            floatDelay={0}
-            maxTilt={2}
-            className="rounded-xl bg-gradient-to-r from-[#FDF2F3]/80 via-white/90 to-[#F5F0F9]/80 border border-slate-200/90 px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 mb-6 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.05)]"
-          >
+      {/* Global Corporate Footer — Deep Espresso-Plum & Warm Champagne Theme */}
+      <footer className="relative z-20 bg-[#23121B] text-[#CBBBAE] border-t border-[#D8C79F]">
+        {/* Full-Width Warm Champagne Enterprise & Careers Band */}
+        <div className="bg-[#EADCB9] border-b border-[#D8C79F]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#5D297D] shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#BC1823]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#5F1536] shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#5F1536]" aria-hidden="true" />
                 Enterprise &amp; Careers
               </span>
-              <span className="hidden sm:inline text-slate-300" aria-hidden="true">|</span>
-              <p className="text-xs sm:text-sm font-semibold text-slate-900 truncate">
+              <span className="hidden sm:inline text-[#23121B]/25" aria-hidden="true">|</span>
+              <p className="text-xs sm:text-sm font-semibold text-[#23121B] truncate">
                 Build mission-critical mobility, GIS, and AI platforms with us.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   navigate('careers', true, false);
                   setFocusJoinFormSignal((prev) => prev + 1);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#BC1823] hover:bg-[#E51922] text-white text-xs font-semibold shadow-sm hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-[#5F1536] hover:bg-[#4A0F29] text-[#FAF6F0] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Join Our Team</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -472,45 +447,46 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate('talk-to-us')}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white hover:bg-[#F5F0F9] border border-[#5D297D]/25 text-[#5D297D] text-xs font-semibold hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-1 py-2 text-[#5F1536] hover:text-[#23121B] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Request a Demo</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
-          </FloatingFooterPanel>
+          </div>
+        </div>
 
-          {/* Compact 12-Column Floating Footer Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
+          {/* 12-Column Clean Typographic Footer Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-[#3B2330]">
             {/* Brand & Socials */}
-            <FloatingFooterPanel
-              floatAmplitude={4.5}
-              floatDuration={3.8}
-              floatDelay={0.25}
-              maxTilt={3.5}
-              className="lg:col-span-4 space-y-3"
-            >
+            <div className="lg:col-span-4 space-y-3">
               <button
                 type="button"
                 onClick={() => navigate('home')}
-                className="text-left cursor-pointer inline-flex items-center rounded-xl transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D297D]/40"
+                className="text-left cursor-pointer inline-flex flex-col items-start transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EADCB9]/50"
                 aria-label="PugArch Home"
               >
-                <PugArchLogo variant="footer" />
+                <span className="font-script text-3xl leading-none text-[#EADCB9]">
+                  PugArch
+                </span>
+                <span className="mt-1.5 text-[10px] font-mono uppercase tracking-[0.22em] text-[#B8A398]">
+                  THINK. CREATE. TRANSFORM.
+                </span>
               </button>
-              <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
+              <p className="text-xs text-[#B8A398] leading-relaxed max-w-sm">
                 PugArch Technology Pvt. Ltd. architects enterprise software, offline-first field systems, and GIS intelligence for public and private sector leaders.
               </p>
 
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href="https://www.linkedin.com/company/pugarch-technology-pvt-ltd/"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="PugArch LinkedIn"
-                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#5D297D] border border-slate-200 hover:border-[#5D297D] flex items-center justify-center text-slate-600 hover:text-white transition-all"
+                  className="text-[#B8A398] hover:text-[#EADCB9] transition-colors"
                 >
-                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                   </svg>
                 </a>
@@ -519,9 +495,9 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="PugArch Facebook"
-                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#5D297D] border border-slate-200 hover:border-[#5D297D] flex items-center justify-center text-slate-600 hover:text-white transition-all"
+                  className="text-[#B8A398] hover:text-[#EADCB9] transition-colors"
                 >
-                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
                   </svg>
                 </a>
@@ -530,9 +506,9 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="PugArch Instagram"
-                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#BC1823] border border-slate-200 hover:border-[#BC1823] flex items-center justify-center text-slate-600 hover:text-white transition-all"
+                  className="text-[#B8A398] hover:text-[#EADCB9] transition-colors"
                 >
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
@@ -541,32 +517,26 @@ export default function App() {
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
                   aria-label="Email PugArch"
-                  className="w-8 h-8 rounded-lg bg-white hover:bg-[#BC1823] border border-slate-200 hover:border-[#BC1823] flex items-center justify-center text-slate-600 hover:text-white transition-all"
+                  className="text-[#B8A398] hover:text-[#EADCB9] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5" />
+                  <Mail className="w-4 h-4" />
                 </a>
                 <button
                   type="button"
                   onClick={() => setExportModalOpen(true)}
-                  className="h-8 px-2.5 rounded-lg bg-white hover:bg-[#F5F0F9] border border-slate-200 hover:border-[#5D297D]/30 text-[11px] font-mono text-slate-600 hover:text-[#5D297D] transition-colors cursor-pointer whitespace-nowrap"
+                  className="text-[11px] font-mono text-[#B8A398] hover:text-[#EADCB9] underline underline-offset-4 decoration-[#3F2633] hover:decoration-[#EADCB9] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Export .HTML
                 </button>
               </div>
-            </FloatingFooterPanel>
+            </div>
 
             {/* Quick Links */}
-            <FloatingFooterPanel
-              floatAmplitude={4}
-              floatDuration={3.5}
-              floatDelay={0.65}
-              maxTilt={4}
-              className="lg:col-span-2 space-y-2.5"
-            >
-              <h4 className="font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-[#5D297D]">
+            <div className="lg:col-span-2 space-y-2.5">
+              <h4 className="font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-[#EADCB9]">
                 Platform
               </h4>
-              <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-600">
+              <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#B8A398]">
                 {(
                   [
                     { routeKey: 'home', label: 'Home' },
@@ -581,27 +551,21 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate(item.routeKey)}
-                      className="hover:text-[#BC1823] hover:translate-x-0.5 transition-all cursor-pointer inline-flex items-center gap-1"
+                      className="hover:text-[#EADCB9] transition-colors cursor-pointer inline-flex items-center gap-1"
                     >
                       {item.label}
                     </button>
                   </li>
                 ))}
               </ul>
-            </FloatingFooterPanel>
+            </div>
 
             {/* Legal & Compliance */}
-            <FloatingFooterPanel
-              floatAmplitude={4.2}
-              floatDuration={3.9}
-              floatDelay={1.05}
-              maxTilt={4}
-              className="lg:col-span-2 space-y-2.5"
-            >
-              <h4 className="font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-[#5D297D]">
+            <div className="lg:col-span-2 space-y-2.5">
+              <h4 className="font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-[#EADCB9]">
                 Governance
               </h4>
-              <ul className="space-y-1.5 text-xs sm:text-[13px] text-slate-600">
+              <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#B8A398]">
                 {(
                   [
                     { routeKey: 'legal-about', label: 'Corporate Profile' },
@@ -615,78 +579,66 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate(item.routeKey)}
-                      className="hover:text-[#BC1823] hover:translate-x-0.5 transition-all cursor-pointer inline-flex items-center gap-1"
+                      className="hover:text-[#EADCB9] transition-colors cursor-pointer inline-flex items-center gap-1"
                     >
                       {item.label}
                     </button>
                   </li>
                 ))}
               </ul>
-            </FloatingFooterPanel>
+            </div>
 
             {/* Offices & Direct Contact */}
-            <FloatingFooterPanel
-              floatAmplitude={4.5}
-              floatDuration={4.1}
-              floatDelay={1.45}
-              maxTilt={3.5}
-              className="lg:col-span-4 space-y-2.5"
-            >
-              <h4 className="font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-[#5D297D]">
+            <div className="lg:col-span-4 space-y-3">
+              <h4 className="font-mono font-semibold text-[11px] uppercase tracking-[0.14em] text-[#EADCB9]">
                 Offices &amp; Direct Desk
               </h4>
-              <div className="space-y-2">
-                <div className="rounded-lg bg-white/90 border border-slate-200/90 px-3 py-2 flex items-start gap-2.5">
-                  <Building2 className="w-3.5 h-3.5 text-[#5D297D] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="text-[11px] leading-snug">
-                    <span className="font-semibold text-slate-900">Nagpur (HQ): </span>
-                    <span className="text-slate-600">
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#EADCB9] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="text-[11px] leading-relaxed">
+                    <span className="font-semibold text-[#EFE4D2]">Nagpur (HQ): </span>
+                    <span className="text-[#B8A398]">
                       L-18 LIG Mahada Colony, Laxman Nagar, Manewada, Nagpur - 440027
                     </span>
                   </div>
                 </div>
-                <div className="rounded-lg bg-white/90 border border-slate-200/90 px-3 py-2 flex items-start gap-2.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#BC1823] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="text-[11px] leading-snug">
-                    <span className="font-semibold text-slate-900">Mumbai: </span>
-                    <span className="text-slate-600">
+                <div className="flex items-start gap-2.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#EADCB9] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="text-[11px] leading-relaxed">
+                    <span className="font-semibold text-[#EFE4D2]">Mumbai: </span>
+                    <span className="text-[#B8A398]">
                       W-31/2403, Lodha Amara, Thane-400607 &amp; Off 128, Raghuleela Mega Mall, Kandivali (W), Mumbai-400067
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 hover:bg-[#F5F0F9] border border-slate-200 hover:border-[#5D297D]/30 text-xs text-slate-700 hover:text-[#5D297D] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#EFE4D2] hover:text-[#EADCB9] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#5D297D]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-[#EADCB9]" aria-hidden="true" />
                   <span>{COMPANY_INFO.email}</span>
                 </a>
                 <a
                   href="tel:+918180006916"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 hover:bg-[#FDF2F3] border border-slate-200 hover:border-[#BC1823]/30 text-xs font-mono text-slate-700 hover:text-[#BC1823] tabular-nums transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[#EFE4D2] hover:text-[#EADCB9] tabular-nums transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#BC1823]" aria-hidden="true" />
+                  <Phone className="w-3.5 h-3.5 text-[#EADCB9]" aria-hidden="true" />
                   <span>+91 8180006916</span>
                 </a>
               </div>
-            </FloatingFooterPanel>
+            </div>
           </div>
 
           {/* Compact ISO Compliance & Trust Strip */}
-          <FloatingFooterPanel
-            floatAmplitude={3}
-            floatDuration={4.4}
-            floatDelay={0.45}
-            maxTilt={1.5}
-            className="py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5"
-          >
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-slate-500">
+          <div className="py-3.5 border-b border-[#3B2330] flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.12em] text-[#B8A398]">
               Certified Compliance
             </span>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-5">
               {[
                 { code: 'ISO 9001:2015', label: 'QMS' },
                 { code: 'ISO/IEC 20000-1:2018', label: 'ITSM' },
@@ -694,24 +646,24 @@ export default function App() {
               ].map((iso) => (
                 <div
                   key={iso.code}
-                  className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200/90 text-[11px]"
+                  className="inline-flex items-center gap-1.5 text-[11px]"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#5D297D] shrink-0" aria-hidden="true" />
-                  <span className="font-mono font-semibold text-slate-800 tabular-nums">{iso.code}</span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#F5F0F9] text-[#5D297D] text-[10px] font-mono font-semibold">
-                    {iso.label}
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#EADCB9] shrink-0" aria-hidden="true" />
+                  <span className="font-mono font-semibold text-[#EFE4D2] tabular-nums">{iso.code}</span>
+                  <span className="text-[#B8A398] text-[10px] font-mono">
+                    ({iso.label})
                   </span>
                 </div>
               ))}
             </div>
-          </FloatingFooterPanel>
+          </div>
 
           {/* Bottom Copyright & Non-Government Authority Disclosure */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-center sm:text-left pr-0 sm:pr-12">
-            <div className="text-slate-700 font-medium">
+            <div className="text-[#EFE4D2] font-medium">
               © 2026 PugArch Technology Pvt. Ltd. All rights reserved.
             </div>
-            <div className="text-slate-500">
+            <div className="text-[#9E8B82]">
               PugArch Technology is a private technology service provider and is not a government authority.
             </div>
           </div>

@@ -24,7 +24,7 @@ export function PugArchLogo({ variant = 'header', showSubtitle = false }: PugArc
             alt="PugArch Technology Pvt. Ltd."
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="w-full h-full object-contain scale-[1.32] object-center select-none mix-blend-multiply"
+            className="w-full h-full object-contain object-center select-none"
           />
         ) : (
           <span className="font-display font-extrabold text-[21px] tracking-tight leading-none flex items-center whitespace-nowrap">

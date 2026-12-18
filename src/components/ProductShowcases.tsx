@@ -954,21 +954,21 @@ export function ProductShowcases({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <StaggerReveal className="max-w-2xl" stagger={0.12}>
-          <div data-reveal className="text-xs font-mono font-semibold text-[#BC1823]">
+          <div data-reveal className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase">
             {sectionLabel}
           </div>
           <SplitHeadline
             as="h2"
             mode="words"
-            className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 mt-2 tracking-tight"
+            className="font-display font-extrabold text-3xl sm:text-5xl text-[#1A1115] mt-2 tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             Our{' '}
-            <span ref={headlineLineRef} className="bg-gradient-to-r from-[#BC1823] to-[#5D297D] bg-clip-text text-transparent">
-              Products
+            <span ref={headlineLineRef} className="font-script font-bold text-[#641B34] text-[1.16em] leading-[0.88] inline-block pr-1">
+              Products.
             </span>
           </SplitHeadline>
-          <p data-reveal className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+          <p data-reveal className="text-sm sm:text-base text-[#5B4E53] mt-3 leading-relaxed">
             Spin through our 4 core solutions in 3D, or expand any phone to explore its full
             capabilities and interactive sandbox.
           </p>
@@ -977,9 +977,9 @@ export function ProductShowcases({
         <button
           type="button"
           onClick={() => onNavigate('work')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#641B34] hover:bg-[#4E1428] text-[#FFFDFA] text-xs font-semibold transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
         >
-          <Sparkles className="w-3.5 h-3.5 text-red-300" aria-hidden="true" />
+          <Sparkles className="w-3.5 h-3.5 text-[#E6D3B3]" aria-hidden="true" />
           <span>Explore Sandboxes →</span>
         </button>
       </div>

@@ -190,9 +190,9 @@ export function SectorTelemetryGrid() {
     <MotionConfig reducedMotion="user">
       <section
         aria-label="Industries We Serve"
-        className="relative py-10 sm:py-14 bg-[#FAFAFC] border-t border-slate-200/80 overflow-hidden"
+        className="relative py-10 sm:py-14 bg-[#FAF7F2] border-t border-[#E8DFD5] overflow-hidden"
       >
-        {/* Subtle Blue-to-Rose Radial Ambient Glow */}
+        {/* Subtle Champagne-to-Burgundy Radial Ambient Glow */}
         <div
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
           aria-hidden="true"
@@ -201,7 +201,7 @@ export function SectorTelemetryGrid() {
             className="w-[min(960px,94vw)] h-[360px] rounded-full blur-3xl opacity-75"
             style={{
               background:
-                'radial-gradient(ellipse at 32% 50%, rgba(225, 29, 72, 0.11), transparent 55%), radial-gradient(ellipse at 68% 50%, rgba(37, 99, 235, 0.13), transparent 55%)',
+                'radial-gradient(ellipse at 32% 50%, rgba(100, 27, 52, 0.08), transparent 55%), radial-gradient(ellipse at 68% 50%, rgba(196, 155, 118, 0.18), transparent 55%)',
             }}
           />
         </div>
@@ -209,20 +209,20 @@ export function SectorTelemetryGrid() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-            <div className="text-xs font-mono font-semibold text-[#DC2626] tracking-wider uppercase">
-              05. Sector Deployments
+            <div className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase">
+              06. Sector Deployments
             </div>
             <SplitHeadline
               as="h2"
-              className="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] mt-1.5 tracking-tight"
+              className="font-display font-extrabold text-3xl sm:text-4xl text-[#1A1115] mt-1.5 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              <span className="bg-gradient-to-r from-[#DC2626] to-[#2563EB] bg-clip-text text-transparent">
+              <span className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.88] inline-block pr-1">
                 Industries
               </span>{' '}
               We Serve
             </SplitHeadline>
-            <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+            <p className="text-sm text-[#5B4E53] mt-2 leading-relaxed">
               Our solutions span across diverse industries, empowering businesses to operate smarter,
               faster, and more efficiently.
             </p>
@@ -232,14 +232,14 @@ export function SectorTelemetryGrid() {
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Column (Desktop): Compact 2-Column Sector Index */}
             <div
-              className="hidden lg:grid lg:col-span-5 grid-cols-2 gap-2"
+              className="hidden lg:grid lg:col-span-5 grid-cols-2 gap-2.5"
               role="tablist"
               aria-orientation="vertical"
               aria-label="Choose an industry"
             >
               {SECTORS.map((sector, idx) => {
                 const isSelected = idx === activeIndex;
-                const sectorIsRed = sector.accent === 'red';
+                const isBurgundy = sector.accent === 'red';
 
                 return (
                   <button
@@ -250,8 +250,8 @@ export function SectorTelemetryGrid() {
                     onClick={() => handleSelectSector(idx)}
                     className={`group relative w-full text-left px-3 py-2.5 rounded-xl transition-all duration-300 cursor-pointer flex items-center gap-2.5 ${
                       isSelected
-                        ? 'bg-white shadow-[0_10px_24px_-8px_rgba(15,23,42,0.10)] border border-slate-200/90'
-                        : 'hover:bg-white/65 border border-transparent'
+                        ? 'bg-[#FFFDFA] shadow-[0_12px_28px_-10px_rgba(100,27,52,0.14)] border border-[#D4BC96]'
+                        : 'bg-[#FFFDFA]/60 hover:bg-[#FFFDFA] border border-[#E8DFD5]/80 hover:border-[#D4BC96]/70'
                     }`}
                   >
                     {/* Active left accent bar */}
@@ -260,7 +260,7 @@ export function SectorTelemetryGrid() {
                         layoutId="sector-rail-indicator"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         className={`absolute left-0 top-2 bottom-2 w-1 rounded-full ${
-                          sectorIsRed ? 'bg-[#E11D48]' : 'bg-[#2563EB]'
+                          isBurgundy ? 'bg-[#641B34]' : 'bg-[#C49B76]'
                         }`}
                         aria-hidden="true"
                       />
@@ -269,10 +269,10 @@ export function SectorTelemetryGrid() {
                     <div
                       className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                         isSelected
-                          ? sectorIsRed
-                            ? 'bg-rose-50 text-[#E11D48]'
-                            : 'bg-blue-50 text-[#2563EB]'
-                          : 'bg-slate-100/80 text-slate-500 group-hover:text-slate-700'
+                          ? isBurgundy
+                            ? 'bg-[#641B34]/10 text-[#641B34]'
+                            : 'bg-[#C49B76]/20 text-[#7C5C3E]'
+                          : 'bg-[#FAF6F0] text-[#8C7A6B] group-hover:text-[#641B34]'
                       }`}
                     >
                       <div className="scale-[0.7]">{sector.icon}</div>
@@ -281,7 +281,7 @@ export function SectorTelemetryGrid() {
                     <div className="min-w-0 flex-1">
                       <div
                         className={`font-display text-xs font-bold truncate transition-colors ${
-                          isSelected ? 'text-[#0F172A]' : 'text-slate-600 group-hover:text-[#0F172A]'
+                          isSelected ? 'text-[#1A1115]' : 'text-[#5B4E53] group-hover:text-[#1A1115]'
                         }`}
                       >
                         {sector.name}
@@ -289,10 +289,10 @@ export function SectorTelemetryGrid() {
                       <div
                         className={`font-mono text-[10px] font-semibold transition-colors ${
                           isSelected
-                            ? sectorIsRed
-                              ? 'text-[#E11D48]'
-                              : 'text-[#2563EB]'
-                            : 'text-slate-400'
+                            ? isBurgundy
+                              ? 'text-[#641B34]'
+                              : 'text-[#8C6239]'
+                            : 'text-[#8C7A6B]'
                         }`}
                       >
                         {String(idx + 1).padStart(2, '0')}
@@ -345,12 +345,12 @@ export function SectorTelemetryGrid() {
                     .map((offset) => {
                       const idx = (activeIndex + offset) % count;
                       const sector = SECTORS[idx];
-                      const sectorIsRed = sector.accent === 'red';
+                      const isBurgundy = sector.accent === 'red';
                       const isFront = offset === 0;
 
                       const yOffset = offset * 12;
                       const scale = 1 - offset * 0.04;
-                      const opacity = isFront ? 1 : offset === 1 ? 0.72 : 0.4;
+                      const opacity = isFront ? 1 : offset === 1 ? 0.78 : 0.45;
                       const zIndex = 30 - offset * 10;
 
                       return (
@@ -379,10 +379,10 @@ export function SectorTelemetryGrid() {
                           onClick={() => {
                             if (!isFront) stepSector(1);
                           }}
-                          className={`absolute inset-x-0 top-0 h-[310px] sm:h-[265px] rounded-3xl bg-white border overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-shadow duration-300 ${
+                          className={`absolute inset-x-0 top-0 h-[310px] sm:h-[265px] rounded-3xl bg-[#FFFDFA] border overflow-hidden grid grid-cols-1 sm:grid-cols-12 transition-shadow duration-300 ${
                             isFront
-                              ? 'border-slate-200/95 shadow-[0_24px_56px_-16px_rgba(15,23,42,0.14),0_8px_24px_-8px_rgba(37,99,235,0.08)]'
-                              : 'border-slate-200/75 shadow-[0_12px_26px_-12px_rgba(15,23,42,0.08)] cursor-pointer'
+                              ? 'border-[#E8DFD5] shadow-[0_24px_56px_-16px_rgba(26,17,21,0.14),0_8px_24px_-8px_rgba(100,27,52,0.08)]'
+                              : 'border-[#E8DFD5]/80 shadow-[0_12px_26px_-12px_rgba(26,17,21,0.08)] cursor-pointer'
                           }`}
                         >
                           {/* Left Half: Sector Details */}
@@ -391,14 +391,14 @@ export function SectorTelemetryGrid() {
                               <div className="flex items-center justify-between gap-2">
                                 <span
                                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border ${
-                                    sectorIsRed
-                                      ? 'bg-rose-50/90 text-[#E11D48] border-rose-200/80'
-                                      : 'bg-blue-50/90 text-[#2563EB] border-blue-200/80'
+                                    isBurgundy
+                                      ? 'bg-[#641B34]/8 text-[#641B34] border-[#641B34]/20'
+                                      : 'bg-[#FAF6F0] text-[#7C5C3E] border-[#DFD1C0]'
                                   }`}
                                 >
                                   <span
                                     className={`w-1.5 h-1.5 rounded-full ${
-                                      sectorIsRed ? 'bg-[#E11D48]' : 'bg-[#2563EB]'
+                                      isBurgundy ? 'bg-[#641B34]' : 'bg-[#C49B76]'
                                     }`}
                                     aria-hidden="true"
                                   />
@@ -407,27 +407,30 @@ export function SectorTelemetryGrid() {
 
                                 <div
                                   className={`w-9 h-9 rounded-xl flex items-center justify-center border ${
-                                    sectorIsRed
-                                      ? 'bg-rose-50 text-[#E11D48] border-rose-200/70'
-                                      : 'bg-blue-50 text-[#2563EB] border-blue-200/70'
+                                    isBurgundy
+                                      ? 'bg-[#641B34]/8 text-[#641B34] border-[#641B34]/15'
+                                      : 'bg-[#FAF6F0] text-[#7C5C3E] border-[#E8DFD5]'
                                   }`}
                                 >
                                   <div className="scale-75">{sector.icon}</div>
                                 </div>
                               </div>
 
-                              <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#0F172A] tracking-tight mt-3.5">
+                              <h3
+                                style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
+                                className="font-extrabold text-xl sm:text-2xl text-[#1A1115] tracking-tight mt-3.5"
+                              >
                                 {sector.name}
                               </h3>
-                              <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                              <p className="text-xs sm:text-sm text-[#5B4E53] mt-1 leading-relaxed">
                                 {sector.subtitle}
                               </p>
                             </div>
 
-                            <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs font-medium text-slate-700">
+                            <div className="pt-3 border-t border-[#E8DFD5] flex items-center gap-2 text-xs font-medium text-[#1A1115]">
                               <CheckCircle2
                                 className={`w-4 h-4 shrink-0 ${
-                                  sectorIsRed ? 'text-[#E11D48]' : 'text-[#2563EB]'
+                                  isBurgundy ? 'text-[#641B34]' : 'text-[#8C6239]'
                                 }`}
                                 aria-hidden="true"
                               />
@@ -436,9 +439,7 @@ export function SectorTelemetryGrid() {
                           </div>
 
                           {/* Right Half: Visual Frame */}
-                          <div
-                            className={`sm:col-span-6 h-40 sm:h-full bg-gradient-to-br ${sector.tintGradient} relative overflow-hidden`}
-                          >
+                          <div className="sm:col-span-6 h-40 sm:h-full bg-[#EFE5D8] relative overflow-hidden">
                             {sector.image && (
                               <img
                                 src={sector.image}
@@ -448,7 +449,7 @@ export function SectorTelemetryGrid() {
                               />
                             )}
                             <div
-                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent"
+                              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1115]/25 via-transparent to-transparent"
                               aria-hidden="true"
                             />
                           </div>
@@ -463,8 +464,8 @@ export function SectorTelemetryGrid() {
                               style={{ originX: 0 }}
                               className={`absolute bottom-0 left-0 right-0 h-[3px] ${
                                 isRed
-                                  ? 'bg-gradient-to-r from-[#E11D48] to-rose-400'
-                                  : 'bg-gradient-to-r from-[#2563EB] to-sky-400'
+                                  ? 'bg-gradient-to-r from-[#641B34] to-[#C49B76]'
+                                  : 'bg-gradient-to-r from-[#C49B76] to-[#641B34]'
                               }`}
                               aria-hidden="true"
                             />
@@ -480,7 +481,7 @@ export function SectorTelemetryGrid() {
                 <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
                   {SECTORS.map((sector, idx) => {
                     const isSelected = idx === activeIndex;
-                    const sectorIsRed = sector.accent === 'red';
+                    const isBurgundy = sector.accent === 'red';
                     return (
                       <button
                         key={sector.name}
@@ -488,15 +489,13 @@ export function SectorTelemetryGrid() {
                         onClick={() => handleSelectSector(idx)}
                         className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                           isSelected
-                            ? sectorIsRed
-                              ? 'bg-white border-[#E11D48]/50 text-[#0F172A] shadow-xs'
-                              : 'bg-white border-[#2563EB]/50 text-[#0F172A] shadow-xs'
-                            : 'bg-white/75 border-slate-200/80 text-slate-600'
+                            ? 'bg-[#FFFDFA] border-[#641B34]/40 text-[#1A1115] shadow-xs'
+                            : 'bg-[#FFFDFA]/70 border-[#E8DFD5] text-[#5B4E53]'
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            sectorIsRed ? 'bg-[#E11D48]' : 'bg-[#2563EB]'
+                            isBurgundy ? 'bg-[#641B34]' : 'bg-[#C49B76]'
                           }`}
                           aria-hidden="true"
                         />
@@ -506,10 +505,11 @@ export function SectorTelemetryGrid() {
                   })}
                 </div>
 
-                <div className="hidden lg:flex items-center gap-2 text-xs text-slate-500 font-mono">
-                  <span>Auto-scrolling</span>
-                  <span className="text-slate-300">·</span>
-                  <span>Drag or click next card</span>
+                <div className="hidden lg:flex items-center gap-2 text-[11px] text-[#8C7A6B] font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#641B34]" aria-hidden="true" />
+                  <span>
+                    {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')} · {activeSector.name}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
@@ -517,7 +517,7 @@ export function SectorTelemetryGrid() {
                     type="button"
                     onClick={() => stepSector(-1)}
                     aria-label="Previous industry"
-                    className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#0F172A] hover:border-slate-300 shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-[#FFFDFA] border border-[#E8DFD5] text-[#5B4E53] hover:text-[#641B34] hover:border-[#641B34]/40 shadow-xs flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronUp className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -525,7 +525,7 @@ export function SectorTelemetryGrid() {
                     type="button"
                     onClick={() => stepSector(1)}
                     aria-label="Next industry"
-                    className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-[#0F172A] hover:border-slate-300 shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-[#FFFDFA] border border-[#E8DFD5] text-[#5B4E53] hover:text-[#641B34] hover:border-[#641B34]/40 shadow-xs flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ChevronDown className="w-4 h-4" aria-hidden="true" />
                   </button>

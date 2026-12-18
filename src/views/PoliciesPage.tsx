@@ -77,11 +77,11 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   };
 
   return (
-    <main className="relative z-10 pt-10 sm:pt-12 pb-24 font-sans">
+    <main className="relative z-10 pt-10 sm:pt-12 pb-24 font-sans bg-gradient-to-b from-[#FAF6F0] via-[#F4EFE8] to-[#EDE3D5]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Legal & Compliance Quick Switcher */}
         <div
-          className="flex flex-wrap gap-1.5 p-1.5 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl mb-8 w-full sm:w-fit shadow-(--shadow-soft)"
+          className="flex flex-wrap gap-1.5 p-1.5 bg-[#FFFDFA]/90 backdrop-blur-md border border-[#E8DFD5] rounded-2xl mb-8 w-full sm:w-fit shadow-(--shadow-soft)"
           role="tablist"
           aria-label="Legal and compliance documents"
         >
@@ -102,8 +102,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               onClick={() => onNavigate(item.id)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 policyType === item.id
-                  ? 'bg-gradient-to-r from-[#5D297D] to-[#BC1823] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80'
+                  ? 'bg-[#641B34] text-[#FFFDFA] shadow-sm'
+                  : 'text-[#5B4E53] hover:text-[#1A1115] hover:bg-[#FAF6F0]'
               }`}
             >
               {item.label}
@@ -114,8 +114,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-8 items-start">
           {/* Sticky Table of Contents Sidebar */}
           <aside className="hidden lg:block sticky top-24 space-y-4">
-            <div className="p-5 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-(--shadow-soft)">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">
+            <div className="p-5 rounded-2xl bg-[#FFFDFA]/95 backdrop-blur-xs border border-[#E8DFD5] shadow-(--shadow-soft)">
+              <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#8C7A6B] mb-3">
                 On This Page
               </div>
               <nav className="space-y-1 max-h-[58vh] overflow-y-auto pr-1" aria-label="Section navigation">
@@ -128,8 +128,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                       onClick={() => scrollToSection(item.id)}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs leading-snug transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[#F5F0F9] text-[#5D297D] font-semibold border-l-2 border-[#5D297D]'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                          ? 'bg-[#641B34]/10 text-[#641B34] font-semibold border-l-2 border-[#641B34]'
+                          : 'text-[#5B4E53] hover:text-[#1A1115] hover:bg-[#FAF6F0]'
                       }`}
                     >
                       {item.label}
@@ -139,14 +139,14 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               </nav>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50/95 border border-slate-200/80 text-xs space-y-1.5">
-              <div className="font-semibold text-slate-900">Need Clarification?</div>
-              <p className="text-slate-600 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#FAF6F0]/95 border border-[#E8DFD5] text-xs space-y-1.5">
+              <div className="font-semibold text-[#1A1115]">Need Clarification?</div>
+              <p className="text-[#5B4E53] leading-relaxed">
                 Contact our compliance &amp; privacy team directly.
               </p>
               <a
                 href="mailto:info@pugarch.in"
-                className="inline-block text-[#5D297D] font-semibold hover:underline pt-0.5"
+                className="inline-block text-[#641B34] font-semibold hover:underline pt-0.5"
               >
                 info@pugarch.in →
               </a>
@@ -160,28 +160,52 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           <article className="space-y-5 animate-fade-slide-up">
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
-              <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F0F9] border border-[#5D297D]/15 text-xs font-semibold text-[#5D297D] tracking-wide">
-                  <Building2 className="w-3.5 h-3.5" />
-                  Legal &amp; Compliance · Corporate Profile
-                </span>
-                <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
-                  About PugArch Technology
-                </h1>
-                <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-[65ch]">
-                  Empowering Organizations with Cutting-Edge Digital Communication Solutions
-                </p>
+              <div className="p-6 sm:p-8 space-y-5">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#E8DFD5] text-xs font-mono font-semibold text-[#641B34] tracking-wide">
+                    <Building2 className="w-3.5 h-3.5" />
+                    Legal &amp; Compliance · Corporate Profile
+                  </span>
+                  <h1
+                    style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
+                    className="font-extrabold text-3xl sm:text-4xl text-[#1A1115] mt-3.5 tracking-[-0.03em]"
+                  >
+                    About PugArch{' '}
+                    <span className="font-script font-bold text-[#641B34] text-[1.14em] leading-[0.88] inline-block pr-1">
+                      Technology.
+                    </span>
+                  </h1>
+                  <p className="text-sm sm:text-base text-[#5B4E53] mt-2 max-w-[65ch]">
+                    Empowering Organizations with Cutting-Edge Digital Communication Solutions
+                  </p>
+                </div>
+
+                {/* Executive Credentials Strip */}
+                <div className="pt-4 border-t border-[#E8DFD5] flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#E8DFD5] text-[11px] font-mono font-semibold text-[#1A1115]">
+                    <Scale className="w-3.5 h-3.5 text-[#641B34]" />
+                    Companies Act, 2013 Registered
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#E8DFD5] text-[11px] font-mono font-semibold text-[#1A1115]">
+                    <Shield className="w-3.5 h-3.5 text-[#641B34]" />
+                    ISO 9001 · 20000-1 · 27001
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#E8DFD5] text-[11px] font-mono font-semibold text-[#5B4E53]">
+                    <MapPin className="w-3.5 h-3.5 text-[#641B34]" />
+                    Nagpur HQ · Mumbai
+                  </span>
+                </div>
               </div>
             </header>
 
             <div className="policy-doc">
               {/* Who We Are */}
               <section className="space-y-3">
-                <h2 className="font-display font-bold text-lg text-slate-900">
+                <h2 className="font-display font-bold text-lg text-[#1A1115]">
                   Who We Are
                 </h2>
                 <p>
-                  <strong className="text-slate-900">PugArch Technology Pvt Ltd</strong> is a registered
+                  <strong className="text-[#1A1115]">PugArch Technology Pvt Ltd</strong> is a registered
                   technology services and software platform provider incorporated under the Companies Act,
                   2013. We specialize in developing and deploying advanced digital communication platforms
                   that enable seamless, secure, and efficient communication for organizations across various
@@ -202,44 +226,44 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Our Core Services */}
               <section className="space-y-4">
-                <h2 className="font-display font-bold text-lg text-slate-900">
+                <h2 className="font-display font-bold text-lg text-[#1A1115]">
                   Our Core Services
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="legal-subcard p-5 space-y-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F5F0F9] text-[#5D297D] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#641B34]/10 text-[#641B34] border border-[#641B34]/15 flex items-center justify-center">
                       <MessageSquare className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-1 !mb-0">
+                    <h3 className="font-display font-bold text-sm text-[#1A1115] !mt-1 !mb-0">
                       WhatsApp Business API Integration
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-[#5B4E53] leading-relaxed">
                       Official WhatsApp Cloud API integration for transactional notifications, customer
                       support, and opt-in based communication.
                     </p>
                   </div>
 
                   <div className="legal-subcard p-5 space-y-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#FDF2F3] text-[#BC1823] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0] text-[#7C5C3E] border border-[#E8DFD5] flex items-center justify-center">
                       <Code2 className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-1 !mb-0">
+                    <h3 className="font-display font-bold text-sm text-[#1A1115] !mt-1 !mb-0">
                       Custom Software Development
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-[#5B4E53] leading-relaxed">
                       Tailored software solutions including web applications, mobile apps, and enterprise
                       platforms designed to meet specific organizational needs.
                     </p>
                   </div>
 
                   <div className="legal-subcard p-5 space-y-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#641B34]/10 text-[#641B34] border border-[#641B34]/15 flex items-center justify-center">
                       <Layers className="w-5 h-5" />
                     </div>
-                    <h3 className="font-display font-bold text-sm text-slate-900 !mt-1 !mb-0">
+                    <h3 className="font-display font-bold text-sm text-[#1A1115] !mt-1 !mb-0">
                       Digital Communication Platforms
                     </h3>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-[#5B4E53] leading-relaxed">
                       Multi-channel communication systems integrating SMS, email, push notifications, and
                       messaging APIs for unified stakeholder engagement.
                     </p>
@@ -249,11 +273,11 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Important Clarification */}
               <section className="space-y-3">
-                <h2 className="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                <h2 className="font-display font-bold text-lg text-[#1A1115] flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-[#9A6B3B] shrink-0" />
                   Important Clarification
                 </h2>
-                <p className="font-semibold text-slate-900">
+                <p className="font-semibold text-[#1A1115]">
                   PugArch Technology Pvt Ltd is a private technology service provider and is NOT a government
                   authority, government department, or public sector undertaking.
                 </p>
@@ -268,7 +292,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   We do not issue official government decisions, certificates, licenses, or any form of
                   governmental authorization.
                 </p>
-                <div className="legal-callout-amber p-4 text-xs sm:text-sm font-semibold text-amber-950">
+                <div className="rounded-2xl border border-[#DFD1C0] border-l-4 border-l-[#C49B76] bg-[#FAF6F0] p-4 text-xs sm:text-sm font-semibold text-[#1A1115]">
                   Disclaimer: We are a technology service provider and do not represent any government
                   authority unless explicitly authorized through documented legal agreements.
                 </div>
@@ -276,29 +300,29 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Company Information */}
               <section className="space-y-4">
-                <h2 className="font-display font-bold text-lg text-slate-900">
+                <h2 className="font-display font-bold text-lg text-[#1A1115]">
                   Company Information
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-                  <div className="legal-subcard p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
-                      <Building2 className="w-4 h-4 text-[#5D297D]" />
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="flex items-center gap-2 font-display font-bold text-[#1A1115]">
+                      <Building2 className="w-4 h-4 text-[#641B34]" />
                       Legal Entity
                     </div>
-                    <div className="space-y-1 text-slate-600 text-xs">
-                      <div><strong className="text-slate-800">Company Name:</strong> PugArch Technology Pvt Ltd</div>
-                      <div><strong className="text-slate-800">Type:</strong> Private Limited Company</div>
-                      <div><strong className="text-slate-800">Incorporation:</strong> Registered under the Companies Act, 2013</div>
-                      <div><strong className="text-slate-800">Industry:</strong> Information Technology &amp; Software Services</div>
+                    <div className="space-y-1.5 text-[#5B4E53] text-xs">
+                      <div><strong className="text-[#1A1115]">Company Name:</strong> PugArch Technology Pvt Ltd</div>
+                      <div><strong className="text-[#1A1115]">Type:</strong> Private Limited Company</div>
+                      <div><strong className="text-[#1A1115]">Incorporation:</strong> Registered under the Companies Act, 2013</div>
+                      <div><strong className="text-[#1A1115]">Industry:</strong> Information Technology &amp; Software Services</div>
                     </div>
                   </div>
 
-                  <div className="legal-subcard p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
-                      <MapPin className="w-4 h-4 text-[#BC1823]" />
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="flex items-center gap-2 font-display font-bold text-[#1A1115]">
+                      <MapPin className="w-4 h-4 text-[#641B34]" />
                       Registered Office
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-[#5B4E53] leading-relaxed">
                       L-18 LIG Mahada Colony,<br />
                       Laxman Nagar, Manewada,<br />
                       Nagpur, Maharashtra - 440027<br />
@@ -306,12 +330,12 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     </p>
                   </div>
 
-                  <div className="legal-subcard p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
-                      <MapPin className="w-4 h-4 text-emerald-700" />
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="flex items-center gap-2 font-display font-bold text-[#1A1115]">
+                      <MapPin className="w-4 h-4 text-[#7C5C3E]" />
                       Branch Office
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-xs text-[#5B4E53] leading-relaxed">
                       Off No. 128, 1st Floor,<br />
                       Raghuleela Mega Mall,<br />
                       Boraspada Road, Behind Poisar Bus Depot,<br />
@@ -320,27 +344,27 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     </p>
                   </div>
 
-                  <div className="legal-subcard p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-slate-900">
-                      <Mail className="w-4 h-4 text-[#5D297D]" />
+                  <div className="legal-subcard p-5 space-y-2.5">
+                    <div className="flex items-center gap-2 font-display font-bold text-[#1A1115]">
+                      <Mail className="w-4 h-4 text-[#641B34]" />
                       Contact Information
                     </div>
-                    <div className="space-y-1 text-xs text-slate-600">
+                    <div className="space-y-1.5 text-xs text-[#5B4E53]">
                       <div>
-                        <strong className="text-slate-800">Email:</strong>{' '}
-                        <a href="mailto:info@pugarch.in" className="text-[#5D297D] font-semibold hover:underline">
+                        <strong className="text-[#1A1115]">Email:</strong>{' '}
+                        <a href="mailto:info@pugarch.in" className="text-[#641B34] font-semibold hover:underline">
                           info@pugarch.in
                         </a>
                       </div>
                       <div>
-                        <strong className="text-slate-800">Phone:</strong>{' '}
-                        <a href="tel:+918180006916" className="font-mono font-semibold text-slate-900 hover:text-[#BC1823]">
+                        <strong className="text-[#1A1115]">Phone:</strong>{' '}
+                        <a href="tel:+918180006916" className="font-mono font-semibold text-[#1A1115] hover:text-[#641B34]">
                           +91 8180006916
                         </a>
                       </div>
                       <div>
-                        <strong className="text-slate-800">Website:</strong>{' '}
-                        <a href="https://www.pugarch.in" target="_blank" rel="noreferrer" className="text-[#5D297D] font-semibold hover:underline">
+                        <strong className="text-[#1A1115]">Website:</strong>{' '}
+                        <a href="https://www.pugarch.in" target="_blank" rel="noreferrer" className="text-[#641B34] font-semibold hover:underline">
                           www.pugarch.in
                         </a>
                       </div>
@@ -351,28 +375,28 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Our Mission & Our Vision */}
               <section className="space-y-4">
-                <h2 className="font-display font-bold text-lg text-slate-900">
+                <h2 className="font-display font-bold text-lg text-[#1A1115]">
                   Our Mission &amp; Vision
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="legal-callout-purple p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#5D297D]">
+                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#641B34]">
                       <Target className="w-4 h-4" />
                       Our Mission
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5B4E53] leading-relaxed">
                       To empower organizations with innovative, secure, and scalable digital communication
                       solutions that enhance stakeholder engagement, improve operational efficiency, and drive
                       digital transformation across sectors.
                     </p>
                   </div>
 
-                  <div className="legal-subcard p-5 space-y-2 border-l-4 border-l-[#BC1823]">
-                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#BC1823]">
+                  <div className="legal-subcard p-5 space-y-2 border-l-4 border-l-[#C49B76]">
+                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#7C5C3E]">
                       <Eye className="w-4 h-4" />
                       Our Vision
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5B4E53] leading-relaxed">
                       To be India&apos;s most trusted technology partner for digital communication platforms,
                       recognized for our commitment to innovation, compliance, data security, and customer
                       success.
@@ -383,7 +407,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Compliance & Standards */}
               <section className="space-y-3">
-                <h2 className="font-display font-bold text-lg text-slate-900">
+                <h2 className="font-display font-bold text-lg text-[#1A1115]">
                   Compliance &amp; Standards
                 </h2>
                 <p>
@@ -397,7 +421,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <li>Data Protection and Privacy Regulations</li>
                   <li>Industry best practices for software development and API integration</li>
                 </ul>
-                <p className="pt-2 border-t border-slate-100 text-slate-600 text-sm">
+                <p className="pt-3 border-t border-[#E8DFD5] text-[#5B4E53] text-sm">
                   We maintain transparent operations, clear communication with our clients, and strict
                   adherence to platform policies to ensure sustainable and compliant service delivery.
                 </p>
