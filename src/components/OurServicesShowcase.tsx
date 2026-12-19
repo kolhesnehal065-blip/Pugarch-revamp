@@ -99,6 +99,7 @@ export function OurServicesShowcase() {
   const [isWalking, setIsWalking] = useState(false);
   const [atEntrance, setAtEntrance] = useState(true);
   const [shouldMountCanvas, setShouldMountCanvas] = useState(false);
+  const [isSceneReady, setIsSceneReady] = useState(false);
   const [jumpTarget, setJumpTarget] = useState<{ stationIdx: number; seq: number } | null>(null);
 
   useEffect(() => {
@@ -214,8 +215,24 @@ export function OurServicesShowcase() {
             onStationArrivalChange={setActiveStationIndex}
             onWalkingStateChange={setIsWalking}
             jumpTarget={jumpTarget}
+            onReady={() => setIsSceneReady(true)}
           />
         )}
+
+        {/* Inline 3D Studio Loading Veil until GLB characters & scene are ready */}
+        <div
+          aria-hidden={isSceneReady}
+          className={`pointer-events-none absolute inset-0 z-[5] flex flex-col items-center justify-center bg-[#f6f4f0] transition-opacity duration-500 ease-out ${
+            isSceneReady ? 'opacity-0' : 'opacity-100'
+          }`}
+        >
+          <div className="flex flex-col items-center gap-3 px-6 text-center">
+            <div className="w-8 h-8 rounded-full border-2 border-[#E2D4C3] border-t-[#5F1536] animate-spin" />
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#5F1536]">
+              Loading 3D Studio...
+            </span>
+          </div>
+        </div>
 
         {/* HUD Overlay Layer */}
         <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4 sm:p-6 lg:p-8">

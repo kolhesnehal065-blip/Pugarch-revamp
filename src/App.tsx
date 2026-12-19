@@ -13,6 +13,7 @@ import { PageExportModal } from './components/PageExportModal';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
+import { PageLoader } from './components/PageLoader';
 import { HomePage } from './views/HomePage';
 import { AboutPage } from './views/AboutPage';
 import { ServicesPage } from './views/ServicesPage';
@@ -221,6 +222,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative">
+      {/* Initial Branded Preloader for 3D GLB Assets */}
+      <PageLoader />
+
       {/* Inertial Desktop Smooth Wheel Scrolling */}
       <SmoothScrollController />
 

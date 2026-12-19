@@ -14,6 +14,7 @@ interface ServiceOfficeCanvasProps {
   onStationArrivalChange: (stationIdx: number | null) => void;
   onWalkingStateChange: (isWalking: boolean) => void;
   jumpTarget?: { stationIdx: number; seq: number } | null;
+  onReady?: () => void;
   className?: string;
 }
 
@@ -490,11 +491,13 @@ export function ServiceOfficeCanvas({
   onStationArrivalChange,
   onWalkingStateChange,
   jumpTarget,
+  onReady,
   className = '',
 }: ServiceOfficeCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const arrivalCbRef = useRef(onStationArrivalChange);
   const walkingCbRef = useRef(onWalkingStateChange);
+  const readyCbRef = useRef(onReady);
   const jumpHandlerRef = useRef<((stationIdx: number) => void) | null>(null);
 
   useEffect(() => {
@@ -504,6 +507,10 @@ export function ServiceOfficeCanvas({
   useEffect(() => {
     walkingCbRef.current = onWalkingStateChange;
   }, [onWalkingStateChange]);
+
+  useEffect(() => {
+    readyCbRef.current = onReady;
+  }, [onReady]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -3392,6 +3399,7 @@ export function ServiceOfficeCanvas({
         clonedRoots.push(cloned);
       }
       renderer.shadowMap.needsUpdate = true;
+      readyCbRef.current?.();
     })();
 
     // ============================================================
