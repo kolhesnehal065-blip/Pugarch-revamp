@@ -1421,7 +1421,7 @@ export function ServiceOfficeCanvas({
         x: -2.425,
         z: zPart,
         width: 2.35,
-        height: 1.48,
+        height: 3.85,
         depth: 0.08,
         side: 'left',
       });
@@ -1429,7 +1429,7 @@ export function ServiceOfficeCanvas({
         x: 2.425,
         z: zPart,
         width: 2.35,
-        height: 1.48,
+        height: 3.85,
         depth: 0.08,
         side: 'right',
       });
@@ -2310,9 +2310,9 @@ export function ServiceOfficeCanvas({
       gdPendantLights.push(pt);
     }
 
-    // Acoustic Wood-Slat Feature Wall behind GD Conference Zone
-    const gdSlatWall = makeBox(4.8, 3.1, 0.14, matAcousticSlat);
-    gdSlatWall.position.set(0, 1.55, -3.32);
+    // Full-Width Floor-to-Ceiling Acoustic Wood-Slat Feature Wall behind GD Conference Zone
+    const gdSlatWall = makeBox(9.6, 3.85, 0.14, matAcousticSlat);
+    gdSlatWall.position.set(0, 1.925, -3.32);
     st4.add(gdSlatWall);
 
     const gdBaseboard = makeBox(4.82, 0.14, 0.16, matAnodizedTrim);
@@ -3543,8 +3543,8 @@ export function ServiceOfficeCanvas({
         x: destPosX,
         y: destPosY,
         z: destPosZ,
-        duration: 1.0,
-        ease: 'power3.inOut',
+        duration: 1.45,
+        ease: 'power2.inOut',
         overwrite: 'auto',
         onComplete: () => {
           isDirectJumping = false;
@@ -3554,8 +3554,8 @@ export function ServiceOfficeCanvas({
         x: destLookX,
         y: destLookY,
         z: destLookZ,
-        duration: 1.0,
-        ease: 'power3.inOut',
+        duration: 1.45,
+        ease: 'power2.inOut',
         overwrite: 'auto',
       });
     };
@@ -3614,14 +3614,14 @@ export function ServiceOfficeCanvas({
       elapsed += dt;
 
       const rawProgress = scrollProgressRef.current ?? 0;
-      const progressAlpha = reducedMotion ? 1 : 1 - Math.exp(-7.5 * dt);
+      const progressAlpha = reducedMotion ? 1 : 1 - Math.exp(-4.2 * dt);
       smoothProgress = THREE.MathUtils.lerp(smoothProgress, rawProgress, progressAlpha);
       const progress = smoothProgress;
       const targetStation = samplePov(progress);
 
       prevCamPos.copy(camera.position);
       if (!isDirectJumping) {
-        const camLerp = reducedMotion ? 1 : 1 - Math.exp(-8.5 * dt);
+        const camLerp = reducedMotion ? 1 : 1 - Math.exp(-4.8 * dt);
         camera.position.lerp(desiredPos, camLerp);
         currentLookAt.lerp(desiredLook, camLerp);
       }
@@ -3633,14 +3633,19 @@ export function ServiceOfficeCanvas({
         walkingCbRef.current(isWalking);
       }
 
-      // Subtle Walking Head-Bob
+      // Subtle Walking Head-Bob + Organic Idle Breathing Sway
       let bobY = 0;
       let bobX = 0;
-      if (!reducedMotion && moveSpeed > 0.12) {
-        bobPhase += dt * Math.min(moveSpeed * 2.2, 11);
-        const amp = Math.min(moveSpeed / 5.5, 1) * 0.025;
-        bobY = Math.sin(bobPhase) * amp;
-        bobX = Math.cos(bobPhase * 0.5) * amp * 0.5;
+      if (!reducedMotion) {
+        if (moveSpeed > 0.12) {
+          bobPhase += dt * Math.min(moveSpeed * 2.2, 11);
+          const amp = Math.min(moveSpeed / 5.5, 1) * 0.025;
+          bobY = Math.sin(bobPhase) * amp;
+          bobX = Math.cos(bobPhase * 0.5) * amp * 0.5;
+        } else {
+          bobY = Math.sin(elapsed * 1.15) * 0.008;
+          bobX = Math.cos(elapsed * 0.85) * 0.004;
+        }
       }
 
       // Responsive VR Head-Look Parallax

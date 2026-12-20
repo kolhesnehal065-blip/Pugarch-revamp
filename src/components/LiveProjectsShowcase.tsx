@@ -719,7 +719,7 @@ export function LiveProjectsShowcase({
         {/* Left: Mindset Typography & Card Stepper */}
         <div
           ref={centerHeadingRef}
-          className="lg:col-span-4 lg:pl-10 xl:pl-16 flex flex-col items-start text-left overflow-visible"
+          className="lg:col-span-4 lg:pl-14 xl:pl-24 flex flex-col items-start text-left overflow-visible"
         >
           <div
             data-hero-eyebrow
@@ -769,36 +769,47 @@ export function LiveProjectsShowcase({
 
         {/* Right: Horizontal Scrolling Cards One by One */}
         <div className="lg:col-span-8 min-w-0 relative">
-          {/* Left Progressive Blur Overlay */}
-          <div
+          {/* Left S-Shaped Ribbon Edge */}
+          <svg
             aria-hidden="true"
-            style={{
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              maskImage: 'linear-gradient(to right, black 0%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to right, black 0%, transparent 100%)',
-            }}
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[90px]"
-          />
-
-          {/* Right Progressive Blur Overlay */}
-          <div
-            aria-hidden="true"
-            style={{
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-              maskImage: 'linear-gradient(to left, black 0%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to left, black 0%, transparent 100%)',
-            }}
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[90px]"
-          />
-
-          <div
-            style={{
-              maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)',
-            }}
+            viewBox="0 0 48 400"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 h-full w-8 sm:w-12"
           >
+            <path
+              d="M0,0 L34,0 C10,110 44,270 16,400 L0,400 Z"
+              fill="#F6EEE0"
+            />
+            <path
+              d="M34,0 C10,110 44,270 16,400"
+              fill="none"
+              stroke="#D4BC96"
+              strokeWidth="1.5"
+              opacity="0.7"
+            />
+          </svg>
+
+          {/* Right S-Shaped Ribbon Edge */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 48 400"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 h-full w-8 sm:w-12"
+          >
+            <path
+              d="M48,0 L14,0 C38,110 4,270 32,400 L48,400 Z"
+              fill="#F6EEE0"
+            />
+            <path
+              d="M14,0 C38,110 4,270 32,400"
+              fill="none"
+              stroke="#D4BC96"
+              strokeWidth="1.5"
+              opacity="0.7"
+            />
+          </svg>
+
+          <div>
           <div
             ref={cardsTrackRef}
             onScroll={() => {
