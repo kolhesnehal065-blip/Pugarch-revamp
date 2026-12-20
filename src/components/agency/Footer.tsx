@@ -8,8 +8,13 @@ interface FooterProps {
   scrollContainerRef?: RefObject<HTMLDivElement | null>;
 }
 
-const NAV_LINKS = ['Services', 'Work', 'Agency', 'Contact'];
-const CAPABILITY_LINKS = ['UI/UX Design', 'Visual Graphic', 'Brand Strategy', 'Growth Systems'];
+const NAV_LINKS = ['Capabilities', 'Modules', 'Platform', 'Demo'];
+const CAPABILITY_LINKS = [
+  'Face Recognition Attendance',
+  'Route Planning & Mapping',
+  'Expense Claim Submission',
+  'SOS Alerts & Offline Mode',
+];
 
 const SOCIALS = [
   { label: 'Instagram', Icon: Instagram },
@@ -38,12 +43,12 @@ export function Footer({ scrollContainerRef }: FooterProps) {
         >
           <div className="max-w-2xl">
             <span className="inline-block mb-4 text-xs font-bold uppercase tracking-widest text-[#00f0ff]">
-              Ready to Launch
+              Deploy Field Management
             </span>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter leading-[1.05] text-white">
-              Let&apos;s create something{' '}
+              Revolutionize your{' '}
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                epic.
+                field ops.
               </span>
             </h2>
           </div>
@@ -52,7 +57,7 @@ export function Footer({ scrollContainerRef }: FooterProps) {
             type="button"
             className="inline-flex items-center gap-2.5 self-start md:self-auto rounded-full bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-black shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
           >
-            <span>Start a Project</span>
+            <span>Launch Sandbox</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </motion.div>
@@ -66,12 +71,12 @@ export function Footer({ scrollContainerRef }: FooterProps) {
                 <Sparkles className="h-3.5 w-3.5 text-white" aria-hidden="true" />
               </span>
               <span>
-                AETHER<span className="text-[#00f0ff]">.</span>
+                FIELD<span className="text-[#00f0ff]">OPS</span>
               </span>
             </div>
             <p className="text-sm font-light leading-relaxed text-[#9ca3af]">
-              Award-winning digital product &amp; brand studio crafting
-              high-converting web experiences.
+              Real-time coordination and tracking for sales, service, and
+              inspection teams.
             </p>
           </div>
 
@@ -132,7 +137,7 @@ export function Footer({ scrollContainerRef }: FooterProps) {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4b5563]">
-          <p>© {new Date().getFullYear()} Aether Digital Studio. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PugArch Field Management Solution. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#agency-footer" className="hover:text-[#9ca3af] transition-colors">
               Privacy Policy

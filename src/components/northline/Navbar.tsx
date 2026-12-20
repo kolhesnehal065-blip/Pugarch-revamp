@@ -9,10 +9,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'About', id: 'northline-about' },
-  { label: 'Services', id: 'northline-services' },
-  { label: 'Properties', id: 'northline-properties' },
-  { label: 'Insights', id: 'northline-insights' },
+  { label: 'Platform', id: 'northline-about' },
+  { label: 'Capabilities', id: 'northline-services' },
+  { label: 'Territories', id: 'northline-properties' },
+  { label: 'Field Logs', id: 'northline-insights' },
 ];
 
 export function Navbar({ onNavigateSection }: NavbarProps) {
@@ -54,10 +54,10 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
           </div>
           <div className="flex flex-col leading-none">
             <span className="text-xl font-bold tracking-tight text-white">
-              NORTHLINE
+              VANRAKSHAK
             </span>
             <span className="text-[9px] font-semibold tracking-[0.34em] text-[#d4af37] mt-1">
-              COMMERCIAL
+              FOREST SUITE
             </span>
           </div>
         </a>
@@ -87,7 +87,7 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
             onClick={() => handleNav('northline-cta')}
             className="hidden md:inline-flex items-center justify-center rounded-sm border border-[#d4af37] bg-transparent px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#d4af37] hover:bg-[#d4af37] hover:text-black transition-colors cursor-pointer"
           >
-            Get In Touch
+            Request Demo
           </button>
 
           <button
@@ -126,7 +126,7 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
               onClick={() => handleNav('northline-cta')}
               className="w-full rounded-sm border border-[#d4af37] bg-[#d4af37] py-2.5 text-xs font-semibold uppercase tracking-widest text-black cursor-pointer"
             >
-              Get In Touch
+              Request Demo
             </button>
           </motion.div>
         )}

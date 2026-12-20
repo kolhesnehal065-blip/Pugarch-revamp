@@ -66,17 +66,17 @@ export function Hero({ scrollContainerRef, viewportHeightPx }: HeroProps) {
 
           <div className="relative z-10 max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
             <span className="inline-block mb-4 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#00f0ff] backdrop-blur-md">
-              Digital Architecture Studio
+              Field Management Solution
             </span>
             <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
-              Imagine the{' '}
+              Revolutionizing{' '}
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                Future
+                On-Field Ops
               </span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-light leading-relaxed text-[#d1d5db]">
-              Scroll to transform architectural blueprints into living digital
-              experiences.
+              Perfect for sales, service, and inspection teams needing real-time
+              coordination and tracking.
             </p>
           </div>
         </div>
@@ -99,17 +99,17 @@ export function Hero({ scrollContainerRef, viewportHeightPx }: HeroProps) {
 
           <div className="relative z-10 max-w-6xl px-4 sm:px-6 lg:px-8 text-center">
             <span className="inline-block mb-4 rounded-full border border-[#b026ff]/40 bg-black/40 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-[#00f0ff] backdrop-blur-md shadow-[0_0_24px_rgba(176,38,255,0.3)]">
-              From Concept to Launch
+              Real-Time Field Suite
             </span>
             <div className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.75)]">
-              Build the{' '}
+              Field Management{' '}
               <span className="bg-gradient-to-r from-blue-200 to-purple-200 bg-clip-text text-transparent">
-                Reality
+                Solution
               </span>
             </div>
             <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg font-medium leading-relaxed text-[#d1d5db]">
-              Award-winning interfaces, precision engineering, and unforgettable
-              motion craft.
+              Face-recognition attendance, route mapping, custom forms, SOS alerts,
+              and seamless offline sync.
             </p>
           </div>
         </motion.div>

@@ -9,9 +9,9 @@ interface AboutProps {
 }
 
 const STATS = [
-  { value: '20+', label: 'Years of Experience' },
-  { value: '150+', label: 'Successful Projects' },
-  { value: '5M+', label: 'Sq. Ft. Managed' },
+  { value: '7', label: 'Core Forest Modules' },
+  { value: 'KML', label: 'Territory Mapping' },
+  { value: '100%', label: 'Offline Sync Ready' },
 ];
 
 export function About({ scrollContainerRef }: AboutProps) {
@@ -33,15 +33,16 @@ export function About({ scrollContainerRef }: AboutProps) {
         {/* Left: Copy + Stats */}
         <div>
           <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#d4af37]">
-            About Northline Commercial
+            Smart Conservation Management
           </h3>
           <h2 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white">
-            Building Commercial Landmarks That Endure
+            Operations, Safety &amp; Environmental Monitoring
           </h2>
           <p className="mt-5 text-base text-gray-400 leading-relaxed">
-            For over two decades, Northline Commercial has structured complex
-            acquisitions, flagship headquarters, and high-yield institutional
-            portfolios across North America&apos;s premier business corridors.
+            A dedicated platform for forest departments featuring beat-wise
+            attendance with face recognition, beat inspection logs, wildlife
+            monitoring, and KML-based territory mapping—backed by offline
+            sync-enabled dashboards.
           </p>
 
           <div className="my-8 grid grid-cols-3 gap-6 border-y border-white/10 py-6">
@@ -61,7 +62,7 @@ export function About({ scrollContainerRef }: AboutProps) {
             type="button"
             className="group inline-flex items-center gap-2 rounded-sm bg-[#d4af37] px-6 py-3 text-sm font-semibold text-black hover:bg-[#c29d2c] transition-colors cursor-pointer"
           >
-            <span>Our Leadership</span>
+            <span>Explore Conservation Suite</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
               aria-hidden="true"

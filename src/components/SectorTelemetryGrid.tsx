@@ -271,7 +271,7 @@ export function SectorTelemetryGrid() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-5 sm:mb-7">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7">
             <div
               data-sector-eyebrow
               className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-[#641B34] tracking-[0.2em] uppercase"
@@ -295,11 +295,11 @@ export function SectorTelemetryGrid() {
             </SplitHeadline>
             <p
               data-sector-subtitle
-              className="text-sm sm:text-[15px] text-[#5B4E53] mt-2.5 leading-relaxed max-w-xl mx-auto"
-              style={{ textWrap: 'balance' }}
+              className="text-sm sm:text-[15px] text-[#5B4E53] mt-2.5 leading-relaxed mx-auto"
             >
-              Our solutions span across diverse industries, empowering businesses to operate smarter,
-              faster, and more efficiently.
+              Our solutions span across diverse industries, empowering businesses to operate{' '}
+              <br className="hidden sm:inline" />
+              smarter, faster, and more efficiently.
             </p>
           </div>
 

@@ -10,23 +10,23 @@ interface FeaturesGridProps {
 
 const FEATURES = [
   {
-    title: 'Trophy Assets',
-    description: 'LEED-certified Class-A towers in Tier-1 financial districts.',
+    title: 'Beat Attendance',
+    description: 'Beat-wise attendance with face recognition for field rangers.',
     Icon: Building2,
   },
   {
-    title: 'Bespoke Advisory',
-    description: 'Tailored acquisition & leasing strategies for global enterprises.',
+    title: 'KML Mapping',
+    description: 'KML-based territory mapping across beats, ranges, and corridors.',
     Icon: Gem,
   },
   {
-    title: 'Dedicated Partners',
-    description: 'Senior principal oversight from site selection to occupancy.',
+    title: 'Patrol & Wildlife',
+    description: 'Foot patrolling logs, beat inspection logs, and wildlife monitoring.',
     Icon: User,
   },
   {
-    title: 'Proven Returns',
-    description: 'Data-backed yield optimization across 5M+ sq. ft. managed.',
+    title: 'Offline Sync',
+    description: 'Incident reporting with photo/video proof on offline sync-enabled dashboards.',
     Icon: TrendingUp,
   },
 ];

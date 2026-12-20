@@ -16,12 +16,12 @@ interface ClientsProps {
 }
 
 const CLIENT_LOGOS = [
-  { name: 'Instagram', Icon: Camera },
-  { name: 'Shopify', Icon: ShoppingBag },
-  { name: 'HubSpot', Icon: Hexagon },
-  { name: 'CNBC', Icon: Tv },
-  { name: 'BUSINESS INSIDER', Icon: Globe2 },
-  { name: 'stripe', Icon: CreditCard },
+  { name: 'Face Recognition', Icon: Camera },
+  { name: 'Route Mapping', Icon: Globe2 },
+  { name: 'Expense Claims', Icon: CreditCard },
+  { name: 'Tour Logging', Icon: ShoppingBag },
+  { name: 'SOS Alerts', Icon: Tv },
+  { name: 'Offline Mode', Icon: Hexagon },
 ];
 
 export function Clients({ scrollContainerRef }: ClientsProps) {
@@ -44,10 +44,10 @@ export function Clients({ scrollContainerRef }: ClientsProps) {
       >
         <div className="flex flex-wrap items-center justify-center gap-3 mb-12 text-center">
           <h2 className="text-sm sm:text-base font-medium text-[#9ca3af] tracking-tight">
-            Trusted by 300+ businesses
+            Trusted across sales, service &amp; inspection teams
           </h2>
           <span className="inline-flex items-center rounded-full border border-[#00f0ff]/30 bg-[#00f0ff]/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#00f0ff]">
-            Interested
+            Live Sync
           </span>
         </div>
       </motion.div>

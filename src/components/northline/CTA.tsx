@@ -35,14 +35,14 @@ export function CTA({ scrollContainerRef }: CTAProps) {
         className="relative z-10 mx-auto max-w-7xl px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
       >
         <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white max-w-xl leading-tight">
-          Ready to Find Your Next Space?
+          Ready for Smart Conservation Management?
         </h2>
 
         <button
           type="button"
           className="group inline-flex items-center gap-2.5 rounded-sm bg-[#d4af37] px-8 py-4 text-sm font-semibold text-black hover:bg-[#c29d2c] transition-colors cursor-pointer shrink-0"
         >
-          <span>Get In Touch</span>
+          <span>Request Demo</span>
           <ArrowRight
             className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
             aria-hidden="true"

@@ -9,12 +9,12 @@ interface TrustedCompaniesProps {
 }
 
 const COMPANIES = [
-  { name: 'VORTEX', Icon: Hexagon },
-  { name: 'HORIZON', Icon: Target },
-  { name: 'APEX', Icon: Triangle },
-  { name: 'SUMMIT', Icon: Mountain },
-  { name: 'AEGIS', Icon: Shield },
-  { name: 'STRATA', Icon: Zap },
+  { name: 'BEAT LOGS', Icon: Hexagon },
+  { name: 'KML GIS', Icon: Target },
+  { name: 'WILDLIFE', Icon: Triangle },
+  { name: 'PATROL', Icon: Mountain },
+  { name: 'FACE ID', Icon: Shield },
+  { name: 'OFFLINE', Icon: Zap },
 ];
 
 export function TrustedCompanies({ scrollContainerRef }: TrustedCompaniesProps) {
@@ -34,7 +34,7 @@ export function TrustedCompanies({ scrollContainerRef }: TrustedCompaniesProps) 
         className="mx-auto max-w-7xl px-6 md:px-8 text-center"
       >
         <p className="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-8">
-          Trusted By Industry-Leading Enterprises &amp; Institutional Funds
+          Built for Forest Departments, Range Officers &amp; Conservation Teams
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0">

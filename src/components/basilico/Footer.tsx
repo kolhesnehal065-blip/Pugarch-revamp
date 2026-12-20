@@ -7,21 +7,21 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
           <div className="space-y-3">
             <div className="font-serif text-3xl text-white">
-              Basilico<span className="text-[#D9A35F]">.</span>
+              PugArch <span className="text-[#D9A35F]">EMS.</span>
             </div>
             <p className="text-xs font-light leading-relaxed text-[#BDBDBD] max-w-xs">
-              Nocturnal fine dining celebrating open-hearth craft, rare
-              vintages, and unhurried hospitality.
+              Smarter employee management in one dashboard—attendance, schedules,
+              performance, and documentation with ease.
             </p>
           </div>
 
           <div className="space-y-2 text-xs font-light text-[#BDBDBD]">
             <div className="text-[10px] uppercase tracking-[0.24em] text-[#D9A35F] mb-3">
-              Contact &amp; Hours
+              Platform Contact
             </div>
-            <p>718 Madison Avenue, New York, NY</p>
-            <p>Tuesday – Sunday · 5:30 PM – 11:30 PM</p>
-            <p>concierge@basilico.dining</p>
+            <p>PugArch Technology · Workforce Suite</p>
+            <p>24/7 Biometric &amp; Payroll Sync</p>
+            <p>info@pugarch.in</p>
           </div>
 
           <div>
@@ -49,8 +49,8 @@ export function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-light text-[#BDBDBD]">
-          <p>© {new Date().getFullYear()} Basilico Fine Dining. All rights reserved.</p>
-          <span>Chef Alexander Thorne</span>
+          <p>© {new Date().getFullYear()} PugArch Employee Management Solution. All rights reserved.</p>
+          <span>Unified HR &amp; Payroll</span>
         </div>
       </div>
     </footer>

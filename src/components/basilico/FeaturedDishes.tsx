@@ -14,30 +14,30 @@ interface FeaturedDishesProps {
 
 const FEATURED_DISHES = [
   {
-    name: 'Truffle Wagyu Ribeye',
-    price: '$145',
-    description: 'A5 Miyazaki beef, shaved Périgord black truffle, bone marrow jus.',
+    name: 'Face ID & GPS Check-In',
+    price: '99.4%',
+    description: 'Face recognition attendance tracking with GPS-based check-in/out.',
     image:
       'https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=800&auto=format&fit=crop',
   },
   {
-    name: 'Saffron Sea Scallops',
-    price: '$68',
-    description: 'Hand-dived Hokkaido scallops, Champagne beurre blanc, caviar.',
+    name: 'Shift & Roster Control',
+    price: '24/7',
+    description: 'Automated shift & roster management with field visit scheduling & tracking.',
     image:
       'https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=800&auto=format&fit=crop',
   },
   {
-    name: 'Heirloom Burrata & Fig',
-    price: '$42',
-    description: 'Aged 25-year Modena balsamic, charred sourdough, basil oil.',
+    name: 'Payroll & Appraisals',
+    price: '1-Click',
+    description: 'Seamless payroll integration paired with performance & appraisal modules.',
     image:
       'https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=800&auto=format&fit=crop',
   },
   {
-    name: 'Sommelier Reserve Pairing',
-    price: '$190',
-    description: 'Curated Grand Cru pours selected from our 1,400-bottle cellar.',
+    name: 'Self-Service & Docs',
+    price: '100%',
+    description: 'Employee self-service portal backed by a secure document repository.',
     image:
       'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=800&auto=format&fit=crop',
   },
@@ -139,10 +139,10 @@ export function FeaturedDishes({ scrollContainerRef }: FeaturedDishesProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <div>
             <span className="text-xs font-light uppercase tracking-[0.28em] text-[#D9A35F]">
-              Curated Plates
+              Workforce Modules
             </span>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl text-white">
-              Featured Dishes
+              Core EMS Suite
             </h2>
           </div>
 
@@ -151,7 +151,7 @@ export function FeaturedDishes({ scrollContainerRef }: FeaturedDishesProps) {
             onClick={() => setMenuOpen(true)}
             className="self-start sm:self-auto rounded-full border border-[#D9A35F]/70 bg-white/5 px-6 py-2.5 text-xs font-light uppercase tracking-[0.2em] text-[#D9A35F] backdrop-blur-md hover:bg-[#D9A35F] hover:text-[#070707] transition-all duration-300 cursor-pointer"
           >
-            View Full Menu
+            View All Features
           </button>
         </div>
 

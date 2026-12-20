@@ -13,20 +13,20 @@ interface PropertyShowcaseProps {
 
 const SHOWCASE_SLIDES = [
   {
-    title: 'Villa Aurelia · Lake Como',
-    price: '$42,000,000',
+    title: 'Multi-Location Dashboards',
+    price: 'LIVE TELEMETRY',
     image:
       'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80',
   },
   {
-    title: 'The Glass Pavilion · Malibu',
-    price: '$36,500,000',
+    title: 'Compliance & Vendor Management',
+    price: '100% AUDIT READY',
     image:
       'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=80',
   },
   {
-    title: 'Skyline Sanctuary · Monaco',
-    price: '$55,000,000',
+    title: 'Incident Reporting & Tracking',
+    price: 'INSTANT ALERTS',
     image:
       'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=80',
   },
@@ -73,10 +73,10 @@ export function PropertyShowcase({ scrollContainerRef }: PropertyShowcaseProps) 
       <div className="mx-auto max-w-7xl px-6 mb-8 flex items-end justify-between">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
-            Global Gallery
+            Unified Control
           </span>
           <h2 className="mt-1 font-bebas text-4xl sm:text-5xl uppercase tracking-[0.1em] text-white">
-            Prestigious Estates
+            Site Command Views
           </h2>
         </div>
         <span className="text-[10px] uppercase tracking-[0.22em] text-[#A0A0A0]">
