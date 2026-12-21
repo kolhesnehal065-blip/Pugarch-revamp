@@ -8,8 +8,8 @@ interface AboutProps {
 }
 
 const STATS = [
-  { value: '10+', label: 'Years Experience' },
-  { value: '150+', label: 'Global Clients' },
+  { value: '7+', label: 'Core Field Modules' },
+  { value: '100%', label: 'Offline Ready' },
 ];
 
 export function About({ scrollContainerRef }: AboutProps) {
@@ -37,12 +37,12 @@ export function About({ scrollContainerRef }: AboutProps) {
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block mb-4 text-xs font-bold uppercase tracking-widest text-[#00f0ff]">
-              Our Philosophy
+              On-Field Coordination
             </span>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tighter leading-[1.1] text-white">
-              Design is not just what it looks like.{' '}
+              Built for sales, service &amp;{' '}
               <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                It&apos;s how it feels.
+                inspection teams.
               </span>
             </h2>
           </motion.div>
@@ -59,14 +59,13 @@ export function About({ scrollContainerRef }: AboutProps) {
             className="space-y-6"
           >
             <p className="text-base sm:text-lg font-light leading-relaxed text-[#d1d5db]">
-              We partner with ambitious founders and global enterprises to craft
-              digital flagships that blend architectural precision, tactile
-              motion, and measurable commercial impact.
+              Empowering distributed teams with attendance with face recognition,
+              route planning &amp; mapping, and tour &amp; marketing activity logging.
             </p>
             <p className="text-sm sm:text-base font-light leading-relaxed text-[#9ca3af]">
-              Every pixel, micro-interaction, and performance budget is
-              deliberately engineered so your brand feels unmistakable from the
-              very first scroll.
+              Submit expense claims, capture custom data collection forms, trigger
+              SOS emergency alerts, and work uninterrupted with offline mode
+              functionality.
             </p>
 
             <div className="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">

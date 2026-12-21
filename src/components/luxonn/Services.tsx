@@ -4,27 +4,27 @@ import { Home, Paintbrush, Search, TrendingUp } from 'lucide-react';
 
 const SERVICES = [
   {
-    title: 'Property Buying',
+    title: 'Incident Reporting',
     description:
-      'Private access to off-market architectural estates, penthouses, and coastal compounds worldwide.',
+      'Instant incident reporting & tracking with photo evidence, severity tags, and SLA resolution timers.',
     Icon: Search,
   },
   {
-    title: 'Property Selling',
+    title: 'Compliance & Vendors',
     description:
-      'Bespoke global positioning, cinema-grade media, and vetted ultra-high-net-worth buyer syndication.',
+      'Centralized compliance & vendor management keeping safety audits, contracts, and renewals on track.',
     Icon: Home,
   },
   {
-    title: 'Investment Advisory',
+    title: 'Multi-Location View',
     description:
-      'Institutional-grade yield modeling, tax-structured acquisitions, and cross-border portfolio strategy.',
+      'Unified multi-location dashboards comparing site uptime, asset health, and shift coverage in real time.',
     Icon: TrendingUp,
   },
   {
-    title: 'Architectural Design',
+    title: 'Maintenance Alerts',
     description:
-      'End-to-end interior curation, lighting architecture, and bespoke restoration with master studios.',
+      'Automated maintenance scheduling & alerts before equipment downtime disrupts your facility operations.',
     Icon: Paintbrush,
   },
 ];
@@ -35,10 +35,10 @@ export function Services() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-2xl mb-14">
           <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
-            Private Concierge
+            Smart Operations
           </span>
           <h2 className="mt-2 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.1em] text-white leading-none">
-            Advisory &amp; Services
+            Platform Capabilities
           </h2>
         </div>
 

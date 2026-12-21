@@ -10,26 +10,26 @@ interface InsightsProps {
 
 const INSIGHTS = [
   {
-    date: 'DECEMBER 2026',
-    title: 'Class-A Flight to Quality Accelerates Across Gateway Cities',
+    date: 'BEAT OPERATIONS',
+    title: 'Beat-Wise Attendance with Face Recognition & Patrol Logs',
     excerpt:
-      'Why institutional tenants are prioritizing amenity-rich, sustainable towers over legacy floorplates.',
+      'Verify ranger shifts at remote beat checkpoints and capture continuous foot patrolling logs.',
     image:
       'https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2070&auto=format&fit=crop',
   },
   {
-    date: 'NOVEMBER 2026',
-    title: 'Designing High-Performance Flexible Corporate Headquarters',
+    date: 'CONSERVATION GIS',
+    title: 'KML-Based Territory Mapping & Wildlife Monitoring',
     excerpt:
-      'Structuring multi-floor leases that adapt seamlessly to hybrid executive and engineering teams.',
+      'Overlay beat boundaries, sensitive habitats, and wildlife sightings across one offline-ready map.',
     image:
       'https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2069&auto=format&fit=crop',
   },
   {
-    date: 'OCTOBER 2026',
-    title: 'Smart Building Telemetry & ESG Capex Returns',
+    date: 'FIELD EVIDENCE',
+    title: 'Incident Reporting with Photo/Video Proof & Offline Sync',
     excerpt:
-      'Quantifying the valuation premium of net-zero HVAC and automated energy grid integration.',
+      'Capture geo-tagged evidence in zero-network forest zones and sync automatically to command dashboards.',
     image:
       'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop',
   },
@@ -45,10 +45,10 @@ export function Insights({ scrollContainerRef }: InsightsProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#d4af37]">
-              Market Intelligence
+              Conservation Telemetry
             </h3>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-              Insights &amp; News
+              Field Logs &amp; Monitoring
             </h2>
           </div>
 

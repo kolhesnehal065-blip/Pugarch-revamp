@@ -10,10 +10,10 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Services', href: '#agency-services' },
-  { label: 'Work', href: '#agency-work' },
-  { label: 'Agency', href: '#agency-about' },
-  { label: 'Contact', href: '#agency-footer' },
+  { label: 'Capabilities', href: '#agency-services' },
+  { label: 'Modules', href: '#agency-work' },
+  { label: 'Platform', href: '#agency-about' },
+  { label: 'Demo', href: '#agency-footer' },
 ];
 
 export function Navbar({ scrollContainerRef, onNavigateSection }: NavbarProps) {
@@ -71,7 +71,7 @@ export function Navbar({ scrollContainerRef, onNavigateSection }: NavbarProps) {
               <Sparkles className="h-3.5 w-3.5 text-white" aria-hidden="true" />
             </span>
             <span>
-              AETHER<span className="text-[#00f0ff]">.</span>
+              FIELD<span className="text-[#00f0ff]">OPS</span>
             </span>
           </a>
 
@@ -104,7 +104,7 @@ export function Navbar({ scrollContainerRef, onNavigateSection }: NavbarProps) {
               onClick={() => handleLinkClick('#agency-footer')}
               className="hidden sm:inline-flex items-center justify-center rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-widest text-black shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
             >
-              Start Project
+              Request Demo
             </button>
 
             <button

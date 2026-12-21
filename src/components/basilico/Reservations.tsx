@@ -24,10 +24,10 @@ export function Reservations() {
         <div className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-[#070707]/50 p-8 sm:p-12 backdrop-blur-md shadow-[0_0_30px_rgba(217,163,95,0.1)]">
           <div className="text-center mb-8">
             <span className="text-xs font-light uppercase tracking-[0.28em] text-[#D9A35F]">
-              Table Reservations
+              Live Deployment
             </span>
             <h2 className="mt-2 font-serif text-4xl text-white">
-              Reserve Your Evening
+              Schedule EMS Demo
             </h2>
           </div>
 

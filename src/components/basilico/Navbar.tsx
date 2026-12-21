@@ -5,11 +5,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Menu', id: 'basilico-menu' },
-  { label: 'Story', id: 'basilico-about' },
-  { label: 'Tasting', id: 'basilico-tasting' },
-  { label: 'Gallery', id: 'basilico-gallery' },
-  { label: 'Reservations', id: 'basilico-reservations' },
+  { label: 'Modules', id: 'basilico-menu' },
+  { label: 'Platform', id: 'basilico-about' },
+  { label: 'Features', id: 'basilico-tasting' },
+  { label: 'Portal', id: 'basilico-gallery' },
+  { label: 'Demo', id: 'basilico-reservations' },
 ];
 
 export function Navbar({ onNavigateSection }: NavbarProps) {
@@ -36,7 +36,7 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
           }}
           className="font-serif text-2xl tracking-wider text-white"
         >
-          Basilico<span className="text-[#D9A35F]">.</span>
+          PugArch <span className="text-[#D9A35F]">EMS.</span>
         </a>
 
         {/* Center: Navigation Links */}
@@ -63,7 +63,7 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
           onClick={() => handleNav('basilico-reservations')}
           className="rounded-full border border-[#D9A35F] bg-[#D9A35F]/10 px-5 py-2 text-xs font-light uppercase tracking-[0.18em] text-[#D9A35F] hover:bg-[#D9A35F] hover:text-[#070707] transition-all duration-300 cursor-pointer"
         >
-          Reserve Table
+          Request Demo
         </button>
       </nav>
     </header>

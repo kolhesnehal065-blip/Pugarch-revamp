@@ -49,16 +49,16 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
           className="max-w-3xl"
         >
           <span className="inline-block text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#d4af37] mb-4">
-            PREMIUM SPACES. PRIME LOCATIONS.
+            FOREST MANAGEMENT SOLUTION
           </span>
 
           <h1 className="text-5xl md:text-7xl lg:text-7xl font-bold tracking-tight leading-[1] text-white">
-            Spaces That Inspire Success
+            Smart Conservation Management
           </h1>
 
           <p className="mt-6 max-w-xl text-base sm:text-lg text-gray-300 leading-relaxed">
-            Institutional-grade office towers, flagship retail corridors, and
-            strategic industrial hubs engineered for enduring commercial value.
+            A dedicated platform for forest departments to manage operations,
+            safety, and environmental monitoring.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
@@ -67,7 +67,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               onClick={() => onNavigateSection?.('northline-properties')}
               className="group inline-flex items-center justify-center gap-2.5 rounded-sm bg-[#d4af37] px-7 py-3.5 text-sm font-semibold text-black hover:bg-[#c29d2c] transition-colors cursor-pointer"
             >
-              <span>Explore Properties</span>
+              <span>Explore Modules</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -80,7 +80,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#d4af37] transition-colors cursor-pointer"
             >
               <PlayCircle className="h-5 w-5 text-[#d4af37]" aria-hidden="true" />
-              <span>Watch Video</span>
+              <span>Offline Sync Tour</span>
             </button>
           </div>
         </motion.div>

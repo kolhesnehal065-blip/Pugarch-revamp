@@ -10,27 +10,27 @@ interface ServicesProps {
 
 const SERVICES = [
   {
-    title: 'Tenant Representation',
+    title: 'Beat-Wise Attendance',
     description:
-      'Strategic headquarters leasing, workplace planning, and favorable lease structuring.',
+      'Beat-wise attendance with face recognition for verified ranger check-ins.',
     Icon: Key,
   },
   {
-    title: 'Investment Sales',
+    title: 'Inspection & Patrol Logs',
     description:
-      'Institutional disposition and acquisition advisory for Class-A commercial assets.',
+      'Structured beat inspection logs and foot patrolling logs with GPS tracks.',
     Icon: FileSignature,
   },
   {
-    title: 'Asset Management',
+    title: 'Wildlife & KML Mapping',
     description:
-      'Full-lifecycle operational oversight maximizing NOI and tenant retention.',
+      'Real-time wildlife monitoring paired with KML-based territory mapping.',
     Icon: Briefcase,
   },
   {
-    title: 'Development Advisory',
+    title: 'Incident Proof & Offline Sync',
     description:
-      'Ground-up feasibility, zoning strategy, and build-to-suit execution.',
+      'Incident reporting with photo/video proof and an offline sync-enabled dashboard.',
     Icon: HardHat,
   },
 ];
@@ -53,10 +53,10 @@ export function Services({ scrollContainerRef }: ServicesProps) {
           className="mx-auto max-w-2xl text-center mb-14"
         >
           <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#d4af37]">
-            Our Capabilities
+            Platform Capabilities
           </h3>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
-            Comprehensive Commercial Solutions
+            Dedicated Forest Department Tools
           </h2>
         </motion.div>
 

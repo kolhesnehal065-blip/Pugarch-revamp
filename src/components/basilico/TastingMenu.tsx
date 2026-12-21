@@ -12,25 +12,26 @@ interface TastingMenuProps {
 
 const TASTING_ACTS = [
   {
-    act: 'Act I · Prelude',
+    act: '01 · Attendance & Field',
     courses: [
-      '01. Smoked Sea Trout Roe & Buckwheat Blini',
-      '02. Roasted Jerusalem Artichoke Velouté',
+      '01. Face recognition attendance tracking',
+      '02. GPS-based check-in/out',
+      '03. Field visit scheduling & tracking',
     ],
   },
   {
-    act: 'Act II · Hearth & Sea',
+    act: '02 · Payroll & Rosters',
     courses: [
-      '03. Hokkaido Scallop, Champagne & Saffron',
-      '04. Hand-Rolled Agnolotti, White Alba Truffle',
-      '05. A5 Miyazaki Wagyu Ribeye, Black Garlic Jus',
+      '04. Payroll integration',
+      '05. Shift & roster management',
+      '06. Performance & appraisal modules',
     ],
   },
   {
-    act: 'Act III · Finale',
+    act: '03 · Portal & Docs',
     courses: [
-      '06. Blood Orange & Verbena Palate Cleanser',
-      '07. Valrhona 70% Gold Leaf Soufflé',
+      '07. Employee self-service portal',
+      '08. Document repository',
     ],
   },
 ];
@@ -79,14 +80,14 @@ export function TastingMenu({ scrollContainerRef }: TastingMenuProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
           <div>
             <span className="text-xs font-light uppercase tracking-[0.28em] text-[#D9A35F]">
-              Seven-Course Degustation
+              Complete Workforce Stack
             </span>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl text-white">
-              Special Tasting Menu
+              All-In-One HR Modules
             </h2>
           </div>
           <div className="text-sm font-light text-[#BDBDBD]">
-            $245 per guest · $395 with Grand Cru Wine Pairing
+            Attendance · Rosters · Payroll · Appraisals · Documents
           </div>
         </div>
 

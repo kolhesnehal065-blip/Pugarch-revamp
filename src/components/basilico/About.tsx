@@ -51,29 +51,28 @@ export function About({ scrollContainerRef }: AboutProps) {
         {/* Left: Chef Alexander Thorne's Vision */}
         <div className="lg:col-span-7 space-y-6">
           <span className="text-xs font-light uppercase tracking-[0.28em] text-[#D9A35F]">
-            Culinary Philosophy
+            Unified Workforce Suite
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl leading-tight text-white">
-            A Dialogue Between Fire, Heritage &amp; Restraint
+            Attendance, Schedules &amp; Payroll in One Place
           </h2>
 
           <p className="text-sm sm:text-base font-light leading-relaxed text-[#BDBDBD]">
-            At Basilico, Chef Alexander Thorne treats every plate as an intimate
-            study in provenance—pairing heritage European technique with the
-            quiet drama of open-hearth reduction and nocturnal hospitality.
+            From face recognition attendance tracking and GPS-based check-in/out
+            to shift &amp; roster management, PugArch EMS streamlines every stage
+            of your employee lifecycle.
           </p>
           <p className="text-sm font-light leading-relaxed text-[#BDBDBD]">
-            Each evening unfolds at an unhurried cadence: single-estate olive
-            oils, hand-foraged winter truffles, and sauces reduced over
-            thirty-six hours.
+            Empower teams with an employee self-service portal, centralized
+            document repository, field visit tracking, and performance appraisals.
           </p>
 
           <div className="pt-4">
             <div className="font-serif italic text-4xl text-[#BDBDBD] opacity-80">
-              Alexander Thorne
+              PugArch EMS
             </div>
             <div className="mt-1 text-[10px] uppercase tracking-[0.24em] text-[#D9A35F]">
-              Executive Chef &amp; Founder
+              Unified HR &amp; Payroll Platform
             </div>
           </div>
         </div>

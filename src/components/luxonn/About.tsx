@@ -12,9 +12,9 @@ interface AboutProps {
 }
 
 const STATS = [
-  { value: '25+', label: 'Years Heritage' },
-  { value: '$4B+', label: 'Volume Sold' },
-  { value: '12', label: 'Global Locations' },
+  { value: '99.1%', label: 'SLA Compliance' },
+  { value: '348+', label: 'Tracked Assets' },
+  { value: '24/7', label: 'Live Oversight' },
 ];
 
 export function About({ scrollContainerRef }: AboutProps) {
@@ -74,21 +74,21 @@ export function About({ scrollContainerRef }: AboutProps) {
         {/* Right: Editorial Copy + Stats */}
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
-            The Luxonn Standard
+            Facility Management Solution
           </span>
           <h2 className="mt-3 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.08em] leading-[0.94] text-white">
-            ARCHITECTURAL{' '}
-            <span className="text-[#D4A95F]">MASTERPIECES</span>
+            EFFORTLESS{' '}
+            <span className="text-[#D4A95F]">FACILITY OVERSIGHT</span>
           </h2>
 
           <p className="mt-6 text-sm sm:text-base font-light leading-relaxed text-[#A0A0A0]">
-            For over two decades, Luxonn has represented the world&apos;s most
-            extraordinary private residences—uniting sculptural modernism,
-            rare natural materials, and uncompromised discretion.
+            Manage workforce, assets, and maintenance schedules with one smart
+            system. Track on-site teams in real time and keep every tower,
+            campus, and warehouse audit-ready.
           </p>
           <p className="mt-4 text-sm font-light leading-relaxed text-[#A0A0A0]">
-            Every mandate is led by senior partners with direct access to
-            off-market penthouses, private islands, and trophy compounds.
+            Combine incident reporting &amp; tracking, compliance &amp; vendor
+            management, and multi-location dashboards in a single command hub.
           </p>
 
           <div className="mt-10 grid grid-cols-3 gap-4 pt-8 border-t border-white/10">

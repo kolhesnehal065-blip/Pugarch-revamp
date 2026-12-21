@@ -14,26 +14,26 @@ interface FeaturedPropertiesProps {
 
 const PROPERTIES = [
   {
-    city: 'Dubai',
-    title: 'Palm Jumeirah Sky Villa',
-    price: '$34,000,000',
-    specs: '7 Beds · 16,200 Sq Ft · Private Marina',
+    city: 'Workforce',
+    title: 'Real-Time Workforce Tracking',
+    price: 'LIVE SHIFTS',
+    specs: 'Geo-verified attendance · Guard & staff rosters · Zone check-ins',
     image:
       'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    city: 'New York',
-    title: 'Central Park South Penthouse',
-    price: '$48,500,000',
-    specs: '5 Beds · 9,800 Sq Ft · 360° Skyline',
+    city: 'Assets',
+    title: 'Asset & Inventory Management',
+    price: '348+ ASSETS',
+    specs: 'QR-tagged equipment · Lifecycle logs · Spare parts control',
     image:
       'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
   },
   {
-    city: 'Miami',
-    title: 'Star Island Waterfront Estate',
-    price: '$29,900,000',
-    specs: '8 Beds · 14,500 Sq Ft · 180ft Dockage',
+    city: 'Maintenance',
+    title: 'Maintenance Scheduling & Alerts',
+    price: 'AUTO SLA',
+    specs: 'Preventive schedules · Instant escalation · Multi-location dashboards',
     image:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
   },
@@ -83,15 +83,15 @@ export function FeaturedProperties({ scrollContainerRef }: FeaturedPropertiesPro
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
-              Signature Portfolio
+              Facility Suite
             </span>
             <h2 className="mt-2 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.1em] text-white leading-none">
-              Featured Residences
+              Core Facility Modules
             </h2>
           </div>
           <p className="max-w-md text-sm font-light text-[#A0A0A0]">
-            Hand-selected trophy estates across the world&apos;s most coveted
-            waterfront and skyline addresses.
+            Manage workforce, assets, and maintenance schedules with one smart
+            system built for multi-site operations.
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export function FeaturedProperties({ scrollContainerRef }: FeaturedPropertiesPro
                 <p className="mt-1.5 text-xs text-[#A0A0A0]">{prop.specs}</p>
 
                 <div className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7C98B] opacity-85 group-hover:opacity-100">
-                  <span>View Dossier</span>
+                  <span>Inspect Module</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </div>
               </div>

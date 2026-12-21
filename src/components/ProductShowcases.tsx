@@ -772,35 +772,37 @@ export function ProductShowcases({
           transformStyle: 'preserve-3d',
         }}
       >
-        {/* Soft Studio Desk Contact Shadow */}
+        {/* Soft Floating Ground Shadow */}
         <div
-          className={`pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 w-[98%] h-8 rounded-full blur-lg transition-all duration-300 ${isFront ? 'scale-100 opacity-90' : 'scale-80 opacity-45'
+          className={`pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 w-[90%] h-7 rounded-full blur-xl transition-all duration-500 ${isFront ? 'scale-100 opacity-85' : 'scale-75 opacity-40'
             }`}
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(10,12,18,0.48) 0%, rgba(10,12,18,0.18) 52%, transparent 78%)',
+              'radial-gradient(ellipse at center, rgba(10,12,18,0.45) 0%, rgba(10,12,18,0.16) 52%, transparent 78%)',
           }}
           aria-hidden="true"
         />
 
-        {/* Open MacBook Lid (Slim Space Gray Aluminum Rim + Pure Black Glass Bezel + Edge-to-Edge Screen) */}
+        {/* Sleek Floating Tablet Frame (Uniform Rounded Aluminum Rim + Glass Bezel) */}
         <div
-          className={`relative w-full flex-1 min-h-0 rounded-t-[13px] sm:rounded-t-[16px] p-[2px] bg-gradient-to-b from-[#525866] via-[#2B303B] to-[#1A1D24] transition-all duration-300 ${isFront
-            ? 'shadow-[0_28px_60px_-14px_rgba(10,12,18,0.58)]'
-            : 'shadow-[0_16px_34px_-12px_rgba(10,12,18,0.35)] opacity-95'
+          className={`relative w-full flex-1 min-h-0 rounded-[22px] sm:rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#646B7A] via-[#2F3542] to-[#1A1D24] transition-all duration-500 ${isFront
+            ? '-translate-y-2 shadow-[0_32px_68px_-14px_rgba(10,12,18,0.55),0_12px_28px_-8px_rgba(100,27,52,0.14)]'
+            : 'shadow-[0_18px_38px_-12px_rgba(10,12,18,0.32)] opacity-95'
             }`}
         >
-          {/* Extruded Space Gray Aluminum Lid Thickness */}
-          <div
-            className="pointer-events-none absolute inset-0 rounded-t-[13px] sm:rounded-t-[16px] bg-gradient-to-b from-[#3E4451] to-[#1A1D24]"
-            style={{ transform: 'translateZ(-4px)' }}
-            aria-hidden="true"
-          />
+          {/* Tablet Inner Glass Bezel */}
+          <div className="relative w-full h-full rounded-[20px] sm:rounded-[26px] p-[7px] sm:p-[9px] bg-[#0B0C10] flex flex-col ring-1 ring-white/10">
+            {/* Subtle Top Bezel Front Camera Sensor */}
+            <div
+              className="pointer-events-none absolute top-[3px] sm:top-[4px] left-1/2 -translate-x-1/2 z-30 flex items-center gap-1"
+              aria-hidden="true"
+            >
+              <span className="w-1 h-1 rounded-full bg-[#1F2430] ring-1 ring-white/10" />
+            </div>
 
-          <div className="relative w-full h-full rounded-t-[11px] sm:rounded-t-[14px] p-[5px] sm:p-[6px] pb-[11px] sm:pb-[13px] bg-[#060709] flex flex-col">
-            {/* Full-Bleed Edge-to-Edge Laptop Screen Viewport */}
-            <div className="relative flex-1 rounded-[4px] sm:rounded-[5px] overflow-hidden bg-[#050505] flex flex-col ring-1 ring-white/5">
-              {/* Animated Website / Product Demo (mounts all previews on proximity, pauses when offscreen) */}
+            {/* Full-Bleed Tablet Screen Viewport */}
+            <div className="relative flex-1 rounded-[13px] sm:rounded-[17px] overflow-hidden bg-[#050505] flex flex-col ring-1 ring-white/10">
+              {/* Animated Website / Product Demo */}
               <div className="relative flex-1 min-h-0">
                 {!hasEnteredView ? (
                   <div className="w-full h-full bg-[#070912]" />
@@ -854,13 +856,11 @@ export function ProductShowcases({
               />
             </div>
 
-            {/* Bottom Chin Bezel MacBook Wordmark */}
+            {/* Subtle Bottom Tablet Home Indicator Bar */}
             <div
-              className="pointer-events-none absolute bottom-[2px] sm:bottom-[3px] left-1/2 -translate-x-1/2 text-[6.5px] sm:text-[7.5px] font-medium tracking-[0.16em] text-slate-400/70 select-none"
+              className="pointer-events-none absolute bottom-[2.5px] sm:bottom-[3.5px] left-1/2 -translate-x-1/2 w-12 sm:w-16 h-[2.5px] rounded-full bg-white/25"
               aria-hidden="true"
-            >
-              MacBook
-            </div>
+            />
           </div>
         </div>
       </div>
@@ -887,7 +887,7 @@ export function ProductShowcases({
             </span>
           </SplitHeadline>
           <p data-reveal className="text-sm sm:text-base text-[#5B4E53] mt-3 leading-relaxed">
-            Spin through our 4 core solutions in 3D, or click any laptop to explore its full
+            Explore our 4 core solutions, or click any tablet to inspect its full
             capabilities and interactive sandbox.
           </p>
         </StaggerReveal>

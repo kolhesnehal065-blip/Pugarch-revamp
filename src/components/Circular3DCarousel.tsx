@@ -2,6 +2,7 @@
 
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface Circular3DCarouselCardControls {
   isPaused: boolean;
@@ -33,12 +34,12 @@ function computeMetrics(viewportWidth: number): StageMetrics {
   if (viewportWidth < 640) {
     const cardWidth = Math.min(330, Math.max(270, Math.round(viewportWidth - 40)));
     const cardHeight = Math.round(cardWidth * 0.68);
-    return { cardWidth, cardHeight, gap: 16 };
+    return { cardWidth, cardHeight, gap: 48 };
   }
   if (viewportWidth < 1024) {
-    return { cardWidth: 440, cardHeight: 300, gap: 24 };
+    return { cardWidth: 440, cardHeight: 300, gap: 96 };
   }
-  return { cardWidth: 500, cardHeight: 340, gap: 32 };
+  return { cardWidth: 500, cardHeight: 340, gap: 148 };
 }
 
 export function Circular3DCarousel({
@@ -58,6 +59,7 @@ export function Circular3DCarousel({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const floatRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const trackState = useRef({ pos: 0 });
   const dragStartX = useRef(0);
@@ -93,8 +95,7 @@ export function Circular3DCarousel({
   const computeFrontIndex = useCallback(
     (pos: number) => {
       if (count === 0) return 0;
-      const rounded = Math.round(pos);
-      return ((rounded % count) + count) % count;
+      return Math.max(0, Math.min(count - 1, Math.round(pos)));
     },
     [count]
   );
@@ -103,14 +104,13 @@ export function Circular3DCarousel({
     (pos: number) => {
       if (count === 0) return;
 
-      const spacing = metrics.cardWidth * 0.94 + metrics.gap;
+      const spacing = metrics.cardWidth + metrics.gap;
 
       for (let i = 0; i < count; i++) {
         const el = cardRefs.current[i];
         if (!el) continue;
 
-        let delta = (((i - pos) % count) + count) % count;
-        if (delta > count / 2) delta -= count;
+        const delta = i - pos;
 
         const absDelta = Math.abs(delta);
         const x = delta * spacing;
@@ -142,20 +142,21 @@ export function Circular3DCarousel({
   const animateToPos = useCallback(
     (targetPos: number, duration = 0.65) => {
       if (count === 0) return;
-      const nextIndex = computeFrontIndex(targetPos);
+      const clampedTarget = Math.max(0, Math.min(count - 1, targetPos));
+      const nextIndex = computeFrontIndex(clampedTarget);
       activeIdxRef.current = nextIndex;
       setActiveIndex(nextIndex);
 
       if (reducedMotion) {
-        trackState.current.pos = targetPos;
-        applyTransform(targetPos);
+        trackState.current.pos = clampedTarget;
+        applyTransform(clampedTarget);
         return;
       }
 
       isTweening.current = true;
       setIsAnimating(true);
       gsap.to(trackState.current, {
-        pos: targetPos,
+        pos: clampedTarget,
         duration,
         ease: 'power3.out',
         overwrite: 'auto',
@@ -169,23 +170,41 @@ export function Circular3DCarousel({
     [applyTransform, computeFrontIndex, count, reducedMotion]
   );
 
+  // Subtle continuous floating levitation on inner card wrappers
+  useEffect(() => {
+    if (reducedMotion || count === 0) return;
+
+    const tweens = floatRefs.current.map((el, idx) => {
+      if (!el) return null;
+      return gsap.to(el, {
+        y: idx % 2 === 0 ? -9 : 9,
+        duration: 2.6 + (idx % 3) * 0.35,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    });
+
+    return () => {
+      tweens.forEach((tw) => tw?.kill());
+    };
+  }, [count, reducedMotion]);
+
   const goToIndex = useCallback(
     (targetIdx: number) => {
       if (count === 0) return;
-      const currentPos = trackState.current.pos;
-      const currentFront = computeFrontIndex(currentPos);
-      let delta = targetIdx - currentFront;
-      if (delta > count / 2) delta -= count;
-      if (delta < -count / 2) delta += count;
-      animateToPos(Math.round(currentPos) + delta);
+      const clamped = Math.max(0, Math.min(count - 1, targetIdx));
+      if (clamped === activeIdxRef.current) return;
+      animateToPos(clamped);
     },
-    [animateToPos, computeFrontIndex, count]
+    [animateToPos, count]
   );
 
   const stepBy = useCallback(
     (dir: -1 | 1) => {
       if (count === 0) return;
-      animateToPos(Math.round(trackState.current.pos) + dir);
+      const next = Math.max(0, Math.min(count - 1, Math.round(trackState.current.pos) + dir));
+      animateToPos(next);
     },
     [animateToPos, count]
   );
@@ -229,7 +248,10 @@ export function Circular3DCarousel({
       setIsAnimating(false);
 
       const stepPerPx = 1 / (metrics.cardWidth + metrics.gap);
-      const nextPos = trackState.current.pos + horiz * stepPerPx * 0.9;
+      const nextPos = Math.max(
+        0,
+        Math.min(count - 1, trackState.current.pos + horiz * stepPerPx * 0.9)
+      );
       trackState.current.pos = nextPos;
       applyTransform(nextPos);
 
@@ -301,8 +323,8 @@ export function Circular3DCarousel({
       didDrag.current = true;
     }
 
-    const spacing = metrics.cardWidth * 0.94 + metrics.gap;
-    const nextPos = dragStartPos.current - dx / spacing;
+    const spacing = metrics.cardWidth + metrics.gap;
+    const nextPos = Math.max(0, Math.min(count - 1, dragStartPos.current - dx / spacing));
     trackState.current.pos = nextPos;
     applyTransform(nextPos);
   };
@@ -313,9 +335,12 @@ export function Circular3DCarousel({
     if (!wasHorizontal) return;
     setIsDragging(false);
 
-    const spacing = metrics.cardWidth * 0.94 + metrics.gap;
+    const spacing = metrics.cardWidth + metrics.gap;
     const momentumItems = Math.max(-0.85, Math.min(0.85, -(dragVelocity.current * 4) / spacing));
-    const targetPos = Math.round(trackState.current.pos + momentumItems);
+    const targetPos = Math.max(
+      0,
+      Math.min(count - 1, Math.round(trackState.current.pos + momentumItems))
+    );
     animateToPos(targetPos, 0.55);
   };
 
@@ -323,8 +348,10 @@ export function Circular3DCarousel({
 
   const handleScrollComplete = useCallback(() => {
     if (isDragging || isTweening.current) return;
-    stepBy(1);
-  }, [isDragging, stepBy]);
+    if (activeIdxRef.current < count - 1) {
+      stepBy(1);
+    }
+  }, [count, isDragging, stepBy]);
 
   return (
     <div
@@ -345,7 +372,8 @@ export function Circular3DCarousel({
           stepBy(1);
         }
       }}
-      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip focus-visible:outline-none"
+      style={{ outline: 'none' }}
+      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip outline-none focus:outline-none focus-visible:outline-none"
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
@@ -360,43 +388,55 @@ export function Circular3DCarousel({
         style={{
           minHeight: `${metrics.cardHeight + (metrics.cardWidth < 360 ? 64 : 88)}px`,
         }}
-        className={`relative w-full py-6 sm:py-10 flex items-center justify-center touch-pan-y bg-gradient-to-b from-slate-50/40 via-[#F5F3FA]/55 to-slate-100/50 ${
-          isDragging ? 'cursor-grabbing' : 'cursor-grab'
-        }`}
+        className={`relative w-full py-6 sm:py-10 flex items-center justify-center touch-pan-y bg-transparent ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
       >
-        {/* Subtle Architectural Background */}
+        {/* Refined Architectural Stage Background */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Soft Center Studio Spotlight for Spatial Depth */}
           <div
             className="absolute inset-0"
             style={{
-              backgroundImage: 'radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px)',
-              backgroundSize: '26px 26px',
-              maskImage: 'radial-gradient(ellipse 78% 72% at 50% 50%, black 35%, transparent 85%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 78% 72% at 50% 50%, black 35%, transparent 85%)',
+              background:
+                'radial-gradient(ellipse 58% 68% at 50% 48%, rgba(255, 253, 250, 0.55) 0%, rgba(212, 188, 150, 0.14) 54%, transparent 82%)',
             }}
           />
 
+          {/* Subtle Swiss Architectural Hairline Grid (fades radially) */}
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-[62%] -translate-y-1/2 w-[540px] h-[380px] rounded-full blur-3xl opacity-70"
+            className="absolute inset-0"
             style={{
-              background: 'radial-gradient(circle, rgba(93,41,125,0.12) 0%, transparent 70%)',
+              backgroundImage:
+                'linear-gradient(to right, rgba(100, 27, 52, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(100, 27, 52, 0.045) 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+              maskImage: 'radial-gradient(ellipse 76% 72% at 50% 50%, black 25%, transparent 82%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 76% 72% at 50% 50%, black 25%, transparent 82%)',
+            }}
+          />
+
+          {/* Warm Champagne & Burgundy Ambient Depth Orbs */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-[64%] -translate-y-1/2 w-[560px] h-[380px] rounded-full blur-3xl opacity-80"
+            style={{
+              background: 'radial-gradient(circle, rgba(196,155,118,0.18) 0%, transparent 70%)',
             }}
           />
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-[36%] -translate-y-[45%] w-[520px] h-[360px] rounded-full blur-3xl opacity-65"
+            className="absolute top-1/2 left-1/2 -translate-x-[34%] -translate-y-[44%] w-[520px] h-[360px] rounded-full blur-3xl opacity-70"
             style={{
-              background: 'radial-gradient(circle, rgba(188,24,35,0.09) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(100,27,52,0.07) 0%, transparent 70%)',
             }}
           />
         </div>
 
         {/* Soft Edge Vignettes */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-30 bg-gradient-to-r from-white/90 via-white/30 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-30 bg-gradient-to-r from-[#F2E9DC]/90 via-[#F2E9DC]/35 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-30 bg-gradient-to-l from-white/90 via-white/30 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-30 bg-gradient-to-l from-[#F2E9DC]/90 via-[#F2E9DC]/35 to-transparent"
           aria-hidden="true"
         />
 
@@ -430,15 +470,53 @@ export function Circular3DCarousel({
                 }}
                 className="absolute inset-0 cursor-pointer will-change-transform"
               >
-                {item.renderCard(isFront, {
-                  isPaused,
-                  onScrollComplete: handleScrollComplete,
-                })}
+                <div
+                  ref={(el) => {
+                    floatRefs.current[idx] = el;
+                  }}
+                  className="w-full h-full will-change-transform"
+                >
+                  {item.renderCard(isFront, {
+                    isPaused,
+                    onScrollComplete: handleScrollComplete,
+                  })}
+                </div>
               </div>
             );
           })}
         </div>
       </div>
+
+      {/* Back / Next Controls */}
+      {count > 1 && (
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous product"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDFA] border border-[#DFD4C6] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back</span>
+          </button>
+
+          <span className="text-xs font-mono font-semibold text-[#5B4E53] px-2 tabular-nums">
+            {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            disabled={activeIndex === count - 1}
+            aria-label="Next product"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDFA] border border-[#DFD4C6] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span>Next</span>
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

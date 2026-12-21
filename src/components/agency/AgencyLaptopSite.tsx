@@ -64,6 +64,8 @@ export function AgencyLaptopSite({
     if (!el || !isActive || isPaused || reducedMotion || isHovered) return;
 
     let rafId = 0;
+    let timeoutId: number | null = null;
+    let cancelled = false;
     let startTime: number | null = null;
     const startScroll = el.scrollTop;
     const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
@@ -73,12 +75,13 @@ export function AgencyLaptopSite({
       el.scrollTop = 0;
     }
 
-    const initialScroll = el.scrollTop;
-    const remaining = Math.max(0, maxScroll - initialScroll);
-    const totalDurationMs = Math.max(6000, (remaining / Math.max(maxScroll, 1)) * 15000);
-    const holdAtTopMs = initialScroll < 10 ? 900 : 0;
+    let initialScroll = el.scrollTop;
+    let remaining = Math.max(0, maxScroll - initialScroll);
+    let totalDurationMs = Math.max(6000, (remaining / Math.max(maxScroll, 1)) * 15000);
+    let holdAtTopMs = initialScroll < 10 ? 900 : 0;
 
     const step = (ts: number) => {
+      if (cancelled) return;
       if (startTime === null) startTime = ts;
       const elapsed = ts - startTime;
 
@@ -96,17 +99,28 @@ export function AgencyLaptopSite({
       if (progress < 1) {
         rafId = requestAnimationFrame(step);
       } else {
-        window.setTimeout(() => {
+        timeoutId = window.setTimeout(() => {
+          if (cancelled) return;
           if (scrollRef.current) {
             scrollRef.current.scrollTop = 0;
           }
           onCompleteRef.current?.();
+          startTime = null;
+          initialScroll = 0;
+          remaining = Math.max(0, el.scrollHeight - el.clientHeight);
+          totalDurationMs = Math.max(6000, 15000);
+          holdAtTopMs = 900;
+          rafId = requestAnimationFrame(step);
         }, 1100);
       }
     };
 
     rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+    };
   }, [isActive, isPaused, reducedMotion, isHovered, scaledHeight]);
 
   const handleNavigateSection = useCallback(

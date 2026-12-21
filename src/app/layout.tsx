@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
+import { SmoothScrollController } from '../components/SmoothScrollController';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -91,6 +92,7 @@ export default function RootLayout({
         className="bg-[#FAF7F2] text-[#1A1115] antialiased selection:bg-[#641B34] selection:text-white"
       >
         {children}
+        <SmoothScrollController />
       </body>
     </html>
   );

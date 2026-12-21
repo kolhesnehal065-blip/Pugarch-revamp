@@ -17,17 +17,18 @@ export function Footer() {
               </div>
               <div className="flex flex-col leading-none">
                 <span className="text-lg font-bold tracking-tight text-white">
-                  NORTHLINE
+                  VANRAKSHAK
                 </span>
                 <span className="text-[8px] font-semibold tracking-[0.34em] text-[#d4af37] mt-1">
-                  COMMERCIAL
+                  FOREST SUITE
                 </span>
               </div>
             </div>
 
             <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              Premier commercial real estate brokerage, institutional advisory,
-              and asset management across North America&apos;s top gateways.
+              Smart Conservation Management—a dedicated platform for forest
+              departments to manage operations, safety, and environmental
+              monitoring.
             </p>
 
             <div className="flex items-center gap-3">
@@ -51,16 +52,16 @@ export function Footer() {
           {/* 3 Link Columns */}
           {[
             {
-              heading: 'Properties',
-              links: ['Office Towers', 'Industrial Hubs', 'Retail Flagships', 'Mixed-Use'],
+              heading: 'Operations',
+              links: ['Beat Attendance', 'Inspection Logs', 'Foot Patrolling', 'Offline Sync'],
             },
             {
-              heading: 'Services',
-              links: ['Tenant Rep', 'Investment Sales', 'Asset Management', 'Development'],
+              heading: 'Monitoring',
+              links: ['Wildlife Tracking', 'KML Territory Map', 'Incident Proof', 'Command Hub'],
             },
             {
-              heading: 'Company',
-              links: ['About Us', 'Leadership', 'Market Insights', 'Careers'],
+              heading: 'Platform',
+              links: ['Forest Suite', 'PugArch Tech', 'info@pugarch.in', 'Request Demo'],
             },
           ].map((col) => (
             <div key={col.heading}>
@@ -84,7 +85,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <p>© {new Date().getFullYear()} Northline Commercial Real Estate. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PugArch Forest Management Solution. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a href="#northline-cta" className="hover:text-white transition-colors">
               Privacy Policy

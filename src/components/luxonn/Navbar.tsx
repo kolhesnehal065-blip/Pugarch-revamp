@@ -10,11 +10,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Home', id: 'luxonn-home' },
-  { label: 'Properties', id: 'luxonn-properties' },
-  { label: 'About', id: 'luxonn-about' },
-  { label: 'Services', id: 'luxonn-services' },
-  { label: 'Contact', id: 'luxonn-contact' },
+  { label: 'Overview', id: 'luxonn-home' },
+  { label: 'Modules', id: 'luxonn-properties' },
+  { label: 'Platform', id: 'luxonn-about' },
+  { label: 'Capabilities', id: 'luxonn-services' },
+  { label: 'Demo', id: 'luxonn-contact' },
 ];
 
 export function Navbar({ scrollContainerRef, onNavigateSection }: NavbarProps) {
@@ -90,10 +90,10 @@ export function Navbar({ scrollContainerRef, onNavigateSection }: NavbarProps) {
           className="flex items-center gap-3 group"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D4A95F] text-[#050505] font-bebas text-xl tracking-wider shadow-[0_0_20px_rgba(212,169,95,0.45)] transition-transform duration-300 group-hover:scale-105">
-            L
+            F
           </span>
           <span className="font-bebas text-2xl tracking-[0.22em] text-white">
-            LUXONN
+            FACILITYOPS
           </span>
         </a>
 

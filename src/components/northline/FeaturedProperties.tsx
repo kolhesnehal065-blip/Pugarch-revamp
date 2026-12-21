@@ -10,23 +10,23 @@ interface FeaturedPropertiesProps {
 
 const PROPERTIES = [
   {
-    title: 'One Meridian Tower',
-    location: 'Financial District · New York',
-    specs: '250,000 SQ. FT. • OFFICE',
+    title: 'KML Territory Mapping',
+    location: 'Range & Beat Boundaries',
+    specs: 'KML LAYERS • OFFLINE TOPO',
     image:
       'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop',
   },
   {
-    title: 'The Exchange Atrium',
-    location: 'Fulton Market · Chicago',
-    specs: '185,000 SQ. FT. • MIXED-USE',
+    title: 'Foot Patrolling & Inspection',
+    location: 'Beat-Wise Range Coverage',
+    specs: 'BEAT INSPECTION • PATROL LOGS',
     image:
       'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop',
   },
   {
-    title: 'Pacific Logistics Hub',
-    location: 'Port Corridor · Los Angeles',
-    specs: '420,000 SQ. FT. • INDUSTRIAL',
+    title: 'Incident & Wildlife Logs',
+    location: 'Photo & Video Evidence',
+    specs: 'WILDLIFE • PHOTO/VIDEO PROOF',
     image:
       'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=2072&auto=format&fit=crop',
   },
@@ -44,10 +44,10 @@ export function FeaturedProperties({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#d4af37]">
-              Featured Portfolio
+              Conservation Modules
             </h3>
             <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Premier Commercial Properties
+              Forest Operations &amp; Monitoring
             </h2>
           </div>
 
@@ -55,7 +55,7 @@ export function FeaturedProperties({
             type="button"
             className="self-start md:self-auto rounded-sm border border-gray-700 bg-transparent px-6 py-2.5 text-xs font-semibold uppercase tracking-widest text-white hover:border-[#d4af37] hover:text-[#d4af37] transition-colors cursor-pointer"
           >
-            View All Properties
+            View All Modules
           </button>
         </div>
 

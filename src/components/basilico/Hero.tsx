@@ -98,14 +98,14 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               data-basilico-hero-line
               className="inline-block text-xs font-light uppercase tracking-[0.3em] text-[#D9A35F]"
             >
-              Michelin-Inspired Fine Dining
+              Employee Management Solution
             </span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-[50px] leading-[1.12] tracking-tight text-white">
             <span className="block overflow-hidden">
               <span data-basilico-hero-line className="block">
-                Crafting
+                Smarter
               </span>
             </span>
             <span className="block overflow-hidden">
@@ -113,12 +113,12 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
                 data-basilico-hero-line
                 className="block bg-gradient-to-r from-[#D9A35F] to-[#C97A2B] bg-clip-text text-transparent"
               >
-                Exceptional
+                Employee Management
               </span>
             </span>
             <span className="block overflow-hidden">
               <span data-basilico-hero-line className="block">
-                Culinary Experiences
+                In One Dashboard
               </span>
             </span>
           </h1>
@@ -128,8 +128,8 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               data-basilico-hero-line
               className="max-w-lg text-sm sm:text-base font-light leading-relaxed text-[#BDBDBD]"
             >
-              An intimate nocturnal sanctuary where rare seasonal ingredients,
-              hearth-fired artistry, and cellar vintages converge.
+              A complete workforce platform to manage attendance, schedules,
+              performance, and documentation with ease.
             </p>
           </div>
 
@@ -140,14 +140,14 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
                 onClick={() => onNavigateSection?.('basilico-menu')}
                 className="rounded-full border border-[#D9A35F] bg-[#D9A35F] px-7 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#070707] shadow-[0_0_30px_rgba(217,163,95,0.25)] hover:bg-[#C97A2B] hover:border-[#C97A2B] transition-colors duration-300 cursor-pointer"
               >
-                Explore Menu
+                Explore Modules
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection?.('basilico-reservations')}
                 className="rounded-full border border-white/20 bg-white/5 px-7 py-3 text-xs font-light uppercase tracking-[0.2em] text-white backdrop-blur-md hover:border-[#D9A35F] transition-colors duration-300 cursor-pointer"
               >
-                Book a Table
+                Request Demo
               </button>
             </div>
           </div>
@@ -173,10 +173,10 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
             />
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#070707]/60 px-4 py-3 backdrop-blur-md shadow-[0_0_30px_rgba(217,163,95,0.1)]">
               <div className="text-[10px] uppercase tracking-[0.22em] text-[#D9A35F]">
-                Tonight&apos;s Signature
+                Live Workforce Sync
               </div>
               <div className="mt-1 font-serif text-sm text-white">
-                Chef&apos;s Special: Truffle Wagyu Ribeye
+                Face Recognition &amp; GPS Check-In/Out
               </div>
             </div>
           </div>

@@ -409,13 +409,8 @@ export function HeroArchitecturalSection({
       rafId = requestAnimationFrame(renderLoop);
     };
 
-    if (reducedMotion) {
-      updateScene(0);
-      renderer.render(scene, camera);
-    } else {
-      lastTime = performance.now();
-      rafId = requestAnimationFrame(renderLoop);
-    }
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(renderLoop);
 
     const ro = new ResizeObserver(() => {
       updateFraming();
@@ -546,7 +541,7 @@ export function HeroArchitecturalSection({
     <section
       ref={sectionRef}
       aria-label="PugArch Technology Overview"
-      className="relative min-h-[84vh] sm:min-h-[90vh] hero-mesh-bg border-b border-[#E8DFD5] overflow-hidden flex flex-col justify-between"
+      className="relative min-h-[auto] sm:min-h-[86vh] lg:min-h-[90vh] hero-mesh-bg border-b border-[#E8DFD5] overflow-hidden flex flex-col justify-between"
     >
       {/* Organization + SoftwareApplication JSON-LD Structured Data */}
       <script
@@ -564,8 +559,8 @@ export function HeroArchitecturalSection({
       </div>
 
       {/* Editorial Foreground Content */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-12 sm:pb-16 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 lg:pt-16 pb-10 sm:pb-16 flex-1 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
           <div ref={heroTextRef} className="flex flex-col items-start text-left">
             {/* Editorial Eyebrow */}
             <div className="inline-flex items-center gap-3 max-w-full">
@@ -660,17 +655,81 @@ export function HeroArchitecturalSection({
           </div>
 
           {/* Right Column: Champagne Orbital Rings & Pearl Sphere 3D Sculpture */}
-          <div className="flex flex-col items-center justify-center w-full">
-            <div className="relative w-full h-[310px] sm:h-[460px] lg:h-[min(62vh,560px)] xl:h-[min(66vh,620px)] flex items-center justify-center">
+          <div className="flex flex-col items-center justify-center w-full -translate-y-4 sm:-translate-y-6 lg:-translate-y-8">
+            <div className="relative w-full h-[270px] sm:h-[420px] lg:h-[min(62vh,560px)] xl:h-[min(66vh,620px)] flex items-center justify-center">
               {/* Warm Champagne Ambient Aura */}
               <div
-                className="pointer-events-none absolute inset-0 m-auto w-[320px] sm:w-[420px] lg:w-[500px] aspect-square rounded-full opacity-75 blur-3xl"
+                className="pointer-events-none absolute inset-0 m-auto w-[min(300px,80vw)] sm:w-[420px] lg:w-[500px] aspect-square rounded-full opacity-75 blur-3xl"
                 style={{
                   background:
                     'radial-gradient(circle at 48% 48%, rgba(214, 178, 142, 0.34), rgba(196, 155, 118, 0.16) 46%, rgba(244, 234, 222, 0.06) 72%, transparent 84%)',
                 }}
                 aria-hidden="true"
               />
+
+              {/* Circular Floating Greeting Words Outside the 3D Shape (Zoom Out on Hover) */}
+              <div
+                className="pointer-events-none absolute inset-0 m-auto w-[min(320px,88vw)] sm:w-[465px] lg:w-[540px] xl:w-[590px] aspect-square z-20 flex items-center justify-center"
+              >
+                <div className="relative w-full h-full animate-[spin_36s_linear_infinite]">
+                  <svg
+                    viewBox="0 0 420 420"
+                    className="pointer-events-none absolute inset-0 w-full h-full"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="210"
+                      cy="210"
+                      r="178"
+                      fill="none"
+                      stroke="#C49B76"
+                      strokeWidth="0.75"
+                      strokeDasharray="3 6"
+                      opacity="0.4"
+                    />
+                  </svg>
+
+                  {[
+                    'WELCOME',
+                    'TO',
+                    'PUGARCH',
+                    '•',
+                    'WE',
+                    'ARE',
+                    'PUGARCH',
+                    '•',
+                    'TECHNOLOGY',
+                    'WITH',
+                    'INTENTION',
+                    '•',
+                  ].map((word, idx, arr) => {
+                    const angleDeg = (idx / arr.length) * 360 - 90;
+                    const angleRad = (angleDeg * Math.PI) / 180;
+                    const radiusPct = 46;
+                    const leftPct = 50 + radiusPct * Math.cos(angleRad);
+                    const topPct = 50 + radiusPct * Math.sin(angleRad);
+
+                    return (
+                      <span
+                        key={`${word}-${idx}`}
+                        style={{
+                          left: `${leftPct}%`,
+                          top: `${topPct}%`,
+                          transform: `translate(-50%, -50%) rotate(${angleDeg + 90}deg)`,
+                        }}
+                        className="pointer-events-auto absolute select-none cursor-pointer"
+                      >
+                        <span
+                          style={{ animationDelay: `${idx * 0.25}s` }}
+                          className="inline-block font-mono text-[11px] sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#641B34]/85 hover:text-[#641B34] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
+                        >
+                          {word}
+                        </span>
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
 
               {/* Interactive 3D WebGL Sculpture Layer */}
               <div

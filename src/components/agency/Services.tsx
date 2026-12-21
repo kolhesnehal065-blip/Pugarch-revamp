@@ -10,37 +10,37 @@ interface ServicesProps {
 
 const SERVICES = [
   {
-    title: 'UI/UX',
-    tag: '01 · Product Interfaces',
+    title: 'Face Recognition Attendance',
+    tag: '01 · Verified Check-In',
     description:
-      'Human-centered web and mobile product design engineered for clarity, conversion, and effortless flow.',
+      'Attendance with face recognition and geo-tagged timestamps ensures authentic field check-ins across every territory.',
     Icon: Layers,
     accent: 'from-blue-400/20 to-purple-500/20',
     iconColor: 'text-[#00f0ff]',
   },
   {
-    title: 'Visual Graphic',
-    tag: '02 · Brand Systems',
+    title: 'Route Planning & Mapping',
+    tag: '02 · Live Territory',
     description:
-      'Distinctive visual identities, 3D motion systems, and editorial art direction that command attention.',
-    Icon: Palette,
+      'Optimize daily beat plans, live route mapping, and tour & marketing activity logging for sales and inspection crews.',
+    Icon: Compass,
     accent: 'from-purple-500/20 to-blue-400/20',
     iconColor: 'text-[#b026ff]',
   },
   {
-    title: 'Strategy',
-    tag: '03 · Digital Positioning',
+    title: 'Forms & Expense Claims',
+    tag: '03 · Field Reporting',
     description:
-      'Research-backed product roadmaps, market positioning, and architecture built for sustainable scale.',
-    Icon: Compass,
+      'Custom data collection forms paired with instant expense claim submission and receipt verification from the field.',
+    Icon: Palette,
     accent: 'from-blue-400/20 to-purple-500/20',
     iconColor: 'text-[#00f0ff]',
   },
   {
-    title: 'Business Growth',
-    tag: '04 · Performance & CRO',
+    title: 'SOS Alerts & Offline Mode',
+    tag: '04 · Zero-Drop Reliability',
     description:
-      'Full-funnel experimentation, high-velocity landing systems, and analytics that turn traffic into revenue.',
+      'One-tap SOS emergency alerts and full offline mode functionality that auto-syncs once connectivity returns.',
     Icon: TrendingUp,
     accent: 'from-purple-500/20 to-blue-400/20',
     iconColor: 'text-[#b026ff]',
@@ -65,12 +65,12 @@ export function Services({ scrollContainerRef }: ServicesProps) {
           className="max-w-3xl mb-14"
         >
           <span className="inline-block mb-4 text-xs font-bold uppercase tracking-widest text-[#00f0ff]">
-            Capabilities
+            Core Field Capabilities
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tighter leading-tight text-white">
-            Services Built Specifically for your{' '}
+            Built for Real-Time{' '}
             <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              Business
+              On-Field Operations
             </span>
           </h2>
         </motion.div>

@@ -15,17 +15,17 @@ interface TestimonialsProps {
 const TESTIMONIALS = [
   {
     quote:
-      'Luxonn secured our Palm Jumeirah residence entirely off-market within fourteen days. Their discretion and architectural eye are unmatched.',
-    name: 'Alexander Vance',
-    role: 'Managing Partner · Vance Capital',
+      'Real-time workforce tracking and preventive maintenance alerts cut our equipment downtime across three tech parks within the first month.',
+    name: 'Rajesh Deshmukh',
+    role: 'VP Facilities · Metro Tech Parks',
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
   },
   {
     quote:
-      'From private helicopter viewings in Manhattan to bespoke interior curation, every detail felt effortless, refined, and deeply personal.',
+      'Having asset & inventory management, vendor compliance, and multi-location dashboards in one smart system transformed our daily audits.',
     name: 'Elena Rostova',
-    role: 'Founder · Atelier Rostova',
+    role: 'Operations Director · Nexus Estates',
     avatar:
       'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80',
   },

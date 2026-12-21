@@ -25,24 +25,24 @@ export function Contact() {
         <div className="flex flex-col justify-between gap-8">
           <div>
             <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
-              Private Desk
+              Facility Deployment
             </span>
             <h2 className="mt-2 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.1em] text-white leading-none">
-              Arrange A Viewing
+              Schedule A Walkthrough
             </h2>
 
             <div className="mt-8 space-y-4 text-sm text-[#A0A0A0]">
               <div className="flex items-center gap-3">
                 <MapPin className="h-4 w-4 text-[#D4A95F]" aria-hidden="true" />
-                <span>432 Park Avenue, Penthouse Suite, New York, NY</span>
+                <span>Multi-Location Commercial Campuses &amp; Industrial Parks</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-[#D4A95F]" aria-hidden="true" />
-                <span>+1 (212) 555-0198</span>
+                <span>24/7 SLA &amp; Maintenance Alert Desk</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="h-4 w-4 text-[#D4A95F]" aria-hidden="true" />
-                <span>concierge@luxonn.realty</span>
+                <span>info@pugarch.in</span>
               </div>
             </div>
           </div>
@@ -61,7 +61,7 @@ export function Contact() {
               aria-hidden="true"
             />
             <div className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E7C98B] border border-white/15">
-              Manhattan · Dubai · Miami
+              Workforce · Assets · Maintenance
             </div>
           </div>
         </div>
@@ -74,10 +74,10 @@ export function Contact() {
           <div className="space-y-6">
             <div>
               <h3 className="font-bebas text-3xl tracking-[0.08em] text-white">
-                Private Inquiry
+                Request Live Demo
               </h3>
               <p className="mt-1 text-xs text-[#A0A0A0]">
-                Direct partner response within two hours.
+                Configure multi-location facility dashboards for your team.
               </p>
             </div>
 
@@ -85,7 +85,7 @@ export function Contact() {
               [
                 { id: 'name', label: 'Full Name', type: 'text' },
                 { id: 'email', label: 'Private Email', type: 'email' },
-                { id: 'interest', label: 'Preferred Market (Dubai / NY / Miami)', type: 'text' },
+                { id: 'interest', label: 'Facility Sites / Asset Count', type: 'text' },
               ] as const
             ).map((field) => {
               const active = isActive(field.id);
@@ -124,7 +124,7 @@ export function Contact() {
             type="submit"
             className="w-full rounded-full bg-[#D4A95F] py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#050505] shadow-[0_0_24px_rgba(212,169,95,0.35)] hover:bg-[#E7C98B] transition-colors cursor-pointer"
           >
-            Request Private Dossier
+            Request Facility Demo
           </button>
         </form>
       </div>

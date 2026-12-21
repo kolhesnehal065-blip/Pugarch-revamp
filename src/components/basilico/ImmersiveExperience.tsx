@@ -67,10 +67,10 @@ export function ImmersiveExperience({
 
           <div className="relative z-10 flex h-full flex-col justify-end p-8 sm:p-14 max-w-2xl">
             <span className="text-xs font-light uppercase tracking-[0.28em] text-[#D9A35F]">
-              Atmosphere &amp; Cellar
+              Self-Service &amp; Documents
             </span>
             <h2 className="mt-2 font-serif text-3xl sm:text-5xl text-white leading-tight">
-              Private Dining &amp; Subterranean Cellar
+              Employee Portal &amp; Document Repository
             </h2>
             <p className="mt-4 text-sm font-light leading-relaxed text-[#BDBDBD]">
               Velvet banquettes, hand-blown Murano glass, and a glass-walled

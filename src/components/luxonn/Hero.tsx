@@ -15,9 +15,9 @@ const HERO_POSTER_URL =
   'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/luxonn_hero_bg%20_img.png';
 
 const FLOATING_CARDS = [
-  { label: 'Location', value: 'Beverly Hills, CA', Icon: MapPin },
-  { label: 'Price', value: '$28,500,000', Icon: Sparkles },
-  { label: 'Interior Area', value: '18,400 SQ FT', Icon: Maximize2 },
+  { label: 'Workforce', value: 'Real-Time Tracking', Icon: MapPin },
+  { label: 'SLA Uptime', value: '99.1% Verified', Icon: Sparkles },
+  { label: 'Dashboards', value: 'Multi-Location', Icon: Maximize2 },
 ];
 
 export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
@@ -131,23 +131,23 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
             data-hero-title
             className="inline-flex items-center gap-2 rounded-full border border-[#D4A95F]/40 bg-black/50 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E7C98B] backdrop-blur-md mb-5"
           >
-            Private Architectural Collection
+            Facility Management Solution
           </span>
 
           <h1
             data-hero-title
             className="font-bebas text-6xl sm:text-8xl lg:text-[7.2rem] uppercase leading-[0.88] tracking-[0.08em] text-white drop-shadow-[0_12px_32px_rgba(0,0,0,0.7)]"
           >
-            LUXURY{' '}
-            <span className="text-[#D4A95F]">REDEFINED</span>
+            EFFORTLESS{' '}
+            <span className="text-[#D4A95F]">OVERSIGHT</span>
           </h1>
 
           <p
             data-hero-sub
             className="mt-5 max-w-lg text-sm sm:text-base font-light leading-relaxed text-[#A0A0A0]"
           >
-            Curated ultra-prime estates across Dubai, New York, and Miami.
-            Architectural purity paired with private concierge acquisition.
+            Manage workforce, assets, and maintenance schedules with one smart
+            system across every site and shift.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -157,7 +157,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               onClick={() => onNavigateSection?.('luxonn-properties')}
               className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#D4A95F] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#050505] shadow-[0_0_28px_rgba(212,169,95,0.45)] hover:border-white hover:bg-[#E7C98B] hover:shadow-[0_0_36px_rgba(231,201,139,0.65)] transition-all duration-300 cursor-pointer"
             >
-              <span>Explore Estates</span>
+              <span>Explore Modules</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
@@ -167,7 +167,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               onClick={() => onNavigateSection?.('luxonn-contact')}
               className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/40 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md shadow-[0_0_20px_rgba(212,169,95,0.18)] hover:border-white hover:bg-white/10 transition-all duration-300 cursor-pointer"
             >
-              <span>Private Viewing</span>
+              <span>Request Demo</span>
             </button>
           </div>
         </div>

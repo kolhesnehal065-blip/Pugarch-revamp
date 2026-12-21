@@ -11,42 +11,42 @@ interface WorkProps {
 
 const PROJECTS = [
   {
-    name: 'Pixzen',
-    category: 'AI Creative Suite',
+    name: 'Face ID Check-In',
+    category: 'Attendance with Face Recognition',
     description:
-      'Next-gen visual generation platform crafted with fluid dark-mode spatial ergonomics.',
+      'Instant biometric attendance verification with live geo-coordinates for distributed field teams.',
     image:
       'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781522720269-Pixzen.webp',
   },
   {
-    name: 'Wander',
-    category: 'Luxury Travel Experience',
+    name: 'Route Mapping',
+    category: 'Route Planning & Mapping',
     description:
-      'Immersive editorial booking journey blending cinematic photography with instant itinerary planning.',
+      'Smart territory beat planning, live GPS tracking, and tour & marketing activity logging.',
     image:
       'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781631791578-Wander_Hero.webp',
   },
   {
-    name: 'Agentify',
-    category: 'Autonomous Workflows',
+    name: 'Custom Forms',
+    category: 'Custom Data Collection Forms',
     description:
-      'Enterprise AI orchestration dashboard turning multi-agent pipelines into intuitive visual flows.',
+      'Configurable inspection checklists, photo capture, and instant expense claim submission.',
     image:
       'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781671943344-Agentify_Hero.webp',
   },
   {
-    name: 'Future',
-    category: 'Spatial Web Concept',
+    name: 'SOS Emergency',
+    category: 'SOS Emergency Alerts',
     description:
-      'Interactive 3D storytelling showcase engineered for ultra-high-framerate product launches.',
+      'One-tap distress beacons that broadcast exact field coordinates to command dispatchers.',
     image:
       'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781679053418-Future_Carousel.webp',
   },
   {
-    name: 'Genova',
-    category: 'Biotech & Genomics',
+    name: 'Offline Mode',
+    category: 'Offline Mode Functionality',
     description:
-      'Precision data visualization and research portal designed for clarity at clinical scale.',
+      'Continue capturing visits, forms, and expenses in zero-network zones with automatic sync.',
     image:
       'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionitems/1781670271708-Genova_Hero.webp',
   },
@@ -82,10 +82,10 @@ export function Work({ scrollContainerRef, autoCycle = false }: WorkProps) {
         >
           <div>
             <span className="inline-block mb-3 text-xs font-bold uppercase tracking-widest text-[#b026ff]">
-              Selected Portfolio
+              Field Suite Modules
             </span>
             <h2 className="text-4xl sm:text-6xl font-black tracking-tighter leading-[1.1] text-white">
-              Our Works
+              Core Workflows
             </h2>
           </div>
 
@@ -94,7 +94,7 @@ export function Work({ scrollContainerRef, autoCycle = false }: WorkProps) {
             className="group inline-flex items-center gap-2 text-sm font-medium text-[#d1d5db] hover:text-white transition-colors"
           >
             <span className="relative py-1">
-              View All Projects
+              View All Modules
               <span
                 className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-[#00f0ff] to-[#b026ff] transition-all duration-300 group-hover:w-full"
                 aria-hidden="true"
@@ -172,7 +172,7 @@ export function Work({ scrollContainerRef, autoCycle = false }: WorkProps) {
                         type="button"
                         className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-bold uppercase tracking-widest text-black shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                       >
-                        <span>Explore Case</span>
+                        <span>Explore Module</span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
                     </motion.div>
