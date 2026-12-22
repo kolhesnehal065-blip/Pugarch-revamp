@@ -1004,28 +1004,28 @@ export function ProductShowcases({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <StaggerReveal className="max-w-2xl" stagger={0.12}>
-          <div data-reveal className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase">
+          <div data-reveal className="text-xs font-mono font-semibold text-[#525866] tracking-wider uppercase">
             {sectionLabel}
           </div>
           <SplitHeadline
             as="h2"
             mode="words"
-            className="font-display font-extrabold text-3xl sm:text-5xl text-[#1A1115] mt-2 tracking-tight"
+            className="font-display font-extrabold text-3xl sm:text-5xl text-[#111315] mt-2 tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             Our{' '}
-            <span ref={headlineLineRef} className="font-script font-bold text-[#641B34] text-[1.16em] leading-[0.88] inline-block pr-1">
+            <span ref={headlineLineRef} className="font-light text-[#525866] inline-block pr-1">
               Products.
             </span>
           </SplitHeadline>
-          <p data-reveal className="text-sm sm:text-base text-[#5B4E53] mt-3 leading-relaxed">
+          <p data-reveal className="text-sm sm:text-base text-[#4B5563] mt-3 leading-relaxed">
             Explore our 4 core solutions, or click any tablet to inspect its full
             capabilities and interactive sandbox.
           </p>
         </StaggerReveal>
 
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#641B34]/8 border border-[#641B34]/20 text-[#641B34] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
-          <Sparkles className="w-3.5 h-3.5 text-[#641B34]" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#111315]/12 text-[#111315] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0 shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-[#111315]" aria-hidden="true" />
           <span>4 Interactive Product Demos</span>
         </div>
       </div>

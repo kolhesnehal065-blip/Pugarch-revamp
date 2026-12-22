@@ -264,7 +264,7 @@ export default function App() {
       />
 
       <header
-        className={`sticky top-0 z-40 glass-nav ${route === 'home' ? 'nav-dark' : ''} ${
+        className={`sticky top-0 z-40 glass-nav nav-dark ${
           isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >

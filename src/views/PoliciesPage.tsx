@@ -384,7 +384,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         };
         const page = EDITORIAL_PAGES[policyType];
         return (
-        <div className="animate-fade-slide-up bg-white">
+        <div className="animate-fade-slide-up studio-bright">
           {/* Section 1: 2-Column Editorial Layout */}
           <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

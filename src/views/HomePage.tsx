@@ -1,10 +1,12 @@
 'use client';
 
+import { useRef } from 'react';
 import {
   PrototypeKey,
   RouteKey,
 } from '../data/pugarchData';
 import { CinematicJourney } from '../components/journey/CinematicJourney';
+import { FloatingCubes, StudioBackdrop } from '../components/motion/StudioBackdrop';
 import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
 import { ProductShowcases } from '../components/ProductShowcases';
 import { SmoothReveal } from '../components/SmoothReveal';
@@ -20,6 +22,9 @@ interface HomePageProps {
 }
 
 export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: HomePageProps) {
+  const productsRef = useRef<HTMLElement>(null);
+  const clientsRef = useRef<HTMLElement>(null);
+
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth',
@@ -45,8 +50,15 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       />
 
       {/* OUR PRODUCTS: FACILITY & FIELD MANAGEMENT SOLUTIONS */}
-      <section id="home-products" className="scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-gradient-to-b from-[#FAF6F0] via-[#F2E9DC] to-[#EAE0D0] border-t border-[#E2D4C3]">
-        <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section
+        id="home-products"
+        ref={productsRef}
+        className="relative scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-gradient-to-b from-[#DFE2E7] via-[#E2E4E9] to-[#E5E7EC]"
+      >
+        <StudioBackdrop variant="ribbon" targetRef={productsRef} />
+        <StudioBackdrop variant="grid" />
+        <FloatingCubes targetRef={productsRef} />
+        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProductShowcases
             onOpenSandbox={(proto) => {
               onSelectPrototype(proto);
@@ -59,8 +71,15 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       </section>
 
       {/* OUR CLIENTS (Positioned Above Footer) */}
-      <section id="home-clients" className="scroll-mt-20 py-14 bg-[#FBF8F3] border-t border-[#E8DBC2] overflow-x-clip">
-        <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section
+        id="home-clients"
+        ref={clientsRef}
+        className="relative scroll-mt-20 py-14 bg-gradient-to-b from-[#E5E7EC] via-[#ECEEF2] to-[#E5E7EC] overflow-x-clip"
+      >
+        <StudioBackdrop variant="ribbon" targetRef={clientsRef} />
+        <StudioBackdrop variant="slabs" />
+        <FloatingCubes targetRef={clientsRef} />
+        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <StaggerReveal
             className="text-center max-w-2xl mx-auto mb-8"
             stagger={0.1}
@@ -75,11 +94,11 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-display font-bold text-3xl sm:text-4xl text-[#18181B] mt-2 tracking-tight"
-              style={{ textWrap: 'balance' }}
+              className="font-bold text-3xl sm:text-4xl text-[#18181B] mt-2 tracking-tight"
+              style={{ textWrap: 'balance', fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
             >
               Our{' '}
-              <span className="font-script font-normal text-4xl sm:text-5xl text-[#52525B] px-1">
+              <span className="font-light text-[#52525B] px-1">
                 Clients
               </span>
             </SplitHeadline>

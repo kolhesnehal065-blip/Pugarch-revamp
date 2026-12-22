@@ -153,23 +153,37 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
     <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
       <div
         style={at(88, 213, {
-          width: 104, height: 32, boxSizing: 'border-box', borderRadius: 999, border: '1px solid #8b8d96',
-          display: 'grid', placeItems: 'center', font: `600 18px ${BODY_FONT}`, color: INK,
+          height: 32,
+          padding: '0 18px',
+          boxSizing: 'border-box',
+          borderRadius: 999,
+          border: '1px solid #8b8d96',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          font: `600 13px ${BODY_FONT}`,
+          letterSpacing: '0.02em',
+          whiteSpace: 'nowrap',
+          color: INK,
         })}
       >
         {ABOUT_COPY.eyebrow}
       </div>
-      <div aria-hidden="true" style={at(201, 228, { width: 178, height: 1, background: 'linear-gradient(90deg,#777,transparent)' })} />
-        <h2 aria-label={ABOUT_COPY.headline.join(' ')} style={{ margin: 0 }}>
-          <svg width="1672" height="875" style={svgLayer} aria-hidden="true">
-            <Line x={87} y={329} width={475} size={58} weight={600} stretch="100%" anchor="start">
-              {first}
-            </Line>
-            <Line x={87} y={390} width={400} size={58} weight={600} stretch="100%" anchor="start" fill="#5c5e68">
-              {second}
-            </Line>
-          </svg>
-        </h2>
+      <div aria-hidden="true" style={at(280, 228, { width: 178, height: 1, background: 'linear-gradient(90deg,#777,transparent)' })} />
+      <h2
+        style={at(88, 272, {
+          margin: 0,
+          fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
+          fontSize: 54,
+          fontWeight: 700,
+          lineHeight: 1.06,
+          letterSpacing: '-0.03em',
+          color: INK,
+        })}
+      >
+        <span style={{ display: 'block' }}>{first}</span>
+        <span style={{ display: 'block', color: '#5c5e68' }}>{second}</span>
+      </h2>
 
         <Paragraph
           x={88}
@@ -313,336 +327,128 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
   const portals = getPortalsForIndustry(selectedIndustry);
 
   return (
-    <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
-      {/* Flanking hairline rules matching HeroCopy */}
-      <svg width="1672" height="875" style={svgLayer} aria-hidden="true">
-        <path d="M475 56H685M987 56H1197" stroke="#5a5c65" />
-      </svg>
+    <div
+      ref={ref}
+      className="antialiased flex flex-col items-center justify-center w-full h-full"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        padding: 'clamp(1rem, 2.5vh, 2.5rem) clamp(1.5rem, 4.5vw, 5rem)',
+        boxSizing: 'border-box',
+      }}
+    >
+      <div className="w-full max-w-[1320px] flex flex-col items-center">
+        {/* Header Group */}
+        <div className="flex flex-col items-center text-center">
+          {/* Eyebrow pill */}
+          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/80 border border-slate-300/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.12em] font-semibold text-slate-600 whitespace-nowrap backdrop-blur-sm">
+            <span aria-hidden="true">✦</span>
+            Industries • Deployed Portals
+          </div>
 
-      {/* Eyebrow pill */}
-      <div
-        style={at(836, 108, {
-          transform: 'translateX(-50%)', width: 274, height: 28, boxSizing: 'border-box', borderRadius: 999,
-          border: '1px solid #33343a', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-          font: `500 14px ${BODY_FONT}`, color: INK, whiteSpace: 'nowrap',
-        })}
-      >
-        <span aria-hidden="true">✦</span>
-        Industries • Deployed Portals
-      </div>
+          {/* Clean Un-stretched Display Headline */}
+          <h2
+            style={{
+              margin: 0,
+              textAlign: 'center',
+              fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
+              fontSize: 'clamp(2.5rem, 5.2vw, 5rem)',
+              whiteSpace: 'nowrap',
+            }}
+            className="font-bold tracking-[-0.04em] leading-[1.02] text-[#0F172A]"
+          >
+            Industries <span className="text-[#64748B]">We Serve</span>
+          </h2>
 
-      {/* Stretched Archivo Display Headline matching Hero & Foundation (fixed word spacing) */}
-      <h2 aria-label="Our Work." style={{ margin: 0 }}>
-        <svg width="1672" height="875" style={svgLayer} aria-hidden="true">
-          <Line x={726} y={200} width={152} size={62}>{`Our`}</Line>
-          <Line x={934} y={200} width={220} size={62} fill="#55565d">{`Work.`}</Line>
-        </svg>
-      </h2>
+          <p
+            style={{
+              fontSize: 'clamp(0.95rem, 1.15vw, 1.15rem)',
+            }}
+            className="mt-4 mb-9 max-w-[65ch] leading-[1.35]"
+          >
+            <span className="font-semibold text-slate-900">{activeIndustry.name}</span>
+            <span className="font-normal text-slate-600"> — {activeIndustry.capability}</span>
+          </p>
+        </div>
 
-      <Paragraph
-        x={836}
-        y={220}
-        lines={[`${activeIndustry.name} — ${activeIndustry.capability}`]}
-        size={17}
-        line={24}
-      />
-
-      {/* Left Floating Frosted-Glass Industries Rail (compact width, no counts) */}
-      <div
-        role="tablist"
-        aria-orientation="vertical"
-        aria-label="Industries we serve"
-        style={at(218, 274, {
-          width: 318,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 8,
-          pointerEvents: 'auto',
-        })}
-      >
-        {INDUSTRIES.map((industry, idx) => {
-          const isSelected = industry.id === selectedIndustry;
-          return (
-            <button
-              key={industry.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              data-work-industry-btn
-              data-idx={idx}
-              onClick={() => onSelectIndustry(industry.id)}
-              style={{
-                ...(isSelected
-                  ? GLASS_SURFACE
-                  : {
-                      borderRadius: 13,
-                      border: '1.5px solid rgba(255,255,255,0.68)',
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.32), rgba(196,199,210,0.22))',
-                      backdropFilter: 'blur(5px)',
-                      WebkitBackdropFilter: 'blur(5px)',
-                      boxShadow: '0 10px 22px -14px rgba(30,32,44,0.22)',
-                    }),
-                display: 'flex',
-                alignItems: 'center',
-                gap: 11,
-                width: '100%',
-                height: 52,
-                padding: '0 13px',
-                cursor: 'pointer',
-                textAlign: 'left',
-                color: INK,
-                willChange: 'transform',
-              }}
-            >
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 9,
-                  background: isSelected ? '#15161b' : 'rgba(255,255,255,0.62)',
-                  color: isSelected ? '#ffffff' : '#2a2c33',
-                  display: 'grid',
-                  placeItems: 'center',
-                  flexShrink: 0,
-                }}
+        {/* Fluid 3x3 Industries Grid */}
+        <div
+          role="tablist"
+          aria-label="Industries we serve"
+          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          style={{
+            gap: 'clamp(0.85rem, 1.25vw, 1.5rem)',
+            pointerEvents: 'auto',
+          }}
+        >
+          {INDUSTRIES.map((industry, idx) => {
+            const isSelected = industry.id === selectedIndustry;
+            return (
+              <button
+                key={industry.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                data-work-industry-btn
+                data-idx={idx}
+                onClick={() => onSelectIndustry(industry.id)}
+                className={`group flex items-center gap-4 w-full min-h-[88px] px-5 py-4 lg:px-6 lg:py-5 rounded-[14px] text-left cursor-pointer transition-all backdrop-blur-md ${
+                  isSelected
+                    ? 'bg-white border border-slate-900/20 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)]'
+                    : 'bg-white/90 border border-white/80 shadow-sm hover:border-slate-300/80'
+                }`}
               >
-                <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
-                  {WORK_SECTOR_ICONS[industry.icon]}
-                </svg>
-              </span>
-              <span style={{ flex: 1, minWidth: 0 }}>
                 <span
+                  aria-hidden="true"
                   style={{
-                    display: 'block',
-                    font: `700 15px/18px ${BODY_FONT}`,
-                    color: INK,
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
+                    width: 'clamp(2.4rem, 2.9vw, 3.2rem)',
+                    height: 'clamp(2.4rem, 2.9vw, 3.2rem)',
+                    borderRadius: 10,
+                    background: isSelected ? '#0F172A' : 'rgba(241, 245, 249, 0.9)',
+                    color: isSelected ? '#ffffff' : '#334155',
+                    display: 'grid',
+                    placeItems: 'center',
+                    flexShrink: 0,
                   }}
                 >
-                  {industry.name}
+                  <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
+                    {WORK_SECTOR_ICONS[industry.icon]}
+                  </svg>
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[15px] lg:text-[16px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug truncate">
+                    {industry.name}
+                  </span>
+                  <span className="block text-[13px] lg:text-[13.5px] font-normal leading-[1.4] text-slate-600 mt-1 truncate">
+                    {industry.subtitle}
+                  </span>
                 </span>
                 <span
-                  style={{
-                    display: 'block',
-                    font: `400 11.5px/15px ${BODY_FONT}`,
-                    color: '#464852',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                  }}
+                  aria-hidden="true"
+                  className={`shrink-0 text-sm transition-colors ${
+                    isSelected
+                      ? 'text-slate-800'
+                      : 'text-slate-300 group-hover:text-slate-700'
+                  }`}
                 >
-                  {industry.subtitle}
+                  →
                 </span>
-              </span>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })}
+        </div>
 
-        <div style={{ marginTop: 10 }}>
+        {/* Centered CTA Button */}
+        <div className="mt-9" style={{ pointerEvents: 'auto' }}>
           <button
             type="button"
             onClick={onWork}
-            style={{ ...pillButton, height: 42, padding: '0 22px', fontSize: 14 }}
+            style={pillButton}
+            className="px-7 py-3.5 text-[14.5px] font-medium tracking-[0.01em] shadow-md hover:shadow-lg transition-shadow"
           >
             Explore All Work <span aria-hidden="true">→</span>
           </button>
         </div>
-      </div>
-
-      {/* Right Vertical 3D-Perspective Aperture: Narrower Tilted Frosted-Glass Portal Cards */}
-      <div
-        data-work-aperture
-        style={at(590, 260, {
-          width: 840,
-          height: 610,
-          position: 'absolute',
-          overflow: 'hidden',
-          perspective: '1200px',
-          perspectiveOrigin: '25% 50%',
-          maskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
-          pointerEvents: 'none',
-        })}
-      >
-        {portals.map((portal, idx) => {
-          const isLive = portal.status !== 'platform';
-          return (
-            <div
-              key={`${selectedIndustry}-${portal.id}`}
-              data-work-portal-card
-              data-card-index={idx}
-              data-card-count={portals.length}
-              style={{
-                position: 'absolute',
-                left: 24,
-                right: 136,
-                top: 0,
-                height: 178,
-                transformStyle: 'preserve-3d',
-                transformOrigin: 'left center',
-                pointerEvents: 'auto',
-                willChange: 'transform, opacity',
-              }}
-            >
-              <article
-                className="transition-all duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.015]"
-                style={{
-                  ...GLASS_SURFACE,
-                  width: '100%',
-                  height: '100%',
-                  boxSizing: 'border-box',
-                  padding: '18px 20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                }}
-              >
-                {/* Top Row: Icon + Title + Domain + Status Capsule (no index numbers) */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0 }}>
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        width: 46,
-                        height: 46,
-                        borderRadius: 11,
-                        background: '#15161b',
-                        color: '#ffffff',
-                        display: 'grid',
-                        placeItems: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="#fff" strokeWidth="2">
-                        {WORK_SECTOR_ICONS[activeIndustry.icon]}
-                      </svg>
-                    </div>
-                    <div style={{ minWidth: 0 }}>
-                      <h3
-                        style={{
-                          margin: 0,
-                          font: `700 24px/28px ${DISPLAY_FONT}`,
-                          fontStretch: '112%',
-                          color: INK,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
-                        {portal.name}
-                      </h3>
-                      <div
-                        style={{
-                          marginTop: 3,
-                          font: `500 12.5px/16px ${BODY_FONT}`,
-                          letterSpacing: '0.01em',
-                          color: '#464852',
-                        }}
-                      >
-                        {portal.domain}
-                      </div>
-                    </div>
-                  </div>
-
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                      padding: '5px 12px',
-                      borderRadius: 999,
-                      font: `600 11px/1 ${BODY_FONT}`,
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                      background: isLive ? '#050506' : 'rgba(255,255,255,0.52)',
-                      color: isLive ? '#ffffff' : '#17181c',
-                      border: isLive ? '1px solid #050506' : '1px solid #55575f',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <span aria-hidden="true">{isLive ? '●' : '○'}</span>
-                    {isLive ? 'Live Portal' : 'Platform Suite'}
-                  </span>
-                </div>
-
-                {/* Bottom Row: Capability Capsules + Actions */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
-                    {portal.highlights?.map((tag) => (
-                      <span
-                        key={tag}
-                        style={{
-                          padding: '3px 9px',
-                          borderRadius: 999,
-                          border: '1px solid rgba(85,87,95,0.38)',
-                          background: 'rgba(255,255,255,0.48)',
-                          font: `500 11px/15px ${BODY_FONT}`,
-                          color: '#17181c',
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-                    <a
-                      href={portal.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        ...pillButton,
-                        height: 34,
-                        padding: '0 15px',
-                        fontSize: 12.5,
-                        textDecoration: 'none',
-                      }}
-                    >
-                      {isLive ? 'Visit Portal' : 'Open Preview'} <span aria-hidden="true">→</span>
-                    </a>
-
-                    {portal.protoKey && onOpenSandbox && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenSandbox(portal.protoKey!)}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 10,
-                          background: 'none',
-                          border: 0,
-                          padding: 0,
-                          cursor: 'pointer',
-                          font: `600 13px ${BODY_FONT}`,
-                          color: INK,
-                        }}
-                      >
-                        Sandbox
-                        <span
-                          aria-hidden="true"
-                          style={{
-                            width: 32,
-                            height: 32,
-                            borderRadius: 999,
-                            border: '1px solid #222',
-                            display: 'grid',
-                            placeItems: 'center',
-                            fontSize: 10,
-                          }}
-                        >
-                          ▶
-                        </span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
-            </div>
-          );
-        })}
       </div>
     </div>
   );

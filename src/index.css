@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-jakarta: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-outfit: var(--font-outfit), "Outfit", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
@@ -42,8 +42,8 @@
   --color-border: #E8DFD5;
 
   /* Typography */
-  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Elevation & Radius */
@@ -1322,4 +1322,98 @@ button:not(:disabled):active,
   .hero-ring-spin {
     animation: none;
   }
+}
+
+@keyframes clients-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes clients-wave-dash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -80;
+  }
+}
+
+.clients-marquee-track {
+  animation-name: clients-marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.clients-wave-flow {
+  animation: clients-wave-dash 6s linear infinite;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PugArch Monochrome Silver-Studio & Frosted Glassmorphism Design System     */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --studio-bright-top: #f5f6f8;
+  --studio-bright-mid: #dfe2e7;
+  --studio-bright-edge: #c8cdd6;
+
+  --studio-neutral-top: #eceef2;
+  --studio-neutral-mid: #dcdfe5;
+  --studio-neutral-edge: #c9cdd6;
+
+  --studio-deep-top: #e1e4ea;
+  --studio-deep-edge: #c7ccd5;
+
+  --obsidian-bg: #0b0c0e;
+  --obsidian-surface: #14161a;
+  --ink-primary: #111315;
+  --ink-secondary: #4b5563;
+  --ink-muted: #7b828e;
+}
+
+.studio-bright {
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    var(--studio-bright-top) 0%,
+    var(--studio-bright-mid) 55%,
+    var(--studio-bright-edge) 100%
+  );
+}
+
+.studio-neutral {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 25%,
+    var(--studio-neutral-top) 0%,
+    var(--studio-neutral-mid) 55%,
+    var(--studio-neutral-edge) 100%
+  );
+}
+
+.studio-deep {
+  background: radial-gradient(
+    ellipse 75% 60% at 50% 15%,
+    var(--studio-deep-top) 0%,
+    var(--studio-deep-edge) 100%
+  );
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 18px 42px -14px rgba(17, 19, 21, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.obsidian-surface {
+  background: linear-gradient(145deg, #1e2127 0%, #0e1013 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 44px -12px rgba(11, 12, 14, 0.35);
 }

@@ -340,7 +340,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 6. Engineering Excellence Split Band */}
-      <section className="bg-[#3F0D23] text-[#FFFFFF] py-12 sm:py-16 border-t border-[#E4E4E7]/30">
+      <section className="bg-[#0B0C0E] text-[#FFFFFF] py-12 sm:py-16 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
