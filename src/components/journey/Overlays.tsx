@@ -537,8 +537,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                       <div
                         style={{
                           marginTop: 3,
-                          font: `500 12px/16px ui-monospace, Menlo, monospace`,
-                          letterSpacing: '0.06em',
+                          font: `500 12.5px/16px ${BODY_FONT}`,
+                          letterSpacing: '0.01em',
                           color: '#464852',
                         }}
                       >
@@ -554,8 +554,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                       gap: 6,
                       padding: '5px 12px',
                       borderRadius: 999,
-                      font: `600 11px/1 ui-monospace, Menlo, monospace`,
-                      letterSpacing: '0.1em',
+                      font: `600 11px/1 ${BODY_FONT}`,
+                      letterSpacing: '0.06em',
                       textTransform: 'uppercase',
                       background: isLive ? '#050506' : 'rgba(255,255,255,0.52)',
                       color: isLive ? '#ffffff' : '#17181c',

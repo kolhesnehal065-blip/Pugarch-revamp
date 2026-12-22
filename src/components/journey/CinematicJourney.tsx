@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { JourneyLoadStage } from '../PageLoader';
 import dynamic from 'next/dynamic';
 import { Archivo } from 'next/font/google';
 import { clamp01, FOUNDATION_PANELS, FRAME_H, FRAME_W, HEADER_IN_REF, smooth } from './design';
@@ -33,7 +34,11 @@ function hasWebGL() {
   }
 }
 
-export function CinematicJourney(actions: Actions) {
+export interface CinematicJourneyProps extends Actions {
+  onLoadStage?: (stage: JourneyLoadStage) => void;
+}
+
+export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyProps) {
   const [cinematic, setCinematic] = useState<boolean | null>(null);
   const [active, setActive] = useState(true);
   const [scale, setScale] = useState(1);
@@ -46,6 +51,45 @@ export function CinematicJourney(actions: Actions) {
   const work = useRef<HTMLDivElement>(null);
   const journey = useRef<JourneyState>({ s: 0, workScroll: 0, pointerX: 0, pointerY: 0 });
   const refs = useMemo(() => ({ track, hero, about, foundation, work, journey }), []);
+  const readySent = useRef(false);
+
+  const signalReady = useCallback(() => {
+    if (readySent.current) return;
+    readySent.current = true;
+    const waitFonts =
+      typeof document !== 'undefined' && 'fonts' in document
+        ? Promise.race([
+            document.fonts.ready,
+            new Promise((resolve) => window.setTimeout(resolve, 1200)),
+          ])
+        : Promise.resolve();
+    void waitFonts.then(() => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          onLoadStage?.('ready');
+        });
+      });
+    });
+  }, [onLoadStage]);
+
+  const handleCanvasStage = useCallback(
+    (stage: 'rendering' | 'ready') => {
+      if (stage === 'ready') {
+        signalReady();
+      } else if (!readySent.current) {
+        onLoadStage?.('rendering');
+      }
+    },
+    [onLoadStage, signalReady],
+  );
+
+  useEffect(() => {
+    if (cinematic === true && !readySent.current) {
+      onLoadStage?.('canvas');
+    } else if (cinematic === false) {
+      signalReady();
+    }
+  }, [cinematic, onLoadStage, signalReady]);
 
   // Choose the cinematic or the simplified experience.
   useEffect(() => {
@@ -199,7 +243,7 @@ export function CinematicJourney(actions: Actions) {
           background: 'radial-gradient(ellipse 70% 60% at 50% 35%, #f1f1f4, #dcdde3 60%, #c6c8d0)',
         }}
       >
-        {cinematic && <JourneyCanvas journey={journey} active={active} />}
+        {cinematic && <JourneyCanvas journey={journey} active={active} onStage={handleCanvasStage} />}
         <div
           style={{
             position: 'absolute', left: '50%', top: '50%', width: FRAME_W, height: FRAME_H,

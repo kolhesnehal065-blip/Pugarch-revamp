@@ -11,12 +11,15 @@ import { SmoothReveal } from '../components/SmoothReveal';
 import { SplitHeadline } from '../components/SplitHeadline';
 import { StaggerReveal } from '../components/StaggerReveal';
 
+import type { JourneyLoadStage } from '../components/PageLoader';
+
 interface HomePageProps {
   onNavigate: (route: RouteKey) => void;
   onSelectPrototype: (proto: PrototypeKey) => void;
+  onJourneyStage?: (stage: JourneyLoadStage) => void;
 }
 
-export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
+export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: HomePageProps) {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({
       behavior: 'smooth',
@@ -32,6 +35,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION_JSON_LD) }}
       />
       <CinematicJourney
+        onLoadStage={onJourneyStage}
         onWork={() => onNavigate('work')}
         onAbout={() => scrollToSection('home-about')}
         onOpenSandbox={(proto) => {

@@ -139,12 +139,12 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
             >
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#55565d]">
+                  <div className="text-[12px] font-medium tracking-wide text-[#55565d]">
                     {portal.domain}
                   </div>
                   <h3 className="text-lg font-bold">{portal.name}</h3>
                 </div>
-                <span className="rounded-full bg-black px-3 py-1 text-[10px] font-mono uppercase text-white">
+                <span className="rounded-full bg-black px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-white">
                   {portal.status === 'platform' ? 'Platform' : 'Live'}
                 </span>
               </div>

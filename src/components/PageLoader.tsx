@@ -1,159 +1,151 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-const PRELOAD_GLB_ASSETS = [
-  '/assets/service/man-in-t-shirt-rigged.glb',
-  '/assets/service/business-woman.glb',
-];
+export type JourneyLoadStage = 'init' | 'canvas' | 'rendering' | 'ready';
 
-const MAX_WAIT_MS = 7000;
-const SHOW_SKIP_AFTER_MS = 2500;
+const STAGE_TARGET: Record<JourneyLoadStage, { pct: number; label: string }> = {
+  init: { pct: 24, label: 'Initializing 3D Studio' },
+  canvas: { pct: 58, label: 'Compiling Chrome Shaders' },
+  rendering: { pct: 88, label: 'Rendering First Frame' },
+  ready: { pct: 100, label: 'Ready' },
+};
 
-export function PageLoader() {
-  const [progress, setProgress] = useState(0);
-  const [statusLabel, setStatusLabel] = useState('Preparing 3D Studio Assets');
+const MAX_WAIT_MS = 9000;
+const SHOW_SKIP_AFTER_MS = 4500;
+
+interface PageLoaderProps {
+  stage: JourneyLoadStage;
+}
+
+export function PageLoader({ stage }: PageLoaderProps) {
+  const [progress, setProgress] = useState(12);
   const [showSkip, setShowSkip] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+  const dismissedRef = useRef(false);
 
-  const dismiss = () => {
+  const dismiss = useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
     setProgress(100);
-    setStatusLabel('Ready');
     setIsFadingOut(true);
     window.setTimeout(() => setIsDismissed(true), 420);
-  };
+  }, []);
 
+  // Lock page scroll while the studio loader curtain is active
   useEffect(() => {
-    let cancelled = false;
-    const controller = new AbortController();
+    if (isFadingOut || isDismissed) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isFadingOut, isDismissed]);
 
+  // Safety timers so a slow/unsupported GPU never traps the visitor
+  useEffect(() => {
     const skipTimer = window.setTimeout(() => {
-      if (!cancelled) setShowSkip(true);
+      if (!dismissedRef.current) setShowSkip(true);
     }, SHOW_SKIP_AFTER_MS);
 
     const safetyTimer = window.setTimeout(() => {
-      if (!cancelled) dismiss();
+      if (!dismissedRef.current) dismiss();
     }, MAX_WAIT_MS);
 
-    const preloadAssets = async () => {
-      try {
-        const totals = new Array<number>(PRELOAD_GLB_ASSETS.length).fill(0);
-        const loaded = new Array<number>(PRELOAD_GLB_ASSETS.length).fill(0);
-
-        const updateProgress = () => {
-          if (cancelled) return;
-          const totalBytes = totals.reduce((a, b) => a + b, 0);
-          const loadedBytes = loaded.reduce((a, b) => a + b, 0);
-          if (totalBytes > 0) {
-            const pct = Math.min(99, Math.round((loadedBytes / totalBytes) * 100));
-            setProgress((prev) => (pct > prev ? pct : prev));
-          }
-        };
-
-        await Promise.all(
-          PRELOAD_GLB_ASSETS.map(async (url, idx) => {
-            try {
-              const res = await fetch(url, {
-                signal: controller.signal,
-                cache: 'force-cache',
-              });
-              if (!res.ok) return;
-
-              const contentLength = Number(res.headers.get('content-length') || 0);
-              if (contentLength > 0) totals[idx] = contentLength;
-
-              if (!res.body) {
-                await res.arrayBuffer();
-                if (totals[idx] === 0) totals[idx] = 1;
-                loaded[idx] = totals[idx];
-                updateProgress();
-                return;
-              }
-
-              const reader = res.body.getReader();
-              while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                if (value) {
-                  loaded[idx] += value.byteLength;
-                  if (totals[idx] < loaded[idx]) totals[idx] = loaded[idx];
-                  updateProgress();
-                }
-              }
-            } catch {
-              // Ignore individual fetch/abort errors; safety fallback handles reveal
-            }
-          })
-        );
-
-        if (!cancelled) {
-          dismiss();
-        }
-      } catch {
-        if (!cancelled) dismiss();
-      }
-    };
-
-    void preloadAssets();
-
     return () => {
-      cancelled = true;
-      controller.abort();
       window.clearTimeout(skipTimer);
       window.clearTimeout(safetyTimer);
     };
-  }, []);
+  }, [dismiss]);
+
+  // Advance progress smoothly toward the active real milestone; dismiss only when ready
+  useEffect(() => {
+    if (dismissedRef.current) return;
+    const ceiling = STAGE_TARGET[stage].pct;
+
+    if (stage === 'ready') {
+      setProgress(100);
+      const settle = window.setTimeout(() => dismiss(), 180);
+      return () => window.clearTimeout(settle);
+    }
+
+    setProgress((prev) => Math.max(prev, Math.max(12, ceiling - 16)));
+    const tick = window.setInterval(() => {
+      setProgress((prev) => (prev < ceiling ? prev + 1 : prev));
+    }, 110);
+
+    return () => window.clearInterval(tick);
+  }, [stage, dismiss]);
 
   if (isDismissed) return null;
+
+  const statusLabel = isFadingOut ? 'Ready' : STAGE_TARGET[stage].label;
 
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading 3D studio assets"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF7F2] text-[#23121B] px-6 transition-opacity duration-400 ease-out ${
+      aria-label="Initializing 3D studio experience"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-[#08080a] transition-opacity duration-400 ease-out ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
+      style={{
+        background: 'radial-gradient(ellipse 70% 60% at 50% 35%, #f1f1f4, #dcdde3 60%, #c6c8d0)',
+      }}
     >
-      {/* Subtle Architectural Radial Glow */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(600px circle at 50% 45%, rgba(95, 21, 54, 0.06), rgba(234, 220, 185, 0.14) 45%, transparent 72%)',
-        }}
-        aria-hidden="true"
-      />
+      <div className="relative z-10 flex w-full max-w-lg flex-col items-center text-center">
+        {/* Eyebrow pill with flanking hairline rules matching Hero */}
+        <div className="flex items-center justify-center gap-4 w-full max-w-md">
+          <span className="h-px flex-1 bg-[#5a5c65]/75" aria-hidden="true" />
+          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#33343a] px-4 py-1 text-[12px] font-medium tracking-[0.04em] text-[#08080a]">
+            <span aria-hidden="true">✦</span>
+            <span>Studio • 3D Experience</span>
+          </div>
+          <span className="h-px flex-1 bg-[#5a5c65]/75" aria-hidden="true" />
+        </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full">
-        <span className="font-script text-5xl sm:text-6xl leading-none text-[#5F1536]">
-          PugArch
-        </span>
-        <span className="mt-2 text-[10px] font-mono uppercase tracking-[0.26em] text-[#6E5A52]">
+        {/* Stretched Archivo Display Wordmark matching Hero */}
+        <div
+          className="mt-6 text-5xl sm:text-6xl leading-none text-[#08080a]"
+          style={{
+            fontFamily: 'var(--font-journey-display), "Archivo", sans-serif',
+            fontWeight: 700,
+            fontStretch: '125%',
+            fontVariationSettings: '"wdth" 125, "wght" 700',
+            letterSpacing: '-0.025em',
+          }}
+        >
+          PugArch<span className="text-[#55565d]">.</span>
+        </div>
+        <span className="mt-3 text-[11.5px] font-medium uppercase tracking-[0.22em] text-[#55565d]">
           THINK. CREATE. TRANSFORM.
         </span>
 
         {/* Compositor-Only Progress Track */}
-        <div className="mt-8 w-full h-[3px] rounded-full bg-[#E8DFD5] overflow-hidden">
+        <div className="mt-9 w-full max-w-xs h-[2.5px] rounded-full bg-[#08080a]/12 overflow-hidden">
           <div
-            className="h-full w-full origin-left bg-gradient-to-r from-[#5F1536] via-[#8E2952] to-[#C99B63] transition-transform duration-150 ease-out will-change-transform"
-            style={{ transform: `scaleX(${Math.max(0.06, progress / 100)})` }}
+            className="h-full w-full origin-left transition-transform duration-200 ease-out will-change-transform"
+            style={{
+              background: 'linear-gradient(90deg, #08080a 0%, #3a3c44 65%, #727582 100%)',
+              transform: `scaleX(${Math.max(0.08, progress / 100)})`,
+            }}
           />
         </div>
 
-        <div className="mt-3 w-full flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E5A52]">
+        <div className="mt-3 w-full max-w-xs flex items-center justify-between text-[12px] font-medium tracking-[0.03em] text-[#464852]">
           <span>{statusLabel}</span>
-          <span className="tabular-nums font-semibold text-[#5F1536]">{progress}%</span>
+          <span className="tabular-nums font-semibold text-[#08080a]">{progress}%</span>
         </div>
 
         {showSkip && !isFadingOut && (
           <button
             type="button"
             onClick={dismiss}
-            className="mt-6 px-4 py-1.5 rounded-full border border-[#D8C79F] bg-white/80 hover:bg-white text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#5F1536] transition-colors cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#050506] px-5 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
           >
-            Enter Site
+            <span>Enter Site</span>
+            <span aria-hidden="true">→</span>
           </button>
         )}
       </div>
