@@ -47,6 +47,7 @@ const NAV_LINKS: NavLinkItem[] = [
 
 export default function App() {
   const [route, setRoute] = useState<RouteKey>('home');
+  const [activeNav, setActiveNav] = useState('home');
   const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
@@ -256,7 +257,10 @@ export default function App() {
           {/* Zone 1: Clean Brand Lockup */}
           <button
             type="button"
-            onClick={() => navigate('home')}
+            onClick={() => {
+             setActiveNav('home');
+             navigate('home');
+            }}
             className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg hover:scale-[1.03] transition-transform duration-300"
             aria-label="PugArch Technology Home"
           >
@@ -266,12 +270,13 @@ export default function App() {
           {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
+             const active = activeNav === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
+                    setActiveNav(item.id);
                     if (item.sectionId) {
                       navigate(item.key, true, false);
                       window.setTimeout(() => {
@@ -320,12 +325,14 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
             {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
+              const active = activeNav === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
+                    setActiveNav(item.id);
+
                     if (item.sectionId) {
                       navigate(item.key, true, false);
                       window.setTimeout(() => {
