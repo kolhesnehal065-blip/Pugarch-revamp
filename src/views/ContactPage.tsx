@@ -18,7 +18,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   };
 
   return (
-    <main className="relative z-10 pt-12 pb-24">
+    <main className="relative z-10 pt-12 pb-24 bg-[#FAF6F0]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         <div>
           {/* Header */}
@@ -275,7 +275,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         </div>
 
         {/* Get Support: Technical Support & Business Inquiries */}
-        <section className="pt-14 border-t border-slate-200">
+        <section className="pt-14 border-t border-[#E8DFD5]">
           <div className="mb-8">
             <div className="text-xs font-mono font-semibold text-[#5D297D]">
               Dedicated Channels
@@ -286,7 +286,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            <TiltCard className="p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) flex flex-col justify-between h-full">
+            <TiltCard className="p-7 rounded-3xl bg-white/80 border border-[#E8DFD5] shadow-(--shadow-soft) flex flex-col justify-between h-full">
               <div className="tilt-inner space-y-3">
                 <div className="text-xs font-mono font-bold text-[#5D297D]">01. Technical Desk</div>
                 <h3 className="font-display font-extrabold text-xl text-slate-900">
@@ -296,7 +296,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   For technical assistance with our platforms, API integrations, or service-related
                   queries, please contact us via email with detailed information about your issue.
                 </p>
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-[#EDE4DA]">
                   <a
                     href="mailto:info@pugarch.in"
                     className="font-mono font-bold text-sm text-[#5D297D] hover:underline"
@@ -307,7 +307,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
             </TiltCard>
 
-            <TiltCard className="p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) flex flex-col justify-between h-full">
+            <TiltCard className="p-7 rounded-3xl bg-white/80 border border-[#E8DFD5] shadow-(--shadow-soft) flex flex-col justify-between h-full">
               <div className="tilt-inner space-y-3">
                 <div className="text-xs font-mono font-bold text-[#BC1823]">02. Partnerships &amp; Sales</div>
                 <h3 className="font-display font-extrabold text-xl text-slate-900">
@@ -317,7 +317,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   For partnership opportunities, enterprise solutions, or general business inquiries,
                   reach out to our business development team.
                 </p>
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-3 border-t border-[#EDE4DA]">
                   <a
                     href="tel:+918180006916"
                     className="font-mono font-bold text-sm text-[#BC1823] hover:underline tabular-nums"
@@ -332,9 +332,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
         {/* Important Notice & We Value Your Time */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 p-7 rounded-3xl bg-amber-50/60 border border-amber-200/90 space-y-3 flex flex-col justify-between">
+          <div className="lg:col-span-7 p-7 rounded-3xl bg-[#F4EFE8] border border-[#E8DFD5] space-y-3 flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="text-xs font-mono font-semibold text-amber-900">
+              <div className="text-xs font-mono font-semibold text-[#631130]">
                 Private Entity &amp; WhatsApp Governance
               </div>
               <h2 className="font-display font-extrabold text-xl text-slate-900">
@@ -364,7 +364,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-7 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 p-7 rounded-3xl bg-white/80 border border-[#E8DFD5] shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="text-xs font-mono font-semibold text-[#5D297D]">
                 Response Commitment
@@ -375,16 +375,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <p className="text-sm text-slate-600 leading-relaxed">
                 Our team strives to respond to all inquiries within <strong>24-48 business hours</strong>.
                 For urgent technical issues affecting active services, please mention{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-200/70 font-mono text-xs font-bold text-slate-900">
+                <code className="px-1.5 py-0.5 rounded bg-[#F4EFE8] border border-[#E8DFD5] font-mono text-xs font-bold text-slate-900">
                   &ldquo;URGENT&rdquo;
                 </code>{' '}
                 in your email subject line.
               </p>
             </div>
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap gap-3">
+            <div className="pt-4 border-t border-[#EDE4DA] flex flex-wrap gap-3">
               <a
                 href="mailto:info@pugarch.in?subject=URGENT%20-%20Technical%20Support"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#631130] hover:bg-[#4e0d25] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 Email Urgent Support →
               </a>
