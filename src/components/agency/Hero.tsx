@@ -1,6 +1,6 @@
 'use client';
 
-import { RefObject, useRef } from 'react';
+import { RefObject, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 
@@ -16,10 +16,15 @@ const REALISTIC_CITY_URL =
 
 export function Hero({ scrollContainerRef, viewportHeightPx }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const [containerReady, setContainerReady] = useState(false);
+
+  useEffect(() => {
+    setContainerReady(Boolean(scrollContainerRef?.current));
+  }, [scrollContainerRef]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    ...(scrollContainerRef ? { container: scrollContainerRef } : {}),
+    ...(containerReady && scrollContainerRef ? { container: scrollContainerRef } : {}),
     offset: ['start start', 'end end'],
   });
 

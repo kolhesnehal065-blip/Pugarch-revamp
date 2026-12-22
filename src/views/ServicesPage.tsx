@@ -193,7 +193,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 3. Project Journey Band */}
-      <section className="bg-[#3F0D23] text-[#FFFFFF] py-10 sm:py-12 border-y border-[#E4E4E7]/30">
+      <section className="bg-zinc-950 text-white py-10 sm:py-12 border-y border-zinc-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-1.5 mb-8">
             <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
@@ -223,8 +223,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   <div
                     className={`relative z-10 w-12 h-12 rounded-full border font-display font-bold text-sm flex items-center justify-center mb-3 transition-all ${
                       isActive
-                        ? 'bg-[#A1A1AA] text-[#09090B] border-[#A1A1AA] scale-105 shadow-md'
-                        : 'border-[#A1A1AA]/60 bg-[#09090B]/50 text-[#A1A1AA] group-hover:border-[#A1A1AA] group-hover:bg-[#09090B]/80'
+                        ? 'bg-white text-zinc-950 border-white scale-105 shadow-md'
+                        : 'border-zinc-700 bg-zinc-900 text-zinc-400 group-hover:border-zinc-400 group-hover:text-white'
                     }`}
                   >
                     {step.num}
@@ -255,7 +255,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               {PROCESS_STEPS[activeStep].deliverables.map((d) => (
                 <span
                   key={d}
-                  className="px-3 py-1 rounded-full bg-[#3F0D23] border border-[#A1A1AA]/30 text-[11px] text-[#A1A1AA]"
+                  className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-300"
                 >
                   {d}
                 </span>
