@@ -554,7 +554,6 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => {
-                        setActiveNav(item.id);
                         if (item.sectionId) {
                           navigate(item.routeKey, true, false);
                           window.setTimeout(() => {
