@@ -4,10 +4,9 @@ import {
   PrototypeKey,
   RouteKey,
 } from '../data/pugarchData';
-import { AboutPartnerShowcase } from '../components/AboutPartnerShowcase';
-import { HeroArchitecturalSection } from '../components/HeroArchitecturalSection';
+import { CinematicJourney } from '../components/journey/CinematicJourney';
+import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
 import { LiveProjectsShowcase } from '../components/LiveProjectsShowcase';
-import { MissionVisionValues } from '../components/MissionVisionValues';
 import { OurServicesShowcase } from '../components/OurServicesShowcase';
 import { ProductShowcases } from '../components/ProductShowcases';
 import { SectorTelemetryGrid } from '../components/SectorTelemetryGrid';
@@ -30,20 +29,12 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
 
   return (
     <main className="relative z-10 overflow-x-clip">
-      {/* Hero Section: Light UI Architectural Canvas & Tactile Foreground */}
-      <HeroArchitecturalSection
-        onNavigate={onNavigate}
-        onExploreSolutions={() => scrollToSection('home-services')}
+      {/* Hero -> About Us -> Core Foundation as one scroll-driven 3D journey */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION_JSON_LD) }}
       />
-
-      {/* HOME SECTION 2: ABOUT US & MISSION / VISION / VALUES */}
-      <section id="home-about" className="scroll-mt-20 relative overflow-hidden py-14 sm:py-20 bg-[#F4EFE8]/70 border-t border-[#E8DFD5]">
-        <SmoothReveal className="relative z-10 max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0 space-y-12 sm:space-y-16">
-          <AboutPartnerShowcase />
-
-          <MissionVisionValues />
-        </SmoothReveal>
-      </section>
+      <CinematicJourney onWork={() => onNavigate('work')} onAbout={() => scrollToSection('home-about')} />
 
       {/* HOME SECTION 3: OUR SERVICES (FULL-BLEED 100VH FIRST-PERSON POV) */}
       <section id="home-services" className="scroll-mt-20 relative w-full bg-[#FAF7F2] border-t border-[#E8DFD5]">
@@ -52,7 +43,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
 
       {/* HOME SECTION 3B / OUR PRODUCTS: FACILITY & FIELD MANAGEMENT SOLUTIONS */}
       <section id="home-products" className="scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-gradient-to-b from-[#FAF6F0] via-[#F2E9DC] to-[#EAE0D0] border-t border-[#E2D4C3]">
-        <SmoothReveal className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0">
+        <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProductShowcases
             onOpenSandbox={(proto) => {
               onSelectPrototype(proto);
@@ -66,7 +57,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
 
       {/* HOME SECTION 5: OUR CLIENTS */}
       <section id="home-clients" className="scroll-mt-20 py-14 bg-[#FBF8F3] border-t border-[#E8DBC2] overflow-x-clip">
-        <SmoothReveal className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0">
+        <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <StaggerReveal className="text-center max-w-2xl mx-auto mb-8" stagger={0.1}>
             <div data-reveal className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#5F1536]">
               05. Trusted Collaborations
@@ -185,7 +176,7 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
 
       {/* HOME SECTION 7: LIVE PROJECTS (Before Footer) */}
       <section className="py-10 sm:py-14 lg:py-20 bg-gradient-to-b from-[#FAF5EC] via-[#F6EEE0] to-[#F2E7D4] border-t border-[#E8DBC5]">
-        <SmoothReveal className="w-full max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0">
+        <SmoothReveal className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <LiveProjectsShowcase
             onNavigate={onNavigate}
             onOpenSandbox={(proto) => {

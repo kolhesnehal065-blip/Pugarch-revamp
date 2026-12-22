@@ -1,0 +1,149 @@
+'use client';
+
+import { useEffect, useMemo, type MutableRefObject } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+import { RibbonKey, RIBBONS, smooth, toWorld, ZONES } from './design';
+import type { JourneyState } from './journey';
+
+const SEGMENTS = 180;
+
+const vertexShader = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vNormalW;
+  varying vec3 vView;
+  void main() {
+    vUv = uv;
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vNormalW = normalize(mat3(modelMatrix) * normal);
+    vView = normalize(cameraPosition - world.xyz);
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+/** Silver chrome with banded studio reflections, bright edges and a travelling light. */
+const fragmentShader = /* glsl */ `
+  uniform float uTime;
+  uniform float uOpacity;
+  varying vec2 vUv;
+  varying vec3 vNormalW;
+  varying vec3 vView;
+  void main() {
+    vec3 n = normalize(vNormalW);
+    if (!gl_FrontFacing) n = -n;
+    vec3 r = reflect(-normalize(vView), n);
+    float bands = smoothstep(-0.2, 0.9, sin(r.y * 5.0 + r.x * 3.0 + vUv.x * 9.0));
+    float fresnel = pow(1.0 - abs(dot(n, normalize(vView))), 2.0);
+    vec3 col = mix(vec3(0.40, 0.42, 0.48), vec3(0.93, 0.94, 0.97), bands);
+    col = mix(col, vec3(1.0), fresnel * 0.6);
+    float edge = smoothstep(0.90, 0.99, abs(vUv.y * 2.0 - 1.0));
+    float travel = pow(max(0.0, 1.0 - abs(fract(vUv.x - uTime * 0.07) - 0.5) * 9.0), 3.0);
+    col = mix(col, vec3(1.0), max(edge, travel * 0.85));
+    float alpha = uOpacity * (0.72 + 0.28 * max(edge, fresnel));
+    gl_FragColor = vec4(col, alpha);
+    #include <colorspace_fragment>
+  }
+`;
+
+const worldKeys = (keys: RibbonKey[], zone: number) =>
+  keys.map(([px, py, z, w]) => {
+    const p = toWorld(px, py, z);
+    const o = ZONES[zone];
+    return { p: new THREE.Vector3(p[0] + o[0], p[1] + o[1], p[2] + o[2]), w: w / 100 };
+  });
+
+function createRibbon(def: (typeof RIBBONS)[number]) {
+  const states = [worldKeys(def.about, 1), worldKeys(def.wrap, 1), worldKeys(def.final, 2)];
+  const count = def.about.length;
+  const control = Array.from({ length: count }, () => new THREE.Vector3());
+  const widths = new Array<number>(count).fill(0);
+  const curve = new THREE.CatmullRomCurve3(control, false, 'centripetal');
+
+  const geometry = new THREE.BufferGeometry();
+  const positions = new THREE.BufferAttribute(new Float32Array((SEGMENTS + 1) * 6), 3);
+  const uvs = new Float32Array((SEGMENTS + 1) * 4);
+  const index: number[] = [];
+  for (let i = 0; i <= SEGMENTS; i++) {
+    uvs.set([i / SEGMENTS, 0, i / SEGMENTS, 1], i * 4);
+    if (i < SEGMENTS) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  }
+  geometry.setAttribute('position', positions);
+  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+
+  const material = new THREE.ShaderMaterial({
+    vertexShader,
+    fragmentShader,
+    uniforms: { uTime: { value: 0 }, uOpacity: { value: def.opacity } },
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.frustumCulled = false;
+
+  const point = new THREE.Vector3();
+  const tangent = new THREE.Vector3();
+  const side = new THREE.Vector3();
+  const forward = new THREE.Vector3(0, 0, 1);
+
+  const update = (s: number, time: number) => {
+    // about -> wrap during the first half of the transition, wrap -> final in the second.
+    const a = smooth(1.02, 1.45, s);
+    const b = smooth(1.45, 2, s);
+    for (let i = 0; i < count; i++) {
+      control[i].lerpVectors(states[0][i].p, states[1][i].p, a).lerp(states[2][i].p, b);
+      control[i].y += Math.sin(time * 0.6 + i * 0.9) * 0.05;
+      const w = states[0][i].w + (states[1][i].w - states[0][i].w) * a;
+      widths[i] = w + (states[2][i].w - w) * b;
+    }
+    const moving = Math.sin(Math.min(1, Math.max(0, s - 1)) * Math.PI);
+    for (let i = 0; i <= SEGMENTS; i++) {
+      const u = i / SEGMENTS;
+      curve.getPoint(u, point);
+      curve.getTangent(u, tangent);
+      side.crossVectors(forward, tangent).normalize();
+      // Twist around the direction of travel: gentle at rest, stronger mid-flight.
+      const twist = Math.sin(u * 7 + time * 0.25) * (0.35 + moving * 1.5) + 0.25;
+      side.applyAxisAngle(tangent, twist);
+      const f = u * (count - 1);
+      const k = Math.min(count - 2, Math.floor(f));
+      const half = widths[k] + (widths[k + 1] - widths[k]) * (f - k);
+      positions.setXYZ(i * 2, point.x + side.x * half, point.y + side.y * half, point.z + side.z * half);
+      positions.setXYZ(i * 2 + 1, point.x - side.x * half, point.y - side.y * half, point.z - side.z * half);
+    }
+    positions.needsUpdate = true;
+    geometry.computeVertexNormals();
+    material.uniforms.uTime.value = time;
+    material.uniforms.uOpacity.value = def.opacity * smooth(0.45, 0.9, s);
+  };
+
+  return { mesh, geometry, material, update };
+}
+
+/** One set of ribbons that lives across scenes 2 and 3 and is never swapped. */
+export function Ribbons({ journey }: { journey: MutableRefObject<JourneyState> }) {
+  const ribbons = useMemo(() => RIBBONS.map(createRibbon), []);
+  useEffect(
+    () => () =>
+      ribbons.forEach((r) => {
+        r.geometry.dispose();
+        r.material.dispose();
+      }),
+    [ribbons],
+  );
+  useFrame(({ clock }) => {
+    const s = journey.current.s;
+    ribbons.forEach((r) => {
+      r.mesh.visible = s > 0.45;
+      if (r.mesh.visible) r.update(s, clock.elapsedTime);
+    });
+  });
+  return (
+    <>
+      {ribbons.map((r, i) => (
+        <primitive key={i} object={r.mesh} />
+      ))}
+    </>
+  );
+}

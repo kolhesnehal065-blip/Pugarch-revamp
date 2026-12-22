@@ -1,0 +1,59 @@
+'use client';
+
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+import { CUBES, smooth, toWorld, ZONES } from './design';
+import type { JourneyState } from './journey';
+
+/** Every floating cube in all three scenes, drawn with a single instanced mesh. */
+export function Cubes({ journey }: { journey: MutableRefObject<JourneyState> }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const homes = useMemo(
+    () =>
+      CUBES.map(([zone, px, py, z, size]) => {
+        const p = toWorld(px, py, z);
+        const o = ZONES[zone];
+        return {
+          zone,
+          x: p[0],
+          origin: o,
+          y: p[1],
+          z: p[2],
+          size: (size / 100) * 0.78 * ((13.9 - z) / 13.9),
+        };
+      }),
+    [],
+  );
+  useEffect(() => {
+    const mesh = ref.current;
+    return () => void mesh?.dispose();
+  }, []);
+  useFrame(({ clock }) => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const { s } = journey.current;
+    const t = clock.elapsedTime;
+    homes.forEach((h, i) => {
+      const distance = Math.abs(s - h.zone);
+      const push = 1 + Math.min(1, distance) * 0.9;
+      dummy.position.set(
+        h.origin[0] + h.x * push,
+        h.origin[1] + h.y * push + Math.sin(t * 0.7 + i) * 0.1,
+        h.origin[2] + h.z,
+      );
+      dummy.rotation.set(0.45 + Math.sin(t * 0.2 + i) * 0.3, 0.6 + t * 0.12 * (i % 2 ? 1 : -1), 0.1);
+      dummy.scale.setScalar(h.size * (1 - smooth(0.6, 0.98, distance)));
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  });
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, CUBES.length]} frustumCulled={false}>
+      <boxGeometry />
+      <meshStandardMaterial color="#4b4e59" metalness={0.9} roughness={0.12} transparent opacity={0.88} />
+    </instancedMesh>
+  );
+}

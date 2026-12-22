@@ -1,0 +1,187 @@
+'use client';
+
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+import { HERO_PANELS, toWorld, ZONES } from './design';
+import { GlassPanel } from './GlassPanel';
+import type { JourneyState } from './journey';
+import { heroTexture, markTexture, softShadowTexture } from './textures';
+
+function makeTube(points: [number, number, number][], radius: number) {
+  const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(...toWorld(x, y, z))));
+  return { curve, geometry: new THREE.TubeGeometry(curve, 160, radius, 6, false) };
+}
+
+/** Dotted rotating globe inside the right-hand panel. */
+function Globe() {
+  const ref = useRef<THREE.Points>(null);
+  const geometry = useMemo(() => {
+    const count = 1400;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const y = 1 - (i / (count - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const a = i * 2.39996;
+      pos.set([Math.cos(a) * r * 1.05, y * 1.05, Math.sin(a) * r * 1.05], i * 3);
+    }
+    return new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  }, []);
+  useEffect(() => () => geometry.dispose(), [geometry]);
+  useFrame((_, delta) => {
+    if (ref.current) ref.current.rotation.y += delta * 0.18;
+  });
+  return (
+    <points ref={ref} geometry={geometry} position={toWorld(1492, 328, -0.2)}>
+      <pointsMaterial color="#ffffff" size={0.035} transparent opacity={0.95} />
+    </points>
+  );
+}
+
+/** Stacked illuminated platform with the PugArch mark. */
+function Platform() {
+  const mark = useMemo(markTexture, []);
+  const shadow = useMemo(softShadowTexture, []);
+  useEffect(
+    () => () => {
+      mark.dispose();
+      shadow.dispose();
+    },
+    [mark, shadow],
+  );
+  const layers: [number, number, number, string][] = [
+    // width, height, y offset, colour
+    [4.6, 0.12, -0.42, '#b9bbc6'],
+    [4.2, 0.2, -0.22, '#4a4d57'],
+    [2.9, 0.2, 0.08, '#2c2e36'],
+  ];
+  const [x, y] = toWorld(838, 735, 0);
+  return (
+    <group position={[x, y, -0.4]} rotation={[0.2, 0, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.55, 0]}>
+        <planeGeometry args={[7, 3.4]} />
+        <meshBasicMaterial map={shadow} transparent depthWrite={false} />
+      </mesh>
+      {layers.map(([w, h, oy, color]) => (
+        <group key={oy} position={[0, oy, 0]}>
+          <mesh>
+            <boxGeometry args={[w, h, w * 0.5]} />
+            <meshStandardMaterial color={color} metalness={0.75} roughness={0.22} />
+          </mesh>
+          <mesh position={[0, -h / 2 - 0.015, 0]}>
+            <boxGeometry args={[w * 1.01, 0.025, w * 0.505]} />
+            <meshBasicMaterial color="#ffffff" toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.19, 0]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={mark} transparent depthWrite={false} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/** Perspective floor lines, towers, orbital paths and travelling lights. */
+function Architecture() {
+  const floor = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    const push = (a: number, b: number, c: number, d: number) =>
+      pts.push(new THREE.Vector3(...toWorld(a, b, -1)), new THREE.Vector3(...toWorld(c, d, -1)));
+    for (let i = -7; i <= 7; i++) push(836 + i * 55, 668, 836 + i * 330, 960);
+    [672, 690, 718, 762, 832, 935].forEach((py) => push(-200, py, 1872, py));
+    return new THREE.BufferGeometry().setFromPoints(pts);
+  }, []);
+  const paths = useMemo(
+    () => [
+      makeTube([[330, 262, -1], [130, 290, 0], [34, 305, 0.4], [90, 370, 0.8], [330, 480, 0.6], [640, 580, -2], [900, 620, -4]], 0.014),
+      makeTube([[720, 640, -4], [1150, 540, -2], [1400, 420, 0], [1600, 250, 0.6], [1700, 160, 0]], 0.014),
+      makeTube([[-60, 790, 1], [500, 640, -2], [1100, 690, -1], [1740, 872, 1]], 0.012),
+    ],
+    [],
+  );
+  useEffect(
+    () => () => {
+      floor.dispose();
+      paths.forEach((p) => p.geometry.dispose());
+    },
+    [floor, paths],
+  );
+  const lights = useRef<(THREE.Mesh | null)[]>([]);
+  useFrame(({ clock }) => {
+    paths.forEach((p, i) => {
+      const m = lights.current[i];
+      if (m) p.curve.getPointAt((clock.elapsedTime * 0.07 + i * 0.33) % 1, m.position);
+    });
+  });
+  const towers: [number, number, number, number, number][] = [
+    // px, py (centre), width px, height px, depth
+    [115, 580, 78, 200, -3], [40, 665, 130, 50, -2], [170, 668, 330, 40, -3.5],
+    [1620, 570, 110, 225, -3], [1345, 678, 200, 34, -3.5],
+  ];
+  return (
+    <group>
+      <lineSegments geometry={floor}>
+        <lineBasicMaterial color="#ffffff" transparent opacity={0.75} />
+      </lineSegments>
+      {towers.map(([px, py, w, h, z]) => (
+        <mesh key={`${px}-${py}`} position={toWorld(px, py, z)}>
+          <boxGeometry args={[(w / 100) * 1.2, (h / 100) * 1.2, 0.8]} />
+          <meshStandardMaterial color="#8d909c" metalness={0.6} roughness={0.2} transparent opacity={0.5} />
+        </mesh>
+      ))}
+      {paths.map((p, i) => (
+        <group key={i}>
+          <mesh geometry={p.geometry}>
+            <meshBasicMaterial color="#ffffff" transparent opacity={0.9} toneMapped={false} />
+          </mesh>
+          <mesh ref={(m) => void (lights.current[i] = m)}>
+            <sphereGeometry args={[0.07, 12, 12]} />
+            <meshBasicMaterial color="#ffffff" toneMapped={false} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState> }) {
+  const root = useRef<THREE.Group>(null);
+  const panels = useRef<(THREE.Group | null)[]>([]);
+  const textures = useMemo(() => HERO_PANELS.map((p) => heroTexture(p.id)), []);
+  useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
+  const homes = useMemo(() => new Map<THREE.Group, THREE.Vector3>(), []);
+
+  useFrame(({ clock }) => {
+    const s = journey.current.s;
+    if (!root.current) return;
+    root.current.visible = s < 0.98;
+    const t = clock.elapsedTime;
+    const away = Math.min(1, Math.max(0, s));
+    panels.current.forEach((g, i) => {
+      if (!g) return;
+      let home = homes.get(g);
+      if (!home) homes.set(g, (home = g.position.clone()));
+      // Float, then clear the camera's path sideways as it flies through.
+      const push = 1 + away * away * 1.6;
+      g.position.set(
+        home.x * push + Math.sin(t * 0.4 + i * 2) * 0.05,
+        home.y * push + Math.sin(t * 0.6 + i * 1.7) * 0.09,
+        home.z,
+      );
+      g.rotation.y = Math.sin(t * 0.35 + i) * 0.07 + away * (home.x < 0 ? 0.7 : -0.7);
+      g.rotation.x = Math.cos(t * 0.3 + i * 1.3) * 0.035;
+    });
+  });
+
+  return (
+    <group ref={root} position={ZONES[0]}>
+      {HERO_PANELS.map((p, i) => (
+        <GlassPanel key={p.id} ref={(g) => void (panels.current[i] = g)} quad={p.quad} z={p.z} map={textures[i]} />
+      ))}
+      <Globe />
+      <Platform />
+      <Architecture />
+    </group>
+  );
+}
