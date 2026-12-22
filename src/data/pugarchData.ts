@@ -435,6 +435,112 @@ export const PRODUCT_TILES: ProductTile[] = [
   },
 ];
 
+export type IndustryKey =
+  | 'government'
+  | 'fmcg'
+  | 'school'
+  | 'facility-management'
+  | 'mining'
+  | 'security-guard'
+  | 'agriculture'
+  | 'logistics'
+  | 'other';
+
+export type IndustryIconKey =
+  | 'government'
+  | 'fmcg'
+  | 'school'
+  | 'facility'
+  | 'mining'
+  | 'security'
+  | 'agriculture'
+  | 'logistics'
+  | 'other';
+
+export interface IndustryItem {
+  id: IndustryKey;
+  index: string;
+  name: string;
+  subtitle: string;
+  capability: string;
+  icon: IndustryIconKey;
+}
+
+export const INDUSTRIES: IndustryItem[] = [
+  {
+    id: 'government',
+    index: '01',
+    name: 'Government',
+    subtitle: 'Public portals & GIS telemetry',
+    capability: 'E-Governance, Land Records & Spatial KML Dashboards',
+    icon: 'government',
+  },
+  {
+    id: 'fmcg',
+    index: '02',
+    name: 'FMCG',
+    subtitle: 'Beat routes & offline order sync',
+    capability: 'Offline-First Retail & Distributor Field Sync',
+    icon: 'fmcg',
+  },
+  {
+    id: 'logistics',
+    index: '03',
+    name: 'Logistics',
+    subtitle: 'Dispatch, procurement & route telemetry',
+    capability: 'Verified Supply Dispatch & Multi-Hub Coordination',
+    icon: 'logistics',
+  },
+  {
+    id: 'school',
+    index: '04',
+    name: 'School',
+    subtitle: 'Campus workflows & parent alerts',
+    capability: 'Smart Attendance, Shift Rosters & Campus Administration',
+    icon: 'school',
+  },
+  {
+    id: 'facility-management',
+    index: '05',
+    name: 'Facility Management',
+    subtitle: 'QR equipment & SLA maintenance',
+    capability: 'QR Asset Audits & Automated Preventive SLA Tickets',
+    icon: 'facility',
+  },
+  {
+    id: 'mining',
+    index: '06',
+    name: 'Mining',
+    subtitle: 'Site geofencing & safety logs',
+    capability: '100m Perimeter Check & Remote Site Shift Compliance',
+    icon: 'mining',
+  },
+  {
+    id: 'security-guard',
+    index: '07',
+    name: 'Security Guard',
+    subtitle: 'AI Face-ID & 100m perimeter check',
+    capability: 'Biometric Face-ID & Live Checkpoint Patrols',
+    icon: 'security',
+  },
+  {
+    id: 'agriculture',
+    index: '08',
+    name: 'Agriculture',
+    subtitle: 'Field data & spatial KML maps',
+    capability: 'Geo-Tagged Plot Surveys & Offline Rural Capture',
+    icon: 'agriculture',
+  },
+  {
+    id: 'other',
+    index: '09',
+    name: 'Other',
+    subtitle: 'Cross-industry & custom web engineering',
+    capability: 'Corporate Web Architecture & Bespoke Digital Portals',
+    icon: 'other',
+  },
+];
+
 export interface LiveProject {
   id: string;
   index: string;
@@ -444,55 +550,72 @@ export interface LiveProject {
   category: string;
   description: string;
   accent: 'red' | 'blue';
+  /** Industry tags for flexible mapping; empty or ['other'] automatically groups under Other. */
+  industries: IndustryKey[];
+  status?: 'live' | 'platform';
+  highlights?: string[];
   image?: string;
   protoKey?: PrototypeKey;
 }
 
 export const LIVE_PROJECTS: LiveProject[] = [
   {
-    id: 'website-development',
-    index: '01',
-    name: 'Website Development',
-    domain: 'www.pugarch.in',
-    url: 'https://www.pugarch.in/',
-    category: 'Web Engineering',
-    description: 'Responsive, SEO-ready corporate websites and modern web portals.',
-    accent: 'blue',
-    image: '/assets/projects/website-development.jpg',
-  },
-  {
     id: 'bhulekh',
-    index: '02',
+    index: '01',
     name: 'Bhulekh Portal',
     domain: 'bhulekh.pugarch.in',
     url: 'https://bhulekh.pugarch.in/',
     category: 'Land Records & GIS',
-    description: 'Digital land record indexing and structured GIS workflow platform.',
+    description: 'Digital land record indexing and structured GIS workflow platform for public-sector departments.',
     accent: 'red',
+    industries: ['government'],
+    status: 'live',
+    highlights: ['Land Record Indexing', 'Structured GIS Layers', 'Audit-Ready Workflows'],
     image: '/assets/projects/bhulekh.jpg',
   },
   {
-    id: 'fsm-live',
-    index: '03',
-    name: 'PugArch FSM',
-    domain: 'fsm.pugarch.in',
-    url: 'https://fsm.pugarch.in/',
-    category: 'Field Service Suite',
-    description: 'Field force tracking with beat management and offline mobile sync.',
-    accent: 'blue',
-    image: '/assets/projects/fsm-live.jpg',
-    protoKey: 'fsm',
+    id: 'forest-live',
+    index: '02',
+    name: 'Forest Management',
+    domain: 'forest.pugarch.in/login',
+    url: 'https://forest.pugarch.in/login',
+    category: 'Spatial GIS & Patrol',
+    description: 'GIS command portal for conservation patrol operations, beat attendance, and KML compartment tracking.',
+    accent: 'red',
+    industries: ['government'],
+    status: 'live',
+    highlights: ['Offline KML Compartments', '±2.4m GPS Patrol Telemetry', 'Geo-Stamped Incident Proof'],
+    image: '/assets/projects/forest-live.png',
+    protoKey: 'forest',
   },
   {
     id: 'sahaj',
-    index: '04',
+    index: '03',
     name: 'Sahaj Portal',
     domain: 'sahaj.pugarch.in',
     url: 'https://sahaj.pugarch.in/',
     category: 'Digital Operations',
-    description: 'Unified web app simplifying multi-step citizen and team workflows.',
+    description: 'Unified web platform simplifying multi-step citizen services and departmental operational workflows.',
     accent: 'red',
+    industries: ['government'],
+    status: 'live',
+    highlights: ['Role-Based Case Tracking', 'Document Verification', 'Automated Citizen Alerts'],
     image: '/assets/projects/sahaj.jpg',
+  },
+  {
+    id: 'fsm-live',
+    index: '04',
+    name: 'PugArch FSM',
+    domain: 'fsm.pugarch.in',
+    url: 'https://fsm.pugarch.in/',
+    category: 'Field Service Suite',
+    description: 'Field force tracking with GPS beat management, offline SQLite order capture, and receipt OCR claims.',
+    accent: 'blue',
+    industries: ['fmcg'],
+    status: 'live',
+    highlights: ['GPS Beat Routing', 'Zero-Signal Offline Sync', 'Receipt OCR Expense Claims'],
+    image: '/assets/projects/fsm-live.jpg',
+    protoKey: 'fsm',
   },
   {
     id: 'jsgsmile-live',
@@ -501,24 +624,113 @@ export const LIVE_PROJECTS: LiveProject[] = [
     domain: 'jsgsmile.in',
     url: 'https://jsgsmile.in/',
     category: 'SHG & E-Procurement',
-    description: 'SHG marketplace & e-procurement portal with verified vendors.',
+    description: 'SHG marketplace, dispatch coordination, and e-procurement portal with verified vendors and L1 bidding.',
     accent: 'blue',
+    industries: ['logistics', 'government'],
+    status: 'live',
+    highlights: ['EntityLocker KYC', 'L1 Tender Evaluation', 'Verified Dispatch & Audit Trail'],
     image: '/assets/projects/jsgsmile-live.jpg',
     protoKey: 'jsgsmile',
   },
   {
-    id: 'forest-live',
+    id: 'ems-school',
     index: '06',
-    name: 'Forest Management',
-    domain: 'forest.pugarch.in/login',
-    url: 'https://forest.pugarch.in/login',
-    category: 'Spatial GIS & Patrol',
-    description: 'GIS command portal for patrol operations and KML compartment tracking.',
+    name: 'PugArch EMS',
+    domain: 'ems.pugarch.in/live-sandbox',
+    url: 'https://ems.pugarch.in/live-sandbox',
+    category: 'Campus & Workforce OS',
+    description: 'Biometric AI Face-ID attendance, GPS check-ins, dynamic shift rosters, and statutory payroll exports.',
+    accent: 'blue',
+    industries: ['school'],
+    status: 'platform',
+    highlights: ['99.4% Face Match Accuracy', '100m Campus Geofencing', 'Automated Shift & Payroll'],
+    protoKey: 'ems',
+  },
+  {
+    id: 'facility-ops',
+    index: '07',
+    name: 'Facility Management Solution',
+    domain: 'facility.pugarch.in/qr-audits',
+    url: 'https://facility.pugarch.in/qr-audits',
+    category: 'Infra & Asset Audits',
+    description: 'Multi-site building operations command center with QR-tagged equipment inspections and SLA escalation.',
+    accent: 'blue',
+    industries: ['facility-management'],
+    status: 'platform',
+    highlights: ['QR Asset Tags', 'Preventive HVAC/DG PM', '98.6% Asset Uptime'],
+    protoKey: 'facility',
+  },
+  {
+    id: 'mining-ops',
+    index: '08',
+    name: 'Mining Fleet & Safety',
+    domain: 'fsm.pugarch.in',
+    url: 'https://fsm.pugarch.in/',
+    category: 'Remote Site Telemetry',
+    description: 'Geo-fenced perimeter shift tracking, incident photo/video proof, and offline-first sync for remote sites.',
+    accent: 'blue',
+    industries: ['mining'],
+    status: 'platform',
+    highlights: ['100m Zone Geofencing', 'Photo/Video Safety Logs', 'Zero-Signal Field Sync'],
+    protoKey: 'fsm',
+  },
+  {
+    id: 'security-guard-ops',
+    index: '09',
+    name: 'Guard Patrol & SOS',
+    domain: 'ems.pugarch.in/live-sandbox',
+    url: 'https://ems.pugarch.in/live-sandbox',
+    category: 'Biometric Patrol & SOS',
+    description: 'Live night-patrol checkpoint verification with anti-spoof Face-ID, QR/NFC scans, and instant SOS alerts.',
     accent: 'red',
-    image: '/assets/projects/forest-live.png',
+    industries: ['security-guard'],
+    status: 'platform',
+    highlights: ['Anti-Spoof Face-ID', 'QR/NFC Checkpoint Scans', 'Live GPS SOS Alerts'],
+    protoKey: 'ems',
+  },
+  {
+    id: 'agriculture-ops',
+    index: '10',
+    name: 'AgriField & Supply',
+    domain: 'forest.pugarch.in/kml-command',
+    url: 'https://forest.pugarch.in/kml-command',
+    category: 'Spatial Plot Telemetry',
+    description: 'Field officer visits, geo-tagged crop and soil inspection forms, and offline rural data capture.',
+    accent: 'red',
+    industries: ['agriculture'],
+    status: 'platform',
+    highlights: ['KML Plot Mapping', 'Custom Crop Survey Forms', 'Offline Rural Sync'],
     protoKey: 'forest',
   },
+  {
+    id: 'website-development',
+    index: '11',
+    name: 'Website Development',
+    domain: 'www.pugarch.in',
+    url: 'https://www.pugarch.in/',
+    category: 'Web Engineering',
+    description: 'Responsive, SEO-ready corporate websites, interactive brand experiences, and modern web portals.',
+    accent: 'blue',
+    industries: ['other'],
+    status: 'live',
+    highlights: ['Next.js & React Architecture', 'Interactive 3D & Motion', 'WCAG AA Performance'],
+    image: '/assets/projects/website-development.jpg',
+  },
 ];
+
+/** Returns all portals mapped to an industry; unmapped portals automatically fall back to 'other'. */
+export function getPortalsForIndustry(industry: IndustryKey): LiveProject[] {
+  if (industry === 'other') {
+    return LIVE_PROJECTS.filter(
+      (portal) => !portal.industries || portal.industries.length === 0 || portal.industries.includes('other'),
+    );
+  }
+  return LIVE_PROJECTS.filter((portal) => portal.industries?.includes(industry));
+}
+
+export function getPortalCountForIndustry(industry: IndustryKey): number {
+  return getPortalsForIndustry(industry).length;
+}
 
 export interface BlogArticle {
   id: string;

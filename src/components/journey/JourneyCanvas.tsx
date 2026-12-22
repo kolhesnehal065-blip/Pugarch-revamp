@@ -10,6 +10,7 @@ import { HeroWorld } from './HeroWorld';
 import type { JourneyState } from './journey';
 import { Ribbons } from './Ribbons';
 import { CameraRig, Lighting } from './Stage';
+import { WorkWorld } from './WorkWorld';
 
 export default function JourneyCanvas({
   journey,
@@ -33,6 +34,7 @@ export default function JourneyCanvas({
       <HeroWorld journey={journey} />
       <AboutWorld journey={journey} />
       <FoundationWorld journey={journey} />
+      <WorkWorld journey={journey} />
       <Ribbons journey={journey} />
       <Cubes journey={journey} />
     </Canvas>

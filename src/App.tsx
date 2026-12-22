@@ -543,7 +543,7 @@ export default function App() {
                 {(
                   [
                     { id: 'home', routeKey: 'home', label: 'Home' },
-                    { id: 'services', routeKey: 'home', label: 'Services', sectionId: 'home-services' },
+                    { id: 'services', routeKey: 'services', label: 'Services' },
                     { id: 'about', routeKey: 'home', label: 'About Us', sectionId: 'home-about' },
                     { id: 'work', routeKey: 'home', label: 'Products', sectionId: 'home-products' },
                     { id: 'blogs', routeKey: 'blogs', label: 'Blog' },
