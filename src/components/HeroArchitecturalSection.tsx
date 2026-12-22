@@ -559,7 +559,7 @@ export function HeroArchitecturalSection({
       </div>
 
       {/* Editorial Foreground Content */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 lg:pt-16 pb-10 sm:pb-16 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 lg:pt-16 pb-10 sm:pb-16 flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
           <div ref={heroTextRef} className="flex flex-col items-start text-left">
             {/* Editorial Eyebrow */}

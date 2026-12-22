@@ -77,8 +77,435 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   };
 
   return (
-    <main className="relative z-10 pt-10 sm:pt-12 pb-24 font-sans bg-gradient-to-b from-[#FAF6F0] via-[#F4EFE8] to-[#EDE3D5]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className="relative z-10 pb-24 font-sans bg-gradient-to-b from-[#FAF6F0] via-[#F4EFE8] to-[#EDE3D5]">
+      {(() => {
+        const heroMeta: Record<
+          PoliciesPageProps['policyType'],
+          { eyebrow: string; lead: string; accent: string; image: string }
+        > = {
+          'legal-about': {
+            eyebrow: 'About Us',
+            lead: 'Our',
+            accent: 'Story',
+            image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80',
+          },
+          'legal-contact': {
+            eyebrow: 'Legal & Compliance',
+            lead: 'Contact',
+            accent: 'Us',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80',
+          },
+          privacy: {
+            eyebrow: 'Legal & Compliance',
+            lead: 'Privacy',
+            accent: 'Policy',
+            image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=2000&q=80',
+          },
+          terms: {
+            eyebrow: 'Legal & Compliance',
+            lead: 'Terms &',
+            accent: 'Conditions',
+            image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=2000&q=80',
+          },
+          'whatsapp-policy': {
+            eyebrow: 'Legal & Compliance',
+            lead: 'WhatsApp',
+            accent: 'Policy',
+            image: 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=2000&q=80',
+          },
+        };
+        const currentHero = heroMeta[policyType];
+        return (
+          <section
+            aria-label={`${currentHero.lead} ${currentHero.accent} Hero`}
+            className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1A1115] mb-10 sm:mb-12"
+          >
+            <div
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-55"
+              style={{
+                backgroundImage: `url('${currentHero.image}')`,
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-[#1A1115]/70 via-[#3B1723]/60 to-[#1A1115]/85"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(216,180,138,0.22)_0%,transparent_65%)]"
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 text-center px-6 py-14">
+              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#D8B48A] mb-3">
+                {currentHero.eyebrow}
+              </p>
+              <h1
+                style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                className="text-5xl sm:text-6xl md:text-7xl font-light tracking-[-0.02em] leading-none"
+              >
+                <span className="text-[#FFFDFA]">{currentHero.lead} </span>
+                <span className="text-[#D8B48A] opacity-90">{currentHero.accent}</span>
+              </h1>
+            </div>
+          </section>
+        );
+      })()}
+      {(() => {
+        const EDITORIAL_PAGES: Record<
+          PoliciesPageProps['policyType'],
+          {
+            sec1Eyebrow: string;
+            sec1Lead: string;
+            sec1Accent: string;
+            sec1Paragraphs: string[];
+            darkCardLabel: string;
+            darkCardTitle: string;
+            darkCardSubtitle: string;
+            darkCardRows: { label: string; value: string }[];
+            lightCardLabel: string;
+            lightCardBullets: string[];
+            card1Title: string;
+            card1Body: string;
+            card2Title: string;
+            card2Body: string;
+            sec3Eyebrow: string;
+            sec3Lead: string;
+            sec3Accent: string;
+            sec3Paragraphs: string[];
+            sec3Quote: string;
+          }
+        > = {
+          'legal-about': {
+            sec1Eyebrow: 'Our Purpose',
+            sec1Lead: 'Empowering Organizations,',
+            sec1Accent: 'Curating Digital Communication',
+            sec1Paragraphs: [
+              'PugArch Technology Pvt Ltd is a registered technology services and software platform provider incorporated under the Companies Act, 2013. We specialize in developing and deploying advanced digital communication platforms that enable seamless, secure, and efficient communication for organizations across various sectors.',
+              'Our expertise lies in integrating modern messaging technologies, including WhatsApp Business APIs, SMS gateways, email automation, and custom communication solutions. We serve as a technology enabler, providing the infrastructure and tools that organizations need to connect with their stakeholders effectively.',
+              'With a strong foundation in software development, cloud computing, and API integration, we deliver scalable, compliant, and enterprise-grade solutions tailored to the evolving needs of businesses, government bodies, and institutions.',
+            ],
+            darkCardLabel: 'Corporate Profile',
+            darkCardTitle: 'PugArch Technology Pvt Ltd',
+            darkCardSubtitle: 'Incorporated under Companies Act, 2013',
+            darkCardRows: [
+              { label: 'Headquarters', value: 'Nagpur, Maharashtra' },
+              { label: 'Branch Office', value: 'Mumbai, Maharashtra' },
+              { label: 'Certifications', value: 'ISO 9001 · 20000-1 · 27001' },
+              { label: 'Contact', value: 'info@pugarch.in' },
+            ],
+            lightCardLabel: 'Core Capabilities',
+            lightCardBullets: [
+              '• WhatsApp Business API & Messaging Automation',
+              '• Enterprise Software & Cloud Platforms',
+              '• Government & Institutional Digital Systems',
+              '• Secure API Integrations & Compliance Tooling',
+            ],
+            card1Title: 'Our Vision',
+            card1Body:
+              'To be a trusted leader in digital communication and enterprise software—transforming how organizations connect with citizens, customers, and stakeholders through reliable, compliant, and purpose-built technology.',
+            card2Title: 'Our Mission',
+            card2Body:
+              'We aim to deliver secure, scalable, and user-centric communication platforms by integrating modern messaging APIs, cloud engineering, and strict compliance standards—ensuring every deployment creates lasting operational value.',
+            sec3Eyebrow: 'Compliance & Standards',
+            sec3Lead: 'The Fusion of',
+            sec3Accent: 'Trust & Engineering',
+            sec3Paragraphs: [
+              'PugArch Technology Pvt Ltd operates strictly as a technology service provider and platform enabler. All communication workflows, WhatsApp Business API integrations, and enterprise software deployments are engineered with data privacy, opt-in consent, and regulatory compliance at the core.',
+              'Certified under ISO 9001, ISO 20000-1, and ISO 27001, our engineering and compliance teams work together to ensure every solution is structurally robust, auditable, and delivered with professionalism.',
+            ],
+            sec3Quote:
+              '"Two commitments, one shared purpose — building digital infrastructure with security, clarity, and lasting impact."',
+          },
+          'legal-contact': {
+            sec1Eyebrow: 'Support & Offices',
+            sec1Lead: 'Connect With',
+            sec1Accent: 'Our Engineering & Support Team',
+            sec1Paragraphs: [
+              'We are here to help with any inquiries regarding our technology services, enterprise deployments, WhatsApp Business API integrations, or compliance documentation.',
+              'Our registered headquarters in Nagpur and branch office in Mumbai coordinate closely to support government departments, institutions, and enterprise clients across India.',
+              'For technical support, onboarding, or compliance clarifications, reach out to our team directly via email or phone during business hours.',
+            ],
+            darkCardLabel: 'Registered Office',
+            darkCardTitle: 'PugArch Technology Pvt Ltd',
+            darkCardSubtitle: 'Nagpur, Maharashtra · HQ',
+            darkCardRows: [
+              { label: 'Address', value: 'L-18 LIG Mahada Colony, Laxman Nagar, Manewada, Nagpur - 440027' },
+              { label: 'Email', value: 'info@pugarch.in' },
+              { label: 'Phone', value: '+91 8180006916' },
+              { label: 'Hours', value: 'Mon – Sat, 10:00 AM – 6:30 PM' },
+            ],
+            lightCardLabel: 'Mumbai Branch Office',
+            lightCardBullets: [
+              '• Off No. 128, 1st Floor, Raghuleela Mega Mall',
+              '• Boraspada Road, Behind Poisar Bus Depot',
+              '• Kandivali (W), Mumbai - 400067, Maharashtra',
+              '• Direct Support: info@pugarch.in',
+            ],
+            card1Title: 'Direct Communication',
+            card1Body:
+              'Reach our compliance, privacy, and enterprise support desk directly at info@pugarch.in or +91 8180006916 for prompt assistance with your deployment or account.',
+            card2Title: 'Response Commitment',
+            card2Body:
+              'We value your time. All official inquiries, technical support tickets, and compliance requests are acknowledged within one business day by our dedicated operations team.',
+            sec3Eyebrow: 'Important Notice',
+            sec3Lead: 'Transparent',
+            sec3Accent: 'Support & Accountability',
+            sec3Paragraphs: [
+              'PugArch Technology Pvt Ltd provides direct, accountable support for all software platforms and communication infrastructure we operate.',
+              'Please include your organization name and relevant reference details when contacting our compliance or technical teams so we can assist you efficiently.',
+            ],
+            sec3Quote:
+              '"Clear communication and responsive support — the foundation of every long-term partnership."',
+          },
+          privacy: {
+            sec1Eyebrow: 'ISO/IEC 27001:2022 & India IT Act',
+            sec1Lead: 'Your Privacy &',
+            sec1Accent: 'Data Security First',
+            sec1Paragraphs: [
+              'This Privacy Policy describes how PugArch Technology Pvt Ltd ("we," "us," or "our") collects, uses, stores, and protects your personal information when you use our website, services, and communication platforms.',
+              'We collect only the information necessary to deliver our services—such as contact details, organization metadata, and opt-in communication records—and never sell or rent personal data to third parties.',
+              'All data processing follows strict ISO/IEC 27001:2022 security controls and applicable Indian data protection regulations.',
+            ],
+            darkCardLabel: 'Data Controller',
+            darkCardTitle: 'PugArch Technology Pvt Ltd',
+            darkCardSubtitle: 'Last Updated: February 5, 2026',
+            darkCardRows: [
+              { label: 'Standard', value: 'ISO/IEC 27001:2022' },
+              { label: 'Jurisdiction', value: 'India IT Act & Rules' },
+              { label: 'Privacy Desk', value: 'info@pugarch.in' },
+              { label: 'Location', value: 'Nagpur, Maharashtra' },
+            ],
+            lightCardLabel: 'Your Rights & Controls',
+            lightCardBullets: [
+              '• Access, review, or update your personal data',
+              '• Request deletion or opt-out of communications',
+              '• End-to-end encrypted data transmission',
+              '• Strict purpose-limited data retention',
+            ],
+            card1Title: 'Data Security',
+            card1Body:
+              'We implement industry-standard encryption, role-based access controls, and continuous security monitoring to safeguard all user and institutional data against unauthorized access.',
+            card2Title: 'WhatsApp & API Privacy',
+            card2Body:
+              'When interacting via WhatsApp Business API, messages are processed solely for service delivery and support, with full respect for user opt-in consent and Meta platform policies.',
+            sec3Eyebrow: 'Governance & Retention',
+            sec3Lead: 'Accountable',
+            sec3Accent: 'Data Stewardship',
+            sec3Paragraphs: [
+              'We retain personal information only for as long as necessary to fulfill the purposes outlined in this policy or as required by applicable law.',
+              'For any privacy-related requests, data access inquiries, or grievance redressal, please contact our Data Protection Officer at info@pugarch.in.',
+            ],
+            sec3Quote:
+              '"Privacy is not an afterthought — it is engineered into every layer of our platforms."',
+          },
+          terms: {
+            sec1Eyebrow: 'Service Agreement',
+            sec1Lead: 'Clear Terms,',
+            sec1Accent: 'Reliable Partnerships',
+            sec1Paragraphs: [
+              'These Terms and Conditions govern your access to and use of the websites, software platforms, APIs, and digital communication services provided by PugArch Technology Pvt Ltd.',
+              'By accessing or using our platforms, you agree to comply with these terms, applicable laws, and acceptable use standards.',
+              'Our services are designed for authorized organizational, institutional, and enterprise use with clear service-level commitments.',
+            ],
+            darkCardLabel: 'Legal Framework',
+            darkCardTitle: 'PugArch Technology Pvt Ltd',
+            darkCardSubtitle: 'Governing Terms of Service',
+            darkCardRows: [
+              { label: 'Entity', value: 'Private Limited Company' },
+              { label: 'Governing Law', value: 'Laws of India' },
+              { label: 'Jurisdiction', value: 'Nagpur, Maharashtra' },
+              { label: 'Inquiries', value: 'info@pugarch.in' },
+            ],
+            lightCardLabel: 'Acceptable Use',
+            lightCardBullets: [
+              '• Authorized organizational & enterprise access only',
+              '• Compliance with anti-spam & messaging laws',
+              '• Protection of intellectual property & trademarks',
+              '• Respect for platform security & rate limits',
+            ],
+            card1Title: 'Intellectual Property',
+            card1Body:
+              'All software, architectures, interfaces, and brand assets on our platforms remain the intellectual property of PugArch Technology Pvt Ltd unless explicitly licensed otherwise.',
+            card2Title: 'Service Availability',
+            card2Body:
+              'We strive for high availability and continuous reliability across all hosted platforms, with scheduled maintenance communicated in advance to enterprise clients.',
+            sec3Eyebrow: 'Dispute Resolution',
+            sec3Lead: 'Fairness &',
+            sec3Accent: 'Legal Clarity',
+            sec3Paragraphs: [
+              'Any disputes arising under these Terms and Conditions shall be governed by the laws of India, with exclusive jurisdiction in the courts of Nagpur, Maharashtra.',
+              'We reserve the right to update these terms periodically to reflect service enhancements or regulatory updates.',
+            ],
+            sec3Quote:
+              '"Transparent terms build the confidence required for mission-critical digital operations."',
+          },
+          'whatsapp-policy': {
+            sec1Eyebrow: 'WhatsApp Business Platform Compliance',
+            sec1Lead: 'Transparent',
+            sec1Accent: 'WhatsApp Communication',
+            sec1Paragraphs: [
+              'This WhatsApp service is operated by PugArch Technology Pvt Ltd, a private technology service provider, using the official WhatsApp Business Platform API.',
+              'We use WhatsApp strictly to deliver service notifications, transactional updates, and authorized support communications to users who have explicitly opted in.',
+              'We never send unsolicited promotional broadcasts, and users can opt out at any time by replying STOP or contacting our support team.',
+            ],
+            darkCardLabel: 'Service Operator',
+            darkCardTitle: 'PugArch Technology Pvt Ltd',
+            darkCardSubtitle: 'Last Updated: February 5, 2026',
+            darkCardRows: [
+              { label: 'Type', value: 'Technology Service Provider' },
+              { label: 'Office', value: 'Nagpur, Maharashtra - 440027' },
+              { label: 'Email', value: 'info@pugarch.in' },
+              { label: 'Phone', value: '+91 8180006916' },
+            ],
+            lightCardLabel: 'User Controls',
+            lightCardBullets: [
+              '• Explicit opt-in consent required before messaging',
+              '• Instant opt-out anytime via STOP or support',
+              '• WhatsApp data never sold or shared for marketing',
+              '• Full compliance with WhatsApp Business Policies',
+            ],
+            card1Title: 'Opt-In & Consent',
+            card1Body:
+              'Messages are sent only after verifiable user consent. Every communication template is pre-approved and purpose-bound to service delivery or support.',
+            card2Title: 'Data & Policy Compliance',
+            card2Body:
+              'All WhatsApp Business API traffic is encrypted in transit and handled in full compliance with Meta WhatsApp Business & Commerce Policies and Indian IT regulations.',
+            sec3Eyebrow: 'Support & Opt-Out',
+            sec3Lead: 'User-First',
+            sec3Accent: 'Messaging Standards',
+            sec3Paragraphs: [
+              'You retain full control over your messaging preferences. To opt out, report an issue, or request data deletion, reply STOP or email info@pugarch.in.',
+              'Our compliance team reviews all messaging workflows regularly to ensure zero-spam, high-trust communication.',
+            ],
+            sec3Quote:
+              '"Respecting user consent is the cornerstone of every message we deliver."',
+          },
+        };
+        const page = EDITORIAL_PAGES[policyType];
+        return (
+        <div className="animate-fade-slide-up">
+          {/* Section 1: 2-Column Editorial Layout */}
+          <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Left Column: Narrative */}
+              <div className="lg:col-span-7 space-y-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9E7D56]">
+                  {page.sec1Eyebrow}
+                </p>
+                <h2
+                  style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                  className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.02em] leading-[1.15] text-[#1A1115]"
+                >
+                  {page.sec1Lead}{' '}
+                  <span className="text-[#9E7D56]">{page.sec1Accent}</span>
+                </h2>
+                <div className="w-16 h-[1px] bg-[#D8B48A]" />
+
+                <div className="space-y-5 text-[#5B4E53] text-base leading-relaxed pt-2">
+                  {page.sec1Paragraphs.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Column: Framed Cards */}
+              <div className="lg:col-span-5 space-y-8">
+                <div className="p-3 rounded-[28px] border border-[#D8B48A]/70 bg-[#FFFDFA]/60 shadow-[0_18px_45px_-15px_rgba(26,17,21,0.08)]">
+                  <div className="rounded-[20px] bg-gradient-to-br from-[#1A1115] via-[#2A161E] to-[#4A1728] p-7 sm:p-8 text-[#FFFDFA] space-y-5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#D8B48A]">
+                        {page.darkCardLabel}
+                      </span>
+                      <Building2 className="w-4 h-4 text-[#D8B48A]" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-semibold tracking-tight">{page.darkCardTitle}</h3>
+                      <p className="text-xs text-[#D8B48A] mt-1">{page.darkCardSubtitle}</p>
+                    </div>
+                    <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-[#E8DFD5]">
+                      {page.darkCardRows.map((row) => (
+                        <div key={row.label} className="flex justify-between gap-4">
+                          <span className="text-[#D8B48A] shrink-0">{row.label}</span>
+                          <span className="font-medium text-right">{row.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-[28px] border border-[#D8B48A]/70 bg-[#FFFDFA]/60 shadow-[0_18px_45px_-15px_rgba(26,17,21,0.08)]">
+                  <div className="rounded-[20px] bg-[#FAF6F0] border border-[#E8DFD5] p-6 sm:p-7 space-y-3">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#9E7D56]">
+                      {page.lightCardLabel}
+                    </span>
+                    <ul className="space-y-2 text-sm text-[#5B4E53]">
+                      {page.lightCardBullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 2: Warm Gold/Taupe Band with 2 Side-by-Side Cards */}
+          <section className="w-full bg-[#B19169] py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="rounded-xl bg-[#FAF6F0] border border-[#E8DFD5] shadow-[0_20px_50px_-15px_rgba(26,17,21,0.18)] overflow-hidden flex flex-col justify-between">
+                <div className="p-8 sm:p-10 space-y-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9E7D56]">
+                    {page.card1Title}
+                  </p>
+                  <div className="w-12 h-[1px] bg-[#D8B48A]" />
+                  <p className="text-[#5B4E53] text-base leading-relaxed pt-1">
+                    {page.card1Body}
+                  </p>
+                </div>
+                <div className="h-3 w-full bg-gradient-to-r from-[#9E7D56] via-[#B19169] to-[#8C6D47]" />
+              </div>
+
+              <div className="rounded-xl bg-[#FAF6F0] border border-[#E8DFD5] shadow-[0_20px_50px_-15px_rgba(26,17,21,0.18)] overflow-hidden flex flex-col justify-between">
+                <div className="p-8 sm:p-10 space-y-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9E7D56]">
+                    {page.card2Title}
+                  </p>
+                  <div className="w-12 h-[1px] bg-[#D8B48A]" />
+                  <p className="text-[#5B4E53] text-base leading-relaxed pt-1">
+                    {page.card2Body}
+                  </p>
+                </div>
+                <div className="h-3 w-full bg-gradient-to-r from-[#9E7D56] via-[#B19169] to-[#8C6D47]" />
+              </div>
+            </div>
+          </section>
+
+          {/* Section 3: Centered Editorial Section */}
+          <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9E7D56]">
+              {page.sec3Eyebrow}
+            </p>
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-[#1A1115]"
+            >
+              {page.sec3Lead} <span className="text-[#9E7D56]">{page.sec3Accent}</span>
+            </h2>
+            <div className="space-y-4 text-[#5B4E53] text-sm sm:text-base leading-relaxed pt-2">
+              {page.sec3Paragraphs.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+            <blockquote className="pt-4 inline-flex items-center gap-3 text-left border-l-2 border-[#9E7D56] pl-4 text-sm italic text-[#5B4E53]">
+              {page.sec3Quote}
+            </blockquote>
+          </section>
+        </div>
+        );
+      })()}
+      {false && (
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Legal & Compliance Quick Switcher */}
         <div
           className="flex flex-wrap gap-1.5 p-1.5 bg-[#FFFDFA]/90 backdrop-blur-md border border-[#E8DFD5] rounded-2xl mb-8 w-full sm:w-fit shadow-(--shadow-soft)"
@@ -111,53 +538,12 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           ))}
         </div>
 
-        <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-8 items-start">
-          {/* Sticky Table of Contents Sidebar */}
-          <aside className="hidden lg:block sticky top-24 space-y-4">
-            <div className="p-5 rounded-2xl bg-[#FFFDFA]/95 backdrop-blur-xs border border-[#E8DFD5] shadow-(--shadow-soft)">
-              <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#8C7A6B] mb-3">
-                On This Page
-              </div>
-              <nav className="space-y-1 max-h-[58vh] overflow-y-auto pr-1" aria-label="Section navigation">
-                {tocItems.map((item) => {
-                  const isActive = activeId === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => scrollToSection(item.id)}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs leading-snug transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-[#641B34]/10 text-[#641B34] font-semibold border-l-2 border-[#641B34]'
-                          : 'text-[#5B4E53] hover:text-[#1A1115] hover:bg-[#FAF6F0]'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#FAF6F0]/95 border border-[#E8DFD5] text-xs space-y-1.5">
-              <div className="font-semibold text-[#1A1115]">Need Clarification?</div>
-              <p className="text-[#5B4E53] leading-relaxed">
-                Contact our compliance &amp; privacy team directly.
-              </p>
-              <a
-                href="mailto:info@pugarch.in"
-                className="inline-block text-[#641B34] font-semibold hover:underline pt-0.5"
-              >
-                info@pugarch.in →
-              </a>
-            </div>
-          </aside>
-
+        <div className="w-full">
           {/* Main Readable Policy Column */}
           <div ref={articleRef} className="min-w-0">
 
-        {policyType === 'legal-about' && (
-          <article className="space-y-5 animate-fade-slide-up">
+        {false && (
+          <article className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fade-slide-up [&>.legal-hero-card]:lg:col-span-2">
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8 space-y-5">
@@ -431,7 +817,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'legal-contact' && (
-          <article className="space-y-5 animate-fade-slide-up">
+          <article className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fade-slide-up [&>.legal-hero-card]:lg:col-span-2">
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
@@ -637,7 +1023,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'terms' && (
-          <article className="space-y-5 animate-fade-slide-up">
+          <article className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fade-slide-up [&>.legal-hero-card]:lg:col-span-2">
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
@@ -1178,7 +1564,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'privacy' && (
-          <article className="space-y-5 animate-fade-slide-up">
+          <article className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fade-slide-up [&>.legal-hero-card]:lg:col-span-2">
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
@@ -1711,7 +2097,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         )}
 
         {policyType === 'whatsapp-policy' && (
-          <article className="space-y-5 animate-fade-slide-up">
+          <article className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fade-slide-up [&>.legal-hero-card]:lg:col-span-2">
             <header className="legal-hero-card">
               <div className="legal-hero-bar-emerald" />
               <div className="p-6 sm:p-8">
@@ -2468,6 +2854,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           </div>
         </div>
       </div>
+      )}
     </main>
   );
 }

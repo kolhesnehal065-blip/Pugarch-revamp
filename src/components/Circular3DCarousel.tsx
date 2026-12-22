@@ -34,12 +34,12 @@ function computeMetrics(viewportWidth: number): StageMetrics {
   if (viewportWidth < 640) {
     const cardWidth = Math.min(330, Math.max(270, Math.round(viewportWidth - 40)));
     const cardHeight = Math.round(cardWidth * 0.68);
-    return { cardWidth, cardHeight, gap: 48 };
+    return { cardWidth, cardHeight, gap: 64 };
   }
   if (viewportWidth < 1024) {
-    return { cardWidth: 440, cardHeight: 300, gap: 96 };
+    return { cardWidth: 440, cardHeight: 300, gap: 140 };
   }
-  return { cardWidth: 500, cardHeight: 340, gap: 148 };
+  return { cardWidth: 500, cardHeight: 340, gap: 240 };
 }
 
 export function Circular3DCarousel({

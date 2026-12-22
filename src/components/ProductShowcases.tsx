@@ -785,7 +785,7 @@ export function ProductShowcases({
 
         {/* Sleek Floating Tablet Frame (Uniform Rounded Aluminum Rim + Glass Bezel) */}
         <div
-          className={`relative w-full flex-1 min-h-0 rounded-[22px] sm:rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#646B7A] via-[#2F3542] to-[#1A1D24] transition-all duration-500 ${isFront
+          className={`group/tablet relative w-full flex-1 min-h-0 rounded-[22px] sm:rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#646B7A] via-[#2F3542] to-[#1A1D24] transition-all duration-500 ${isFront
             ? '-translate-y-2 shadow-[0_32px_68px_-14px_rgba(10,12,18,0.55),0_12px_28px_-8px_rgba(100,27,52,0.14)]'
             : 'shadow-[0_18px_38px_-12px_rgba(10,12,18,0.32)] opacity-95'
             }`}
@@ -862,6 +862,138 @@ export function ProductShowcases({
               aria-hidden="true"
             />
           </div>
+
+          {/* Hover Side-by-Side Detail Panel (only when tablet is centered) */}
+          {isFront && (() => {
+            const SOLUTION_DETAILS: Record<string, { title: string; subtitle: string; bullets: string[] }> = {
+              forest: {
+                title: 'Forest Management Solution',
+                subtitle:
+                  '"Smart Conservation Management" – A dedicated platform for forest departments to manage operations, safety, and environmental monitoring.',
+                bullets: [
+                  'Beat-wise attendance with face recognition',
+                  'Beat inspection logs',
+                  'Wildlife monitoring',
+                  'KML-based territory mapping',
+                  'Foot patrolling logs',
+                  'Incident reporting with photo/video proof',
+                  'Offline sync-enabled dashboard',
+                ],
+              },
+              fsm: {
+                title: 'Field Management Solution',
+                subtitle:
+                  '"Revolutionizing On-Field Operations" – Perfect for sales, service, and inspection teams needing real-time coordination and tracking.',
+                bullets: [
+                  'Attendance with face recognition',
+                  'Route planning & mapping',
+                  'Tour & marketing activity logging',
+                  'Expense claim submission',
+                  'Custom data collection forms',
+                  'SOS emergency alerts',
+                  'Offline mode functionality',
+                ],
+              },
+              ems: {
+                title: 'Employee Management Solution',
+                subtitle:
+                  '"Smarter Employee Management in One Dashboard" – A complete workforce platform to manage attendance, schedules, performance, and documentation with ease.',
+                bullets: [
+                  'Face recognition attendance tracking',
+                  'GPS-based check-in/out',
+                  'Field visit scheduling & tracking',
+                  'Payroll integration',
+                  'Shift & roster management',
+                  'Performance & appraisal modules',
+                  'Employee self-service portal',
+                  'Document repository',
+                ],
+              },
+              facility: {
+                title: 'Facility Management Solution',
+                subtitle:
+                  '"Effortless Facility Oversight" – Manage workforce, assets, and maintenance schedules with one smart system.',
+                bullets: [
+                  'Real-time workforce tracking',
+                  'Asset & inventory management',
+                  'Maintenance scheduling & alerts',
+                  'Incident reporting & tracking',
+                  'Compliance & vendor management',
+                  'Multi-location dashboards',
+                ],
+              },
+            };
+            const detail = SOLUTION_DETAILS[product.uiKind];
+            const isLeftPanel = product.uiKind === 'fsm';
+            return (
+              <div
+                className={`hidden lg:flex items-stretch absolute inset-y-1 z-40 pointer-events-none opacity-0 group-hover/tablet:pointer-events-auto group-hover/tablet:opacity-100 group-hover/tablet:translate-x-0 transition-all duration-300 ease-out ${
+                  isLeftPanel
+                    ? 'right-full pr-4 -translate-x-2'
+                    : 'left-full pl-4 translate-x-2'
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="w-[340px] xl:w-[370px] rounded-2xl bg-[#141115]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(10,12,18,0.65)] flex flex-col justify-between overflow-hidden text-[#FFFDFA]">
+                  {/* Top Accent Bar */}
+                  <div className="h-1 w-full bg-gradient-to-r from-[#D8B48A] via-[#9E7D56] to-[#641B34] shrink-0" />
+
+                  <div className="p-5 xl:p-6 flex-1 flex flex-col justify-between min-h-0">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D8B48A]/40 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#D8B48A]">
+                          {product.badge}
+                        </span>
+                        <span className="text-[10px] font-mono text-[#D8B48A]/75 uppercase tracking-[0.2em]">
+                          Capabilities
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="font-jakarta text-lg font-bold text-[#FFFDFA] leading-snug tracking-tight">
+                          {detail ? detail.title : product.title}
+                        </h3>
+                        <p className="text-xs text-[#C8BEB8] leading-relaxed mt-1.5">
+                          {detail ? detail.subtitle : product.description}
+                        </p>
+                      </div>
+
+                      <div className="w-10 h-[1px] bg-[#D8B48A]/40" />
+
+                      {detail ? (
+                        <ul className="space-y-1.5">
+                          {detail.bullets.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5 text-[11.5px] text-[#EDE6E0] leading-snug">
+                              <span className="mt-0.5 w-3.5 h-3.5 rounded-full bg-[#D8B48A]/20 text-[#D8B48A] flex items-center justify-center text-[9px] font-bold shrink-0">
+                                ✓
+                              </span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {product.tags.slice(0, 4).map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[10px] font-medium text-[#EDE6E0]"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold text-[#D8B48A] shrink-0">
+                      <span>Click tablet to inspect full demo</span>
+                      <span>→</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </div>
     ),

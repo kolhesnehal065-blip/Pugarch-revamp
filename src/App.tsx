@@ -43,7 +43,7 @@ interface NavLinkItem {
 
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'home', key: 'home', label: 'Home' },
-  { id: 'about', key: 'home', label: 'About Us', sectionId: 'home-about' },
+  { id: 'about', key: 'legal-about', label: 'About Us' },
   { id: 'products', key: 'home', label: 'Products', sectionId: 'home-products' },
   { id: 'services', key: 'home', label: 'Services', sectionId: 'home-services' },
   { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
@@ -261,7 +261,7 @@ export default function App() {
           isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Clean Brand Lockup */}
           <button
             type="button"
@@ -436,7 +436,7 @@ export default function App() {
       <footer className="relative z-20 bg-[#23121B] text-[#CBBBAE] border-t border-[#D8C79F]">
         {/* Full-Width Warm Champagne Enterprise & Careers Band */}
         <div className="bg-[#EADCB9] border-b border-[#D8C79F]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
               <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#5F1536] shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#5F1536]" aria-hidden="true" />
@@ -471,7 +471,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
+        <div className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0 pt-8 pb-0">
           {/* 12-Column Clean Typographic Footer Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-[#3B2330]">
             {/* Brand & Socials */}
