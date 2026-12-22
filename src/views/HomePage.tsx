@@ -61,33 +61,46 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       {/* OUR CLIENTS (Positioned Above Footer) */}
       <section id="home-clients" className="scroll-mt-20 py-14 bg-[#FBF8F3] border-t border-[#E8DBC2] overflow-x-clip">
         <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StaggerReveal className="text-center max-w-2xl mx-auto mb-8" stagger={0.1}>
-            <div data-reveal className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#5F1536]">
+          <StaggerReveal
+            className="text-center max-w-2xl mx-auto mb-8"
+            stagger={0.1}
+          >
+            <div
+              data-reveal
+              className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#52525B]"
+            >
               05. Trusted Collaborations
             </div>
+
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-display font-bold text-3xl sm:text-4xl text-[#23121B] mt-2 tracking-tight"
+              className="font-display font-bold text-3xl sm:text-4xl text-[#18181B] mt-2 tracking-tight"
               style={{ textWrap: 'balance' }}
             >
               Our{' '}
-              <span className="font-script font-normal text-4xl sm:text-5xl text-[#5F1536] px-1">
+              <span className="font-script font-normal text-4xl sm:text-5xl text-[#52525B] px-1">
                 Clients
               </span>
             </SplitHeadline>
-            <p data-reveal className="text-sm sm:text-base text-[#6E5A52] mt-3 leading-relaxed">
+
+            <p
+              data-reveal
+              className="text-sm sm:text-base text-[#52525B] mt-3 leading-relaxed"
+            >
               We&apos;re proud to collaborate with industry-leading organizations that trust us to deliver
               innovation and results.
             </p>
           </StaggerReveal>
         </SmoothReveal>
 
-        {/* Client Logo Marquee + Movable Burgundy Wave Line Outside Logos */}
+        {/* Client Logo Marquee */}
         <div className="relative w-full pt-4 pb-2 overflow-hidden">
-          {/* Smoothly Scrolling Client Logos */}
           <div className="marquee-wrapper relative z-10 w-full overflow-hidden py-3">
-            <div className="marquee-track-left flex items-center" style={{ animationDuration: '36s' }}>
+            <div
+              className="marquee-track-left flex items-center"
+              style={{ animationDuration: '36s' }}
+            >
               {[0, 1].map((halfIdx) => (
                 <div
                   key={`half-${halfIdx}`}
@@ -131,37 +144,39 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             </div>
           </div>
 
-          {/* Movable Flowing Burgundy Ribbon Line Outside (Below) Logos */}
-          <div className="relative w-full h-10 mt-3 overflow-hidden" aria-hidden="true">
+          {/* Monochrome Animated Ribbon */}
+          <div
+            className="relative w-full h-10 mt-3 overflow-hidden"
+            aria-hidden="true"
+          >
             <div className="pointer-events-none absolute inset-y-0 left-0 w-[200%] flex items-center svg-ribbon-flow">
               {[0, 1].map((waveIdx) => (
                 <svg
-                  key={`burgundy-ribbon-${waveIdx}`}
+                  key={`ribbon-${waveIdx}`}
                   viewBox="0 0 1440 48"
                   preserveAspectRatio="none"
                   className="w-1/2 h-10 shrink-0"
                 >
-                  {/* Soft Champagne Under-Ribbon */}
                   <path
                     d="M0,24 C180,6 360,42 540,24 C720,6 900,42 1080,24 C1260,6 1350,34 1440,24"
                     fill="none"
-                    stroke="#EADCB9"
+                    stroke="#D4D4D8"
                     strokeWidth="6"
                     strokeLinecap="round"
                   />
-                  {/* Primary Movable Burgundy Wave Line */}
+
                   <path
                     d="M0,24 C180,6 360,42 540,24 C720,6 900,42 1080,24 C1260,6 1350,34 1440,24"
                     fill="none"
-                    stroke="#5F1536"
+                    stroke="#52525B"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
-                  {/* Animated Traveling Burgundy Highlight Dash */}
+
                   <path
                     d="M0,24 C180,6 360,42 540,24 C720,6 900,42 1080,24 C1260,6 1350,34 1440,24"
                     fill="none"
-                    stroke="#8E2952"
+                    stroke="#A1A1AA"
                     strokeWidth="3"
                     strokeDasharray="48 72"
                     strokeLinecap="round"

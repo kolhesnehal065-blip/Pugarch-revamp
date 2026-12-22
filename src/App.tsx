@@ -16,6 +16,7 @@ import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
 import { HomePage } from './views/HomePage';
+
 const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
 const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.ProductsPage));
 const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
@@ -236,20 +237,16 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative">
-      {/* Inertial Desktop Smooth Wheel Scrolling */}
       <SmoothScrollController />
 
-      {/* Global Whole-Website Background Image */}
       <div
         className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/assets/site-background.jpg')" }}
         aria-hidden="true"
       />
 
-      {/* Context-Aware Cursor Pill for Interactive Solution & Portfolio Cards */}
       <ContextCursorPill />
 
-      {/* Global Fluid Cursor Spotlight (desktop only) */}
       <div
         className="hidden md:block fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
         aria-hidden="true"
@@ -266,14 +263,12 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Sticky 3-Zone Top Navigation Header */}
       <header
         className={`sticky top-0 z-40 glass-nav ${route === 'home' ? 'nav-dark' : ''} ${
           isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
-          {/* Zone 1: Clean Brand Lockup */}
           <button
             type="button"
             onClick={() => navigate('home')}
@@ -283,7 +278,6 @@ export default function App() {
             <PugArchLogo variant="header" />
           </button>
 
-          {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const active = !item.sectionId && route === item.key;
@@ -314,7 +308,6 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <MagneticButton
               onClick={() => navigate('contact')}
@@ -336,7 +329,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
             {NAV_LINKS.map((item) => {
@@ -403,7 +395,6 @@ export default function App() {
         )}
       </header>
 
-      {/* Active Page Content with Smooth CSS Route Transitions */}
       <div ref={pageContainerRef} className="flex-1 relative z-10">
         <div key={route} className="animate-fade-slide-up">
           {route === 'home' && (
@@ -457,7 +448,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFFDFA]/95 backdrop-blur-md border border-[#E8DFD5] text-[#641B34] hover:text-white hover:bg-gradient-to-br hover:from-[#641B34] hover:to-[#3B0D1D] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(100,27,52,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#D4D4D8] text-[#18181B] hover:text-white hover:bg-[#18181B] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(24,24,27,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>
