@@ -785,7 +785,7 @@ export function ProductShowcases({
 
         {/* Sleek Floating Tablet Frame (Uniform Rounded Aluminum Rim + Glass Bezel) */}
         <div
-          className={`group/tablet relative w-full flex-1 min-h-0 rounded-[22px] sm:rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#646B7A] via-[#2F3542] to-[#1A1D24] transition-all duration-500 ${isFront
+          className={`product-tablet-card group/tablet relative w-full flex-1 min-h-0 rounded-[22px] sm:rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#646B7A] via-[#2F3542] to-[#1A1D24] transition-all duration-500 ${isFront
             ? '-translate-y-2 shadow-[0_32px_68px_-14px_rgba(10,12,18,0.55),0_12px_28px_-8px_rgba(100,27,52,0.14)]'
             : 'shadow-[0_18px_38px_-12px_rgba(10,12,18,0.32)] opacity-95'
             }`}
@@ -927,14 +927,14 @@ export function ProductShowcases({
             const isLeftPanel = product.uiKind === 'fsm';
             return (
               <div
-                className={`hidden lg:flex items-stretch absolute inset-y-1 z-40 pointer-events-none opacity-0 group-hover/tablet:pointer-events-auto group-hover/tablet:opacity-100 group-hover/tablet:translate-x-0 transition-all duration-300 ease-out ${
+                className={`hidden lg:flex items-stretch absolute -inset-y-4 z-40 pointer-events-none opacity-0 group-hover/tablet:pointer-events-auto group-hover/tablet:opacity-100 group-hover/tablet:translate-x-0 transition-all duration-300 ease-out ${
                   isLeftPanel
                     ? 'right-full pr-4 -translate-x-2'
                     : 'left-full pl-4 translate-x-2'
                 }`}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="w-[340px] xl:w-[370px] rounded-2xl bg-[#141115]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(10,12,18,0.65)] flex flex-col justify-between overflow-hidden text-[#FFFDFA]">
+                <div className="w-[460px] xl:w-[560px] rounded-2xl bg-[#141115]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(10,12,18,0.65)] flex flex-col justify-between overflow-hidden text-[#FFFDFA]">
                   {/* Top Accent Bar */}
                   <div className="h-1 w-full bg-gradient-to-r from-[#D8B48A] via-[#9E7D56] to-[#641B34] shrink-0" />
 
@@ -950,21 +950,21 @@ export function ProductShowcases({
                       </div>
 
                       <div>
-                        <h3 className="font-jakarta text-lg font-bold text-[#FFFDFA] leading-snug tracking-tight">
+                        <h3 className="font-jakarta text-xl xl:text-2xl font-bold text-[#FFFDFA] leading-snug tracking-tight">
                           {detail ? detail.title : product.title}
                         </h3>
-                        <p className="text-xs text-[#C8BEB8] leading-relaxed mt-1.5">
+                        <p className="text-xs xl:text-sm text-[#C8BEB8] leading-relaxed mt-2">
                           {detail ? detail.subtitle : product.description}
                         </p>
                       </div>
 
-                      <div className="w-10 h-[1px] bg-[#D8B48A]/40" />
+                      <div className="w-12 h-[1px] bg-[#D8B48A]/40" />
 
                       {detail ? (
-                        <ul className="space-y-1.5">
+                        <ul className="space-y-2">
                           {detail.bullets.map((item) => (
-                            <li key={item} className="flex items-start gap-2.5 text-[11.5px] text-[#EDE6E0] leading-snug">
-                              <span className="mt-0.5 w-3.5 h-3.5 rounded-full bg-[#D8B48A]/20 text-[#D8B48A] flex items-center justify-center text-[9px] font-bold shrink-0">
+                            <li key={item} className="flex items-start gap-2.5 text-xs xl:text-[13px] text-[#EDE6E0] leading-snug">
+                              <span className="mt-0.5 w-4 h-4 rounded-full bg-[#D8B48A]/20 text-[#D8B48A] flex items-center justify-center text-[10px] font-bold shrink-0">
                                 ✓
                               </span>
                               <span>{item}</span>
@@ -1031,12 +1031,14 @@ export function ProductShowcases({
       </div>
 
       {/* 3D Circular Cylinder Carousel */}
-      <Circular3DCarousel
-        items={carouselItems}
-        onSelectFront={(idx) => setSelectedProduct(FEATURED_PRODUCTS[idx])}
-        reducedMotion={reducedMotion}
-        ariaLabel="Our Products 3D Circular Carousel"
-      />
+      <div className="[&:has(.group\/tablet:hover)_.product-tablet-card:not(:hover)]:blur-[10px] [&:has(.group\/tablet:hover)_.product-tablet-card:not(:hover)]:opacity-35">
+        <Circular3DCarousel
+          items={carouselItems}
+          onSelectFront={(idx) => setSelectedProduct(FEATURED_PRODUCTS[idx])}
+          reducedMotion={reducedMotion}
+          ariaLabel="Our Products 3D Circular Carousel"
+        />
+      </div>
 
       {/* GSAP Product Inspector Modal */}
       {selectedProduct && (

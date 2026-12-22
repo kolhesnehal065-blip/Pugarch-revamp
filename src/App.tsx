@@ -20,6 +20,7 @@ import dynamic from 'next/dynamic';
 import { HomePage } from './views/HomePage';
 
 const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
+const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.ProductsPage));
 const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
 const WorkPage = dynamic(() => import('./views/WorkPage').then((m) => m.WorkPage));
 const BlogsPage = dynamic(() => import('./views/BlogsPage').then((m) => m.BlogsPage));
@@ -44,8 +45,8 @@ interface NavLinkItem {
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'home', key: 'home', label: 'Home' },
   { id: 'about', key: 'legal-about', label: 'About Us' },
-  { id: 'products', key: 'home', label: 'Products', sectionId: 'home-products' },
-  { id: 'services', key: 'home', label: 'Services', sectionId: 'home-services' },
+  { id: 'products', key: 'products', label: 'Products' },
+  { id: 'services', key: 'services', label: 'Services' },
   { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
   { id: 'blog', key: 'blogs', label: 'Blog' },
 ];
@@ -408,6 +409,7 @@ export default function App() {
             />
           )}
           {route === 'about' && <AboutPage onNavigate={navigate} />}
+          {route === 'products' && <ProductsPage onNavigate={navigate} />}
           {route === 'services' && <ServicesPage onNavigate={navigate} />}
           {route === 'work' && (
             <WorkPage
@@ -554,18 +556,31 @@ export default function App() {
               <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#B8A398]">
                 {(
                   [
-                    { routeKey: 'home', label: 'Home' },
-                    { routeKey: 'services', label: 'Services' },
-                    { routeKey: 'about', label: 'About Us' },
-                    { routeKey: 'work', label: 'Products' },
-                    { routeKey: 'blogs', label: 'Blog' },
-                    { routeKey: 'contact', label: 'Contact Us' },
-                  ] as { routeKey: RouteKey; label: string }[]
+                    { id: 'home', routeKey: 'home', label: 'Home' },
+                    { id: 'services', routeKey: 'home', label: 'Services', sectionId: 'home-services' },
+                    { id: 'about', routeKey: 'home', label: 'About Us', sectionId: 'home-about' },
+                    { id: 'work', routeKey: 'home', label: 'Products', sectionId: 'home-products' },
+                    { id: 'blogs', routeKey: 'blogs', label: 'Blog' },
+                    { id: 'home', routeKey: 'home', label: 'Contact Us' },
+                  ] as { id: string; routeKey: RouteKey; label: string; sectionId?: string }[]
                 ).map((item) => (
                   <li key={item.label}>
                     <button
                       type="button"
-                      onClick={() => navigate(item.routeKey)}
+                      onClick={() => {
+                        setActiveNav(item.id);
+                        if (item.sectionId) {
+                          navigate(item.routeKey, true, false);
+                          window.setTimeout(() => {
+                            document.getElementById(item.sectionId!)?.scrollIntoView({
+                              behavior: 'smooth',
+                              block: 'start',
+                            });
+                          }, 60);
+                        } else {
+                          navigate(item.routeKey);
+                        }
+                      }}
                       className="hover:text-[#EADCB9] transition-colors cursor-pointer inline-flex items-center gap-1"
                     >
                       {item.label}

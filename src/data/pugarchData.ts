@@ -1,6 +1,7 @@
 export type RouteKey =
   | 'home'
   | 'about'
+  | 'products'
   | 'services'
   | 'work'
   | 'blogs'
@@ -37,6 +38,13 @@ export const ROUTE_META: Record<RouteKey, RouteMeta> = {
     shortLabel: 'About',
     title: 'About Us — PugArch Technology Pvt. Ltd.',
     filename: 'about.html',
+  },
+  products: {
+    key: 'products',
+    label: 'Products',
+    shortLabel: 'Products',
+    title: 'Our Products — PugArch Technology Pvt. Ltd.',
+    filename: 'products.html',
   },
   services: {
     key: 'services',

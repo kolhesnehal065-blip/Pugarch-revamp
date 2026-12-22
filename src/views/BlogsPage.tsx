@@ -23,14 +23,14 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
   }, [activeArticle]);
 
   return (
-    <main className="relative z-10 min-h-[calc(100vh-5rem)] pt-14 pb-24">
+    <main className="relative z-10 min-h-[calc(100vh-5rem)] pt-14 pb-24 bg-[#FAF7F2] text-[#1A1115]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SmoothReveal>
           <div className="text-center mb-12 space-y-2">
-            <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#5D297D]">
+            <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#5F1536]">
               Insights &amp; Articles
             </div>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1A1115] tracking-tight">
               Blogs
             </h1>
           </div>
@@ -42,17 +42,17 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
                 <article
                   key={post.id}
                   onClick={() => setActiveArticle(post)}
-                  className={`group relative overflow-hidden rounded-3xl bg-white p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 border hover-lift ${
+                  className={`group relative overflow-hidden rounded-3xl bg-[#FFFDF9] p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 border hover-lift ${
                     isFeatured
-                      ? 'border-[#5D297D]/40 shadow-(--shadow-elevated) hover:border-[#5D297D]/70'
-                      : 'border-slate-200 shadow-(--shadow-soft) hover:border-[#5D297D]/45'
+                      ? 'border-[#5F1536]/45 shadow-(--shadow-elevated) hover:border-[#5F1536]/75'
+                      : 'border-[#D8C79F]/80 shadow-(--shadow-soft) hover:border-[#5F1536]/45'
                   }`}
                 >
                   <div
                     className={`absolute top-0 left-0 right-0 h-1 ${
                       isFeatured
-                        ? 'bg-gradient-to-r from-[#BC1823] to-[#5D297D]'
-                        : 'bg-gradient-to-r from-[#5D297D]/40 to-[#BC1823]/40 opacity-0 group-hover:opacity-100 transition-opacity'
+                        ? 'bg-gradient-to-r from-[#BC1823] to-[#5F1536]'
+                        : 'bg-gradient-to-r from-[#5F1536]/40 to-[#BC1823]/40 opacity-0 group-hover:opacity-100 transition-opacity'
                     }`}
                     aria-hidden="true"
                   />
