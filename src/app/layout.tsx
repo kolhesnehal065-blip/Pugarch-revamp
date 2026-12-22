@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
+import { Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
+import { SmoothScrollController } from '../components/SmoothScrollController';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
   display: 'swap',
 });
@@ -28,6 +29,35 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['500'],
   variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-bebas',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
+
+const dancingScript = Dancing_Script({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-script',
   display: 'swap',
 });
 
@@ -54,10 +84,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
     >
-      <body className="bg-white text-[#181A20] antialiased selection:bg-[#5D297D] selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="bg-[#FAF7F2] text-[#1A1115] antialiased selection:bg-[#641B34] selection:text-white"
+      >
         {children}
+        <SmoothScrollController />
       </body>
     </html>
   );

@@ -14,7 +14,7 @@ export function PugArchLogo({ variant = 'header', showSubtitle = false }: PugArc
   return (
     <span className="inline-flex items-center gap-3 group shrink-0">
       <span
-        className={`relative overflow-hidden rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03] bg-white ${
+        className={`relative overflow-hidden flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03] ${
           isFooter ? 'h-11 w-32' : 'h-12 w-36'
         }`}
       >
@@ -24,7 +24,7 @@ export function PugArchLogo({ variant = 'header', showSubtitle = false }: PugArc
             alt="PugArch Technology Pvt. Ltd."
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
-            className="w-full h-full object-contain scale-[1.32] object-center select-none"
+            className="w-full h-full object-contain object-center select-none"
           />
         ) : (
           <span className="font-display font-extrabold text-[21px] tracking-tight leading-none flex items-center whitespace-nowrap">

@@ -13,12 +13,11 @@ interface SplitHeadlineProps {
   className?: string;
   style?: React.CSSProperties;
   immediate?: boolean;
+  mode?: 'lines' | 'words';
 }
 
 /**
- * Masked line-by-line headline reveal using GSAP SplitText.
- * Lines are wrapped in overflow: hidden masks and glide upward
- * (yPercent: 100 -> 0, duration: 0.8s, ease: "power3.out").
+ * Masked line-by-line or word-by-word headline reveal using GSAP SplitText.
  */
 export function SplitHeadline({
   children,
@@ -26,6 +25,7 @@ export function SplitHeadline({
   className = '',
   style,
   immediate = false,
+  mode = 'lines',
 }: SplitHeadlineProps) {
   const elRef = useRef<HTMLHeadingElement>(null);
 
@@ -39,17 +39,29 @@ export function SplitHeadline({
 
     const ctx = gsap.context(() => {
       split = new SplitText(el, {
-        type: 'lines',
+        type: mode,
         linesClass: 'split-line-item',
-        mask: 'lines',
+        ...(mode === 'lines' ? { mask: 'lines' as const } : {}),
       });
 
-      const animConfig: gsap.TweenVars = {
-        yPercent: 100,
-        duration: 0.8,
-        ease: 'power3.out',
-        stagger: 0.08,
-      };
+      const targets = mode === 'words' ? split.words : split.lines;
+
+      const animConfig: gsap.TweenVars =
+        mode === 'words'
+          ? {
+              y: 18,
+              opacity: 0,
+              duration: 0.55,
+              ease: 'power3.out',
+              stagger: 0.05,
+              clearProps: 'transform,opacity',
+            }
+          : {
+              yPercent: 100,
+              duration: 0.8,
+              ease: 'power3.out',
+              stagger: 0.08,
+            };
 
       if (!immediate) {
         animConfig.scrollTrigger = {
@@ -59,7 +71,7 @@ export function SplitHeadline({
         };
       }
 
-      tween = gsap.from(split.lines, animConfig);
+      tween = gsap.from(targets, animConfig);
     }, el);
 
     return () => {
@@ -67,7 +79,7 @@ export function SplitHeadline({
       split?.revert();
       ctx.revert();
     };
-  }, [immediate]);
+  }, [immediate, mode]);
 
   return (
     <Tag ref={elRef} className={className} style={style}>

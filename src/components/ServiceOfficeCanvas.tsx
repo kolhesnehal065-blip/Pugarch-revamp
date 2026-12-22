@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { createLiveScreenTexture, LiveScreenController, LiveScreenType } from './studioScreens';
 
@@ -13,6 +14,7 @@ interface ServiceOfficeCanvasProps {
   onStationArrivalChange: (stationIdx: number | null) => void;
   onWalkingStateChange: (isWalking: boolean) => void;
   jumpTarget?: { stationIdx: number; seq: number } | null;
+  onReady?: () => void;
   className?: string;
 }
 
@@ -489,11 +491,13 @@ export function ServiceOfficeCanvas({
   onStationArrivalChange,
   onWalkingStateChange,
   jumpTarget,
+  onReady,
   className = '',
 }: ServiceOfficeCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const arrivalCbRef = useRef(onStationArrivalChange);
   const walkingCbRef = useRef(onWalkingStateChange);
+  const readyCbRef = useRef(onReady);
   const jumpHandlerRef = useRef<((stationIdx: number) => void) | null>(null);
 
   useEffect(() => {
@@ -503,6 +507,10 @@ export function ServiceOfficeCanvas({
   useEffect(() => {
     walkingCbRef.current = onWalkingStateChange;
   }, [onWalkingStateChange]);
+
+  useEffect(() => {
+    readyCbRef.current = onReady;
+  }, [onReady]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -521,10 +529,13 @@ export function ServiceOfficeCanvas({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    const isMobileViewport = window.innerWidth < 768;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.shadowMap.enabled = true;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport || isCoarsePointer ? 1.25 : 1.5));
+    renderer.shadowMap.enabled = !isMobileViewport;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -542,13 +553,13 @@ export function ServiceOfficeCanvas({
     // ============================================================
     // LAYERED ARCHITECTURAL LIGHTING RIG (Daylight Fill + 3000K Task)
     // ============================================================
-    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0xcab89e, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0xcab89e, 1.05);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.15);
+    const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.35);
     keyLight.position.set(10, 18, 8);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 2;
     keyLight.shadow.camera.far = 65;
     keyLight.shadow.camera.left = -16;
@@ -676,7 +687,7 @@ export function ServiceOfficeCanvas({
       metalness: 0.02,
     });
 
-    const matFrostedGlass = new THREE.MeshPhysicalMaterial({
+    const matFrostedGlass = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       transparent: true,
       opacity: 0.34,
@@ -684,7 +695,7 @@ export function ServiceOfficeCanvas({
       metalness: 0.05,
     });
 
-    const matClearGlass = new THREE.MeshPhysicalMaterial({
+    const matClearGlass = new THREE.MeshStandardMaterial({
       color: 0xe2e8f0,
       transparent: true,
       opacity: 0.22,
@@ -946,12 +957,7 @@ export function ServiceOfficeCanvas({
       diffuser.castShadow = false;
       parent.add(diffuser);
 
-      const spot = new THREE.SpotLight(0xffd79a, 2.2, 6.5, Math.PI / 3.2, 0.55, 1.6);
-      spot.position.set(lx - Math.sign(lx || 1) * 0.16, 1.21, lz + 0.04);
-      spot.target.position.set(aimX, 0.78, aimZ);
-      parent.add(spot);
-      parent.add(spot.target);
-      stationSpotLights.push(spot);
+      // Local SpotLight omitted to keep active real-time lights <= 2 (avoids shader compile stalls)
     };
 
     // ============================================================
@@ -979,7 +985,7 @@ export function ServiceOfficeCanvas({
       roughness: 0.3,
       metalness: 0.75,
     });
-    const matGlassesLens = new THREE.MeshPhysicalMaterial({
+    const matGlassesLens = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       transparent: true,
       opacity: 0.24,
@@ -1055,13 +1061,10 @@ export function ServiceOfficeCanvas({
         roughness: 0.84,
         metalness: 0.02,
       });
-      const skinMat = new THREE.MeshPhysicalMaterial({
+      const skinMat = new THREE.MeshStandardMaterial({
         color: config.skinColor,
         roughness: 0.56,
         metalness: 0.0,
-        sheen: 0.22,
-        sheenRoughness: 0.65,
-        sheenColor: new THREE.Color(0xffbfa8),
       });
       const hairMat = new THREE.MeshStandardMaterial({
         color: config.hairColor,
@@ -1420,7 +1423,7 @@ export function ServiceOfficeCanvas({
         x: -2.425,
         z: zPart,
         width: 2.35,
-        height: 1.48,
+        height: 3.85,
         depth: 0.08,
         side: 'left',
       });
@@ -1428,7 +1431,7 @@ export function ServiceOfficeCanvas({
         x: 2.425,
         z: zPart,
         width: 2.35,
-        height: 1.48,
+        height: 3.85,
         depth: 0.08,
         side: 'right',
       });
@@ -1739,48 +1742,289 @@ export function ServiceOfficeCanvas({
       [-2.2, 3.72, -14.4, -2.25, 0.78, -14.4],
       [0, 3.72, -21.0, 0, 0.78, -21.2],
     ];
-    for (const [sx, sy, sz, tx, ty, tz] of trackTargets) {
-      const tSpot = new THREE.SpotLight(0xffd699, 1.1, 8.5, Math.PI / 5.5, 0.65, 1.5);
-      tSpot.castShadow = false;
-      tSpot.position.set(sx, sy, sz);
-      tSpot.target.position.set(tx, ty, tz);
-      scene.add(tSpot);
-      scene.add(tSpot.target);
-      trackFocusLights.push(tSpot);
-    }
+    // Local track SpotLights omitted to avoid multiplying forward-rendered shader variants;
+    // proximity warmth is represented via trackConeMaterials opacity modulation below.
+    void trackTargets;
 
-    // Concrete Architectural Planters with Deep-Emerald Studio Plants
-    for (const [px, pz] of [
-      [-4.2, -0.5],
-      [4.2, -5.4],
-      [-4.2, -11.0],
-      [4.2, -17.0],
-    ]) {
-      const potGeo = new THREE.CylinderGeometry(0.32, 0.26, 0.46, 16);
-      disposables.push(potGeo);
-      const pot = new THREE.Mesh(potGeo, matConcrete);
-      pot.position.set(px, 0.23, pz);
-      pot.castShadow = true;
-      pot.receiveShadow = true;
-      scene.add(pot);
+    // Architectural Planters & Diverse Indoor Office Trees / Plants
+    const matTreeBark = new THREE.MeshStandardMaterial({
+      color: 0x4a3525,
+      roughness: 0.9,
+      metalness: 0.04,
+    });
+    const matPlantOlive = new THREE.MeshStandardMaterial({
+      color: 0x4d7c4f,
+      roughness: 0.72,
+      metalness: 0.04,
+    });
+    const matPlantLime = new THREE.MeshStandardMaterial({
+      color: 0x2f855a,
+      roughness: 0.65,
+      metalness: 0.05,
+    });
+    const matPotTerracotta = new THREE.MeshStandardMaterial({
+      color: 0xb86b4b,
+      roughness: 0.82,
+      metalness: 0.05,
+    });
+    const matPotCharcoal = new THREE.MeshStandardMaterial({
+      color: 0x272a30,
+      roughness: 0.65,
+      metalness: 0.15,
+    });
+    const matSoil = new THREE.MeshStandardMaterial({
+      color: 0x2a1f18,
+      roughness: 0.95,
+      metalness: 0.02,
+    });
+    disposables.push(
+      matTreeBark,
+      matPlantOlive,
+      matPlantLime,
+      matPotTerracotta,
+      matPotCharcoal,
+      matSoil
+    );
 
-      const potRim = makeBox(0.68, 0.04, 0.68, matAnodizedTrim);
-      potRim.position.set(px, 0.02, pz);
-      scene.add(potRim);
+    type OfficeTreeKind = 'fiddle' | 'palm' | 'olive' | 'monstera' | 'snake' | 'bamboo';
 
-      const foliagePositions: [number, number, number, number, THREE.Material][] = [
-        [0, 0.66, 0, 0.28, matPlantDeep],
-        [0.14, 0.58, 0.1, 0.2, matPlantDark],
-        [-0.12, 0.62, -0.1, 0.21, matPlantDeep],
-      ];
-      for (const [fx, fy, fz, fr, fMat] of foliagePositions) {
-        const leafGeo = new THREE.DodecahedronGeometry(fr, 1);
-        disposables.push(leafGeo);
-        const leaf = new THREE.Mesh(leafGeo, fMat);
-        leaf.position.set(px + fx, fy, pz + fz);
-        leaf.castShadow = true;
-        scene.add(leaf);
+    const buildOfficeTree = (
+      kind: OfficeTreeKind,
+      px: number,
+      pz: number,
+      scale = 1,
+      rotY = 0
+    ) => {
+      const treeGroup = new THREE.Group();
+      treeGroup.position.set(px, 0, pz);
+      treeGroup.rotation.y = rotY;
+      treeGroup.scale.setScalar(scale);
+
+      const addCylinderPot = (
+        topR: number,
+        botR: number,
+        h: number,
+        potMat: THREE.Material,
+        withRim = true
+      ) => {
+        const potGeo = new THREE.CylinderGeometry(topR, botR, h, 18);
+        disposables.push(potGeo);
+        const pot = new THREE.Mesh(potGeo, potMat);
+        pot.position.y = h * 0.5;
+        pot.castShadow = true;
+        pot.receiveShadow = true;
+        treeGroup.add(pot);
+
+        const soilGeo = new THREE.CylinderGeometry(topR * 0.92, topR * 0.9, 0.03, 16);
+        disposables.push(soilGeo);
+        const soil = new THREE.Mesh(soilGeo, matSoil);
+        soil.position.y = h - 0.015;
+        treeGroup.add(soil);
+
+        if (withRim) {
+          const rimGeo = new THREE.CylinderGeometry(topR * 1.04, topR * 1.04, 0.035, 18);
+          disposables.push(rimGeo);
+          const rim = new THREE.Mesh(rimGeo, matAnodizedTrim);
+          rim.position.y = 0.018;
+          treeGroup.add(rim);
+        }
+        return h;
+      };
+
+      const addBranch = (
+        x1: number,
+        y1: number,
+        z1: number,
+        x2: number,
+        y2: number,
+        z2: number,
+        r1: number,
+        r2: number,
+        mat: THREE.Material
+      ) => {
+        const p1 = new THREE.Vector3(x1, y1, z1);
+        const p2 = new THREE.Vector3(x2, y2, z2);
+        const dir = new THREE.Vector3().subVectors(p2, p1);
+        const len = dir.length();
+        const geo = new THREE.CylinderGeometry(r2, r1, len, 8);
+        disposables.push(geo);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(p1).addScaledVector(dir, 0.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        mesh.castShadow = true;
+        treeGroup.add(mesh);
+      };
+
+      if (kind === 'fiddle') {
+        const potH = addCylinderPot(0.3, 0.23, 0.46, matPotCharcoal);
+        addBranch(0, potH - 0.02, 0, 0.02, potH + 0.65, -0.01, 0.036, 0.026, matTreeBark);
+        const branches: [number, number, number, number, number, number][] = [
+          [0.02, potH + 0.58, -0.01, -0.22, potH + 1.15, 0.12],
+          [0.02, potH + 0.62, -0.01, 0.24, potH + 1.22, -0.1],
+          [0.02, potH + 0.65, -0.01, 0.02, potH + 1.38, 0.14],
+        ];
+        for (const [x1, y1, z1, x2, y2, z2] of branches) {
+          addBranch(x1, y1, z1, x2, y2, z2, 0.024, 0.014, matTreeBark);
+          for (let i = 0; i < 5; i++) {
+            const a = (i / 5) * Math.PI * 2;
+            const leafGeo = new THREE.SphereGeometry(0.16, 10, 8);
+            disposables.push(leafGeo);
+            const leaf = new THREE.Mesh(leafGeo, i % 2 === 0 ? matPlantDeep : matPlantLime);
+            leaf.scale.set(0.85, 0.18, 1.35);
+            leaf.position.set(
+              x2 + Math.cos(a) * 0.16,
+              y2 + (i % 3) * 0.07 - 0.04,
+              z2 + Math.sin(a) * 0.16
+            );
+            leaf.rotation.set(0.28, a, 0.18);
+            leaf.castShadow = true;
+            treeGroup.add(leaf);
+          }
+        }
+      } else if (kind === 'palm') {
+        const potH = addCylinderPot(0.29, 0.22, 0.5, matConcrete);
+        const frondCount = 9;
+        for (let i = 0; i < frondCount; i++) {
+          const angle = (i / frondCount) * Math.PI * 2;
+          const heightVar = 0.85 + (i % 3) * 0.24;
+          const spread = 0.42 + (i % 2) * 0.14;
+          const tipX = Math.cos(angle) * spread;
+          const tipZ = Math.sin(angle) * spread;
+          const midX = tipX * 0.55;
+          const midZ = tipZ * 0.55;
+          addBranch(
+            Math.cos(angle) * 0.04,
+            potH - 0.02,
+            Math.sin(angle) * 0.04,
+            midX,
+            potH + heightVar,
+            midZ,
+            0.016,
+            0.01,
+            matPlantOlive
+          );
+          const frondGeo = new THREE.BoxGeometry(0.18, 0.016, 0.58);
+          disposables.push(frondGeo);
+          const frond = new THREE.Mesh(frondGeo, i % 2 === 0 ? matPlantLime : matPlantDeep);
+          frond.position.set(midX + tipX * 0.25, potH + heightVar - 0.04, midZ + tipZ * 0.25);
+          frond.rotation.y = -angle + Math.PI * 0.5;
+          frond.rotation.x = 0.42;
+          frond.castShadow = true;
+          treeGroup.add(frond);
+        }
+      } else if (kind === 'olive') {
+        const potH = addCylinderPot(0.32, 0.26, 0.44, matPotTerracotta);
+        addBranch(0, potH - 0.02, 0, -0.04, potH + 0.62, 0.03, 0.042, 0.028, matTreeBark);
+        const canopyNodes: [number, number, number, number, THREE.Material][] = [
+          [-0.22, potH + 1.08, 0.12, 0.26, matPlantOlive],
+          [0.24, potH + 1.15, -0.08, 0.25, matPlantDeep],
+          [0.02, potH + 1.32, 0.06, 0.3, matPlantOlive],
+          [-0.1, potH + 1.24, -0.2, 0.22, matPlantDark],
+          [0.18, potH + 0.98, 0.22, 0.2, matPlantOlive],
+        ];
+        for (const [cx, cy, cz, cr, cMat] of canopyNodes) {
+          addBranch(-0.04, potH + 0.58, 0.03, cx * 0.78, cy - 0.14, cz * 0.78, 0.022, 0.011, matTreeBark);
+          const puffGeo = new THREE.DodecahedronGeometry(cr, 1);
+          disposables.push(puffGeo);
+          const puff = new THREE.Mesh(puffGeo, cMat);
+          puff.scale.set(1.15, 0.72, 1.1);
+          puff.position.set(cx, cy, cz);
+          puff.castShadow = true;
+          treeGroup.add(puff);
+        }
+      } else if (kind === 'monstera') {
+        const potH = addCylinderPot(0.3, 0.24, 0.38, matPotTerracotta);
+        for (let i = 0; i < 8; i++) {
+          const angle = (i / 8) * Math.PI * 2 + 0.2;
+          const h = 0.42 + (i % 3) * 0.18;
+          const r = 0.24 + (i % 2) * 0.12;
+          const lx = Math.cos(angle) * r;
+          const lz = Math.sin(angle) * r;
+          addBranch(0, potH - 0.02, 0, lx, potH + h, lz, 0.012, 0.008, matPlantDeep);
+          const leafGeo = new THREE.CylinderGeometry(0.17, 0.13, 0.014, 7);
+          disposables.push(leafGeo);
+          const leaf = new THREE.Mesh(leafGeo, i % 2 === 0 ? matPlantDark : matPlantLime);
+          leaf.scale.set(1.0, 1.0, 1.3);
+          leaf.position.set(lx * 1.15, potH + h, lz * 1.15);
+          leaf.rotation.set(0.35, -angle, 0.15);
+          leaf.castShadow = true;
+          treeGroup.add(leaf);
+        }
+      } else if (kind === 'snake') {
+        const potH = addCylinderPot(0.24, 0.2, 0.42, matPotCharcoal);
+        for (let i = 0; i < 11; i++) {
+          const angle = (i / 11) * Math.PI * 2;
+          const rad = (i % 3) * 0.055 + 0.03;
+          const bh = 0.48 + (i % 4) * 0.14;
+          const bladeGeo = new THREE.BoxGeometry(0.065, bh, 0.012);
+          disposables.push(bladeGeo);
+          const blade = new THREE.Mesh(bladeGeo, i % 2 === 0 ? matPlantDeep : matPlantLime);
+          blade.position.set(Math.cos(angle) * rad, potH + bh * 0.45, Math.sin(angle) * rad);
+          blade.rotation.set((i % 3 - 1) * 0.08, angle, (i % 2 === 0 ? 1 : -1) * 0.06);
+          blade.castShadow = true;
+          treeGroup.add(blade);
+        }
+      } else if (kind === 'bamboo') {
+        const trough = makeBox(0.86, 0.42, 0.36, matPotCharcoal);
+        trough.position.y = 0.21;
+        trough.castShadow = true;
+        trough.receiveShadow = true;
+        treeGroup.add(trough);
+        const rim = makeBox(0.9, 0.04, 0.4, matAnodizedTrim);
+        rim.position.y = 0.02;
+        treeGroup.add(rim);
+        const soil = makeBox(0.8, 0.03, 0.3, matSoil);
+        soil.position.y = 0.41;
+        treeGroup.add(soil);
+
+        for (let i = 0; i < 5; i++) {
+          const bx = -0.3 + i * 0.15;
+          const bz = (i % 2 === 0 ? 0.04 : -0.04);
+          const bh = 1.45 + (i % 3) * 0.22;
+          const stalkGeo = new THREE.CylinderGeometry(0.02, 0.024, bh, 8);
+          disposables.push(stalkGeo);
+          const stalk = new THREE.Mesh(stalkGeo, matPlantOlive);
+          stalk.position.set(bx, 0.4 + bh * 0.5, bz);
+          stalk.castShadow = true;
+          treeGroup.add(stalk);
+
+          for (let k = 0; k < 3; k++) {
+            const clusGeo = new THREE.DodecahedronGeometry(0.14, 0);
+            disposables.push(clusGeo);
+            const clus = new THREE.Mesh(clusGeo, k % 2 === 0 ? matPlantLime : matPlantDeep);
+            clus.scale.set(1.25, 0.55, 0.9);
+            clus.position.set(
+              bx + (k - 1) * 0.08,
+              0.4 + bh - 0.12 - k * 0.22,
+              bz + (k % 2 === 0 ? 0.06 : -0.06)
+            );
+            clus.castShadow = true;
+            treeGroup.add(clus);
+          }
+        }
       }
+
+      scene.add(treeGroup);
+    };
+
+    const officeTreePlacements: [OfficeTreeKind, number, number, number, number][] = [
+      ['fiddle', 4.2, -0.5, 1.05, 0.3],
+      ['palm', -4.3, -0.4, 1.0, 0.9],
+      ['snake', 3.7, 1.4, 0.95, 0.4],
+      ['olive', 4.3, -4.8, 1.02, 1.1],
+      ['monstera', 4.2, -5.9, 1.0, -0.5],
+      ['bamboo', -4.5, -6.2, 1.0, Math.PI * 0.5],
+      ['fiddle', -4.2, -10.8, 1.08, -0.4],
+      ['palm', 4.3, -12.2, 1.04, 1.8],
+      ['monstera', -4.2, -16.8, 1.05, 0.7],
+      ['olive', 4.2, -17.0, 1.06, -0.9],
+      ['snake', -4.6, -19.2, 1.0, 0.2],
+      ['bamboo', 4.6, -19.2, 0.96, Math.PI * 0.5],
+      ['fiddle', -4.6, -23.6, 1.1, 0.6],
+      ['palm', 4.6, -23.6, 1.08, -1.2],
+    ];
+    for (const [kind, px, pz, sc, ry] of officeTreePlacements) {
+      buildOfficeTree(kind, px, pz, sc, ry);
     }
 
     // ============================================================
@@ -2055,16 +2299,10 @@ export function ServiceOfficeCanvas({
     }
 
     const gdPendantLights: THREE.PointLight[] = [];
-    for (const plX of [-0.85, 0.85]) {
-      const pt = new THREE.PointLight(0xffd99e, 2.0, 7.5, 1.7);
-      pt.position.set(plX, 2.75, 0);
-      st4.add(pt);
-      gdPendantLights.push(pt);
-    }
 
-    // Acoustic Wood-Slat Feature Wall behind GD Conference Zone
-    const gdSlatWall = makeBox(4.8, 3.1, 0.14, matAcousticSlat);
-    gdSlatWall.position.set(0, 1.55, -3.32);
+    // Full-Width Floor-to-Ceiling Acoustic Wood-Slat Feature Wall behind GD Conference Zone
+    const gdSlatWall = makeBox(9.6, 3.85, 0.14, matAcousticSlat);
+    gdSlatWall.position.set(0, 1.925, -3.32);
     st4.add(gdSlatWall);
 
     const gdBaseboard = makeBox(4.82, 0.14, 0.16, matAnodizedTrim);
@@ -2328,6 +2566,7 @@ export function ServiceOfficeCanvas({
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
     const mixers: { mixer: THREE.AnimationMixer; root: THREE.Object3D }[] = [];
     const clonedRoots: THREE.Object3D[] = [];
@@ -2424,10 +2663,11 @@ export function ServiceOfficeCanvas({
     const alignBoneTowardWorldDir = (
       bone: THREE.Bone | null,
       targetCharLocalDir: THREE.Vector3,
-      rootWorldQuat: THREE.Quaternion
+      rootWorldQuat: THREE.Quaternion,
+      explicitChild?: THREE.Bone | null
     ) => {
       if (!bone || !bone.parent) return;
-      const child = getPrimaryChildBone(bone);
+      const child = explicitChild ?? getPrimaryChildBone(bone);
       if (!child) return;
 
       bone.updateMatrixWorld(true);
@@ -2453,10 +2693,10 @@ export function ServiceOfficeCanvas({
     const DIR_THIGH_R = new THREE.Vector3(-0.06, -0.05, 1.0).normalize();
     const DIR_SHIN_L = new THREE.Vector3(0.04, -1.0, 0.08).normalize();
     const DIR_SHIN_R = new THREE.Vector3(-0.04, -1.0, 0.08).normalize();
-    const DIR_ARM_L = new THREE.Vector3(-0.14, -0.58, 0.8).normalize();
-    const DIR_ARM_R = new THREE.Vector3(0.14, -0.58, 0.8).normalize();
-    const DIR_FOREARM_L = new THREE.Vector3(-0.14, 0.14, 0.98).normalize();
-    const DIR_FOREARM_R = new THREE.Vector3(0.14, 0.14, 0.98).normalize();
+    const DIR_ARM_L = new THREE.Vector3(-0.08, -0.26, 0.96).normalize();
+    const DIR_ARM_R = new THREE.Vector3(0.08, -0.26, 0.96).normalize();
+    const DIR_FOREARM_L = new THREE.Vector3(-0.14, 0.04, 0.99).normalize();
+    const DIR_FOREARM_R = new THREE.Vector3(0.14, 0.04, 0.99).normalize();
     const DIR_SPINE = new THREE.Vector3(0, 1.0, 0.1).normalize();
     const _lookTargetWorld = new THREE.Vector3();
     const _lookDirLocal = new THREE.Vector3();
@@ -2487,7 +2727,18 @@ export function ServiceOfficeCanvas({
 
       // Keep torso slightly inclined forward toward laptop/keyboard with 0.26Hz breathing flex
       if (rig.lockPoseEveryFrame && rig.spineBone) {
-        alignBoneTowardWorldDir(rig.spineBone, DIR_SPINE, _rootWorldQuat);
+        const spineTargetChild =
+          rig.neckBone ??
+          rig.headBone ??
+          (rig.spineBone.children.find(
+            (c) =>
+              c instanceof THREE.Bone &&
+              /^(neck|head|spine|chest|torso)/i.test(normalizeBoneName(c.name))
+          ) as THREE.Bone | undefined) ??
+          null;
+        if (spineTargetChild) {
+          alignBoneTowardWorldDir(rig.spineBone, DIR_SPINE, _rootWorldQuat, spineTargetChild);
+        }
         rig.spineBone.rotateX(breathWave * 0.012);
         rig.spineBone.updateMatrixWorld(true);
       }
@@ -2518,20 +2769,20 @@ export function ServiceOfficeCanvas({
         alignBoneTowardWorldDir(rig.leftForeArm, DIR_FOREARM_L, _rootWorldQuat);
 
         if (mouseReachBlend > 0.01 && !isArchitectGesturing) {
-          const reachX = isMobileCheckingDevice ? -0.18 : 0.34;
-          const reachY = isMobileCheckingDevice ? 0.06 : 0.04;
+          const reachX = isMobileCheckingDevice ? 0.18 : -0.24;
+          const reachY = isMobileCheckingDevice ? 0.06 : 0.02;
           _mouseArmDir
             .copy(DIR_ARM_R)
-            .lerp(new THREE.Vector3(reachX * 0.7, -0.56, 0.82).normalize(), mouseReachBlend);
+            .lerp(new THREE.Vector3(reachX * 0.6, -0.25, 0.95).normalize(), mouseReachBlend);
           _mouseForeArmDir
             .copy(DIR_FOREARM_R)
-            .lerp(new THREE.Vector3(reachX, reachY, 0.94).normalize(), mouseReachBlend);
+            .lerp(new THREE.Vector3(reachX, reachY, 0.97).normalize(), mouseReachBlend);
           alignBoneTowardWorldDir(rig.rightArm, _mouseArmDir, _rootWorldQuat);
           alignBoneTowardWorldDir(rig.rightForeArm, _mouseForeArmDir, _rootWorldQuat);
         } else if (isArchitectGesturing) {
           const gestWave = Math.sin(elapsedTime * 3.1 + phase);
-          _mouseArmDir.set(0.22, -0.58 + gestWave * 0.08, 0.78).normalize();
-          _mouseForeArmDir.set(0.18, 0.12 + gestWave * 0.18, 0.96).normalize();
+          _mouseArmDir.set(-0.14, -0.26 + gestWave * 0.08, 0.95).normalize();
+          _mouseForeArmDir.set(-0.12, 0.14 + gestWave * 0.18, 0.96).normalize();
           alignBoneTowardWorldDir(rig.rightArm, _mouseArmDir, _rootWorldQuat);
           alignBoneTowardWorldDir(rig.rightForeArm, _mouseForeArmDir, _rootWorldQuat);
         } else {
@@ -3035,9 +3286,10 @@ export function ServiceOfficeCanvas({
         // Calibrate shadows & sRGB color space on all Mesh/SkinnedMesh textures
         cloned.traverse((obj) => {
           if (obj instanceof THREE.Mesh || obj instanceof THREE.SkinnedMesh) {
-            obj.castShadow = true;
+            obj.castShadow = false;
             obj.receiveShadow = true;
-            obj.frustumCulled = false;
+            obj.frustumCulled = true;
+            obj.geometry?.computeBoundingSphere();
             const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
             for (const mat of mats) {
               if (!mat) continue;
@@ -3146,6 +3398,8 @@ export function ServiceOfficeCanvas({
 
         clonedRoots.push(cloned);
       }
+      renderer.shadowMap.needsUpdate = true;
+      readyCbRef.current?.();
     })();
 
     // ============================================================
@@ -3185,7 +3439,7 @@ export function ServiceOfficeCanvas({
     ro.observe(mount);
 
     let rafId = 0;
-    let isVisible = true;
+    let isVisible = false;
     const clock = new THREE.Clock();
     let lastTime = performance.now();
     let elapsed = 0;
@@ -3279,8 +3533,8 @@ export function ServiceOfficeCanvas({
         x: destPosX,
         y: destPosY,
         z: destPosZ,
-        duration: 1.0,
-        ease: 'power3.inOut',
+        duration: 1.45,
+        ease: 'power2.inOut',
         overwrite: 'auto',
         onComplete: () => {
           isDirectJumping = false;
@@ -3290,8 +3544,8 @@ export function ServiceOfficeCanvas({
         x: destLookX,
         y: destLookY,
         z: destLookZ,
-        duration: 1.0,
-        ease: 'power3.inOut',
+        duration: 1.45,
+        ease: 'power2.inOut',
         overwrite: 'auto',
       });
     };
@@ -3350,14 +3604,14 @@ export function ServiceOfficeCanvas({
       elapsed += dt;
 
       const rawProgress = scrollProgressRef.current ?? 0;
-      const progressAlpha = reducedMotion ? 1 : 1 - Math.exp(-7.5 * dt);
+      const progressAlpha = reducedMotion ? 1 : 1 - Math.exp(-4.2 * dt);
       smoothProgress = THREE.MathUtils.lerp(smoothProgress, rawProgress, progressAlpha);
       const progress = smoothProgress;
       const targetStation = samplePov(progress);
 
       prevCamPos.copy(camera.position);
       if (!isDirectJumping) {
-        const camLerp = reducedMotion ? 1 : 1 - Math.exp(-8.5 * dt);
+        const camLerp = reducedMotion ? 1 : 1 - Math.exp(-4.8 * dt);
         camera.position.lerp(desiredPos, camLerp);
         currentLookAt.lerp(desiredLook, camLerp);
       }
@@ -3369,14 +3623,19 @@ export function ServiceOfficeCanvas({
         walkingCbRef.current(isWalking);
       }
 
-      // Subtle Walking Head-Bob
+      // Subtle Walking Head-Bob + Organic Idle Breathing Sway
       let bobY = 0;
       let bobX = 0;
-      if (!reducedMotion && moveSpeed > 0.12) {
-        bobPhase += dt * Math.min(moveSpeed * 2.2, 11);
-        const amp = Math.min(moveSpeed / 5.5, 1) * 0.025;
-        bobY = Math.sin(bobPhase) * amp;
-        bobX = Math.cos(bobPhase * 0.5) * amp * 0.5;
+      if (!reducedMotion) {
+        if (moveSpeed > 0.12) {
+          bobPhase += dt * Math.min(moveSpeed * 2.2, 11);
+          const amp = Math.min(moveSpeed / 5.5, 1) * 0.025;
+          bobY = Math.sin(bobPhase) * amp;
+          bobX = Math.cos(bobPhase * 0.5) * amp * 0.5;
+        } else {
+          bobY = Math.sin(elapsed * 1.15) * 0.008;
+          bobX = Math.cos(elapsed * 0.85) * 0.004;
+        }
       }
 
       // Responsive VR Head-Look Parallax
@@ -3431,13 +3690,15 @@ export function ServiceOfficeCanvas({
           0.08
         );
       }
-      for (let i = 0; i < trackFocusLights.length; i++) {
+      for (let i = 0; i < trackConeMaterials.length; i++) {
         const isStationActive = i === arrivedStation;
-        trackFocusLights[i].intensity = THREE.MathUtils.lerp(
-          trackFocusLights[i].intensity,
-          isStationActive ? 3.0 : 1.1,
-          0.08
-        );
+        if (trackFocusLights[i]) {
+          trackFocusLights[i].intensity = THREE.MathUtils.lerp(
+            trackFocusLights[i].intensity,
+            isStationActive ? 3.0 : 1.1,
+            0.08
+          );
+        }
         const targetOpacity = isStationActive ? 0.042 : 0.015;
         for (const coneMat of trackConeMaterials[i]) {
           coneMat.opacity = THREE.MathUtils.lerp(coneMat.opacity, targetOpacity, 0.08);
@@ -3567,8 +3828,6 @@ export function ServiceOfficeCanvas({
       { threshold: 0.01 }
     );
     io.observe(mount);
-
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       isDisposed = true;

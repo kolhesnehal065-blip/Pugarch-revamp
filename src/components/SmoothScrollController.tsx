@@ -16,7 +16,9 @@ export function SmoothScrollController() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) return;
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+    // Preserve native hardware-accelerated touch momentum scrolling on mobile/tablet
+    if (reducedMotion.matches || coarsePointer.matches) return;
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -25,21 +27,8 @@ export function SmoothScrollController() {
       wheelMultiplier: 0.95,
       touchMultiplier: 1.5,
       prevent: (node) => {
-        let el: HTMLElement | null = node instanceof HTMLElement ? node : null;
-        while (el && el !== document.body) {
-          if (el.getAttribute('role') === 'dialog' || el.hasAttribute('data-lenis-prevent')) {
-            return true;
-          }
-          const style = window.getComputedStyle(el);
-          if (
-            (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
-            el.scrollHeight > el.clientHeight + 1
-          ) {
-            return true;
-          }
-          el = el.parentElement;
-        }
-        return false;
+        if (!(node instanceof HTMLElement)) return false;
+        return Boolean(node.closest('[role="dialog"], [data-lenis-prevent]'));
       },
     });
 

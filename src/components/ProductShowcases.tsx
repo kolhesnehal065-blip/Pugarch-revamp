@@ -3,13 +3,45 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Layers, Sparkles, Wifi, X } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpRight,
+  CheckCircle2,
+  FileText,
+  Layers,
+  MapPin,
+  ScanFace,
+  ShieldCheck,
+  Sparkles,
+  Trees,
+  X,
+} from 'lucide-react';
 import { PRODUCT_TILES, ProductTile, PrototypeKey, RouteKey } from '../data/pugarchData';
 import {
   Circular3DCarousel,
   Circular3DCarouselCardControls,
   Circular3DCarouselItem,
 } from './Circular3DCarousel';
+import { SplitHeadline } from './SplitHeadline';
+import { StaggerReveal } from './StaggerReveal';
+import dynamic from 'next/dynamic';
+
+const AgencyLaptopSite = dynamic(
+  () => import('./agency/AgencyLaptopSite').then((m) => m.AgencyLaptopSite),
+  { ssr: false }
+);
+const LuxonnLaptopSite = dynamic(
+  () => import('./luxonn/LuxonnLaptopSite').then((m) => m.LuxonnLaptopSite),
+  { ssr: false }
+);
+const BasilicoLaptopSite = dynamic(
+  () => import('./basilico/BasilicoLaptopSite').then((m) => m.BasilicoLaptopSite),
+  { ssr: false }
+);
+const NorthlineLaptopSite = dynamic(
+  () => import('./northline/NorthlineLaptopSite').then((m) => m.NorthlineLaptopSite),
+  { ssr: false }
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -130,181 +162,7 @@ const FEATURED_PRODUCTS: FeaturedProduct[] = [
   },
 ];
 
-function DistinctProductMobileUI({ product }: { product: FeaturedProduct }) {
-  const isRed = product.accentColor === '#DC2626';
-  const accentBg = isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]';
-  const accentText = isRed ? 'text-[#DC2626]' : 'text-[#2563EB]';
-  const accentSoft = isRed ? 'bg-red-50 border-red-200/70' : 'bg-blue-50 border-blue-200/70';
-
-  const cardsByKind: Record<
-    FeaturedProduct['uiKind'],
-    {
-      headerTag: string;
-      heroTitle: string;
-      heroMetric: string;
-      heroSub: string;
-      miniMetrics: { label: string; value: string }[];
-      items: { title: string; meta: string; status: string }[];
-    }
-  > = {
-    fsm: {
-      headerTag: 'FIELD OPS TELEMETRY',
-      heroTitle: 'Wardha Territory · Route 04',
-      heroMetric: '18 / 22',
-      heroSub: 'Outlets Covered · Offline Queue Synced',
-      miniMetrics: [
-        { label: 'Visits', value: '94%' },
-        { label: 'Claims', value: '₹12.4k' },
-        { label: 'SOS', value: '0 Alerts' },
-      ],
-      items: [
-        { title: 'Mahalaxmi Distributors', meta: 'Order #FSM-4092 · ₹42,800', status: 'SYNCED' },
-        { title: 'Vidarbha AgroMart', meta: 'GPS Check-in · 14 mins ago', status: 'VISITED' },
-        { title: 'Kisan Kendra Store', meta: 'Custom Form + Photo Proof', status: 'SYNCED' },
-      ],
-    },
-    facility: {
-      headerTag: 'FACILITY COMMAND',
-      heroTitle: 'Mumbai Tech Park · Tower B',
-      heroMetric: '99.1%',
-      heroSub: 'SLA Compliance · 348 Assets Active',
-      miniMetrics: [
-        { label: 'Staff', value: '86 On-Site' },
-        { label: 'Assets', value: '348 OK' },
-        { label: 'Tickets', value: '3 Open' },
-      ],
-      items: [
-        { title: 'HVAC Chiller Unit #04', meta: 'Preventive Check · Verified OK', status: 'HEALTHY' },
-        { title: 'Floor 7 Restroom Audit', meta: 'Housekeeping · 10 mins ago', status: 'PASSED' },
-        { title: 'Ticket #SLA-1904', meta: 'Access Card Reader · 18m SLA', status: 'ASSIGNED' },
-      ],
-    },
-    ems: {
-      headerTag: 'UNIFIED WORKFORCE',
-      heroTitle: 'HQ Nagpur · Shift A Roster',
-      heroMetric: '98.4%',
-      heroSub: '142 / 144 Checked In via Face-ID',
-      miniMetrics: [
-        { label: 'GPS In', value: '142' },
-        { label: 'Field Visits', value: '24' },
-        { label: 'Payroll', value: 'Synced' },
-      ],
-      items: [
-        { title: 'Aarav Deshmukh', meta: '08:58 AM · GPS + Face-ID Verified', status: 'ON DUTY' },
-        { title: 'Priya Kulkarni', meta: '09:01 AM · Field Visit #FV-208', status: 'VERIFIED' },
-        { title: 'Q4 Appraisal Cycle', meta: 'Self-Service & Docs Updated', status: 'ACTIVE' },
-      ],
-    },
-    forest: {
-      headerTag: 'GIS PATROL & KML',
-      heroTitle: 'Pench Range · Beat 11',
-      heroMetric: '14.6 km',
-      heroSub: 'KML Foot Patrol · Offline Topo Cached',
-      miniMetrics: [
-        { label: 'Beats', value: '12 / 12' },
-        { label: 'Wildlife', value: '6 Logs' },
-        { label: 'Sync', value: 'Offline OK' },
-      ],
-      items: [
-        { title: 'Compartment C-42 Boundary', meta: 'KML Polygon · No Encroachment', status: 'CLEAR' },
-        { title: 'Waterhole #07 Sensor', meta: 'Wildlife Sighting · Geo-tagged', status: 'LOGGED' },
-        { title: 'Watchtower North', meta: 'Beat Guard Face-ID Check-in', status: 'ON PATROL' },
-      ],
-    },
-  };
-
-  const data = cardsByKind[product.uiKind];
-
-  return (
-    <div className="p-3.5 space-y-3 bg-[#FAFAFC] text-slate-900">
-      {/* Aesthetic Product App Header */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-3 shadow-2xs">
-        <div className="flex items-center justify-between gap-2">
-          <span className={`text-[9px] font-mono font-bold tracking-wider uppercase ${accentText}`}>
-            {product.badge}
-          </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[9px] font-mono font-semibold text-emerald-700 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            LIVE
-          </span>
-        </div>
-        <div className="font-display font-extrabold text-[15px] leading-tight text-slate-900 tracking-tight mt-1">
-          {product.title}
-        </div>
-        <div className="text-[10px] text-slate-500 mt-0.5 truncate">{data.headerTag}</div>
-      </div>
-
-      {/* Hero Metric Widget */}
-      <div className={`rounded-2xl p-3.5 border ${accentSoft}`}>
-        <div className="text-[11px] font-semibold text-slate-600">{data.heroTitle}</div>
-        <div className="flex items-baseline justify-between mt-1">
-          <span className="text-2xl font-extrabold tracking-tight text-slate-900">{data.heroMetric}</span>
-          <span className={`px-2 py-0.5 rounded-md text-white text-[9px] font-mono font-semibold ${accentBg}`}>
-            ACTIVE
-          </span>
-        </div>
-        <div className="text-[10px] text-slate-600 mt-1">{data.heroSub}</div>
-        <div className="grid grid-cols-3 gap-1.5 mt-2.5 pt-2.5 border-t border-slate-200/60">
-          {data.miniMetrics.map((m) => (
-            <div key={m.label} className="rounded-lg bg-white/85 px-2 py-1 text-center">
-              <div className="text-[8px] font-mono text-slate-500 uppercase">{m.label}</div>
-              <div className="text-[10px] font-bold text-slate-900">{m.value}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Live Status Cards */}
-      <div className="space-y-1.5">
-        <div className="text-[9px] font-mono font-semibold text-slate-500 uppercase tracking-wider">
-          Live Activity Feed
-        </div>
-        {data.items.map((item) => (
-          <div
-            key={item.title}
-            className="rounded-xl bg-white border border-slate-200/80 p-2.5 shadow-2xs flex items-center justify-between gap-2"
-          >
-            <div className="min-w-0">
-              <div className="text-[11px] font-bold text-slate-900 truncate">{item.title}</div>
-              <div className="text-[9px] text-slate-500 truncate mt-0.5">{item.meta}</div>
-            </div>
-            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-[9px] font-mono font-semibold text-slate-700 shrink-0">
-              {item.status}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      {/* Complete Capabilities List */}
-      <div className="rounded-2xl bg-white border border-slate-200/90 p-3 space-y-2 shadow-2xs">
-        <div className="flex items-center justify-between">
-          <span className="text-[9px] font-mono font-bold text-slate-800 uppercase tracking-wider">
-            Core Capabilities
-          </span>
-          <span className="text-[9px] font-mono text-slate-400">{product.features.length} Modules</span>
-        </div>
-        <ul className="space-y-1.5">
-          {product.features.map((feat) => (
-            <li key={feat} className="flex items-center gap-2 text-[10.5px] text-slate-700 leading-snug">
-              <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${accentBg}`} />
-              <span>{feat}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="rounded-xl bg-slate-900 text-white p-3 flex items-center justify-between">
-        <div>
-          <div className="text-[9px] font-mono text-slate-400 uppercase">PugArch Cloud</div>
-          <div className="text-[11px] font-semibold">ISO 27001 Encrypted Sync</div>
-        </div>
-        <span className={`w-2.5 h-2.5 rounded-full ${accentBg}`} />
-      </div>
-    </div>
-  );
-}
-
-interface PhoneScreenScrollerProps {
+interface LaptopProductScreenProps {
   product: FeaturedProduct;
   isActive: boolean;
   isPaused: boolean;
@@ -312,18 +170,14 @@ interface PhoneScreenScrollerProps {
   onComplete: () => void;
 }
 
-function PhoneScreenScroller({
+function LaptopProductScreen({
   product,
   isActive,
   isPaused,
   reducedMotion,
   onComplete,
-}: PhoneScreenScrollerProps) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const handRef = useRef<HTMLDivElement>(null);
-  const rippleOuterRef = useRef<HTMLDivElement>(null);
-  const rippleInnerRef = useRef<HTMLDivElement>(null);
+}: LaptopProductScreenProps) {
+  const screenRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const isPausedRef = useRef(isPaused);
   const onCompleteRef = useRef(onComplete);
@@ -332,28 +186,15 @@ function PhoneScreenScroller({
   onCompleteRef.current = onComplete;
 
   useEffect(() => {
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    const hand = handRef.current;
-    const rippleOuter = rippleOuterRef.current;
-    const rippleInner = rippleInnerRef.current;
-    if (!viewport || !track) return;
+    const root = screenRef.current;
+    if (!root) return;
 
     timelineRef.current?.kill();
     timelineRef.current = null;
-    gsap.set(track, { y: 0 });
-    if (hand) {
-      gsap.set(hand, { x: 34, y: 110, scale: 1, rotation: 0, opacity: 0 });
-    }
-    if (rippleOuter) gsap.set(rippleOuter, { scale: 0.5, opacity: 0 });
-    if (rippleInner) gsap.set(rippleInner, { scale: 0.4, opacity: 0 });
 
-    if (!isActive || reducedMotion) return;
+    if (!isActive || reducedMotion || product.uiKind === 'fsm') return;
 
-    const rafId = requestAnimationFrame(() => {
-      const maxScroll = Math.max(0, track.scrollHeight - viewport.clientHeight);
-      if (maxScroll <= 0) return;
-
+    const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         paused: isPausedRef.current,
         onComplete: () => {
@@ -361,56 +202,81 @@ function PhoneScreenScroller({
         },
       });
 
-      if (hand && rippleOuter && rippleInner) {
-        const flick1Scroll = -maxScroll * 0.54;
+      const progressEl = root.querySelector('[data-demo-progress]');
+      const cards = root.querySelectorAll('[data-demo-card]');
+      const bars = root.querySelectorAll('[data-demo-bar]');
+      const routePath = root.querySelector<SVGPathElement>('[data-demo-route]');
+      const nodes = root.querySelectorAll('[data-demo-node]');
+      const scanBeam = root.querySelector('[data-demo-scan]');
+      const badge = root.querySelector('[data-demo-badge]');
 
-        // Smooth, unhurried Flick-and-Coast Stroke 1 (~2.0s)
-        tl.set(hand, { x: 34, y: 110, scale: 1, rotation: -3, opacity: 0 })
-          .set([rippleOuter, rippleInner], { scale: 0.55, opacity: 0 })
-          .to(hand, { opacity: 0.9, duration: 0.22, ease: 'sine.out' })
-          .to(rippleOuter, { scale: 1.3, opacity: 0.48, duration: 0.3, ease: 'sine.out' }, '<')
-          .to(rippleInner, { scale: 1.0, opacity: 0.68, duration: 0.26, ease: 'sine.out' }, '<')
-          .to(hand, { y: -74, rotation: -8, duration: 0.72, ease: 'power2.out' })
-          .to(track, { y: flick1Scroll, duration: 1.65, ease: 'power2.out' }, '<')
-          .to([hand, rippleOuter, rippleInner], { opacity: 0, duration: 0.3, ease: 'sine.in' }, '-=0.95')
-          .to({}, { duration: 0.4 });
-
-        // Smooth, unhurried Flick-and-Coast Stroke 2 (~2.0s)
-        tl.set(hand, { x: 34, y: 110, scale: 1, rotation: -3, opacity: 0 })
-          .set([rippleOuter, rippleInner], { scale: 0.55, opacity: 0 })
-          .to(hand, { opacity: 0.9, duration: 0.22, ease: 'sine.out' })
-          .to(rippleOuter, { scale: 1.3, opacity: 0.48, duration: 0.3, ease: 'sine.out' }, '<')
-          .to(rippleInner, { scale: 1.0, opacity: 0.68, duration: 0.26, ease: 'sine.out' }, '<')
-          .to(hand, { y: -74, rotation: -8, duration: 0.72, ease: 'power2.out' })
-          .to(track, { y: -maxScroll, duration: 1.65, ease: 'power2.out' }, '<')
-          .to([hand, rippleOuter, rippleInner], { opacity: 0, duration: 0.3, ease: 'sine.in' }, '-=0.95')
-          .to({}, { duration: 0.4 });
-
-        // Smooth Horizontal Left-Swipe Gesture (~0.75s) synced with 3D carousel rotation
-        tl.set(hand, { x: 82, y: 136, scale: 1, rotation: -3, opacity: 0 })
-          .set([rippleOuter, rippleInner], { scale: 0.55, opacity: 0 })
-          .to(hand, { opacity: 0.9, duration: 0.18, ease: 'sine.out' })
-          .to(rippleOuter, { scale: 1.25, opacity: 0.48, duration: 0.24, ease: 'sine.out' }, '<')
-          .to(rippleInner, { scale: 1.0, opacity: 0.68, duration: 0.2, ease: 'sine.out' }, '<')
-          .to(hand, { x: -82, rotation: -10, duration: 0.52, ease: 'sine.inOut' })
-          .to([hand, rippleOuter, rippleInner], { opacity: 0, duration: 0.2, ease: 'sine.in' });
+      if (progressEl) {
+        gsap.set(progressEl, { scaleX: 0, transformOrigin: 'left center' });
+        tl.to(progressEl, { scaleX: 1, duration: 5.2, ease: 'none' }, 0);
       } else {
-        tl.to(track, {
-          y: -maxScroll,
-          duration: 4.6,
-          ease: 'sine.inOut',
-        });
+        tl.to({}, { duration: 5.2 }, 0);
+      }
+
+      if (cards.length > 0) {
+        tl.fromTo(
+          cards,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.12, ease: 'power3.out' },
+          0.1
+        );
+      }
+
+      if (bars.length > 0) {
+        tl.fromTo(
+          bars,
+          { scaleX: 0, transformOrigin: 'left center' },
+          { scaleX: 1, duration: 0.9, stagger: 0.14, ease: 'expo.out' },
+          0.35
+        );
+      }
+
+      if (routePath) {
+        const len = routePath.getTotalLength?.() || 180;
+        gsap.set(routePath, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(routePath, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' }, 0.3);
+      }
+
+      if (nodes.length > 0) {
+        tl.fromTo(
+          nodes,
+          { scale: 0, opacity: 0, transformOrigin: 'center center' },
+          { scale: 1, opacity: 1, duration: 0.4, stagger: 0.25, ease: 'back.out(2)' },
+          0.45
+        );
+      }
+
+      if (scanBeam) {
+        tl.fromTo(
+          scanBeam,
+          { y: -26, opacity: 0.2 },
+          { y: 26, opacity: 0.95, duration: 1.15, repeat: 2, yoyo: true, ease: 'sine.inOut' },
+          0.35
+        );
+      }
+
+      if (badge) {
+        tl.fromTo(
+          badge,
+          { scale: 0.9, opacity: 0.6 },
+          { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.8)' },
+          1.35
+        );
       }
 
       timelineRef.current = tl;
-    });
+    }, root);
 
     return () => {
-      cancelAnimationFrame(rafId);
       timelineRef.current?.kill();
       timelineRef.current = null;
+      ctx.revert();
     };
-  }, [isActive, reducedMotion]);
+  }, [isActive, reducedMotion, product.uiKind]);
 
   useEffect(() => {
     if (!timelineRef.current) return;
@@ -421,49 +287,349 @@ function PhoneScreenScroller({
     }
   }, [isPaused]);
 
-  const showVirtualHand = isActive && !isPaused && !reducedMotion;
+  const isRed = product.accentColor === '#DC2626';
+  const accentText = isRed ? 'text-[#DC2626]' : 'text-[#2563EB]';
+  const accentBg = isRed ? 'bg-[#DC2626]' : 'bg-[#2563EB]';
+  const accentSoft = isRed ? 'bg-red-50/80 border-red-200/70' : 'bg-blue-50/80 border-blue-200/70';
 
   return (
-    <div ref={viewportRef} className="absolute inset-x-0 top-[36px] bottom-0 overflow-hidden bg-white">
-      <div ref={trackRef} className="relative z-0 flex flex-col w-full will-change-transform">
-        <DistinctProductMobileUI product={product} />
+    <div
+      ref={screenRef}
+      className="relative w-full h-full bg-[#FFFDFA] flex flex-col overflow-hidden select-none"
+    >
+      {/* Minimal Workspace Grid */}
+      <div className="flex-1 grid grid-cols-12 min-h-0">
+        {/* Compact Left Navigation Rail */}
+        <div className="col-span-3 border-r border-slate-200/80 bg-[#F8FAFC] p-2.5 sm:p-3 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className={`w-2 h-2 rounded-full ${accentBg}`} />
+              <span className="font-jakarta text-[10px] sm:text-[11px] font-bold text-slate-900 truncate">
+                {product.uiKind === 'fsm'
+                  ? 'FieldPulse'
+                  : product.uiKind === 'facility'
+                    ? 'FacilityOps'
+                    : product.uiKind === 'ems'
+                      ? 'PugArch EMS'
+                      : 'VanRakshak'}
+              </span>
+            </div>
+            <div className="text-[8.5px] font-mono text-slate-400 mt-0.5 uppercase tracking-wider truncate">
+              {product.badge}
+            </div>
+
+            <div className="mt-3 space-y-1">
+              {product.tags.slice(0, 3).map((tag, i) => (
+                <div
+                  key={tag}
+                  className={`px-2 py-1 rounded-md text-[9px] font-medium truncate ${i === 0
+                    ? 'bg-white text-slate-900 border border-slate-200/90 shadow-2xs'
+                    : 'text-slate-500'
+                    }`}
+                >
+                  {tag}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-slate-200/70">
+            <div className="inline-flex items-center gap-1 text-[8.5px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 rounded-full px-2 py-0.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Synced</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Animated Product Canvas */}
+        <div className="col-span-9 p-2.5 sm:p-3.5 flex flex-col justify-between gap-2 bg-[#FFFDFA] min-h-0">
+          {product.uiKind === 'fsm' && (
+            <>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400">
+                    Live Beat Telemetry
+                  </div>
+                  <div className="font-jakarta text-xs sm:text-sm font-bold text-slate-900">
+                    Wardha Beat 04 · 18 / 22 Outlets
+                  </div>
+                </div>
+                <span
+                  data-demo-badge
+                  className={`px-2 py-0.5 rounded-full text-[9px] font-semibold text-white ${accentBg}`}
+                >
+                  82% Done
+                </span>
+              </div>
+
+              <div className="grid grid-cols-12 gap-2 flex-1 min-h-0">
+                {/* Animated SVG Route Map */}
+                <div
+                  data-demo-card
+                  className="col-span-7 rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-2 relative overflow-hidden flex items-center justify-center"
+                >
+                  <svg viewBox="0 0 200 105" className="w-full h-full">
+                    <path
+                      d="M 18 82 Q 62 20, 102 55 T 182 24"
+                      fill="none"
+                      stroke="#CBD5E1"
+                      strokeWidth="2"
+                      strokeDasharray="4 4"
+                    />
+                    <path
+                      data-demo-route
+                      d="M 18 82 Q 62 20, 102 55 T 182 24"
+                      fill="none"
+                      stroke="#DC2626"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <circle data-demo-node cx="18" cy="82" r="4.5" fill="#1A1115" />
+                    <circle data-demo-node cx="102" cy="55" r="4.5" fill="#DC2626" />
+                    <circle data-demo-node cx="182" cy="24" r="5" fill="#10B981" />
+                  </svg>
+                  <span className="absolute bottom-1.5 left-2 text-[8.5px] font-mono text-slate-500">
+                    GPS Route · 1.8 km next
+                  </span>
+                </div>
+
+                {/* Live Feed Cards */}
+                <div className="col-span-5 flex flex-col justify-between gap-1.5">
+                  <div
+                    data-demo-card
+                    className={`rounded-xl border p-2 ${accentSoft}`}
+                  >
+                    <div className="text-[8.5px] font-medium text-slate-600">Today&apos;s Sales</div>
+                    <div className="font-jakarta text-sm font-extrabold text-slate-900 tabular-nums">
+                      ₹1.42L
+                    </div>
+                    <div className="w-full h-1 rounded-full bg-white mt-1.5 overflow-hidden">
+                      <div data-demo-bar className={`h-full w-[82%] rounded-full ${accentBg}`} />
+                    </div>
+                  </div>
+                  <div
+                    data-demo-card
+                    className="rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-between"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[9.5px] font-semibold text-slate-900 truncate">
+                        Vidarbha AgroMart
+                      </div>
+                      <div className="text-[8px] text-slate-500">GPS Check-in · 12m</div>
+                    </div>
+                    <MapPin className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {product.uiKind === 'facility' && (
+            <>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400">
+                    Mumbai Tech Park · Tower B
+                  </div>
+                  <div className="font-jakarta text-xs sm:text-sm font-bold text-slate-900">
+                    Active SLA Compliance · 99.1%
+                  </div>
+                </div>
+                <span
+                  data-demo-badge
+                  className="px-2 py-0.5 rounded-full text-[9px] font-semibold text-white bg-[#2563EB]"
+                >
+                  On Track
+                </span>
+              </div>
+
+              <div data-demo-card className={`rounded-xl border p-2.5 ${accentSoft}`}>
+                <div className="flex items-center justify-between text-[9px] font-medium text-slate-700">
+                  <span>348 Assets Monitored · 86 Staff On-Site</span>
+                  <span className="font-bold tabular-nums text-slate-900">99%</span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-white mt-1.5 overflow-hidden">
+                  <div data-demo-bar className="h-full w-[99%] rounded-full bg-[#2563EB]" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 flex-1 min-h-0">
+                <div
+                  data-demo-card
+                  className="rounded-xl border border-slate-200/80 bg-white p-2 flex flex-col justify-between"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[9.5px] font-semibold text-slate-900">HVAC Chiller #04</span>
+                    <span className="text-[8px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">
+                      Healthy
+                    </span>
+                  </div>
+                  <div className="text-[8.5px] text-slate-500">10:30 AM · Auto-Audit OK</div>
+                </div>
+                <div
+                  data-demo-card
+                  className="rounded-xl border border-slate-200/80 bg-white p-2 flex flex-col justify-between"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[9.5px] font-semibold text-slate-900">DG Set #02</span>
+                    <span className="text-[8px] px-1.5 py-0.5 rounded bg-blue-50 text-[#2563EB] font-semibold">
+                      3 Open
+                    </span>
+                  </div>
+                  <div className="text-[8.5px] text-slate-500">Preventive Schedule Ready</div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {product.uiKind === 'ems' && (
+            <>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400">
+                    Biometric Attendance &amp; Roster
+                  </div>
+                  <div className="font-jakarta text-xs sm:text-sm font-bold text-slate-900">
+                    AI Face-ID · 99.4% Match
+                  </div>
+                </div>
+                <span
+                  data-demo-badge
+                  className="px-2 py-0.5 rounded-full text-[9px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200"
+                >
+                  Verified
+                </span>
+              </div>
+
+              <div className="grid grid-cols-12 gap-2 flex-1 min-h-0">
+                {/* Animated Face-ID Scanner */}
+                <div
+                  data-demo-card
+                  className="col-span-5 rounded-xl border border-slate-200/80 bg-slate-950 p-2 relative overflow-hidden flex flex-col items-center justify-center"
+                >
+                  <ScanFace className="w-9 h-9 text-slate-200 stroke-[1.5]" />
+                  <div
+                    data-demo-scan
+                    className="absolute inset-x-3 h-[2px] bg-gradient-to-r from-transparent via-[#DC2626] to-transparent shadow-[0_0_8px_#DC2626]"
+                  />
+                  <span className="mt-1.5 text-[8px] font-mono text-slate-300">
+                    100m Geofence OK
+                  </span>
+                </div>
+
+                {/* Shift Bars */}
+                <div className="col-span-7 flex flex-col justify-between gap-1.5">
+                  <div
+                    data-demo-card
+                    className="rounded-xl border border-slate-200/80 bg-white p-2 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between text-[9px]">
+                      <span className="font-semibold text-slate-800">On Time</span>
+                      <span className="font-bold tabular-nums text-slate-900">136 / 162</span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div data-demo-bar className="h-full w-[84%] rounded-full bg-[#DC2626]" />
+                    </div>
+                  </div>
+                  <div
+                    data-demo-card
+                    className="rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-between"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <Activity className={`w-3.5 h-3.5 ${accentText}`} />
+                      <span className="text-[9px] font-semibold text-slate-800">
+                        Payroll Export Ready
+                      </span>
+                    </div>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {product.uiKind === 'forest' && (
+            <>
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[9px] font-mono uppercase tracking-wider text-slate-400">
+                    Pench Range · Beat 04
+                  </div>
+                  <div className="font-jakarta text-xs sm:text-sm font-bold text-slate-900">
+                    Patrol Distance · 14.6 km
+                  </div>
+                </div>
+                <span
+                  data-demo-badge
+                  className="px-2 py-0.5 rounded-full text-[9px] font-semibold text-white bg-[#2563EB]"
+                >
+                  Offline OK
+                </span>
+              </div>
+
+              <div className="grid grid-cols-12 gap-2 flex-1 min-h-0">
+                <div
+                  data-demo-card
+                  className="col-span-7 rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-2 relative overflow-hidden flex items-center justify-center"
+                >
+                  <svg viewBox="0 0 200 100" className="w-full h-full">
+                    <path
+                      d="M 22 75 C 55 25, 110 85, 145 35 S 178 45, 184 22"
+                      fill="none"
+                      stroke="#CBD5E1"
+                      strokeWidth="1.5"
+                      strokeDasharray="3 3"
+                    />
+                    <path
+                      data-demo-route
+                      d="M 22 75 C 55 25, 110 85, 145 35 S 178 45, 184 22"
+                      fill="none"
+                      stroke="#2563EB"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <circle data-demo-node cx="22" cy="75" r="4" fill="#2563EB" />
+                    <circle data-demo-node cx="105" cy="60" r="4" fill="#2563EB" />
+                    <circle data-demo-node cx="184" cy="22" r="4.5" fill="#10B981" />
+                  </svg>
+                  <span className="absolute bottom-1.5 left-2 text-[8.5px] font-mono text-slate-500">
+                    KML Topo Cached
+                  </span>
+                </div>
+
+                <div className="col-span-5 flex flex-col justify-between gap-1.5">
+                  <div data-demo-card className={`rounded-xl border p-2 ${accentSoft}`}>
+                    <div className="text-[8.5px] font-medium text-slate-600">Checkpoints</div>
+                    <div className="font-jakarta text-sm font-extrabold text-slate-900 tabular-nums">
+                      10 / 12
+                    </div>
+                    <div className="w-full h-1 rounded-full bg-white mt-1.5 overflow-hidden">
+                      <div data-demo-bar className="h-full w-[84%] rounded-full bg-[#2563EB]" />
+                    </div>
+                  </div>
+                  <div
+                    data-demo-card
+                    className="rounded-xl border border-slate-200/80 bg-white p-2 flex items-center justify-between"
+                  >
+                    <span className="text-[9px] font-semibold text-slate-800 truncate">
+                      4 Sighting Logs
+                    </span>
+                    <Trees className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
-      {/* Synchronized Virtual Hand Touch Gesture Overlay */}
-      <div
-        className={`pointer-events-none absolute inset-0 z-10 flex items-center justify-center transition-opacity duration-300 ${
-          showVirtualHand ? 'opacity-100' : 'opacity-0'
-        }`}
-        aria-hidden="true"
-      >
-        <div ref={handRef} className="relative will-change-transform">
-          {/* Concentric Touch-Ripple Rings at Contact Point */}
-          <div
-            ref={rippleOuterRef}
-            className="absolute -top-4 -left-4 w-8 h-8 rounded-full border border-[#DC2626]/70 bg-[#DC2626]/10 will-change-transform"
-          />
-          <div
-            ref={rippleInnerRef}
-            className="absolute -top-2.5 -left-2.5 w-5 h-5 rounded-full border border-[#2563EB]/80 bg-[#2563EB]/15 will-change-transform"
-          />
-          {/* Minimalist Touch Pointer Hand SVG with Soft Drop Shadow */}
-          <svg
-            width="36"
-            height="42"
-            viewBox="0 0 36 42"
-            fill="none"
-            className="-translate-x-2 -translate-y-1 drop-shadow-[0_8px_16px_rgba(15,23,42,0.28)]"
-          >
-            <path
-              d="M11.5 3.5C11.5 2.12 12.62 1 14 1C15.38 1 16.5 2.12 16.5 3.5V16.2C17.2 15.65 18.08 15.35 19 15.35C20.22 15.35 21.3 15.95 21.95 16.88C22.65 16.38 23.5 16.1 24.4 16.1C25.7 16.1 26.85 16.75 27.52 17.75C28.18 17.4 28.94 17.2 29.75 17.2C32.1 17.2 34 19.1 34 21.45V27.5C34 34.4 28.4 40 21.5 40H17.5C13.4 40 9.65 37.75 7.7 34.15L3.35 26.1C2.68 24.86 3.12 23.31 4.35 22.62C5.52 21.97 7 22.34 7.73 23.46L11.5 29.2V3.5Z"
-              fill="rgba(255, 255, 255, 0.94)"
-              stroke="rgba(15, 23, 42, 0.72)"
-              strokeWidth="1.5"
-              strokeLinejoin="round"
-            />
-            <circle cx="14" cy="4.5" r="1.6" fill="#2563EB" fillOpacity="0.9" />
-          </svg>
-        </div>
+      {/* Minimal Video Playback Timeline Bar */}
+      <div className="h-[2.5px] w-full bg-slate-200/80 shrink-0">
+        <div
+          data-demo-progress
+          className={`h-full w-full ${accentBg}`}
+          style={{ transform: isActive && !reducedMotion ? 'scaleX(0)' : 'scaleX(1)' }}
+        />
       </div>
     </div>
   );
@@ -476,9 +642,27 @@ export function ProductShowcases({
 }: ProductShowcasesProps) {
   const [selectedProduct, setSelectedProduct] = useState<FeaturedProduct | null>(null);
   const [isClosing, setIsClosing] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [hasEnteredView, setHasEnteredView] = useState(false);
 
   const reducedMotion = usePrefersReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setHasEnteredView(true);
+        }
+      },
+      { rootMargin: '350px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const headlineLineRef = useRef<HTMLSpanElement>(null);
   const modalBackdropRef = useRef<HTMLDivElement>(null);
   const modalCardRef = useRef<HTMLDivElement>(null);
@@ -582,106 +766,101 @@ export function ProductShowcases({
     title: product.title,
     accentColor: product.accentColor,
     renderCard: (isFront: boolean, controls: Circular3DCarouselCardControls) => (
-      <div className="relative w-[290px] sm:w-[320px] h-[465px] sm:h-[495px] mx-auto" style={{ transformStyle: 'preserve-3d' }}>
-        {/* Dynamic Ambient Ground Contact Shadow */}
+      <div
+        className="relative w-full h-full mx-auto flex flex-col justify-end transition-transform duration-500"
+        style={{
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        {/* Soft Floating Ground Shadow */}
         <div
-          className={`pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[84%] h-7 rounded-full blur-md transition-all duration-300 ${
-            isFront ? 'scale-100 opacity-85' : 'scale-75 opacity-45'
-          }`}
+          className={`pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 w-[90%] h-7 rounded-full blur-xl transition-all duration-500 ${isFront ? 'scale-100 opacity-85' : 'scale-75 opacity-40'
+            }`}
           style={{
-            background: 'radial-gradient(ellipse at center, rgba(15,23,42,0.34) 0%, rgba(15,23,42,0.12) 48%, transparent 75%)',
+            background:
+              'radial-gradient(ellipse at center, rgba(10,12,18,0.45) 0%, rgba(10,12,18,0.16) 52%, transparent 78%)',
           }}
           aria-hidden="true"
         />
 
-        {/* 3D Extruded Titanium / Slate-Navy Side Depth Layers (visible on angled phones) */}
+        {/* Sleek Floating Tablet Frame (Uniform Rounded Aluminum Rim + Glass Bezel) */}
         <div
-          className="pointer-events-none absolute inset-0 rounded-[46px] bg-slate-900 border border-slate-700/80"
-          style={{ transform: 'translateZ(-10px)' }}
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 rounded-[46px] bg-slate-800 border border-slate-600/70"
-          style={{ transform: 'translateZ(-5px)' }}
-          aria-hidden="true"
-        />
-
-        {/* Hardware Side Buttons: Mute + Volume (Left) & Power (Right) */}
-        <div
-          className="pointer-events-none absolute -left-[6px] top-[96px] w-[3px] h-[20px] rounded-l-sm bg-gradient-to-b from-slate-400 to-slate-700"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -left-[6px] top-[132px] w-[3px] h-[38px] rounded-l-sm bg-gradient-to-b from-slate-400 to-slate-700"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -left-[6px] top-[180px] w-[3px] h-[38px] rounded-l-sm bg-gradient-to-b from-slate-400 to-slate-700"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-[6px] top-[146px] w-[3px] h-[54px] rounded-r-sm bg-gradient-to-b from-slate-400 to-slate-700"
-          aria-hidden="true"
-        />
-
-        {/* 4px Metallic Outer Rim + Crisp Inner Black Screen Bezel */}
-        <div
-          className={`relative w-full h-full rounded-[46px] p-[4px] bg-gradient-to-br from-slate-500 via-slate-800 to-slate-950 transition-all duration-300 ${
-            isFront
-              ? 'shadow-[0_30px_65px_-16px_rgba(15,23,42,0.34),0_12px_28px_-10px_rgba(37,99,235,0.16)]'
-              : 'shadow-[0_18px_40px_-14px_rgba(15,23,42,0.22)] opacity-95'
-          }`}
+          className={`relative w-full flex-1 min-h-0 rounded-[22px] sm:rounded-[28px] p-[2.5px] bg-gradient-to-b from-[#646B7A] via-[#2F3542] to-[#1A1D24] transition-all duration-500 ${isFront
+            ? '-translate-y-2 shadow-[0_32px_68px_-14px_rgba(10,12,18,0.55),0_12px_28px_-8px_rgba(100,27,52,0.14)]'
+            : 'shadow-[0_18px_38px_-12px_rgba(10,12,18,0.32)] opacity-95'
+            }`}
         >
-          <div className="relative w-full h-full rounded-[42px] p-[7px] bg-slate-950">
-            <div className="relative w-full h-full rounded-[35px] overflow-hidden bg-white font-sans">
-              {/* Solid Top Status Bar (36px safe-area) & Dynamic Island */}
-              <div className="pointer-events-none absolute top-0 inset-x-0 h-[36px] z-20 px-4 bg-white/95 backdrop-blur-md border-b border-slate-100 flex items-center justify-between">
-                <span className="text-[10px] font-semibold text-slate-900 tabular-nums tracking-tight">
-                  9:41
-                </span>
+          {/* Tablet Inner Glass Bezel */}
+          <div className="relative w-full h-full rounded-[20px] sm:rounded-[26px] p-[7px] sm:p-[9px] bg-[#0B0C10] flex flex-col ring-1 ring-white/10">
+            {/* Subtle Top Bezel Front Camera Sensor */}
+            <div
+              className="pointer-events-none absolute top-[3px] sm:top-[4px] left-1/2 -translate-x-1/2 z-30 flex items-center gap-1"
+              aria-hidden="true"
+            >
+              <span className="w-1 h-1 rounded-full bg-[#1F2430] ring-1 ring-white/10" />
+            </div>
 
-                {/* Dynamic Island Pill */}
-                <div
-                  className="w-[82px] h-[20px] rounded-full bg-slate-950 flex items-center justify-end px-2 shadow-inner"
-                  aria-hidden="true"
-                >
-                  <span className="w-2 h-2 rounded-full bg-slate-800 ring-1 ring-slate-700/80" />
-                </div>
-
-                <div className="flex items-center gap-1 text-slate-900" aria-hidden="true">
-                  <Wifi className="w-3 h-3" />
-                  <div className="w-4 h-2 rounded-[3px] border border-slate-900/70 p-[1px] flex items-center">
-                    <div className="w-full h-full bg-slate-900 rounded-[1px]" />
-                  </div>
-                </div>
+            {/* Full-Bleed Tablet Screen Viewport */}
+            <div className="relative flex-1 rounded-[13px] sm:rounded-[17px] overflow-hidden bg-[#050505] flex flex-col ring-1 ring-white/10">
+              {/* Animated Website / Product Demo */}
+              <div className="relative flex-1 min-h-0">
+                {!hasEnteredView ? (
+                  <div className="w-full h-full bg-[#070912]" />
+                ) : product.uiKind === 'fsm' ? (
+                  <AgencyLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused || !isInView}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : product.uiKind === 'facility' ? (
+                  <LuxonnLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused || !isInView}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : product.uiKind === 'ems' ? (
+                  <BasilicoLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused || !isInView}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : product.uiKind === 'forest' ? (
+                  <NorthlineLaptopSite
+                    isActive={isFront}
+                    isPaused={controls.isPaused || !isInView}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                ) : (
+                  <LaptopProductScreen
+                    product={product}
+                    isActive={isFront}
+                    isPaused={controls.isPaused || !isInView}
+                    reducedMotion={reducedMotion}
+                    onComplete={controls.onScrollComplete}
+                  />
+                )}
               </div>
 
-              {/* Scrolling App UI starting cleanly below the 36px Status Bar */}
-              <PhoneScreenScroller
-                product={product}
-                isActive={isFront}
-                isPaused={controls.isPaused}
-                reducedMotion={reducedMotion}
-                onComplete={controls.onScrollComplete}
-              />
-
-              {/* Diagonal Screen Glass Reflection Sheen */}
+              {/* Subtle Diagonal Glass Screen Reflection */}
               <div
-                className="pointer-events-none absolute inset-0 z-30 rounded-[35px]"
+                className="pointer-events-none absolute inset-0 z-20"
                 style={{
-                  background: 'linear-gradient(125deg, rgba(255,255,255,0.22) 0%, transparent 45%)',
+                  background:
+                    'linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 38%)',
                 }}
                 aria-hidden="true"
               />
-
-              {/* Bottom Home Indicator */}
-              <div
-                className="pointer-events-none absolute bottom-1.5 inset-x-0 z-20 flex justify-center"
-                aria-hidden="true"
-              >
-                <div className="w-24 h-1 rounded-full bg-slate-900/35 backdrop-blur-xs" />
-              </div>
             </div>
+
+            {/* Subtle Bottom Tablet Home Indicator Bar */}
+            <div
+              className="pointer-events-none absolute bottom-[2.5px] sm:bottom-[3.5px] left-1/2 -translate-x-1/2 w-12 sm:w-16 h-[2.5px] rounded-full bg-white/25"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
@@ -692,33 +871,31 @@ export function ProductShowcases({
     <div ref={rootRef} className="min-h-[540px] sm:min-h-[600px] pt-4 sm:pt-8 pb-10 sm:pb-16 space-y-6 sm:space-y-8 relative">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div className="max-w-2xl">
-          <div className="text-xs font-mono font-semibold text-[#BC1823]">{sectionLabel}</div>
-          <h2
-            className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 mt-2 tracking-tight overflow-hidden"
+        <StaggerReveal className="max-w-2xl" stagger={0.12}>
+          <div data-reveal className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase">
+            {sectionLabel}
+          </div>
+          <SplitHeadline
+            as="h2"
+            mode="words"
+            className="font-display font-extrabold text-3xl sm:text-5xl text-[#1A1115] mt-2 tracking-tight"
             style={{ textWrap: 'balance' }}
           >
-            <span ref={headlineLineRef} className="inline-block">
-              Our{' '}
-              <span className="bg-gradient-to-r from-[#BC1823] to-[#5D297D] bg-clip-text text-transparent">
-                Products
-              </span>
+            Our{' '}
+            <span ref={headlineLineRef} className="font-script font-bold text-[#641B34] text-[1.16em] leading-[0.88] inline-block pr-1">
+              Products.
             </span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-            Spin through our 4 core solutions in 3D, or expand any phone to explore its full
+          </SplitHeadline>
+          <p data-reveal className="text-sm sm:text-base text-[#5B4E53] mt-3 leading-relaxed">
+            Explore our 4 core solutions, or click any tablet to inspect its full
             capabilities and interactive sandbox.
           </p>
-        </div>
+        </StaggerReveal>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('work')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-red-300" aria-hidden="true" />
-          <span>Explore Sandboxes →</span>
-        </button>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#641B34]/8 border border-[#641B34]/20 text-[#641B34] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
+          <Sparkles className="w-3.5 h-3.5 text-[#641B34]" aria-hidden="true" />
+          <span>4 Interactive Product Demos</span>
+        </div>
       </div>
 
       {/* 3D Circular Cylinder Carousel */}

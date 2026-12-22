@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -27,31 +27,19 @@ interface Circular3DCarouselProps {
 interface StageMetrics {
   cardWidth: number;
   cardHeight: number;
-  radius: number;
-  perspective: number;
+  gap: number;
 }
 
-function computeMetrics(viewportWidth: number, ringCount: number): StageMetrics {
-  const safeCount = Math.max(ringCount, 10);
+function computeMetrics(viewportWidth: number): StageMetrics {
   if (viewportWidth < 640) {
-    const cardWidth = 280;
-    const cardHeight = 455;
-    const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 48, viewportWidth * 0.78));
-    return { cardWidth, cardHeight, radius, perspective: 1200 };
+    const cardWidth = Math.min(330, Math.max(270, Math.round(viewportWidth - 40)));
+    const cardHeight = Math.round(cardWidth * 0.68);
+    return { cardWidth, cardHeight, gap: 48 };
   }
   if (viewportWidth < 1024) {
-    const cardWidth = 310;
-    const cardHeight = 485;
-    const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-    const radius = Math.round(Math.max(minRadius + 90, viewportWidth * 0.62));
-    return { cardWidth, cardHeight, radius, perspective: 1450 };
+    return { cardWidth: 440, cardHeight: 300, gap: 96 };
   }
-  const cardWidth = 320;
-  const cardHeight = 495;
-  const minRadius = cardWidth / 2 / Math.tan(Math.PI / safeCount);
-  const radius = Math.round(Math.max(minRadius + 140, viewportWidth * 0.58));
-  return { cardWidth, cardHeight, radius, perspective: 1650 };
+  return { cardWidth: 500, cardHeight: 340, gap: 148 };
 }
 
 export function Circular3DCarousel({
@@ -59,56 +47,38 @@ export function Circular3DCarousel({
   onSelectFront,
   reducedMotion = false,
   autoDrift = false,
-  ariaLabel = '3D Circular Carousel',
+  ariaLabel = 'Product Carousel',
 }: Circular3DCarouselProps) {
-  const sourceCount = items.length;
+  const count = items.length;
 
-  // Repeat items around the drum when fewer than 10 so the 3D cylinder forms a full continuous ring
-  const ringEntries = useMemo(() => {
-    if (sourceCount === 0) return [];
-    const repeatCount = sourceCount < 10 ? Math.ceil(10 / sourceCount) : 1;
-    const expanded = Array.from({ length: repeatCount }, () => items).flat();
-    return expanded.map((item, ringIdx) => ({
-      item,
-      sourceIndex: ringIdx % sourceCount,
-      ringKey: `${item.id}-ring-${ringIdx}`,
-    }));
-  }, [items, sourceCount]);
-
-  const ringCount = ringEntries.length;
-  const stepAngle = 360 / Math.max(ringCount, 1);
-
-  const [activeRingIndex, setActiveRingIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [isSpinning, setIsSpinning] = useState(false);
-  const [metrics, setMetrics] = useState<StageMetrics>(() =>
-    computeMetrics(1280, ringCount)
-  );
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [metrics, setMetrics] = useState<StageMetrics>(() => computeMetrics(1280));
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const floatRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const rotState = useRef({ angle: 0 });
-  const prevAngleRef = useRef(0);
-  const smoothVelRef = useRef(0);
-  const parallaxRef = useRef({ targetX: 0, targetY: 0, currentX: 0, currentY: 0 });
+  const trackState = useRef({ pos: 0 });
   const dragStartX = useRef(0);
-  const dragStartAngle = useRef(0);
+  const dragStartY = useRef(0);
+  const dragLock = useRef<'none' | 'pending' | 'horizontal' | 'vertical'>('none');
+  const dragStartPos = useRef(0);
   const dragVelocity = useRef(0);
   const lastDragX = useRef(0);
   const lastDragTime = useRef(0);
   const didDrag = useRef(false);
   const isHovered = useRef(false);
   const isTweening = useRef(false);
-  const activeRingIdxRef = useRef(0);
+  const activeIdxRef = useRef(0);
+  const wheelSnapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Responsive ResizeObserver
   useEffect(() => {
     const update = () => {
       const w = stageRef.current?.clientWidth || window.innerWidth;
-      setMetrics(computeMetrics(w, ringCount));
+      setMetrics(computeMetrics(w));
     };
     update();
 
@@ -120,163 +90,228 @@ export function Circular3DCarousel({
     const ro = new ResizeObserver(update);
     ro.observe(stageRef.current);
     return () => ro.disconnect();
-  }, [ringCount]);
+  }, []);
 
-  const computeFrontRingIndex = useCallback(
-    (totalAngle: number) => {
-      const normalized = (((-totalAngle / stepAngle) % ringCount) + ringCount) % ringCount;
-      return Math.round(normalized) % ringCount;
+  const computeFrontIndex = useCallback(
+    (pos: number) => {
+      if (count === 0) return 0;
+      return Math.max(0, Math.min(count - 1, Math.round(pos)));
     },
-    [ringCount, stepAngle]
+    [count]
   );
 
   const applyTransform = useCallback(
-    (baseAngle: number) => {
-      if (!ringRef.current) return;
-      const totalAngle = baseAngle;
-      const { currentX, currentY } = parallaxRef.current;
-      const vel = smoothVelRef.current;
+    (pos: number) => {
+      if (count === 0) return;
 
-      // Dynamic 3D camera tilt + pointer parallax
-      const tiltX = -2.2 + currentY * 3.5;
-      const camYaw = currentX * 2.2;
-      const camLiftY = currentY * -6;
-      ringRef.current.style.transform = `translate3d(0, ${camLiftY.toFixed(1)}px, -${Math.round(
-        metrics.radius * 0.88
-      )}px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${(totalAngle + camYaw).toFixed(3)}deg)`;
+      const spacing = metrics.cardWidth + metrics.gap;
 
-      // Per-plate 3D depth pop, scale, velocity banking, and horizon pitch
-      const bankZ = reducedMotion ? 0 : Math.max(-3.2, Math.min(3.2, -vel * 0.035));
-      for (let i = 0; i < ringCount; i++) {
+      for (let i = 0; i < count; i++) {
         const el = cardRefs.current[i];
         if (!el) continue;
-        const itemAngle = i * stepAngle;
-        const deg = itemAngle + totalAngle;
-        const rad = (deg * Math.PI) / 180;
-        const facing = Math.cos(rad); // 1 = dead front, 0 = side edge, -1 = back
 
-        const liftZ = reducedMotion ? 0 : Math.max(0, facing - 0.55) * 64;
-        const scale = reducedMotion ? 1 : 0.85 + Math.max(0, facing) * 0.15;
-        const pitchX = reducedMotion ? 0 : (1 - Math.max(0, facing)) * -3.5;
+        const delta = i - pos;
 
-        el.style.transform = `rotateY(${itemAngle}deg) translateZ(${(
-          metrics.radius + liftZ
-        ).toFixed(1)}px) scale(${scale.toFixed(4)}) rotateZ(${bankZ.toFixed(
-          2
-        )}deg) rotateX(${pitchX.toFixed(2)}deg)`;
-
+        const absDelta = Math.abs(delta);
+        const x = delta * spacing;
+        const scale = reducedMotion ? 1 : Math.max(0.86, 1 - Math.min(absDelta, 1.35) * 0.1);
         const opacity =
-          facing >= 0.15 ? 0.42 + facing * 0.58 : Math.max(0, (facing + 0.15) * 1.5);
-        const blurPx = reducedMotion || facing > 0.88 ? 0 : (1 - Math.max(0, facing)) * 1.5;
+          absDelta <= 1.25
+            ? Math.max(0.5, 1 - absDelta * 0.35)
+            : Math.max(0, 0.5 - (absDelta - 1.25) * 0.9);
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, 0px, 0px) scale(${scale.toFixed(4)})`;
         el.style.opacity = opacity.toFixed(3);
-        el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
-        el.style.zIndex = String(Math.round((facing + 1) * 50));
-        el.style.pointerEvents = facing > 0 ? 'auto' : 'none';
+        el.style.zIndex = String(Math.round((2 - Math.min(absDelta, 2)) * 20));
+        el.style.pointerEvents = absDelta < 1.35 ? 'auto' : 'none';
       }
 
-      const nextFront = computeFrontRingIndex(totalAngle);
-      if (nextFront !== activeRingIdxRef.current) {
-        activeRingIdxRef.current = nextFront;
-        setActiveRingIndex(nextFront);
+      const nextFront = computeFrontIndex(pos);
+      if (nextFront !== activeIdxRef.current) {
+        activeIdxRef.current = nextFront;
+        setActiveIndex(nextFront);
       }
     },
-    [computeFrontRingIndex, metrics.radius, reducedMotion, ringCount, stepAngle]
+    [computeFrontIndex, count, metrics.cardWidth, metrics.gap, reducedMotion]
   );
 
   useEffect(() => {
-    applyTransform(rotState.current.angle);
+    applyTransform(trackState.current.pos);
   }, [applyTransform]);
 
-  const spinToRingIndex = useCallback(
-    (targetRingIdx: number) => {
-      const currentFront = computeFrontRingIndex(rotState.current.angle);
-      let delta = targetRingIdx - currentFront;
-      if (delta > ringCount / 2) delta -= ringCount;
-      if (delta < -ringCount / 2) delta += ringCount;
-
-      const targetBaseAngle = rotState.current.angle - delta * stepAngle;
-      const nextIndex = ((targetRingIdx % ringCount) + ringCount) % ringCount;
-      activeRingIdxRef.current = nextIndex;
-      setActiveRingIndex(nextIndex);
+  const animateToPos = useCallback(
+    (targetPos: number, duration = 0.65) => {
+      if (count === 0) return;
+      const clampedTarget = Math.max(0, Math.min(count - 1, targetPos));
+      const nextIndex = computeFrontIndex(clampedTarget);
+      activeIdxRef.current = nextIndex;
+      setActiveIndex(nextIndex);
 
       if (reducedMotion) {
-        rotState.current.angle = targetBaseAngle;
-        applyTransform(targetBaseAngle);
+        trackState.current.pos = clampedTarget;
+        applyTransform(clampedTarget);
         return;
       }
 
       isTweening.current = true;
-      setIsSpinning(true);
-      gsap.to(rotState.current, {
-        angle: targetBaseAngle,
-        duration: 0.95,
-        ease: 'power2.inOut',
+      setIsAnimating(true);
+      gsap.to(trackState.current, {
+        pos: clampedTarget,
+        duration,
+        ease: 'power3.out',
         overwrite: 'auto',
-        onUpdate: () => applyTransform(rotState.current.angle),
+        onUpdate: () => applyTransform(trackState.current.pos),
         onComplete: () => {
           isTweening.current = false;
-          setIsSpinning(false);
+          setIsAnimating(false);
         },
       });
     },
-    [applyTransform, computeFrontRingIndex, reducedMotion, ringCount, stepAngle]
+    [applyTransform, computeFrontIndex, count, reducedMotion]
+  );
+
+  // Subtle continuous floating levitation on inner card wrappers
+  useEffect(() => {
+    if (reducedMotion || count === 0) return;
+
+    const tweens = floatRefs.current.map((el, idx) => {
+      if (!el) return null;
+      return gsap.to(el, {
+        y: idx % 2 === 0 ? -9 : 9,
+        duration: 2.6 + (idx % 3) * 0.35,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    });
+
+    return () => {
+      tweens.forEach((tw) => tw?.kill());
+    };
+  }, [count, reducedMotion]);
+
+  const goToIndex = useCallback(
+    (targetIdx: number) => {
+      if (count === 0) return;
+      const clamped = Math.max(0, Math.min(count - 1, targetIdx));
+      if (clamped === activeIdxRef.current) return;
+      animateToPos(clamped);
+    },
+    [animateToPos, count]
   );
 
   const stepBy = useCallback(
     (dir: -1 | 1) => {
-      const next = (activeRingIdxRef.current + dir + ringCount) % ringCount;
-      spinToRingIndex(next);
+      if (count === 0) return;
+      const next = Math.max(0, Math.min(count - 1, Math.round(trackState.current.pos) + dir));
+      animateToPos(next);
     },
-    [ringCount, spinToRingIndex]
+    [animateToPos, count]
   );
 
-  // Continuous 60fps GSAP ticker: orbital drift + smooth 3D parallax & velocity banking
+  // Optional gentle auto-drift
   useEffect(() => {
-    if (reducedMotion || ringCount <= 1) return;
+    if (!autoDrift || reducedMotion || count <= 1) return;
 
-    const speedDegPerSec = -8.5;
+    const speedItemsPerSec = 0.14;
     const onTick = (_time: number, deltaMs: number) => {
+      if (isHovered.current || isDragging || isTweening.current) return;
       const dt = Math.min(deltaMs / 1000, 0.05);
-
-      if (autoDrift && !isHovered.current && !isDragging && !isTweening.current) {
-        rotState.current.angle += speedDegPerSec * dt;
-      }
-
-      // Compute instantaneous angular velocity (deg/s) and smooth it for 3D banking
-      const rawVel = dt > 0 ? (rotState.current.angle - prevAngleRef.current) / dt : 0;
-      prevAngleRef.current = rotState.current.angle;
-      smoothVelRef.current += (rawVel - smoothVelRef.current) * 0.14;
-
-      // Smoothly lerp pointer 3D camera parallax
-      const p = parallaxRef.current;
-      p.currentX += (p.targetX - p.currentX) * 0.08;
-      p.currentY += (p.targetY - p.currentY) * 0.08;
-
-      applyTransform(rotState.current.angle);
+      trackState.current.pos += speedItemsPerSec * dt;
+      applyTransform(trackState.current.pos);
     };
 
     gsap.ticker.add(onTick);
     return () => {
       gsap.ticker.remove(onTick);
     };
-  }, [applyTransform, autoDrift, isDragging, reducedMotion, ringCount]);
+  }, [applyTransform, autoDrift, count, isDragging, reducedMotion]);
+
+  // Horizontal wheel / trackpad swipe scrolling
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || count === 0) return;
+
+    const onWheel = (e: WheelEvent) => {
+      const horiz =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY)
+          ? e.deltaX
+          : e.shiftKey
+            ? e.deltaY
+            : 0;
+
+      if (Math.abs(horiz) < 2) return;
+
+      e.preventDefault();
+      gsap.killTweensOf(trackState.current);
+      isTweening.current = false;
+      setIsAnimating(false);
+
+      const stepPerPx = 1 / (metrics.cardWidth + metrics.gap);
+      const nextPos = Math.max(
+        0,
+        Math.min(count - 1, trackState.current.pos + horiz * stepPerPx * 0.9)
+      );
+      trackState.current.pos = nextPos;
+      applyTransform(nextPos);
+
+      if (wheelSnapTimer.current) clearTimeout(wheelSnapTimer.current);
+      wheelSnapTimer.current = setTimeout(() => {
+        animateToPos(Math.round(trackState.current.pos), 0.45);
+      }, 140);
+    };
+
+    stage.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      stage.removeEventListener('wheel', onWheel);
+      if (wheelSnapTimer.current) clearTimeout(wheelSnapTimer.current);
+    };
+  }, [animateToPos, applyTransform, count, metrics.cardWidth, metrics.gap]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest('button, a')) return;
-    setIsDragging(true);
     isTweening.current = false;
     didDrag.current = false;
     dragStartX.current = e.clientX;
+    dragStartY.current = e.clientY;
     lastDragX.current = e.clientX;
     lastDragTime.current = performance.now();
     dragVelocity.current = 0;
-    dragStartAngle.current = rotState.current.angle;
-    gsap.killTweensOf(rotState.current);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    dragStartPos.current = trackState.current.pos;
+    gsap.killTweensOf(trackState.current);
+    if (e.pointerType === 'mouse') {
+      dragLock.current = 'horizontal';
+      setIsDragging(true);
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } else {
+      dragLock.current = 'pending';
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
+    if (dragLock.current === 'none' || dragLock.current === 'vertical') return;
+
+    const dx = e.clientX - dragStartX.current;
+    const dy = e.clientY - dragStartY.current;
+
+    if (dragLock.current === 'pending') {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        dragLock.current = 'vertical';
+        return;
+      }
+      if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy)) {
+        dragLock.current = 'horizontal';
+        setIsDragging(true);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore if pointer already released
+        }
+      } else {
+        return;
+      }
+    }
+
     const now = performance.now();
     const dt = Math.max(now - lastDragTime.current, 1);
     const stepDx = e.clientX - lastDragX.current;
@@ -284,60 +319,66 @@ export function Circular3DCarousel({
     lastDragX.current = e.clientX;
     lastDragTime.current = now;
 
-    const dx = e.clientX - dragStartX.current;
     if (Math.abs(dx) > 6) {
       didDrag.current = true;
     }
-    const nextAngle = dragStartAngle.current + dx * 0.25;
-    rotState.current.angle = nextAngle;
-    applyTransform(nextAngle);
+
+    const spacing = metrics.cardWidth + metrics.gap;
+    const nextPos = Math.max(0, Math.min(count - 1, dragStartPos.current - dx / spacing));
+    trackState.current.pos = nextPos;
+    applyTransform(nextPos);
   };
 
   const handlePointerUp = () => {
-    if (!isDragging) return;
+    const wasHorizontal = dragLock.current === 'horizontal';
+    dragLock.current = 'none';
+    if (!wasHorizontal) return;
     setIsDragging(false);
 
-    const momentum = Math.max(-28, Math.min(28, dragVelocity.current * 1.1));
-    const targetBase = rotState.current.angle + momentum;
-
-    if (reducedMotion) {
-      rotState.current.angle = targetBase;
-      applyTransform(targetBase);
-      return;
-    }
-
-    isTweening.current = true;
-    setIsSpinning(true);
-    gsap.to(rotState.current, {
-      angle: targetBase,
-      duration: 0.7,
-      ease: 'power3.out',
-      overwrite: 'auto',
-      onUpdate: () => applyTransform(rotState.current.angle),
-      onComplete: () => {
-        isTweening.current = false;
-        setIsSpinning(false);
-      },
-    });
+    const spacing = metrics.cardWidth + metrics.gap;
+    const momentumItems = Math.max(-0.85, Math.min(0.85, -(dragVelocity.current * 4) / spacing));
+    const targetPos = Math.max(
+      0,
+      Math.min(count - 1, Math.round(trackState.current.pos + momentumItems))
+    );
+    animateToPos(targetPos, 0.55);
   };
 
-  const activeSourceIndex = ringEntries[activeRingIndex]?.sourceIndex ?? 0;
-  const isPaused = isDragging || isSpinning;
+  const isPaused = isDragging || isAnimating;
 
   const handleScrollComplete = useCallback(() => {
     if (isDragging || isTweening.current) return;
-    stepBy(1);
-  }, [isDragging, stepBy]);
+    if (activeIdxRef.current < count - 1) {
+      stepBy(1);
+    }
+  }, [count, isDragging, stepBy]);
 
   return (
     <div
       ref={wrapperRef}
-      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip"
+      tabIndex={0}
+      onMouseEnter={() => {
+        isHovered.current = true;
+      }}
+      onMouseLeave={() => {
+        isHovered.current = false;
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepBy(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepBy(1);
+        }
+      }}
+      style={{ outline: 'none' }}
+      className="relative select-none w-screen left-1/2 -translate-x-1/2 overflow-x-clip outline-none focus:outline-none focus-visible:outline-none"
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
     >
-      {/* 3D Drum Stage */}
+      {/* Flat Linear Showcase Stage */}
       <div
         ref={stageRef}
         onPointerDown={handlePointerDown}
@@ -345,73 +386,137 @@ export function Circular3DCarousel({
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         style={{
-          height: `${metrics.cardHeight + 96}px`,
-          perspective: `${metrics.perspective}px`,
+          minHeight: `${metrics.cardHeight + (metrics.cardWidth < 360 ? 64 : 88)}px`,
         }}
-        className={`relative w-full flex items-center justify-center touch-pan-y bg-[radial-gradient(ellipse_75%_60%_at_50%_50%,rgba(93,41,125,0.055),rgba(188,24,35,0.025)_55%,transparent_80%)] ${
-          isDragging ? 'cursor-grabbing' : 'cursor-grab'
-        }`}
+        className={`relative w-full py-6 sm:py-10 flex items-center justify-center touch-pan-y bg-transparent ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          }`}
       >
-        {/* Soft Edge Vignettes for Seamless Full-Bleed Entry/Exit */}
+        {/* Refined Architectural Stage Background */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          {/* Soft Center Studio Spotlight for Spatial Depth */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 58% 68% at 50% 48%, rgba(255, 253, 250, 0.55) 0%, rgba(212, 188, 150, 0.14) 54%, transparent 82%)',
+            }}
+          />
+
+          {/* Subtle Swiss Architectural Hairline Grid (fades radially) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(100, 27, 52, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(100, 27, 52, 0.045) 1px, transparent 1px)',
+              backgroundSize: '48px 48px',
+              maskImage: 'radial-gradient(ellipse 76% 72% at 50% 50%, black 25%, transparent 82%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 76% 72% at 50% 50%, black 25%, transparent 82%)',
+            }}
+          />
+
+          {/* Warm Champagne & Burgundy Ambient Depth Orbs */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-[64%] -translate-y-1/2 w-[560px] h-[380px] rounded-full blur-3xl opacity-80"
+            style={{
+              background: 'radial-gradient(circle, rgba(196,155,118,0.18) 0%, transparent 70%)',
+            }}
+          />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-[34%] -translate-y-[44%] w-[520px] h-[360px] rounded-full blur-3xl opacity-70"
+            style={{
+              background: 'radial-gradient(circle, rgba(100,27,52,0.07) 0%, transparent 70%)',
+            }}
+          />
+        </div>
+
+        {/* Soft Edge Vignettes */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-12 z-30 bg-gradient-to-r from-white/85 via-white/25 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-30 bg-gradient-to-r from-[#F2E9DC]/90 via-[#F2E9DC]/35 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-12 z-30 bg-gradient-to-l from-white/85 via-white/25 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-30 bg-gradient-to-l from-[#F2E9DC]/90 via-[#F2E9DC]/35 to-transparent"
           aria-hidden="true"
         />
 
-        {/* Grounded 3D Orbital Floor Shadow */}
+        {/* Flat Centered Track */}
         <div
-          className="pointer-events-none absolute -bottom-2 left-1/2 -translate-x-1/2 w-[min(520px,70vw)] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(93,41,125,0.16),rgba(188,24,35,0.06)_50%,transparent_75%)] blur-md"
-          aria-hidden="true"
-        />
-
-        <div
-          ref={ringRef}
           style={{
             width: `${metrics.cardWidth}px`,
             height: `${metrics.cardHeight}px`,
-            transformStyle: 'preserve-3d',
           }}
-          className="relative translate-y-6 will-change-transform"
+          className="relative"
         >
-          {ringEntries.map((entry, idx) => {
-            const isFront = idx === activeRingIndex;
+          {items.map((item, idx) => {
+            const isFront = idx === activeIndex;
             return (
               <div
-                key={entry.ringKey}
+                key={item.id}
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
                 onClick={() => {
                   if (didDrag.current) return;
                   if (isFront) {
-                    onSelectFront?.(entry.sourceIndex);
+                    onSelectFront?.(idx);
                   } else {
-                    spinToRingIndex(idx);
+                    goToIndex(idx);
                   }
                 }}
                 style={{
                   width: `${metrics.cardWidth}px`,
                   height: `${metrics.cardHeight}px`,
-                  backfaceVisibility: 'hidden',
-                  transformStyle: 'preserve-3d',
                 }}
-                className="absolute inset-0 rounded-[46px] cursor-pointer will-change-transform"
+                className="absolute inset-0 cursor-pointer will-change-transform"
               >
-                {entry.item.renderCard(isFront, {
-                  isPaused,
-                  onScrollComplete: handleScrollComplete,
-                })}
+                <div
+                  ref={(el) => {
+                    floatRefs.current[idx] = el;
+                  }}
+                  className="w-full h-full will-change-transform"
+                >
+                  {item.renderCard(isFront, {
+                    isPaused,
+                    onScrollComplete: handleScrollComplete,
+                  })}
+                </div>
               </div>
             );
           })}
         </div>
       </div>
 
-     
+      {/* Back / Next Controls */}
+      {count > 1 && (
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous product"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDFA] border border-[#DFD4C6] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back</span>
+          </button>
+
+          <span className="text-xs font-mono font-semibold text-[#5B4E53] px-2 tabular-nums">
+            {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            disabled={activeIndex === count - 1}
+            aria-label="Next product"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDFA] border border-[#DFD4C6] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <span>Next</span>
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

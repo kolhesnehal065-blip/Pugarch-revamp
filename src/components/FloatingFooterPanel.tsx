@@ -40,7 +40,7 @@ export function FloatingFooterPanel({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
-    if (reducedMotion) return;
+    if (reducedMotion || isCoarsePointer) return;
 
     gsap.set(el, { transformPerspective: 1100, transformStyle: 'preserve-3d' });
 

@@ -13,11 +13,19 @@ interface PillarItem {
   title: string;
   description: string;
   tag: string;
+  cardSurface: string;
+  borderClass: string;
+  dividerClass: string;
+  titleColor: string;
+  bodyColor: string;
+  metaColor: string;
+  ringColor: string;
   accentBar: string;
   accentText: string;
   iconBg: string;
   glowRgb: string;
   hoverShadow: string;
+  watermarkColor: string;
   icon: 'mission' | 'vision' | 'values';
 }
 
@@ -29,11 +37,19 @@ const PILLARS: PillarItem[] = [
     description:
       'Our mission is to make life of the people around us better and safer through technology and innovation. We strive to create solutions that not only solve problems but also enhance the quality of life for our community and beyond.',
     tag: 'Community & Safety First',
-    accentBar: 'bg-[#2563EB]',
-    accentText: 'text-[#2563EB]',
-    iconBg: 'bg-[#2563EB]/10 text-[#2563EB] border-[#2563EB]/20',
-    glowRgb: '37, 99, 235',
-    hoverShadow: 'hover:shadow-[0_22px_44px_-14px_rgba(37,99,235,0.2)]',
+    cardSurface: 'bg-[#FFFDFA]',
+    borderClass: 'border-[#E8DFD5] hover:border-[#C49B76]',
+    dividerClass: 'border-[#E8DFD5]',
+    titleColor: 'text-[#1A1115]',
+    bodyColor: 'text-[#5B4E53]',
+    metaColor: 'text-[#8C7A6B]',
+    ringColor: 'text-[#C49B76]/25',
+    accentBar: 'bg-[#641B34]',
+    accentText: 'text-[#641B34]',
+    iconBg: 'bg-[#FAF6F0] text-[#641B34] border-[#E8DFD5]',
+    glowRgb: '100, 27, 52',
+    hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(100,27,52,0.16)]',
+    watermarkColor: 'text-[#641B34]/[0.04]',
     icon: 'mission',
   },
   {
@@ -43,11 +59,19 @@ const PILLARS: PillarItem[] = [
     description:
       'Our vision is to be a world leader in technology solution provider to influence growth and development of the people. We envision a future where technology seamlessly integrates with human needs to create unprecedented opportunities for growth.',
     tag: 'Human-Centric Future',
-    accentBar: 'bg-[#E11D48]',
-    accentText: 'text-[#E11D48]',
-    iconBg: 'bg-[#E11D48]/10 text-[#E11D48] border-[#E11D48]/20',
-    glowRgb: '225, 29, 72',
-    hoverShadow: 'hover:shadow-[0_22px_44px_-14px_rgba(225,29,72,0.2)]',
+    cardSurface: 'bg-gradient-to-br from-[#4E1428] via-[#641B34] to-[#3B0D1D]',
+    borderClass: 'border-[#7A2744] hover:border-[#C49B76]/60',
+    dividerClass: 'border-white/15',
+    titleColor: 'text-[#FFFDFA]',
+    bodyColor: 'text-[#F4EFE8]/85',
+    metaColor: 'text-[#E6D3B3]',
+    ringColor: 'text-[#E6D3B3]/20',
+    accentBar: 'bg-[#E6D3B3]',
+    accentText: 'text-[#E6D3B3]',
+    iconBg: 'bg-white/10 text-[#E6D3B3] border-white/15',
+    glowRgb: '230, 211, 179',
+    hoverShadow: 'hover:shadow-[0_26px_54px_-16px_rgba(78,20,40,0.45)]',
+    watermarkColor: 'text-[#E6D3B3]/[0.07]',
     icon: 'vision',
   },
   {
@@ -57,11 +81,19 @@ const PILLARS: PillarItem[] = [
     description:
       'At the heart of everything we do is a commitment to purposeful innovation, human-centric design, and meaningful impact. We believe in solving real problems through collaboration, empathy, and forward-thinking approach.',
     tag: 'Purposeful Innovation',
-    accentBar: 'bg-[#0F172A]',
-    accentText: 'text-[#0F172A]',
-    iconBg: 'bg-slate-900/5 text-[#0F172A] border-slate-900/15',
-    glowRgb: '93, 41, 125',
-    hoverShadow: 'hover:shadow-[0_22px_44px_-14px_rgba(15,23,42,0.18)]',
+    cardSurface: 'bg-gradient-to-br from-[#FAF6F0] via-[#F4ECE1] to-[#ECE0D0]',
+    borderClass: 'border-[#E2D4C3] hover:border-[#C49B76]',
+    dividerClass: 'border-[#DFD1C0]',
+    titleColor: 'text-[#1A1115]',
+    bodyColor: 'text-[#5B4E53]',
+    metaColor: 'text-[#7C5C3E]',
+    ringColor: 'text-[#641B34]/12',
+    accentBar: 'bg-[#C49B76]',
+    accentText: 'text-[#7C5C3E]',
+    iconBg: 'bg-[#FFFDFA]/90 text-[#641B34] border-[#E2D4C3]',
+    glowRgb: '196, 155, 118',
+    hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(196,155,118,0.28)]',
+    watermarkColor: 'text-[#7C5C3E]/[0.06]',
     icon: 'values',
   },
 ];
@@ -149,8 +181,8 @@ function PillarCard({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={onActivate}
-      className={`group relative bg-white border rounded-2xl overflow-hidden flex flex-col justify-between shadow-[0_6px_24px_-10px_rgba(15,23,42,0.08)] transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform cursor-pointer ${
-        isActive ? 'border-slate-300 ring-1 ring-slate-900/5' : 'border-slate-200 hover:border-slate-300'
+      className={`group relative ${pillar.cardSurface} border ${pillar.borderClass} rounded-3xl overflow-hidden flex flex-col justify-between shadow-[0_14px_38px_-14px_rgba(26,17,21,0.10)] transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform cursor-pointer ${
+        isActive ? 'ring-1 ring-[#641B34]/20' : ''
       } ${pillar.hoverShadow}`}
     >
       {/* Interactive Cursor Spotlight */}
@@ -160,17 +192,22 @@ function PillarCard({
         aria-hidden="true"
       />
 
-      {/* Subtle Architectural Dot Grid */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.045)_1px,transparent_1px)] [background-size:16px_16px]"
+      {/* Subtle Editorial Concentric Ring Motif */}
+      <svg
+        viewBox="0 0 140 140"
+        className={`pointer-events-none absolute -right-8 -top-8 w-40 h-40 ${pillar.ringColor}`}
+        fill="none"
         aria-hidden="true"
-      />
+      >
+        <circle cx="70" cy="70" r="52" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="70" cy="70" r="34" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" />
+      </svg>
 
       {/* Parallax Watermark Index */}
       <span
         ref={watermarkRef}
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-3 -bottom-6 font-display font-black text-[84px] sm:text-[110px] leading-none text-slate-900/[0.03] transition-transform duration-300 ease-out"
+        className={`pointer-events-none select-none absolute -right-3 -bottom-6 font-display font-black text-[84px] sm:text-[110px] leading-none ${pillar.watermarkColor} transition-transform duration-300 ease-out`}
       >
         {pillar.index}
       </span>
@@ -178,15 +215,15 @@ function PillarCard({
       {/* Animated Top Accent Line */}
       <div data-mvv-bar className={`relative z-10 h-[3px] w-full ${pillar.accentBar}`} />
 
-      <div className="relative z-10 p-5 sm:p-7 flex-1 flex flex-col justify-between space-y-5 sm:space-y-6">
+      <div className="relative z-10 p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5 sm:space-y-6">
         <div>
           {/* Card Top Meta Row */}
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="text-xs font-mono font-semibold text-[#475569] tabular-nums">
+              <span className={`text-xs font-mono font-semibold tabular-nums ${pillar.metaColor}`}>
                 {pillar.index}
               </span>
-              <span className="text-slate-300">/</span>
+              <span className={pillar.metaColor}>/</span>
               <span
                 className={`text-[10.5px] font-mono font-semibold tracking-wider uppercase ${pillar.accentText}`}
               >
@@ -204,20 +241,20 @@ function PillarCard({
           {/* Title */}
           <h3
             style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-            className="font-extrabold text-2xl text-[#0F172A] tracking-tight mt-5"
+            className={`font-extrabold text-2xl sm:text-[26px] tracking-tight mt-5 ${pillar.titleColor}`}
           >
             {pillar.title}
           </h3>
 
           {/* Body */}
-          <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed mt-3">
+          <p className={`text-sm sm:text-[15px] leading-relaxed mt-3 ${pillar.bodyColor}`}>
             {pillar.description}
           </p>
         </div>
 
         {/* Footer Tag */}
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-          <span className="text-[11px] font-mono font-medium text-[#475569]">
+        <div className={`pt-4 border-t ${pillar.dividerClass} flex items-center justify-between`}>
+          <span className={`text-[11px] font-mono font-medium ${pillar.metaColor}`}>
             {pillar.tag}
           </span>
           <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -429,7 +466,7 @@ export function MissionVisionValues() {
   return (
     <div
       ref={containerRef}
-      className="pt-10 sm:pt-14 border-t border-slate-200/80 overflow-x-hidden [perspective:1000px]"
+      className="pt-10 sm:pt-14 border-t border-[#E8DFD5] overflow-x-hidden [perspective:1000px]"
     >
       {/* Section Header */}
       <div
@@ -437,18 +474,21 @@ export function MissionVisionValues() {
         className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
       >
         <div>
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#2563EB]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#5B4E53]">
+            <span className="w-6 h-[1.5px] bg-[#641B34]/75" aria-hidden="true" />
             <span>Core Foundation</span>
           </div>
           <h2
             style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-            className="font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-[-0.02em] mt-2"
+            className="font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#1A1115] tracking-[-0.03em] leading-[1.08] mt-2.5"
           >
-            Mission, Vision &amp; Values
+            Mission, Vision &amp;{' '}
+            <span className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.85] tracking-normal inline-block pr-1">
+              Values.
+            </span>
           </h2>
         </div>
-        <p className="text-sm text-[#475569] max-w-md leading-relaxed">
+        <p className="text-sm text-[#5B4E53] max-w-md leading-relaxed">
           The engineering principles guiding every enterprise platform, public-sector deployment,
           and human-centric product we build.
         </p>

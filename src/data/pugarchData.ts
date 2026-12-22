@@ -436,6 +436,7 @@ export interface LiveProject {
   category: string;
   description: string;
   accent: 'red' | 'blue';
+  image?: string;
   protoKey?: PrototypeKey;
 }
 
@@ -447,9 +448,9 @@ export const LIVE_PROJECTS: LiveProject[] = [
     domain: 'www.pugarch.in',
     url: 'https://www.pugarch.in/',
     category: 'Web Engineering',
-    description:
-      'Responsive corporate websites, institutional portals, and SEO-ready web builds engineered with fast asset delivery and clean accessibility.',
+    description: 'Responsive, SEO-ready corporate websites and modern web portals.',
     accent: 'blue',
+    image: '/assets/projects/website-development.jpg',
   },
   {
     id: 'bhulekh',
@@ -458,9 +459,9 @@ export const LIVE_PROJECTS: LiveProject[] = [
     domain: 'bhulekh.pugarch.in',
     url: 'https://bhulekh.pugarch.in/',
     category: 'Land Records & GIS',
-    description:
-      'Digital land-record indexing and operational workflow platform built for structured record search, verification, and spatial data access.',
+    description: 'Digital land record indexing and structured GIS workflow platform.',
     accent: 'red',
+    image: '/assets/projects/bhulekh.jpg',
   },
   {
     id: 'fsm-live',
@@ -469,9 +470,9 @@ export const LIVE_PROJECTS: LiveProject[] = [
     domain: 'fsm.pugarch.in',
     url: 'https://fsm.pugarch.in/',
     category: 'Field Service Suite',
-    description:
-      'Live field force management portal supporting GPS beat tracking, offline mobile synchronization, order capture, and expense claim audits.',
+    description: 'Field force tracking with beat management and offline mobile sync.',
     accent: 'blue',
+    image: '/assets/projects/fsm-live.jpg',
     protoKey: 'fsm',
   },
   {
@@ -481,9 +482,9 @@ export const LIVE_PROJECTS: LiveProject[] = [
     domain: 'sahaj.pugarch.in',
     url: 'https://sahaj.pugarch.in/',
     category: 'Digital Operations',
-    description:
-      'Streamlined operational web application simplifying multi-step citizen and organizational service workflows with role-based controls.',
+    description: 'Unified web app simplifying multi-step citizen and team workflows.',
     accent: 'red',
+    image: '/assets/projects/sahaj.jpg',
   },
   {
     id: 'jsgsmile-live',
@@ -491,22 +492,22 @@ export const LIVE_PROJECTS: LiveProject[] = [
     name: 'jsgSmile',
     domain: 'jsgsmile.in',
     url: 'https://jsgsmile.in/',
-    category: 'SHG & e-Procurement',
-    description:
-      'Live SHG marketplace and institutional e-procurement portal featuring verified vendor onboarding, RFQ bidding, and auditable order tracking.',
+    category: 'SHG & E-Procurement',
+    description: 'SHG marketplace & e-procurement portal with verified vendors.',
     accent: 'blue',
+    image: '/assets/projects/jsgsmile-live.jpg',
     protoKey: 'jsgsmile',
   },
   {
     id: 'forest-live',
     index: '06',
-    name: 'Forest Management Portal',
+    name: 'Forest Management',
     domain: 'forest.pugarch.in/login',
     url: 'https://forest.pugarch.in/login',
     category: 'Spatial GIS & Patrol',
-    description:
-      'Production command and login portal for forest patrol operations, KML compartment boundaries, waterhole checks, and field telemetry.',
+    description: 'GIS command portal for patrol operations and KML compartment tracking.',
     accent: 'red',
+    image: '/assets/projects/forest-live.png',
     protoKey: 'forest',
   },
 ];
