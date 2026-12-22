@@ -23,14 +23,14 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
   }, [activeArticle]);
 
   return (
-    <main className="relative z-10 min-h-[calc(100vh-5rem)] pt-14 pb-24 bg-[#FAF7F2] text-[#1A1115]">
+    <main className="relative z-10 min-h-[calc(100vh-5rem)] pt-14 pb-24 bg-[#FAF7F2] text-[#09090B]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SmoothReveal>
           <div className="text-center mb-12 space-y-2">
             <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#5F1536]">
               Insights &amp; Articles
             </div>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1A1115] tracking-tight">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#09090B] tracking-tight">
               Blogs
             </h1>
           </div>
@@ -90,7 +90,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
                         e.stopPropagation();
                         setActiveArticle(post);
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D297D] group-hover:text-[#BC1823] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#18181B] group-hover:text-[#BC1823] transition-colors cursor-pointer"
                     >
                       <span>Read More</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -118,7 +118,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
             <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
               <div>
                 <div className="text-xs font-mono text-slate-500">
-                  <span className="text-[#5D297D] font-semibold">{activeArticle.category}</span> ·{' '}
+                  <span className="text-[#18181B] font-semibold">{activeArticle.category}</span> ·{' '}
                   {activeArticle.date} · {activeArticle.readTime}
                 </div>
                 <h3

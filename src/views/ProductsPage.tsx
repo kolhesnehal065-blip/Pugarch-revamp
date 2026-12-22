@@ -195,39 +195,39 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#1A1115]/70 via-[#3B1723]/60 to-[#1A1115]/85"
+          className="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-900/70 to-zinc-950/90"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(216,180,138,0.22)_0%,transparent_65%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_65%)]"
           aria-hidden="true"
         />
 
         <div className="relative z-10 text-center px-6 py-14">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#D8B48A] mb-3">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
             Company Product Suite
           </p>
           <h1
             style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
             className="text-5xl sm:text-6xl md:text-7xl font-light tracking-[-0.02em] leading-none"
           >
-            <span className="text-[#FFFDFA]">Our </span>
-            <span className="text-[#D8B48A] opacity-90">Products</span>
+            <span className="text-white">Our </span>
+            <span className="text-zinc-400">Products</span>
           </h1>
         </div>
       </section>
 
       {/* Centered Editorial Intro */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-        <p className="text-[#5B4E53] text-sm sm:text-base leading-relaxed">
+      <section className="bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
+        <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
           At PugArch Technology, we specialize in delivering comprehensive, enterprise-grade software platforms
           across mission-critical sectors. Our product suite powers Forest Conservation, On-Field Operations,
           Workforce &amp; Employee Management, and Multi-Location Facility Oversight.
         </p>
       </section>
 
-      {/* Warm Gold/Taupe Filter Bar */}
-      <section className="w-full bg-[#B19169] py-5 px-4 sm:px-6 lg:px-8">
+      {/* Monochrome Filter Bar */}
+      <section className="w-full bg-zinc-950 py-5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-3">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -238,10 +238,10 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 onClick={() => setActiveCategory(category)}
                 className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#1A1115] text-[#FFFDFA] shadow-md'
+                    ? 'bg-white text-zinc-950 shadow-md'
                     : category === 'All'
-                      ? 'text-[#FFFDFA] hover:bg-black/15'
-                      : 'bg-[#2C2420] text-[#FAF6F0] hover:bg-[#1A1115]'
+                      ? 'text-zinc-300 hover:bg-white/10'
+                      : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'
                 }`}
               >
                 {category}
@@ -258,7 +258,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             <article
               key={item.id}
               onClick={() => setSelectedProduct(item)}
-              className="group relative h-[340px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#1A1115] shadow-[0_18px_45px_-15px_rgba(26,17,21,0.22)] cursor-pointer"
+              className="group relative h-[340px] sm:h-[360px] rounded-2xl overflow-hidden bg-zinc-950 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.22)] cursor-pointer"
             >
               <img
                 src={item.image}
@@ -267,25 +267,25 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 loading="lazy"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#141012]/95 via-[#141012]/45 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/45 to-transparent"
                 aria-hidden="true"
               />
 
               <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D8B48A] mb-1.5">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-1.5">
                   {item.eyebrow}
                 </span>
                 <h2
                   style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                  className="text-2xl font-light text-[#FFFDFA] tracking-tight leading-snug"
+                  className="text-2xl font-light text-white tracking-tight leading-snug"
                 >
                   {item.title}
                 </h2>
-                <p className="text-xs text-[#E8DFD5] mt-1.5 line-clamp-2">
+                <p className="text-xs text-zinc-300 mt-1.5 line-clamp-2">
                   {item.tagline}
                 </p>
 
-                <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-[11px] text-[#D8B48A] hidden group-hover:block">
+                <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-[11px] text-zinc-400 hidden group-hover:block">
                   {item.bullets.map((b) => (
                     <li key={b} className="truncate">
                       • {b}
@@ -300,15 +300,15 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
       {/* Bottom Demo CTA */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="rounded-3xl bg-gradient-to-br from-[#1A1115] via-[#2A161E] to-[#4A1728] p-8 sm:p-12 text-[#FFFDFA] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#D8B48A]/30 shadow-[0_24px_60px_-15px_rgba(26,17,21,0.35)]">
+        <div className="rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-8 sm:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-zinc-800 shadow-[0_24px_60px_-15px_rgba(9,9,11,0.35)]">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#D8B48A]">
+            <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-zinc-400">
               Enterprise Deployment
             </p>
             <h2 className="font-jakarta text-2xl sm:text-3xl font-bold tracking-tight">
               Ready to see our platforms in action?
             </h2>
-            <p className="text-sm text-[#E8DFD5] leading-relaxed">
+            <p className="text-sm text-zinc-300 leading-relaxed">
               Schedule a tailored walkthrough of VanRakshak, FieldPulse, PugArch EMS, or FacilityOps with our
               engineering team.
             </p>
@@ -316,7 +316,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('talk-to-us')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D8B48A] hover:bg-[#E5C59E] text-[#1A1115] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>Request a Demo</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -333,7 +333,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           aria-label={selectedProduct.title}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-[#141115] border border-[#D8B48A]/40 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.75)] overflow-hidden text-[#FFFDFA]"
+            className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-zinc-800 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.75)] overflow-hidden text-white"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Image */}
@@ -344,7 +344,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 className="w-full h-full object-cover opacity-80"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#141115] via-[#141115]/45 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-transparent"
                 aria-hidden="true"
               />
               <button
@@ -356,12 +356,12 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 <X className="w-4 h-4" />
               </button>
               <div className="absolute bottom-4 left-6 right-6">
-                <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-[#D8B48A] mb-1">
+                <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-1">
                   {selectedProduct.eyebrow}
                 </span>
                 <h2
                   style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                  className="text-2xl sm:text-3xl font-light text-[#FFFDFA] tracking-tight"
+                  className="text-2xl sm:text-3xl font-light text-white tracking-tight"
                 >
                   {selectedProduct.title}
                 </h2>
