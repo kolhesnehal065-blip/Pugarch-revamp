@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
+import { Archivo, Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
 import { SmoothScrollController } from '../components/SmoothScrollController';
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-journey-display',
+  display: 'swap',
+});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -85,7 +92,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
+      className={`scroll-smooth ${archivo.variable} ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
     >
       <body
         suppressHydrationWarning

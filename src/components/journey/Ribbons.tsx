@@ -53,7 +53,12 @@ const worldKeys = (keys: RibbonKey[], zone: number) =>
   });
 
 function createRibbon(def: (typeof RIBBONS)[number]) {
-  const states = [worldKeys(def.about, 1), worldKeys(def.wrap, 1), worldKeys(def.final, 2)];
+  const states = [
+    worldKeys(def.about, 1),
+    worldKeys(def.wrap, 1),
+    worldKeys(def.final, 2),
+    worldKeys(def.work, 3),
+  ];
   const count = def.about.length;
   const control = Array.from({ length: count }, () => new THREE.Vector3());
   const widths = new Array<number>(count).fill(0);
@@ -87,17 +92,24 @@ function createRibbon(def: (typeof RIBBONS)[number]) {
   const side = new THREE.Vector3();
   const forward = new THREE.Vector3(0, 0, 1);
 
-  const update = (s: number, time: number) => {
-    // about -> wrap during the first half of the transition, wrap -> final in the second.
+  const update = (s: number, workScroll: number, time: number) => {
+    // about -> wrap -> final (scene 3) -> work (scene 4) seamlessly without swapping meshes.
     const a = smooth(1.02, 1.45, s);
     const b = smooth(1.45, 2, s);
+    const c = smooth(2.05, 3, s);
     for (let i = 0; i < count; i++) {
-      control[i].lerpVectors(states[0][i].p, states[1][i].p, a).lerp(states[2][i].p, b);
-      control[i].y += Math.sin(time * 0.6 + i * 0.9) * 0.05;
-      const w = states[0][i].w + (states[1][i].w - states[0][i].w) * a;
-      widths[i] = w + (states[2][i].w - w) * b;
+      control[i]
+        .lerpVectors(states[0][i].p, states[1][i].p, a)
+        .lerp(states[2][i].p, b)
+        .lerp(states[3][i].p, c);
+      control[i].y += Math.sin(time * 0.6 + i * 0.9) * 0.05 - workScroll * 0.14 * c;
+      const w1 = states[0][i].w + (states[1][i].w - states[0][i].w) * a;
+      const w2 = w1 + (states[2][i].w - w1) * b;
+      widths[i] = w2 + (states[3][i].w - w2) * c;
     }
-    const moving = Math.sin(Math.min(1, Math.max(0, s - 1)) * Math.PI);
+    const moving12 = Math.sin(Math.min(1, Math.max(0, s - 1)) * Math.PI);
+    const moving23 = Math.sin(Math.min(1, Math.max(0, s - 2)) * Math.PI);
+    const moving = Math.max(moving12, moving23 * 0.85);
     for (let i = 0; i <= SEGMENTS; i++) {
       const u = i / SEGMENTS;
       curve.getPoint(u, point);
@@ -121,7 +133,7 @@ function createRibbon(def: (typeof RIBBONS)[number]) {
   return { mesh, geometry, material, update };
 }
 
-/** One set of ribbons that lives across scenes 2 and 3 and is never swapped. */
+/** One set of ribbons that lives across scenes 2, 3 and 4 and is never swapped. */
 export function Ribbons({ journey }: { journey: MutableRefObject<JourneyState> }) {
   const ribbons = useMemo(() => RIBBONS.map(createRibbon), []);
   useEffect(
@@ -133,10 +145,10 @@ export function Ribbons({ journey }: { journey: MutableRefObject<JourneyState> }
     [ribbons],
   );
   useFrame(({ clock }) => {
-    const s = journey.current.s;
+    const { s, workScroll } = journey.current;
     ribbons.forEach((r) => {
       r.mesh.visible = s > 0.45;
-      if (r.mesh.visible) r.update(s, clock.elapsedTime);
+      if (r.mesh.visible) r.update(s, workScroll, clock.elapsedTime);
     });
   });
   return (

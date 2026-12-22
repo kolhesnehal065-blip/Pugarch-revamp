@@ -11,6 +11,7 @@ import {
 } from './data/pugarchData';
 import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
+import { PageLoader, type JourneyLoadStage } from './components/PageLoader';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
@@ -56,6 +57,7 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
+  const [loadStage, setLoadStage] = useState<JourneyLoadStage>('init');
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
 
@@ -78,6 +80,18 @@ export default function App() {
     const initialRoute = parseHashRoute();
     if (initialRoute !== 'home') {
       setRoute(initialRoute);
+      const waitFonts =
+        typeof document !== 'undefined' && 'fonts' in document
+          ? Promise.race([
+              document.fonts.ready,
+              new Promise((resolve) => window.setTimeout(resolve, 1000)),
+            ])
+          : Promise.resolve();
+      void waitFonts.then(() => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setLoadStage('ready'));
+        });
+      });
     }
   }, []);
 
@@ -241,6 +255,9 @@ export default function App() {
         aria-hidden="true"
       />
 
+      {/* Consistent Studio Page Loader (stays visible until CinematicJourney is ready) */}
+      <PageLoader stage={loadStage} />
+
       {/* Top Scroll Progress Bar */}
       <div
         ref={scrollBarRef}
@@ -393,6 +410,7 @@ export default function App() {
             <HomePage
               onNavigate={navigate}
               onSelectPrototype={(proto) => setActiveProto(proto)}
+              onJourneyStage={setLoadStage}
             />
           )}
           {route === 'about' && <AboutPage onNavigate={navigate} />}
