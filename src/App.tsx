@@ -13,12 +13,7 @@ import { PageExportModal } from './components/PageExportModal';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
-import { FooterTelemetryBackground } from './components/backgrounds/FooterTelemetryBackground';
-import { FloatingFooterPanel } from './components/FloatingFooterPanel';
-import { PageLoader } from './components/PageLoader';
-import dynamic from 'next/dynamic';
 import { HomePage } from './views/HomePage';
-
 const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
 const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.ProductsPage));
 const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
@@ -53,16 +48,14 @@ const NAV_LINKS: NavLinkItem[] = [
 
 export default function App() {
   const [route, setRoute] = useState<RouteKey>('home');
-  const [activeNav, setActiveNav] = useState('home');
   const [activeProto, setActiveProto] = useState<PrototypeKey>('ems');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
   const pageContainerRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
+  const scrollBarRef = useRef<HTMLDivElement>(null);
 
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
     const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
@@ -100,25 +93,29 @@ export default function App() {
   }, [navigate]);
 
   useEffect(() => {
-    let rafId: number | null = null;
-    const handleScroll = () => {
-      if (rafId !== null) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        const pct = Math.min(100, (window.scrollY / maxScroll) * 100);
-        if (progressBarRef.current) {
-          progressBarRef.current.style.transform = `scaleX(${pct / 100})`;
-        }
-        setIsScrolled((prev) => (prev === (pct > 1.5) ? prev : pct > 1.5));
-        setShowBackToTop((prev) => (prev === (pct > 18) ? prev : pct > 18));
-      });
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      if (scrollBarRef.current) {
+        scrollBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      const nextScrolled = window.scrollY > 24;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      const nextShowTop = ratio > 0.18;
+      setShowScrollTop((prev) => (prev === nextShowTop ? prev : nextShowTop));
     };
-    handleScroll();
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+    update();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -131,10 +128,8 @@ export default function App() {
       const y = e.clientY;
       if (rafId !== null) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const el = glowRef.current;
-        if (!el) return;
-        el.style.setProperty('--cursor-x', `${x}px`);
-        el.style.setProperty('--cursor-y', `${y}px`);
+        document.documentElement.style.setProperty('--cursor-x', `${x}px`);
+        document.documentElement.style.setProperty('--cursor-y', `${y}px`);
       });
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -225,9 +220,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative">
-      {/* Initial Branded Preloader for 3D GLB Assets */}
-      <PageLoader />
-
       {/* Inertial Desktop Smooth Wheel Scrolling */}
       <SmoothScrollController />
 
@@ -241,35 +233,31 @@ export default function App() {
       {/* Context-Aware Cursor Pill for Interactive Solution & Portfolio Cards */}
       <ContextCursorPill />
 
-      {/* Global Fluid Cursor Spotlight (desktop only, compositor-only transform) */}
+      {/* Global Fluid Cursor Spotlight (desktop only) */}
       <div
-        ref={glowRef}
-        className="fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
+        className="hidden md:block fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
         aria-hidden="true"
       />
 
       {/* Top Scroll Progress Bar */}
       <div
-        ref={progressBarRef}
-        className="fixed top-0 left-0 w-full h-[2.5px] origin-left bg-gradient-to-r from-[#BC1823] via-[#E51922] to-[#5D297D] z-50 will-change-transform"
+        ref={scrollBarRef}
+        className="fixed top-0 left-0 w-full origin-left h-[2.5px] bg-gradient-to-r from-[#641B34] via-[#882546] to-[#3B0D1D] z-50 will-change-transform"
         style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
 
       {/* Sticky 3-Zone Top Navigation Header */}
       <header
-        className={`sticky top-0 z-40 glass-nav ${
+        className={`sticky top-0 z-40 glass-nav ${route === 'home' ? 'nav-dark' : ''} ${
           isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Clean Brand Lockup */}
           <button
             type="button"
-            onClick={() => {
-             setActiveNav('home');
-             navigate('home');
-            }}
+            onClick={() => navigate('home')}
             className="text-left cursor-pointer whitespace-nowrap shrink-0 rounded-lg hover:scale-[1.03] transition-transform duration-300"
             aria-label="PugArch Technology Home"
           >
@@ -279,13 +267,12 @@ export default function App() {
           {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
-             const active = activeNav === item.id;
+              const active = !item.sectionId && route === item.key;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    setActiveNav(item.id);
                     if (item.sectionId) {
                       navigate(item.key, true, false);
                       window.setTimeout(() => {
@@ -334,14 +321,12 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
             {NAV_LINKS.map((item) => {
-              const active = activeNav === item.id;
+              const active = !item.sectionId && route === item.key;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
-                    setActiveNav(item.id);
-
                     if (item.sectionId) {
                       navigate(item.key, true, false);
                       window.setTimeout(() => {
@@ -438,7 +423,7 @@ export default function App() {
       <footer className="relative z-20 bg-[#23121B] text-[#CBBBAE] border-t border-[#D8C79F]">
         {/* Full-Width Warm Champagne Enterprise & Careers Band */}
         <div className="bg-[#EADCB9] border-b border-[#D8C79F]">
-          <div className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 min-w-0">
               <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#5F1536] shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#5F1536]" aria-hidden="true" />
@@ -473,7 +458,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-[1440px] mx-auto px-0 sm:px-6 lg:px-0 pt-8 pb-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-5">
           {/* 12-Column Clean Typographic Footer Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 pb-6 border-b border-[#3B2330]">
             {/* Brand & Socials */}
@@ -701,7 +686,7 @@ export default function App() {
       </footer>
 
       {/* Floating Back-to-Top Button */}
-      {showBackToTop && (
+      {showScrollTop && (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
