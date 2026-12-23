@@ -1,159 +1,186 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-const PRELOAD_GLB_ASSETS = [
-  '/assets/service/man-in-t-shirt-rigged.glb',
-  '/assets/service/business-woman.glb',
-];
+export type JourneyLoadStage = 'init' | 'canvas' | 'rendering' | 'ready';
 
-const MAX_WAIT_MS = 7000;
-const SHOW_SKIP_AFTER_MS = 2500;
+const STAGE_TARGET: Record<JourneyLoadStage, { pct: number; label: string }> = {
+  init: { pct: 28, label: 'Loading' },
+  canvas: { pct: 64, label: 'Loading' },
+  rendering: { pct: 90, label: 'Almost ready' },
+  ready: { pct: 100, label: 'Ready' },
+};
 
-export function PageLoader() {
-  const [progress, setProgress] = useState(0);
-  const [statusLabel, setStatusLabel] = useState('Preparing 3D Studio Assets');
+const MAX_WAIT_MS = 9000;
+const SHOW_SKIP_AFTER_MS = 4500;
+
+interface PageLoaderProps {
+  stage: JourneyLoadStage;
+}
+
+export function PageLoader({ stage }: PageLoaderProps) {
+  const [displayProgress, setDisplayProgress] = useState(10);
   const [showSkip, setShowSkip] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
 
-  const dismiss = () => {
-    setProgress(100);
-    setStatusLabel('Ready');
+  const dismissedRef = useRef(false);
+  const targetRef = useRef(STAGE_TARGET[stage].pct);
+  const currentRef = useRef(10);
+
+  const dismiss = useCallback(() => {
+    if (dismissedRef.current) return;
+    dismissedRef.current = true;
+    targetRef.current = 100;
+    currentRef.current = 100;
+    setDisplayProgress(100);
     setIsFadingOut(true);
-    window.setTimeout(() => setIsDismissed(true), 420);
-  };
+    window.setTimeout(() => setIsDismissed(true), 480);
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    const controller = new AbortController();
+    if (dismissedRef.current) return;
+    targetRef.current = STAGE_TARGET[stage].pct;
 
+    if (stage === 'ready') {
+      const settle = window.setTimeout(() => dismiss(), 200);
+      return () => window.clearTimeout(settle);
+    }
+  }, [stage, dismiss]);
+
+  // Smooth 60fps progress interpolation
+  useEffect(() => {
+    if (isDismissed) return;
+    let rafId = 0;
+
+    const tick = () => {
+      const target = targetRef.current;
+      const current = currentRef.current;
+      const delta = target - current;
+
+      if (Math.abs(delta) > 0.05) {
+        currentRef.current = Math.min(100, current + delta * (target === 100 ? 0.16 : 0.055));
+        setDisplayProgress(currentRef.current);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isDismissed]);
+
+  // Lock page scroll while loader is visible
+  useEffect(() => {
+    if (isFadingOut || isDismissed) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isFadingOut, isDismissed]);
+
+  // Safety timers so a slow load never traps the visitor
+  useEffect(() => {
     const skipTimer = window.setTimeout(() => {
-      if (!cancelled) setShowSkip(true);
+      if (!dismissedRef.current) setShowSkip(true);
     }, SHOW_SKIP_AFTER_MS);
 
     const safetyTimer = window.setTimeout(() => {
-      if (!cancelled) dismiss();
+      if (!dismissedRef.current) dismiss();
     }, MAX_WAIT_MS);
 
-    const preloadAssets = async () => {
-      try {
-        const totals = new Array<number>(PRELOAD_GLB_ASSETS.length).fill(0);
-        const loaded = new Array<number>(PRELOAD_GLB_ASSETS.length).fill(0);
-
-        const updateProgress = () => {
-          if (cancelled) return;
-          const totalBytes = totals.reduce((a, b) => a + b, 0);
-          const loadedBytes = loaded.reduce((a, b) => a + b, 0);
-          if (totalBytes > 0) {
-            const pct = Math.min(99, Math.round((loadedBytes / totalBytes) * 100));
-            setProgress((prev) => (pct > prev ? pct : prev));
-          }
-        };
-
-        await Promise.all(
-          PRELOAD_GLB_ASSETS.map(async (url, idx) => {
-            try {
-              const res = await fetch(url, {
-                signal: controller.signal,
-                cache: 'force-cache',
-              });
-              if (!res.ok) return;
-
-              const contentLength = Number(res.headers.get('content-length') || 0);
-              if (contentLength > 0) totals[idx] = contentLength;
-
-              if (!res.body) {
-                await res.arrayBuffer();
-                if (totals[idx] === 0) totals[idx] = 1;
-                loaded[idx] = totals[idx];
-                updateProgress();
-                return;
-              }
-
-              const reader = res.body.getReader();
-              while (true) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                if (value) {
-                  loaded[idx] += value.byteLength;
-                  if (totals[idx] < loaded[idx]) totals[idx] = loaded[idx];
-                  updateProgress();
-                }
-              }
-            } catch {
-              // Ignore individual fetch/abort errors; safety fallback handles reveal
-            }
-          })
-        );
-
-        if (!cancelled) {
-          dismiss();
-        }
-      } catch {
-        if (!cancelled) dismiss();
-      }
-    };
-
-    void preloadAssets();
-
     return () => {
-      cancelled = true;
-      controller.abort();
       window.clearTimeout(skipTimer);
       window.clearTimeout(safetyTimer);
     };
-  }, []);
+  }, [dismiss]);
 
   if (isDismissed) return null;
+
+  const pct = Math.min(100, Math.round(displayProgress));
+  const statusLabel = isFadingOut ? 'Ready' : STAGE_TARGET[stage].label;
 
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading 3D studio assets"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF7F2] text-[#23121B] px-6 transition-opacity duration-400 ease-out ${
-        isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      aria-label="Loading PugArch"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-[#08080a] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+        isFadingOut ? 'opacity-0 scale-[1.02] pointer-events-none' : 'opacity-100 scale-100'
       }`}
+      style={{
+        background:
+          'radial-gradient(ellipse 72% 62% at 50% 35%, #f4f5f7 0%, #dfe1e7 58%, #c9cbd4 100%)',
+      }}
     >
-      {/* Subtle Architectural Radial Glow */}
+      <style>{`
+        @keyframes loader-shimmer {
+          0% { transform: translateX(-120%); }
+          100% { transform: translateX(260%); }
+        }
+        @keyframes loader-breathe {
+          0%, 100% { opacity: 0.92; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.025); }
+        }
+        .loader-shimmer { animation: loader-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        .loader-logo-breathe { animation: loader-breathe 2.8s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .loader-shimmer, .loader-logo-breathe { animation: none; }
+        }
+      `}</style>
+
+      {/* Soft ambient light behind logo */}
       <div
-        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        className="pointer-events-none absolute h-[320px] w-[320px] rounded-full opacity-70 blur-3xl"
         style={{
           background:
-            'radial-gradient(600px circle at 50% 45%, rgba(95, 21, 54, 0.06), rgba(234, 220, 185, 0.14) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(205,208,218,0.12) 65%, transparent 100%)',
         }}
-        aria-hidden="true"
       />
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-sm w-full">
-        <span className="font-script text-5xl sm:text-6xl leading-none text-[#5F1536]">
-          PugArch
-        </span>
-        <span className="mt-2 text-[10px] font-mono uppercase tracking-[0.26em] text-[#6E5A52]">
-          THINK. CREATE. TRANSFORM.
-        </span>
-
-        {/* Compositor-Only Progress Track */}
-        <div className="mt-8 w-full h-[3px] rounded-full bg-[#E8DFD5] overflow-hidden">
-          <div
-            className="h-full w-full origin-left bg-gradient-to-r from-[#5F1536] via-[#8E2952] to-[#C99B63] transition-transform duration-150 ease-out will-change-transform"
-            style={{ transform: `scaleX(${Math.max(0.06, progress / 100)})` }}
+      <div className="relative z-10 flex w-full max-w-[260px] flex-col items-center text-center">
+        {/* PugArch Logo with crisp frosted presence */}
+        <div className="loader-logo-breathe mb-7 flex items-center justify-center">
+          <img
+            src="/assets/aistudio/image_1b6b2826.png"
+            alt="PugArch Technology"
+            className="h-auto w-[142px] sm:w-[156px] object-contain select-none drop-shadow-[0_10px_22px_rgba(18,20,28,0.12)]"
           />
         </div>
 
-        <div className="mt-3 w-full flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E5A52]">
-          <span>{statusLabel}</span>
-          <span className="tabular-nums font-semibold text-[#5F1536]">{progress}%</span>
+        {/* Sleek monochrome progress bar */}
+        <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[#08080a]/12">
+          <div
+            className="relative h-full w-full origin-left overflow-hidden rounded-full bg-[#08080a] will-change-transform"
+            style={{
+              transform: `scaleX(${Math.max(0.04, displayProgress / 100)})`,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="loader-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+            />
+          </div>
+        </div>
+
+        {/* Minimal status row */}
+        <div className="mt-3 flex w-full items-center justify-between text-[12px] tracking-[0.02em] text-[#4a4d57]">
+          <span className="font-medium">{statusLabel}</span>
+          <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#08080a]">
+            {pct}%
+          </span>
         </div>
 
         {showSkip && !isFadingOut && (
           <button
             type="button"
             onClick={dismiss}
-            className="mt-6 px-4 py-1.5 rounded-full border border-[#D8C79F] bg-white/80 hover:bg-white text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-[#5F1536] transition-colors cursor-pointer"
+            className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#08080a] px-5 py-2 text-[12px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(8,8,10,0.4)] transition-transform duration-200 hover:scale-[1.02] hover:opacity-95"
           >
-            Enter Site
+            <span>Enter Site</span>
+            <span aria-hidden="true">→</span>
           </button>
         )}
       </div>

@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
+import { Archivo, Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
 import { SmoothScrollController } from '../components/SmoothScrollController';
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-journey-display',
+  display: 'swap',
+});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,7 +20,7 @@ const inter = Inter({
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800'],
   variable: '--font-poppins',
   display: 'swap',
 });
@@ -65,6 +72,11 @@ export const metadata: Metadata = {
   title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',
   description:
     'PugArch Technology Pvt. Ltd. — Turning complex enterprise, field, and public-sector workflows into high-precision web, mobile, GIS, and AI-powered platforms.',
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   openGraph: {
     title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',
     description:
@@ -85,7 +97,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`scroll-smooth ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
+      className={`scroll-smooth ${archivo.variable} ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
     >
       <body
         suppressHydrationWarning

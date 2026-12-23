@@ -37,6 +37,7 @@ const GOVERNANCE: { routeKey: RouteKey; label: string }[] = [
 ];
 
 export interface CinematicFooterProps {
+  routeKey?: RouteKey;
   onNavigate: (route: RouteKey) => void;
   onJoinTeam: () => void;
   onRequestDemo: () => void;
@@ -149,6 +150,7 @@ function LinkColumn({
 }
 
 export function CinematicFooter({
+  routeKey,
   onNavigate,
   onJoinTeam,
   onRequestDemo,
@@ -158,6 +160,20 @@ export function CinematicFooter({
   sitemapHref,
 }: CinematicFooterProps) {
   const rootRef = useRef<HTMLElement>(null);
+
+  // Recalculate ScrollTrigger whenever the active route changes so the footer
+  // never gets stuck off-screen or invisible on shorter/dynamically loaded pages.
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    const t1 = window.setTimeout(refresh, 80);
+    const t2 = window.setTimeout(refresh, 420);
+    const t3 = window.setTimeout(refresh, 900);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [routeKey]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -202,119 +218,111 @@ export function CinematicFooter({
           }
         );
 
-        gsap.to('[data-ft="star"]', {
-          rotation: 360,
-          duration: 20,
-          repeat: -1,
-          ease: 'none',
-        });
-
-        // Scroll-controlled 3D entrance
+        // Scroll-triggered entrance that completes reliably on every page height & mobile viewport
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: root,
-            start: 'top bottom',
-            end: 'bottom bottom',
-            scrub: 1,
+            start: 'top 92%',
+            once: true,
             invalidateOnRefresh: true,
           },
+          defaults: { ease: 'power3.out' },
         });
 
         timeline
           .fromTo(
             '[data-ft="ribbon-a"]',
-            { y: -140, x: -70, opacity: 0 },
-            { y: 0, x: 0, opacity: 1, duration: 0.8 },
+            { y: -40, x: -30, opacity: 0 },
+            { y: 0, x: 0, opacity: 1, duration: 0.7 },
             0
           )
           .fromTo(
             '[data-ft="ribbon-b"]',
-            { y: 120, x: 100, opacity: 0 },
-            { y: 0, x: 0, opacity: 1, duration: 0.8 },
-            0.05
+            { y: 40, x: 30, opacity: 0 },
+            { y: 0, x: 0, opacity: 1, duration: 0.7 },
+            0.04
           )
           .fromTo(
             '[data-ft="slab"]',
-            { y: 120, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7 },
-            0.1
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6 },
+            0.06
           )
           .fromTo(
             '[data-ft="floor"]',
-            { opacity: 0, yPercent: 25 },
-            { opacity: 1, yPercent: 0, duration: 0.7 },
-            0.2
+            { opacity: 0, yPercent: 12 },
+            { opacity: 1, yPercent: 0, duration: 0.6 },
+            0.08
           )
           .fromTo(
             '[data-ft="pill"]',
             {
-              y: 80,
-              rotateX: 25,
+              y: 36,
               opacity: 0,
               transformPerspective: 1200,
             },
             {
               y: 0,
-              rotateX: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.55,
+              clearProps: 'transform,opacity',
             },
-            0.32
+            0.08
           )
           .fromTo(
             '[data-ft="panel"]',
             {
-              y: 150,
-              rotateX: 18,
-              scale: 0.94,
+              y: 48,
+              scale: 0.97,
               opacity: 0,
               transformPerspective: 1400,
             },
             {
               y: 0,
-              rotateX: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.7,
+              duration: 0.6,
+              clearProps: 'transform,opacity',
             },
-            0.42
+            0.14
           )
           .fromTo(
             '[data-ft="col"]',
-            { y: 25, opacity: 0 },
+            { y: 18, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.3,
-              stagger: 0.04,
+              duration: 0.4,
+              stagger: 0.05,
+              clearProps: 'transform,opacity',
             },
-            0.68
+            0.22
           )
           .fromTo(
             '[data-ft="rule"]',
             { scaleX: 0 },
-            { scaleX: 1, duration: 0.3 },
-            0.88
+            { scaleX: 1, duration: 0.4 },
+            0.3
           )
           .fromTo(
             '[data-ft="bar"]',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.25 },
-            0.9
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
+            0.34
           )
           .fromTo(
             '[data-ft="top"]',
-            { scale: 0, rotation: -90 },
-            { scale: 1, rotation: 0, duration: 0.25 },
-            0.95
+            { scale: 0.7, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' },
+            0.38
           );
 
         cubes.forEach((cube, index) => {
           timeline.fromTo(
             cube,
-            { y: 150 + index * 50, opacity: 0, scale: 0.6 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.7 },
-            0.12 + index * 0.06
+            { y: 50 + index * 18, opacity: 0, scale: 0.8 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.6 },
+            0.1 + index * 0.05
           );
         });
 
@@ -322,7 +330,7 @@ export function CinematicFooter({
           timeline.scrollTrigger?.kill();
           timeline.kill();
           gsap.killTweensOf(spins);
-          gsap.killTweensOf('[data-ft="sheen"], [data-ft="star"]');
+          gsap.killTweensOf('[data-ft="sheen"]');
         };
       },
       root
@@ -341,7 +349,17 @@ export function CinematicFooter({
     >
       <FooterBackdrop />
 
-      <div className="relative mx-auto w-[min(94%,92rem)] pb-24 pt-36 md:pt-48">
+      {/* Soft top seam blend from preceding section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 sm:h-32"
+        style={{
+          background:
+            'linear-gradient(180deg, #d9dde6 0%, rgba(217, 221, 230, 0.65) 45%, rgba(217, 221, 230, 0) 100%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-8 pt-14 md:pt-20">
 
         {/* Enterprise and careers */}
         <div data-ft="pill" className="will-change-transform">
@@ -351,7 +369,7 @@ export function CinematicFooter({
             maxTilt={2}
             className="block"
           >
-            <div className="relative flex flex-col gap-4 overflow-hidden rounded-2rem border border-white/90 bg-white/35 px-6 py-5 shadow-[0_24px_60px_-30px_rgba(30,34,48,.5)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-12">
+            <div className="relative flex flex-col gap-4 overflow-hidden rounded-[2rem] border border-white/90 bg-white/35 px-6 py-4 shadow-[0_24px_60px_-30px_rgba(30,34,48,.5)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-10">
               <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-5">
                 <span className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide">
                   <span className="h-2 w-2 rounded-full bg-[#12141a]" />
@@ -369,7 +387,7 @@ export function CinematicFooter({
                 <button
                   type="button"
                   onClick={onJoinTeam}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#090a0d] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#090a0d] px-6 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   Join Our Team <ArrowUpRight size={16} />
                 </button>
@@ -387,14 +405,14 @@ export function CinematicFooter({
         </div>
 
         {/* Main footer glass panel */}
-        <div data-ft="panel" className="mt-7 will-change-transform">
+        <div data-ft="panel" className="mt-4 will-change-transform">
           <FloatingFooterPanel
             floatAmplitude={4}
             floatDelay={0.9}
             maxTilt={1.6}
             className="block"
           >
-            <div className="relative overflow-hidden rounded-[2.5rem] border border-white/90 bg-gradient-to-br from-white/55 via-white/30 to-white/25 px-7 pb-7 pt-10 shadow-[0_50px_100px_-45px_rgba(30,34,48,.55)] backdrop-blur-2xl sm:px-10 lg:px-14">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/90 bg-gradient-to-br from-white/55 via-white/30 to-white/25 px-5 pb-5 pt-7 shadow-[0_50px_100px_-45px_rgba(30,34,48,.55)] backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-10 sm:pb-6 sm:pt-8 lg:px-12">
 
               {/* Moving light reflection */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
@@ -408,7 +426,7 @@ export function CinematicFooter({
                 />
               </div>
 
-              <div className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_.7fr_.8fr_1.55fr] lg:gap-8">
+              <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_.65fr_.75fr_1.45fr] lg:gap-6">
 
                 {/* PugArch logo and social links */}
                 <div>
@@ -421,7 +439,7 @@ export function CinematicFooter({
                     <img
                       src="/assets/aistudio/image_1b6b2826.png"
                       alt="PugArch"
-                      className="h-20 w-auto object-contain"
+                      className="h-18 w-auto object-contain"
                       style={{
                         filter:
                           'brightness(0) invert(1) drop-shadow(0 2px 2px rgba(60,65,80,.7)) drop-shadow(0 8px 14px rgba(40,44,58,.4))',
@@ -456,7 +474,7 @@ export function CinematicFooter({
                     Offices &amp; Direct Desk
                   </h4>
 
-                  <div className="mt-5 space-y-5 text-[13px] leading-relaxed text-[#292d37]">
+                  <div className="mt-4 space-y-4 text-[13px] leading-relaxed text-[#292d37]">
 
                     <div className="flex items-start gap-3">
                       <Building2 size={20} className="mt-0.5 shrink-0" />
@@ -483,20 +501,20 @@ export function CinematicFooter({
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-1">
                       <a
                         href={`mailto:${email}`}
-                        className="inline-flex items-center gap-3 transition-opacity hover:opacity-60"
+                        className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-60"
                       >
-                        <Mail size={19} />
+                        <Mail size={18} />
                         {email}
                       </a>
 
                       <a
                         href={telHref}
-                        className="inline-flex items-center gap-3 transition-opacity hover:opacity-60"
+                        className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-60"
                       >
-                        <Phone size={19} />
+                        <Phone size={18} />
                         {phone}
                       </a>
                     </div>
@@ -507,88 +525,74 @@ export function CinematicFooter({
               {/* Bottom divider */}
               <div
                 data-ft="rule"
-                className="relative mt-10 h-px origin-left bg-[#12141a]/25"
+                className="relative mt-7 h-px origin-left bg-[#12141a]/20"
               />
 
-              {/* Copyright and legal links */}
+              {/* Copyright, legal links, and back-to-top */}
               <div
                 data-ft="bar"
-                className="relative flex flex-col items-center gap-5 pt-6 text-[13px] sm:flex-row sm:justify-between"
+                className="relative flex flex-col items-center justify-between gap-4 pt-5 text-[13px] sm:flex-row"
               >
-                <p>© 2026 PugArch. All rights reserved.</p>
+                <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-5">
+                  <p className="text-[#292d37]">© 2026 PugArch. All rights reserved.</p>
 
-                <div
-                  className="hidden flex-1 items-center justify-center gap-6 px-6 md:flex"
-                  aria-hidden="true"
-                >
-                  <span className="h-px w-24 bg-black/50" />
+                  <span className="hidden h-3.5 w-px bg-black/25 sm:block" aria-hidden="true" />
 
-                  <svg
-                    data-ft="star"
-                    className="h-9 w-9"
-                    viewBox="0 0 24 24"
-                    fill="#090a0d"
+                  <nav
+                    aria-label="Legal links"
+                    className="flex flex-wrap items-center justify-center gap-3 text-[#292d37]"
                   >
-                    <path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
-                  </svg>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('privacy')}
+                      className="transition-opacity hover:opacity-60"
+                    >
+                      Privacy Policy
+                    </button>
 
-                  <span className="h-px w-24 bg-black/50" />
+                    <span className="h-3.5 w-px bg-black/25" aria-hidden="true" />
+
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('terms')}
+                      className="transition-opacity hover:opacity-60"
+                    >
+                      Terms of Service
+                    </button>
+
+                    {sitemapHref && (
+                      <>
+                        <span className="h-3.5 w-px bg-black/25" aria-hidden="true" />
+                        <a href={sitemapHref} className="transition-opacity hover:opacity-60">
+                          Sitemap
+                        </a>
+                      </>
+                    )}
+                  </nav>
                 </div>
 
-                <nav
-                  aria-label="Legal links"
-                  className="flex flex-wrap items-center justify-center gap-3 sm:pr-16"
+                {/* Back to top */}
+                <button
+                  data-ft="top"
+                  type="button"
+                  onClick={() =>
+                    window.scrollTo({
+                      top: 0,
+                      behavior: 'smooth',
+                    })
+                  }
+                  aria-label="Scroll back to top"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#090a0d] text-white shadow-lg transition-transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('privacy')}
-                    className="hover:opacity-60"
-                  >
-                    Privacy Policy
-                  </button>
-
-                  <span className="h-4 w-px bg-black/40" />
-
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('terms')}
-                    className="hover:opacity-60"
-                  >
-                    Terms of Service
-                  </button>
-
-                  {sitemapHref && (
-                    <>
-                      <span className="h-4 w-px bg-black/40" />
-                      <a href={sitemapHref} className="hover:opacity-60">
-                        Sitemap
-                      </a>
-                    </>
-                  )}
-                </nav>
+                  <ArrowUp size={18} />
+                </button>
               </div>
-
-              {/* Back to top */}
-              <button
-                data-ft="top"
-                type="button"
-                onClick={() =>
-                  window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth',
-                  })
-                }
-                aria-label="Scroll back to top"
-                className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-[#090a0d] text-white shadow-xl transition-transform hover:-translate-y-1"
-              >
-                <ArrowUp size={20} />
-              </button>
             </div>
           </FloatingFooterPanel>
         </div>
 
         {/* Company disclaimer */}
-        <p className="mx-auto mt-6 max-w-3xl text-center text-[11px] leading-relaxed text-[#292d37]/80">
+        <p className="mx-auto mt-4 max-w-3xl text-center text-[11px] leading-relaxed text-[#292d37]/80">
           PugArch Technology is a private technology service provider
           and is not a government authority.
         </p>

@@ -58,6 +58,87 @@ function Tree({ x, z, s = 1 }: { x: number; z: number; s?: number }) {
   );
 }
 
+<<<<<<< HEAD
+=======
+function SmallBuilding({ x, z, rotation = 0 }: { x: number; z: number; rotation?: number }) {
+  return (
+    <group position={[x, 0, z]} rotation={[0, rotation, 0]} name="field-building">
+      {/* Plinth */}
+      <mesh position={[0, 0.025, 0]}>
+        <boxGeometry args={[0.48, 0.05, 0.36]} />
+        <Metal color={DARK} />
+      </mesh>
+      {/* Main body */}
+      <mesh position={[0, 0.24, 0]}>
+        <boxGeometry args={[0.42, 0.38, 0.3]} />
+        <Metal color="#a9acb8" rough={0.14} />
+      </mesh>
+      {/* Roof slab & small rooftop unit */}
+      <mesh position={[0, 0.445, 0]}>
+        <boxGeometry args={[0.47, 0.035, 0.35]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
+      <mesh position={[-0.08, 0.495, -0.02]}>
+        <boxGeometry args={[0.14, 0.065, 0.12]} />
+        <Metal color={DARK} rough={0.18} />
+      </mesh>
+      {/* Door */}
+      <mesh position={[0, 0.135, 0.155]}>
+        <boxGeometry args={[0.095, 0.17, 0.02]} />
+        <Metal color={DARK} rough={0.12} />
+      </mesh>
+      {/* Front windows */}
+      {[-0.12, 0.12].map((wx) => (
+        <mesh key={wx} position={[wx, 0.31, 0.155]}>
+          <boxGeometry args={[0.085, 0.095, 0.02]} />
+          <Metal color="#4d515d" rough={0.08} />
+        </mesh>
+      ))}
+      {/* Mid floor trim */}
+      <mesh position={[0, 0.235, 0.155]}>
+        <boxGeometry args={[0.44, 0.02, 0.025]} />
+        <meshBasicMaterial color="#ffffff" />
+      </mesh>
+    </group>
+  );
+}
+
+function FieldMan({ x, z, rotation = 0 }: { x: number; z: number; rotation?: number }) {
+  return (
+    <group position={[x, 0, z]} rotation={[0, rotation, 0]} name="field-man">
+      {/* Legs */}
+      <mesh position={[-0.032, 0.085, 0]}>
+        <capsuleGeometry args={[0.022, 0.11, 6, 12]} />
+        <Metal color={DARK} rough={0.35} />
+      </mesh>
+      <mesh position={[0.032, 0.085, 0]}>
+        <capsuleGeometry args={[0.022, 0.11, 6, 12]} />
+        <Metal color={DARK} rough={0.35} />
+      </mesh>
+      {/* Torso */}
+      <mesh position={[0, 0.23, 0]}>
+        <capsuleGeometry args={[0.056, 0.1, 8, 16]} />
+        <Metal color="#6d707c" rough={0.28} />
+      </mesh>
+      {/* Arms */}
+      <mesh position={[-0.072, 0.22, 0]} rotation={[0, 0, 0.16]}>
+        <capsuleGeometry args={[0.018, 0.09, 6, 10]} />
+        <Metal color="#6d707c" rough={0.28} />
+      </mesh>
+      <mesh position={[0.072, 0.22, 0]} rotation={[0, 0, -0.16]}>
+        <capsuleGeometry args={[0.018, 0.09, 6, 10]} />
+        <Metal color="#6d707c" rough={0.28} />
+      </mesh>
+      {/* Head */}
+      <mesh position={[0, 0.375, 0]}>
+        <sphereGeometry args={[0.052, 20, 16]} />
+        <Metal color="#b8bbc4" rough={0.22} />
+      </mesh>
+    </group>
+  );
+}
+
+>>>>>>> origin/main
 function FieldModel() {
   const road = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3(
@@ -90,6 +171,12 @@ function FieldModel() {
           </mesh>
         ))}
       </group>
+<<<<<<< HEAD
+=======
+      {/* Small building & field worker */}
+      <SmallBuilding x={0.82} z={0.4} rotation={-0.28} />
+      <FieldMan x={0.46} z={0.56} rotation={-0.2} />
+>>>>>>> origin/main
       {/* Location pin */}
       <group position={[0.55, 1.05, -0.35]} name="pin">
         <mesh><torusGeometry args={[0.19, 0.09, 12, 28]} /><Metal color="#e3e4ea" /></mesh>

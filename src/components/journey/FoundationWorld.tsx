@@ -36,7 +36,7 @@ export function FoundationWorld({ journey }: { journey: MutableRefObject<Journey
   useEffect(() => () => lines.forEach((l) => l.dispose()), [lines]);
   useFrame(() => {
     const s = journey.current.s;
-    if (root.current) root.current.visible = s > 1.4;
+    if (root.current) root.current.visible = s > 1.4 && s < 2.9;
   });
   return (
     <group ref={root} position={ZONES[2]}>

@@ -1,6 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import dynamic from 'next/dynamic';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUp, ArrowUpRight, Building2, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -10,18 +13,21 @@ import {
 } from './data/pugarchData';
 import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
+import { PageLoader, type JourneyLoadStage } from './components/PageLoader';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
 import { HomePage } from './views/HomePage';
-import { AboutPage } from './views/AboutPage';
-import { ServicesPage } from './views/ServicesPage';
-import { WorkPage } from './views/WorkPage';
-import { BlogsPage } from './views/BlogsPage';
-import { CareersPage } from './views/CareersPage';
-import { ContactPage } from './views/ContactPage';
-import { TalkToUsPage } from './views/TalkToUsPage';
-import { PoliciesPage } from './views/PoliciesPage';
+
+const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
+const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.ProductsPage));
+const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
+const WorkPage = dynamic(() => import('./views/WorkPage').then((m) => m.WorkPage));
+const BlogsPage = dynamic(() => import('./views/BlogsPage').then((m) => m.BlogsPage));
+const CareersPage = dynamic(() => import('./views/CareersPage').then((m) => m.CareersPage));
+const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
+const TalkToUsPage = dynamic(() => import('./views/TalkToUsPage').then((m) => m.TalkToUsPage));
+const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
 import { CinematicFooter } from './components/cinematic/CinematicFooter';
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
@@ -38,9 +44,9 @@ interface NavLinkItem {
 
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'home', key: 'home', label: 'Home' },
-  { id: 'about', key: 'home', label: 'About Us', sectionId: 'home-about' },
-  { id: 'products', key: 'home', label: 'Products', sectionId: 'home-products' },
-  { id: 'services', key: 'home', label: 'Services', sectionId: 'home-services' },
+  { id: 'about', key: 'legal-about', label: 'About Us' },
+  { id: 'products', key: 'products', label: 'Products' },
+  { id: 'services', key: 'services', label: 'Services' },
   { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
   { id: 'blog', key: 'blogs', label: 'Blog' },
 ];
@@ -53,6 +59,7 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
+  const [loadStage, setLoadStage] = useState<JourneyLoadStage>('init');
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
 
@@ -75,12 +82,39 @@ export default function App() {
     const initialRoute = parseHashRoute();
     if (initialRoute !== 'home') {
       setRoute(initialRoute);
+      const waitFonts =
+        typeof document !== 'undefined' && 'fonts' in document
+          ? Promise.race([
+              document.fonts.ready,
+              new Promise((resolve) => window.setTimeout(resolve, 1000)),
+            ])
+          : Promise.resolve();
+      void waitFonts.then(() => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => setLoadStage('ready'));
+        });
+      });
     }
   }, []);
 
   useEffect(() => {
     document.title = ROUTE_META[route].title;
   }, [route]);
+
+  // Lock body scroll & close on Escape while mobile side drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -218,25 +252,24 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative">
-      {/* Inertial Desktop Smooth Wheel Scrolling */}
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative overflow-x-clip">
       <SmoothScrollController />
 
-      {/* Global Whole-Website Background Image */}
       <div
         className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/assets/site-background.jpg')" }}
         aria-hidden="true"
       />
 
-      {/* Context-Aware Cursor Pill for Interactive Solution & Portfolio Cards */}
       <ContextCursorPill />
 
-      {/* Global Fluid Cursor Spotlight (desktop only) */}
       <div
         className="hidden md:block fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
         aria-hidden="true"
       />
+
+      {/* Consistent Studio Page Loader (stays visible until CinematicJourney is ready) */}
+      <PageLoader stage={loadStage} />
 
       {/* Top Scroll Progress Bar */}
       <div
@@ -246,14 +279,12 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Sticky 3-Zone Top Navigation Header */}
       <header
-        className={`sticky top-0 z-40 glass-nav ${route === 'home' ? 'nav-dark' : ''} ${
+        className={`sticky top-0 z-40 glass-nav nav-dark ${
           isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
-          {/* Zone 1: Clean Brand Lockup */}
           <button
             type="button"
             onClick={() => navigate('home')}
@@ -263,7 +294,6 @@ export default function App() {
             <PugArchLogo variant="header" />
           </button>
 
-          {/* Zone 2: Clean Single-Line Navigation Links */}
           <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const active = !item.sectionId && route === item.key;
@@ -294,7 +324,6 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Primary Action + Mobile Menu Trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <MagneticButton
               onClick={() => navigate('contact')}
@@ -315,84 +344,148 @@ export default function App() {
             </button>
           </div>
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
-            {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    if (item.sectionId) {
-                      navigate(item.key, true, false);
-                      window.setTimeout(() => {
-                        document.getElementById(item.sectionId!)?.scrollIntoView({
-                          behavior: 'smooth',
-                          block: 'start',
-                        });
-                      }, 60);
-                    } else {
-                      navigate(item.key);
-                    }
-                  }}
-                  aria-current={active ? 'page' : undefined}
-                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${active ? 'bg-[#F7ECF0] text-[#641B34] font-semibold' : 'hover:bg-[#FAF7F2]'
-                    }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-            <div className="sm:hidden pt-2">
-              <button
-                type="button"
-                onClick={() => navigate('contact')}
-                className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl btn-brand-primary text-xs font-semibold cursor-pointer"
-              >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="border-t border-slate-100 pt-2.5 mt-2 grid grid-cols-3 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => navigate('terms')}
-                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
-              >
-                Terms
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('privacy')}
-                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
-              >
-                Privacy
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('whatsapp-policy')}
-                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
-              >
-                WhatsApp
-              </button>
-            </div>
-          </div>
-        )}
       </header>
 
-      {/* Active Page Content with Smooth CSS Route Transitions */}
+      {/* Mobile Slide-In Side Drawer (rendered via Portal to avoid sticky/backdrop clipping) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <div
+                className="fixed inset-0 z-[90] lg:hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile navigation menu"
+              >
+                {/* Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
+                />
+
+                {/* Right Slide-In Sidebar */}
+                <motion.aside
+                  initial={{ x: '100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '100%' }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 34, mass: 0.9 }}
+                  className="absolute right-0 top-0 flex h-[100dvh] w-[min(84vw,320px)] flex-col bg-white/98 shadow-[-20px_0_50px_-15px_rgba(8,8,10,0.3)] backdrop-blur-xl"
+                >
+                  {/* Drawer Header */}
+                  <div className="flex items-center justify-between border-b border-slate-200/80 px-5 h-16 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => navigate('home')}
+                      aria-label="PugArch Technology Home"
+                      className="cursor-pointer"
+                    >
+                      <PugArchLogo variant="header" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMobileMenuOpen(false)}
+                      aria-label="Close menu"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors cursor-pointer"
+                    >
+                      <X className="h-4.5 w-4.5" />
+                    </button>
+                  </div>
+
+                  {/* Navigation Links */}
+                  <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Mobile navigation">
+                    {NAV_LINKS.map((item, idx) => {
+                      const active = !item.sectionId && route === item.key;
+                      return (
+                        <motion.button
+                          key={item.id}
+                          type="button"
+                          initial={{ opacity: 0, x: 16 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.04 + idx * 0.035, duration: 0.28 }}
+                          onClick={() => {
+                            if (item.sectionId) {
+                              navigate(item.key, true, false);
+                              window.setTimeout(() => {
+                                document.getElementById(item.sectionId!)?.scrollIntoView({
+                                  behavior: 'smooth',
+                                  block: 'start',
+                                });
+                              }, 80);
+                            } else {
+                              navigate(item.key);
+                            }
+                          }}
+                          aria-current={active ? 'page' : undefined}
+                          className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#08080a] text-white font-semibold shadow-sm'
+                              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                        </motion.button>
+                      );
+                    })}
+                  </nav>
+
+                  {/* Drawer Footer CTA & Legal Links */}
+                  <div className="border-t border-slate-200/80 px-4 py-4 space-y-3 shrink-0 bg-slate-50/70">
+                    <button
+                      type="button"
+                      onClick={() => navigate('contact')}
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#08080a] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(8,8,10,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
+                    >
+                      <span>Get in Touch</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+
+                    <div className="grid grid-cols-3 gap-1.5 text-[11.5px]">
+                      <button
+                        type="button"
+                        onClick={() => navigate('terms')}
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        Terms
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate('privacy')}
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        Privacy
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate('whatsapp-policy')}
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        WhatsApp
+                      </button>
+                    </div>
+                  </div>
+                </motion.aside>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
+
       <div ref={pageContainerRef} className="flex-1 relative z-10">
         <div key={route} className="animate-fade-slide-up">
           {route === 'home' && (
             <HomePage
               onNavigate={navigate}
               onSelectPrototype={(proto) => setActiveProto(proto)}
+              onJourneyStage={setLoadStage}
             />
           )}
           {route === 'about' && <AboutPage onNavigate={navigate} />}
+          {route === 'products' && <ProductsPage onNavigate={navigate} />}
           {route === 'services' && <ServicesPage onNavigate={navigate} />}
           {route === 'work' && (
             <WorkPage
@@ -418,6 +511,7 @@ export default function App() {
       </div>
 
       <CinematicFooter
+        routeKey={route}
         onNavigate={navigate}
         onJoinTeam={() => {
           navigate('careers', true, false);
@@ -435,7 +529,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FFFDFA]/95 backdrop-blur-md border border-[#E8DFD5] text-[#641B34] hover:text-white hover:bg-gradient-to-br hover:from-[#641B34] hover:to-[#3B0D1D] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(100,27,52,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#D4D4D8] text-[#18181B] hover:text-white hover:bg-[#18181B] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(24,24,27,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

@@ -8,14 +8,15 @@ import type { JourneyState } from './journey';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Scroll progress (0..1) at which each composition is at rest. */
-export const STOPS = [0, 0.5, 1];
+/** Scroll progress (0..1) at which each composition is at rest: Hero, About, Foundation, Our Work. */
+export const STOPS = [0, 0.28, 0.54, 0.76];
 
 interface Refs {
   track: RefObject<HTMLDivElement | null>;
   hero: RefObject<HTMLDivElement | null>;
   about: RefObject<HTMLDivElement | null>;
   foundation: RefObject<HTMLDivElement | null>;
+  work: RefObject<HTMLDivElement | null>;
   journey: MutableRefObject<JourneyState>;
 }
 
@@ -42,11 +43,20 @@ export function useJourneyTimeline(enabled: boolean, headerHeight: number, refs:
         smooth(0.62, 0.96, s) * (1 - smooth(1.08, 1.42, s)),
         60 * (1 - smooth(0.6, 1, s)) - 90 * smooth(1.05, 1.5, s),
       );
-      setLayer(refs.foundation.current, smooth(1.68, 1.97, s), 70 * (1 - smooth(1.6, 2, s)));
+      setLayer(
+        refs.foundation.current,
+        smooth(1.68, 1.97, s) * (1 - smooth(2.08, 2.42, s)),
+        70 * (1 - smooth(1.6, 2, s)) - 90 * smooth(2.05, 2.5, s),
+      );
+      setLayer(
+        refs.work.current,
+        smooth(2.64, 2.96, s),
+        70 * (1 - smooth(2.6, 3, s)),
+      );
     };
 
     const ctx = gsap.context(() => {
-      // Holds at each composition, eased travel between them. Total duration = 1 = full scroll.
+      // Holds at each composition, eased travel between them, then vertical portal scrub in Scene 4.
       gsap
         .timeline({
           onUpdate: apply,
@@ -58,17 +68,21 @@ export function useJourneyTimeline(enabled: boolean, headerHeight: number, refs:
             invalidateOnRefresh: true,
           },
         })
-        .to(state, { s: 0, duration: 0.08, ease: 'none' })
-        .to(state, { s: 1, duration: 0.36, ease: 'power1.inOut' })
-        .to(state, { s: 1, duration: 0.12, ease: 'none' })
-        .to(state, { s: 2, duration: 0.36, ease: 'power1.inOut' })
-        .to(state, { s: 2, duration: 0.08, ease: 'none' });
+        .to(state, { s: 0, workScroll: 0, duration: 0.05, ease: 'none' })
+        .to(state, { s: 1, duration: 0.2, ease: 'power1.inOut' })
+        .to(state, { s: 1, duration: 0.06, ease: 'none' })
+        .to(state, { s: 2, duration: 0.2, ease: 'power1.inOut' })
+        .to(state, { s: 2, duration: 0.06, ease: 'none' })
+        .to(state, { s: 3, duration: 0.18, ease: 'power1.inOut' })
+        .to(state, { workScroll: 1, duration: 0.21, ease: 'none' })
+        .to(state, { workScroll: 1, duration: 0.04, ease: 'none' });
     }, track);
     apply();
 
     return () => {
       ctx.revert();
       state.s = 0;
+      state.workScroll = 0;
     };
     // The refs object is stable for the lifetime of the component.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { createPortal } from 'react-dom';
+<<<<<<< HEAD
 import { X } from 'lucide-react';
+=======
+import { motion, useReducedMotion } from 'motion/react';
+import { ChevronRight, X } from 'lucide-react';
+>>>>>>> origin/main
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { RouteKey } from '../../data/pugarchData';
@@ -56,6 +61,10 @@ export function ProductsJourney({ onNavigate }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+<<<<<<< HEAD
+=======
+  const prefersReduced = useReducedMotion();
+>>>>>>> origin/main
   const [cinematic, setCinematic] = useState(false);
   const [active, setActive] = useState(false);
   const [scale, setScale] = useState(1);
@@ -149,7 +158,29 @@ export function ProductsJourney({ onNavigate }: Props) {
   );
 
   return (
+<<<<<<< HEAD
     <div style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 30%,#f4f4f6,#dcdde3 60%,#c9cbd3)' }}>
+=======
+    <div className="relative" style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 30%,#f4f4f6,#dcdde3 60%,#c9cbd3)' }}>
+      {/* Soft top seam blend from CinematicJourney */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 sm:h-36"
+        style={{
+          background:
+            'linear-gradient(180deg, #d9dbe1 0%, rgba(217, 219, 225, 0.65) 45%, rgba(217, 219, 225, 0) 100%)',
+        }}
+      />
+      {/* Soft bottom seam blend into the Clients section (#CFD4DC) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 sm:h-48"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(207, 212, 220, 0) 0%, rgba(207, 212, 220, 0.55) 52%, rgba(207, 212, 220, 0.96) 88%, #CFD4DC 100%)',
+        }}
+      />
+>>>>>>> origin/main
       {cinematic ? (
         <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
@@ -179,6 +210,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : (
+<<<<<<< HEAD
         <div className="px-5 py-16 text-center">
           {heading}
           <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
@@ -186,6 +218,36 @@ export function ProductsJourney({ onNavigate }: Props) {
               <button key={product.key} type="button" onClick={() => setSelected(product)} className={`${glass} flex items-start gap-4 rounded-xl p-5 text-left cursor-pointer`}>
                 <CardBody product={product} />
               </button>
+=======
+        <div className="px-5 py-16 sm:py-20 text-center overflow-x-clip">
+          <motion.div
+            initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
+            whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {heading}
+          </motion.div>
+          <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+            {PRODUCTS.map((product, i) => (
+              <motion.button
+                key={product.key}
+                type="button"
+                onClick={() => setSelected(product)}
+                initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.12 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className={`${glass} group relative flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/70`}
+              >
+                <CardBody product={product} />
+                <ChevronRight
+                  aria-hidden="true"
+                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-slate-900"
+                />
+              </motion.button>
+>>>>>>> origin/main
             ))}
           </div>
         </div>
@@ -200,7 +262,11 @@ export function ProductsJourney({ onNavigate }: Props) {
             aria-modal="true"
             aria-label={selected.title.join(' ')}
             onClick={(e) => e.stopPropagation()}
+<<<<<<< HEAD
             className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-7 shadow-2xl animate-fade-slide-up"
+=======
+            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-5 sm:p-7 shadow-2xl animate-fade-slide-up"
+>>>>>>> origin/main
           >
             <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 hover:bg-black/10 cursor-pointer">
               <X className="h-5 w-5" />

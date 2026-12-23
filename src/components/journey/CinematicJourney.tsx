@@ -1,13 +1,15 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { JourneyLoadStage } from '../PageLoader';
 import dynamic from 'next/dynamic';
 import { Archivo } from 'next/font/google';
-import { FOUNDATION_PANELS, FRAME_H, FRAME_W, HEADER_IN_REF } from './design';
+import { clamp01, FOUNDATION_PANELS, FRAME_H, FRAME_W, HEADER_IN_REF, smooth } from './design';
 import type { JourneyState } from './journey';
-import { AboutCopy, FoundationCopy, HeroCopy, type Actions } from './Overlays';
+import { AboutCopy, FoundationCopy, HeroCopy, WorkCopy, type Actions } from './Overlays';
 import { StackedSections } from './StackedSections';
 import { STOPS, useJourneyTimeline } from './useJourneyTimeline';
+import type { IndustryKey } from '../../data/pugarchData';
 
 const JourneyCanvas = dynamic(() => import('./JourneyCanvas'), { ssr: false });
 
@@ -18,6 +20,12 @@ const HEADER = 73;
 const DESKTOP = '(min-width: 1024px) and (min-aspect-ratio: 6/5)';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
+/** Layout constants for the right-hand vertical portal aperture in Scene 4 (Our Work). */
+const APERTURE_H = 610;
+const CARD_H = 178;
+const CARD_GAP = 24;
+const CARD_STEP = CARD_H + CARD_GAP;
+
 function hasWebGL() {
   try {
     return !!document.createElement('canvas').getContext('webgl2');
@@ -26,17 +34,62 @@ function hasWebGL() {
   }
 }
 
-export function CinematicJourney(actions: Actions) {
+export interface CinematicJourneyProps extends Actions {
+  onLoadStage?: (stage: JourneyLoadStage) => void;
+}
+
+export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyProps) {
   const [cinematic, setCinematic] = useState<boolean | null>(null);
   const [active, setActive] = useState(true);
   const [scale, setScale] = useState(1);
+  const [selectedIndustry, setSelectedIndustry] = useState<IndustryKey>('government');
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const hero = useRef<HTMLDivElement>(null);
   const about = useRef<HTMLDivElement>(null);
   const foundation = useRef<HTMLDivElement>(null);
-  const journey = useRef<JourneyState>({ s: 0, pointerX: 0, pointerY: 0 });
-  const refs = useMemo(() => ({ track, hero, about, foundation, journey }), []);
+  const work = useRef<HTMLDivElement>(null);
+  const journey = useRef<JourneyState>({ s: 0, workScroll: 0, pointerX: 0, pointerY: 0 });
+  const refs = useMemo(() => ({ track, hero, about, foundation, work, journey }), []);
+  const readySent = useRef(false);
+
+  const signalReady = useCallback(() => {
+    if (readySent.current) return;
+    readySent.current = true;
+    const waitFonts =
+      typeof document !== 'undefined' && 'fonts' in document
+        ? Promise.race([
+            document.fonts.ready,
+            new Promise((resolve) => window.setTimeout(resolve, 1200)),
+          ])
+        : Promise.resolve();
+    void waitFonts.then(() => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          onLoadStage?.('ready');
+        });
+      });
+    });
+  }, [onLoadStage]);
+
+  const handleCanvasStage = useCallback(
+    (stage: 'rendering' | 'ready') => {
+      if (stage === 'ready') {
+        signalReady();
+      } else if (!readySent.current) {
+        onLoadStage?.('rendering');
+      }
+    },
+    [onLoadStage, signalReady],
+  );
+
+  useEffect(() => {
+    if (cinematic === true && !readySent.current) {
+      onLoadStage?.('canvas');
+    } else if (cinematic === false) {
+      signalReady();
+    }
+  }, [cinematic, onLoadStage, signalReady]);
 
   // Choose the cinematic or the simplified experience.
   useEffect(() => {
@@ -68,32 +121,81 @@ export function CinematicJourney(actions: Actions) {
     };
   }, [cinematic]);
 
-  // Gentle independent float of the three foundation panels.
+  // Gentle independent 3D hover/float for Foundation panels AND Scene 4 (Our Work) floating cards + top->bottom scroll travel.
   useEffect(() => {
     if (!cinematic || !active) return;
     let raf = 0;
     const loop = (now: number) => {
       const t = now / 1000;
+      const { s, workScroll } = journey.current;
+
+      // Scene 3: Core Foundation panels float
       foundation.current?.querySelectorAll<HTMLElement>('[data-float-panel]').forEach((el, i) => {
-        // Each panel floats and turns about its own centre.
         const quad = FOUNDATION_PANELS[i];
         const cx = quad.reduce((sum, c) => sum + c[0], 0) / 4;
         const cy = quad.reduce((sum, c) => sum + c[1], 0) / 4 - HEADER_IN_REF;
         el.style.transformOrigin = `${cx}px ${cy}px`;
         el.style.transform = `translate3d(0, ${Math.sin(t * 0.7 + i * 2.1) * 7}px, 0) rotate(${Math.sin(t * 0.45 + i * 1.4) * 0.6}deg)`;
       });
+
+      // Scene 4: Our Work floating industry pills & vertical top-to-bottom floating portal cards
+      if (s > 2.4 && work.current) {
+        work.current.querySelectorAll<HTMLElement>('[data-work-industry-btn]').forEach((el, i) => {
+          const driftX = Math.sin(t * 0.55 + i * 0.9) * 2.5;
+          const driftY = Math.cos(t * 0.65 + i * 1.1) * 1.8;
+          el.style.transform = `translate3d(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px, 0)`;
+        });
+
+        const cards = work.current.querySelectorAll<HTMLElement>('[data-work-portal-card]');
+        const count = cards.length;
+        if (count > 0) {
+          const stackH = count * CARD_STEP - CARD_GAP;
+          // Natural scroll: scrolling down advances down the list (card 0 starts at top, lower cards enter from below).
+          const startY = count === 1 ? 185 : count === 2 ? 96 : 44;
+          const endY =
+            count === 1
+              ? 125
+              : count === 2
+                ? 44
+                : Math.min(44, APERTURE_H - stackH - 44);
+          const baseY = startY + (endY - startY) * workScroll;
+
+          cards.forEach((el, i) => {
+            const cardTop = baseY + i * CARD_STEP;
+            const cardCenter = cardTop + CARD_H * 0.5;
+            const enterTop = smooth(-45, 130, cardCenter);
+            const exitBottom = 1 - smooth(APERTURE_H - 130, APERTURE_H + 45, cardCenter);
+            const vis = clamp01(Math.min(enterTop, exitBottom));
+            const floatY = Math.sin(t * 0.75 + i * 1.9) * 5.5;
+            const floatRotZ = Math.sin(t * 0.45 + i * 1.35) * 0.48;
+            // Subtle 3D tilt matching previous direction with narrowed card width
+            const tiltY = -11 + Math.sin(t * 0.4 + i * 1.2) * 1.4;
+            const tiltX = 1.5 + Math.cos(t * 0.35 + i) * 0.6;
+            const cardScale = 0.94 + vis * 0.06;
+
+            el.style.opacity = vis.toFixed(3);
+            el.style.transform = `translate3d(0, ${(cardTop + floatY).toFixed(2)}px, 0) rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg) rotateZ(${floatRotZ.toFixed(2)}deg) scale(${cardScale.toFixed(4)})`;
+            el.style.pointerEvents = vis > 0.3 ? 'auto' : 'none';
+          });
+        }
+      }
+
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [cinematic, active]);
+  }, [cinematic, active, selectedIndustry]);
 
   useJourneyTimeline(cinematic === true, HEADER, refs);
 
   const scrollToAbout = () => {
     document.getElementById('home-about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  const handlers: Actions = { onWork: actions.onWork, onAbout: scrollToAbout };
+  const handlers: Actions = {
+    onWork: actions.onWork,
+    onAbout: scrollToAbout,
+    onOpenSandbox: actions.onOpenSandbox,
+  };
 
   if (cinematic === false) {
     return (
@@ -107,7 +209,7 @@ export function CinematicJourney(actions: Actions) {
     <div
       ref={track}
       className={`${archivo.variable} relative`}
-      style={{ height: `calc(600vh - ${HEADER}px)` }}
+      style={{ height: `calc(920vh - ${HEADER}px)` }}
     >
       {/* Scroll target for the About navigation link: the point where scene 2 rests. */}
       <div
@@ -115,7 +217,18 @@ export function CinematicJourney(actions: Actions) {
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((600vh - ${HEADER}px - (100svh - ${HEADER}px)) * ${STOPS[1]})`,
+          top: `calc((920vh - ${HEADER}px - (100svh - ${HEADER}px)) * ${STOPS[1]})`,
+          height: 1,
+          scrollMarginTop: HEADER,
+        }}
+      />
+      {/* Scroll target for Our Work: the point where scene 4 rests. */}
+      <div
+        id="home-work"
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: `calc((920vh - ${HEADER}px - (100svh - ${HEADER}px)) * ${STOPS[3]})`,
           height: 1,
           scrollMarginTop: HEADER,
         }}
@@ -130,7 +243,7 @@ export function CinematicJourney(actions: Actions) {
           background: 'radial-gradient(ellipse 70% 60% at 50% 35%, #f1f1f4, #dcdde3 60%, #c6c8d0)',
         }}
       >
-        {cinematic && <JourneyCanvas journey={journey} active={active} />}
+        {cinematic && <JourneyCanvas journey={journey} active={active} onStage={handleCanvasStage} />}
         <div
           style={{
             position: 'absolute', left: '50%', top: '50%', width: FRAME_W, height: FRAME_H,
@@ -145,8 +258,25 @@ export function CinematicJourney(actions: Actions) {
             <AboutCopy ref={about} {...handlers} />
           </div>
           <FoundationCopy ref={foundation} />
+          <div className="[&_button]:pointer-events-auto [&_a]:pointer-events-auto">
+            <WorkCopy
+              ref={work}
+              selectedIndustry={selectedIndustry}
+              onSelectIndustry={setSelectedIndustry}
+              {...handlers}
+            />
+          </div>
         </div>
       </div>
+      {/* Soft bottom seam blend into ProductsJourney */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 sm:h-44"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(217, 219, 225, 0) 0%, rgba(217, 219, 225, 0.6) 55%, rgba(217, 219, 225, 0.96) 88%, #d9dbe1 100%)',
+        }}
+      />
     </div>
   );
 }
