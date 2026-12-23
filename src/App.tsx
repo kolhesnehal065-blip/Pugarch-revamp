@@ -15,7 +15,7 @@ import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
 import { PageLoader, type JourneyLoadStage } from './components/PageLoader';
 import { MagneticButton } from './components/MagneticButton';
-import { SmoothScrollController } from './components/SmoothScrollController';
+import { SmoothScrollController, scrollImmediate } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
 import { HomePage } from './views/HomePage';
 
@@ -60,12 +60,23 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
+  const [sectionScrollSignal, setSectionScrollSignal] = useState(0);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const [loadStage, setLoadStage] = useState<JourneyLoadStage>('init');
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
+  const pendingSectionRef = useRef<string | null>(null);
+  const skipAutoTopRef = useRef(false);
 
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
     const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
+    skipAutoTopRef.current = !scrollTop;
+    if (scrollTop) {
+      pendingSectionRef.current = null;
+      setActiveSection(null);
+      scrollImmediate(0);
+      window.requestAnimationFrame(() => scrollImmediate(0));
+    }
     setRoute(validRoute);
     setMobileMenuOpen(false);
     document.title = ROUTE_META[validRoute].title;
@@ -73,13 +84,85 @@ export default function App() {
     if (pushState && window.location.hash !== `#${validRoute}`) {
       window.history.pushState({ route: validRoute }, ROUTE_META[validRoute].title, `#${validRoute}`);
     }
-
-    if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   }, []);
 
+  const navigateToSection = useCallback(
+    (targetRoute: RouteKey, sectionId: string) => {
+      pendingSectionRef.current = sectionId;
+      setActiveSection(sectionId);
+      navigate(targetRoute, false, false);
+      if (window.location.hash !== `#${sectionId}`) {
+        window.history.pushState(
+          { route: targetRoute, sectionId },
+          ROUTE_META[targetRoute].title,
+          `#${sectionId}`,
+        );
+      }
+      setSectionScrollSignal((prev) => prev + 1);
+    },
+    [navigate],
+  );
+
+  // Guarantee instant top-of-page scroll on route switches, or direct jump to a target section (e.g. #home-clients).
   useEffect(() => {
+    const targetSection = pendingSectionRef.current;
+    if (targetSection) {
+      let cancelled = false;
+      const cancel = () => {
+        cancelled = true;
+        pendingSectionRef.current = null;
+      };
+      const jumpToTarget = () => {
+        if (cancelled) return;
+        const el = document.getElementById(targetSection);
+        if (!el) return;
+        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 73;
+        const targetY = el.getBoundingClientRect().top + window.scrollY - headerHeight;
+        scrollImmediate(targetY);
+      };
+
+      const raf1 = window.requestAnimationFrame(() => {
+        jumpToTarget();
+        window.requestAnimationFrame(jumpToTarget);
+      });
+      // Re-align briefly if HomePage's CinematicJourney/ProductsJourney height settles after mount.
+      const t1 = window.setTimeout(jumpToTarget, 140);
+      const t2 = window.setTimeout(() => {
+        jumpToTarget();
+        pendingSectionRef.current = null;
+      }, 340);
+
+      window.addEventListener('wheel', cancel, { passive: true, once: true });
+      window.addEventListener('touchstart', cancel, { passive: true, once: true });
+      window.addEventListener('keydown', cancel, { passive: true, once: true });
+
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(raf1);
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+        window.removeEventListener('wheel', cancel);
+        window.removeEventListener('touchstart', cancel);
+        window.removeEventListener('keydown', cancel);
+      };
+    }
+
+    if (skipAutoTopRef.current) {
+      skipAutoTopRef.current = false;
+      return;
+    }
+
+    scrollImmediate(0);
+    const raf = window.requestAnimationFrame(() => scrollImmediate(0));
+    return () => window.cancelAnimationFrame(raf);
+  }, [route, sectionScrollSignal]);
+
+  useEffect(() => {
+    const rawHash = window.location.hash.replace('#', '');
+    if (rawHash === 'home-clients') {
+      pendingSectionRef.current = 'home-clients';
+      setSectionScrollSignal((prev) => prev + 1);
+    }
     const initialRoute = parseHashRoute();
     if (initialRoute !== 'home') {
       setRoute(initialRoute);
@@ -100,6 +183,24 @@ export default function App() {
 
   useEffect(() => {
     document.title = ROUTE_META[route].title;
+  }, [route]);
+
+  // Highlight the Clients nav tab while #home-clients is in view on the Home page.
+  useEffect(() => {
+    if (route !== 'home') {
+      setActiveSection(null);
+      return;
+    }
+    const el = document.getElementById('home-clients');
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setActiveSection(entry.isIntersecting ? 'home-clients' : null);
+      },
+      { rootMargin: '-15% 0px -25% 0px', threshold: 0 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, [route]);
 
   // Lock body scroll & close on Escape while mobile side drawer is open
@@ -297,20 +398,16 @@ export default function App() {
 
           <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
+              const active = item.sectionId
+                ? route === item.key && activeSection === item.sectionId
+                : route === item.key && !(item.key === 'home' && activeSection === 'home-clients');
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => {
                     if (item.sectionId) {
-                      navigate(item.key, true, false);
-                      window.setTimeout(() => {
-                        document.getElementById(item.sectionId!)?.scrollIntoView({
-                          behavior: 'smooth',
-                          block: 'start',
-                        });
-                      }, 60);
+                      navigateToSection(item.key, item.sectionId);
                     } else {
                       navigate(item.key);
                     }
@@ -399,7 +496,9 @@ export default function App() {
                   {/* Navigation Links */}
                   <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Mobile navigation">
                     {NAV_LINKS.map((item, idx) => {
-                      const active = !item.sectionId && route === item.key;
+                      const active = item.sectionId
+                ? route === item.key && activeSection === item.sectionId
+                : route === item.key && !(item.key === 'home' && activeSection === 'home-clients');
                       return (
                         <motion.button
                           key={item.id}
@@ -409,13 +508,7 @@ export default function App() {
                           transition={{ delay: 0.04 + idx * 0.035, duration: 0.28 }}
                           onClick={() => {
                             if (item.sectionId) {
-                              navigate(item.key, true, false);
-                              window.setTimeout(() => {
-                                document.getElementById(item.sectionId!)?.scrollIntoView({
-                                  behavior: 'smooth',
-                                  block: 'start',
-                                });
-                              }, 80);
+                              navigateToSection(item.key, item.sectionId);
                             } else {
                               navigate(item.key);
                             }
