@@ -7,6 +7,27 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+let activeLenis: Lenis | null = null;
+
+/**
+ * Jumps scroll position immediately without smooth-scroll lag, keeping Lenis's
+ * internal target synced so it does not pull the viewport back on the next frame.
+ */
+export function scrollImmediate(top: number) {
+  if (typeof window === 'undefined') return;
+  const clamped = Math.max(0, Math.round(top));
+  if (activeLenis) {
+    activeLenis.scrollTo(clamped, { immediate: true, force: true });
+  }
+  const html = document.documentElement;
+  const prevBehavior = html.style.scrollBehavior;
+  html.style.scrollBehavior = 'auto';
+  window.scrollTo({ top: clamped, left: 0, behavior: 'instant' as ScrollBehavior });
+  html.scrollTop = clamped;
+  document.body.scrollTop = clamped;
+  html.style.scrollBehavior = prevBehavior;
+}
+
 /**
  * Global smooth momentum scrolling via Lenis, synced to GSAP's ticker and ScrollTrigger.
  * Automatically disables when `prefers-reduced-motion: reduce` is active and preserves
@@ -31,6 +52,7 @@ export function SmoothScrollController() {
         return Boolean(node.closest('[role="dialog"], [data-lenis-prevent]'));
       },
     });
+    activeLenis = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -43,6 +65,7 @@ export function SmoothScrollController() {
 
     const onReducedChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
+        if (activeLenis === lenis) activeLenis = null;
         lenis.destroy();
       }
     };
@@ -51,6 +74,7 @@ export function SmoothScrollController() {
     return () => {
       reducedMotion.removeEventListener('change', onReducedChange);
       gsap.ticker.remove(tick);
+      if (activeLenis === lenis) activeLenis = null;
       lenis.destroy();
     };
   }, []);
