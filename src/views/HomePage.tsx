@@ -66,7 +66,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         className="relative scroll-mt-20 py-20 sm:py-24 overflow-hidden"
         style={{
           background:
-            'linear-gradient(180deg, #EFE9FF 0%, #F8F5FF 48%, #E9DFFF 100%)',
+            'linear-gradient(180deg, #F5F3F4 0%, #FAFAFA 48%, #F0EEEF 100%)',
         }}
       >
         {/* Top atmospheric fade so the seam from Products dissolves smoothly */}
@@ -75,7 +75,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
           className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 sm:h-36"
           style={{
             background:
-              'linear-gradient(180deg, #EFE9FF 0%, rgba(239, 233, 255, 0.72) 45%, rgba(239, 233, 255, 0) 100%)',
+              'linear-gradient(180deg, #F5F3F4 0%, rgba(245, 243, 244, 0.72) 45%, rgba(245, 243, 244, 0) 100%)',
           }}
         />
 
@@ -96,7 +96,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
                 aria-hidden="true"
                 className="h-px w-12 sm:w-28 bg-gradient-to-l from-[var(--lav-300)]/60 to-transparent"
               />
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(75,46,131,0.1)] backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(106, 71, 86,0.1)] backdrop-blur-md">
                 <span aria-hidden="true" className="text-[9px] text-[var(--lav-700)]">✦</span>
                 Our Clients
               </span>
@@ -109,7 +109,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-bold text-4xl sm:text-5xl text-[#09090B] mt-5 tracking-tight leading-[1.08]"
+              className="font-bold text-4xl sm:text-5xl text-[#0C080A] mt-5 tracking-tight leading-[1.08]"
               style={{ textWrap: 'balance', fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
             >
               Trusted{' '}
@@ -190,7 +190,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 sm:h-36"
           style={{
             background:
-              'linear-gradient(180deg, rgba(233, 223, 255, 0) 0%, rgba(233, 223, 255, 0.58) 55%, rgba(233, 223, 255, 0.96) 90%, #E9DFFF 100%)',
+              'linear-gradient(180deg, rgba(240, 238, 239, 0) 0%, rgba(240, 238, 239, 0.58) 55%, rgba(240, 238, 239, 0.96) 90%, #F0EEEF 100%)',
           }}
         />
       </section>

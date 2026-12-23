@@ -80,7 +80,7 @@ export function ThreeBackground() {
     const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 0.95);
     scene.add(hemiLight);
 
-    const dirLightBlue = new THREE.DirectionalLight(0x1d4ed8, 1.3);
+    const dirLightBlue = new THREE.DirectionalLight(0xA61E2A, 1.3);
     dirLightBlue.position.set(12, 16, 15);
     scene.add(dirLightBlue);
 
@@ -101,10 +101,10 @@ export function ThreeBackground() {
     const waveColors = new Float32Array(waveCount * 3);
     const waveBaseXZ = new Float32Array(waveCount * 2);
 
-    const cBlue = new THREE.Color('#6C44D9');
+    const cBlue = new THREE.Color('#A61E2A');
     const cSky = new THREE.Color('#3B82F6');
-    const cIndigo = new THREE.Color('#6366F1');
-    const cRed = new THREE.Color('#6C44D9');
+    const cIndigo = new THREE.Color('#C4535E');
+    const cRed = new THREE.Color('#A61E2A');
     const tempColor = new THREE.Color();
 
     const widthSpan = 36;

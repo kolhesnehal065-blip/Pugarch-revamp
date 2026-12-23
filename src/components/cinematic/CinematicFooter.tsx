@@ -49,7 +49,7 @@ export interface CinematicFooterProps {
 }
 
 const socialBtn =
-  'grid h-10 w-10 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
+  'grid h-10 w-10 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#1A1215] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
 
 function SocialLinks({
   email,
@@ -345,7 +345,7 @@ export function CinematicFooter({
     <footer
       ref={rootRef}
       aria-label="PugArch footer"
-      className="relative z-20 overflow-hidden text-[#12141a]"
+      className="relative z-20 overflow-hidden text-[#1A1215]"
     >
       <FooterBackdrop />
 
@@ -355,7 +355,7 @@ export function CinematicFooter({
         className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 sm:h-32"
         style={{
           background:
-            'linear-gradient(180deg, #E9DFFF 0%, rgba(233, 223, 255, 0.65) 45%, rgba(233, 223, 255, 0) 100%)',
+            'linear-gradient(180deg, #F0EEEF 0%, rgba(240, 238, 239, 0.65) 45%, rgba(240, 238, 239, 0) 100%)',
         }}
       />
 
@@ -369,7 +369,7 @@ export function CinematicFooter({
             maxTilt={2}
             className="block"
           >
-            <div className="relative flex flex-col gap-4 overflow-hidden rounded-[2rem] border border-[var(--lav-100)]/60 bg-white/62 px-6 py-4 shadow-[0_24px_60px_-30px_rgba(75,46,131,0.2)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-10">
+            <div className="relative flex flex-col gap-4 overflow-hidden rounded-[2rem] border border-[var(--lav-100)]/60 bg-white/62 px-6 py-4 shadow-[0_24px_60px_-30px_rgba(106, 71, 86,0.2)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-10">
               <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-5">
                 <span className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-[#111315]">
                   <span className="h-2 w-2 rounded-full bg-[var(--lav-700)]" />
@@ -412,7 +412,7 @@ export function CinematicFooter({
             maxTilt={1.6}
             className="block"
           >
-            <div className="relative overflow-hidden rounded-[2rem] border border-[var(--lav-100)]/60 bg-gradient-to-br from-white/75 via-white/55 to-[var(--lav-50)]/60 px-5 pb-5 pt-7 shadow-[0_50px_100px_-45px_rgba(75,46,131,0.22)] backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-10 sm:pb-6 sm:pt-8 lg:px-12">
+            <div className="relative overflow-hidden rounded-[2rem] border border-[var(--lav-100)]/60 bg-gradient-to-br from-white/75 via-white/55 to-[var(--lav-50)]/60 px-5 pb-5 pt-7 shadow-[0_50px_100px_-45px_rgba(106, 71, 86,0.22)] backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-10 sm:pb-6 sm:pt-8 lg:px-12">
 
               {/* Moving light reflection */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
@@ -421,7 +421,7 @@ export function CinematicFooter({
                   className="absolute inset-y-0 left-0 w-1/4 -skew-x-12"
                   style={{
                     background:
-                      'linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)',
+                      'linear-gradient(90deg,transparent,rgba(255, 255, 255,.55),transparent)',
                   }}
                 />
               </div>
@@ -442,7 +442,7 @@ export function CinematicFooter({
                       className="h-18 w-auto object-contain"
                       style={{
                         filter:
-                          'brightness(0) invert(1) drop-shadow(0 2px 2px rgba(60,65,80,.7)) drop-shadow(0 8px 14px rgba(40,44,58,.4))',
+                          'brightness(0) invert(1) drop-shadow(0 2px 2px rgba(84, 56, 68,.7)) drop-shadow(0 8px 14px rgba(59, 39, 47,.4))',
                       }}
                     />
                   </button>
@@ -480,7 +480,7 @@ export function CinematicFooter({
                       <Building2 size={20} className="mt-0.5 shrink-0" />
 
                       <p>
-                        <strong className="text-[#12141a]">
+                        <strong className="text-[#1A1215]">
                           Nagpur (HQ):
                         </strong>{' '}
                         L-18 LIG Mahada Colony, Laxman Nagar, Manewada,
@@ -492,7 +492,7 @@ export function CinematicFooter({
                       <MapPin size={20} className="mt-0.5 shrink-0" />
 
                       <p>
-                        <strong className="text-[#12141a]">
+                        <strong className="text-[#1A1215]">
                           Mumbai:
                         </strong>{' '}
                         W-31/2403, Lodha Amara, Thane-400607 &amp;

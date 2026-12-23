@@ -282,7 +282,7 @@ export default function App() {
 
       <header
         className={`sticky top-0 z-40 glass-nav nav-dark ${
-          isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
+          isScrolled ? 'shadow-[0_8px_30px_rgba(34, 22, 27,0.06)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
@@ -374,7 +374,7 @@ export default function App() {
                   animate={{ x: 0 }}
                   exit={{ x: '100%' }}
                   transition={{ type: 'spring', stiffness: 360, damping: 34, mass: 0.9 }}
-                  className="absolute right-0 top-0 flex h-[100dvh] w-[min(84vw,320px)] flex-col bg-white/98 shadow-[-20px_0_50px_-15px_rgba(8,8,10,0.3)] backdrop-blur-xl"
+                  className="absolute right-0 top-0 flex h-[100dvh] w-[min(84vw,320px)] flex-col bg-white/98 shadow-[-20px_0_50px_-15px_rgba(11, 7, 9,0.3)] backdrop-blur-xl"
                 >
                   {/* Drawer Header */}
                   <div className="flex items-center justify-between border-b border-slate-200/80 px-5 h-16 shrink-0">
@@ -423,7 +423,7 @@ export default function App() {
                           aria-current={active ? 'page' : undefined}
                           className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#08080a] text-white font-semibold shadow-sm'
+                              ? 'bg-[#0B0709] text-white font-semibold shadow-sm'
                               : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
                           }`}
                         >
@@ -439,7 +439,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate('contact')}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#08080a] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(8,8,10,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0B0709] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(11, 7, 9,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
                     >
                       <span>Get in Touch</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -530,7 +530,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[var(--lav-100)] text-[#111315] hover:text-white hover:bg-[var(--lav-900)] hover:border-[var(--lav-700)] shadow-[0_10px_28px_-6px_rgba(17,19,21,0.18)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[var(--lav-100)] text-[#111315] hover:text-white hover:bg-[var(--lav-900)] hover:border-[var(--lav-700)] shadow-[0_10px_28px_-6px_rgba(17, 19, 21,0.18)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

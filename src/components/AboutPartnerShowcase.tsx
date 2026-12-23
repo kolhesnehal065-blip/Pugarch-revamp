@@ -203,7 +203,7 @@ export function AboutPartnerShowcase() {
         <div className="inline-flex items-center gap-3 text-[11px] font-mono font-semibold tracking-[0.2em] uppercase text-[#3F434D]">
           <span
             ref={eyebrowLineRef}
-            className="h-[1.5px] w-7 bg-[#6C44D9]/75"
+            className="h-[1.5px] w-7 bg-[#A61E2A]/75"
             aria-hidden="true"
           />
           <span ref={eyebrowTextRef}>A NEW WAY OF THINKING</span>
@@ -219,7 +219,7 @@ export function AboutPartnerShowcase() {
           <span className="block overflow-visible">
             <span
               ref={headlineScriptRef}
-              className="font-script font-bold text-[#6C44D9] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1"
+              className="font-script font-bold text-[#A61E2A] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1"
             >
               perspective.
             </span>
@@ -246,23 +246,23 @@ export function AboutPartnerShowcase() {
         <div className="pt-2 flex flex-wrap items-center gap-2.5">
           <span
             data-badge-land
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#DDD0FF] shadow-2xs text-xs font-medium text-[#111315]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#E9E6E8] shadow-2xs text-xs font-medium text-[#111315]"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6C44D9]" aria-hidden="true" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#A61E2A]" aria-hidden="true" />
             <span>ISO 9001 · 20000-1 · 27001</span>
           </span>
           <span
             data-badge-land
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#DDD0FF] shadow-2xs text-xs font-medium text-[#111315]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#E9E6E8] shadow-2xs text-xs font-medium text-[#111315]"
           >
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#6C44D9]" aria-hidden="true" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#A61E2A]" aria-hidden="true" />
             <span>Enterprise &amp; GovTech Ready</span>
           </span>
           <span
             data-badge-land
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#DDD0FF] shadow-2xs text-xs font-medium text-[#3F434D]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/95 border border-[#E9E6E8] shadow-2xs text-xs font-medium text-[#3F434D]"
           >
-            <MapPin className="w-3.5 h-3.5 text-[#6C44D9]" aria-hidden="true" />
+            <MapPin className="w-3.5 h-3.5 text-[#A61E2A]" aria-hidden="true" />
             <span>Nagpur &amp; Mumbai</span>
           </span>
         </div>
@@ -285,7 +285,7 @@ export function AboutPartnerShowcase() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-            className="pointer-events-none absolute w-[290px] sm:w-[340px] aspect-square rounded-full border border-dashed border-[#BCA6FF]/55"
+            className="pointer-events-none absolute w-[290px] sm:w-[340px] aspect-square rounded-full border border-dashed border-[#D6CFD2]/55"
             aria-hidden="true"
           />
           <motion.div
@@ -295,7 +295,7 @@ export function AboutPartnerShowcase() {
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute w-[132px] sm:w-[152px] aspect-square rounded-full border border-[#6C44D9]/20"
+            className="pointer-events-none absolute w-[132px] sm:w-[152px] aspect-square rounded-full border border-[#A61E2A]/20"
             aria-hidden="true"
           />
 
@@ -310,7 +310,7 @@ export function AboutPartnerShowcase() {
               y1="95"
               x2="305"
               y2="305"
-              stroke="#BCA6FF"
+              stroke="#D6CFD2"
               strokeOpacity="0.35"
               strokeWidth="1"
               strokeDasharray="4 4"
@@ -320,7 +320,7 @@ export function AboutPartnerShowcase() {
               y1="95"
               x2="95"
               y2="305"
-              stroke="#6C44D9"
+              stroke="#A61E2A"
               strokeOpacity="0.25"
               strokeWidth="1"
               strokeDasharray="4 4"
@@ -330,7 +330,7 @@ export function AboutPartnerShowcase() {
               y1="45"
               x2="200"
               y2="355"
-              stroke="#BCA6FF"
+              stroke="#D6CFD2"
               strokeOpacity="0.3"
               strokeWidth="1"
               strokeDasharray="4 4"
@@ -340,7 +340,7 @@ export function AboutPartnerShowcase() {
               y1="200"
               x2="355"
               y2="200"
-              stroke="#6C44D9"
+              stroke="#A61E2A"
               strokeOpacity="0.22"
               strokeWidth="1"
               strokeDasharray="4 4"
@@ -348,8 +348,8 @@ export function AboutPartnerShowcase() {
           </svg>
 
           {/* Center Brand Medallion */}
-          <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#FFFFFF] border border-[#DDD0FF] shadow-[0_20px_50px_-14px_rgba(100,27,52,0.18),0_0_0_8px_rgba(255,253,250,0.55)] flex flex-col items-center justify-center text-center px-2">
-            <span className="font-script font-bold text-xl sm:text-2xl text-[#6C44D9] leading-none">
+          <div className="relative z-10 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#FFFFFF] border border-[#E9E6E8] shadow-[0_20px_50px_-14px_rgba(100, 27, 52,0.18),0_0_0_8px_rgba(255, 253, 250,0.55)] flex flex-col items-center justify-center text-center px-2">
+            <span className="font-script font-bold text-xl sm:text-2xl text-[#A61E2A] leading-none">
               PugArch
             </span>
             <span className="text-[8.5px] font-mono uppercase tracking-[0.18em] text-[#8C7A6B] mt-1.5">
@@ -371,8 +371,8 @@ export function AboutPartnerShowcase() {
                 transition={{ duration: 0.2 }}
                 className={`absolute z-20 ${node.position} max-w-[144px] sm:max-w-[164px] rounded-2xl px-2.5 py-2 sm:px-3 sm:py-2.5 backdrop-blur-md border transition-all duration-200 cursor-default ${
                   isActive
-                    ? 'bg-[#6C44D9] border-[#6C44D9] text-[#FFFFFF] shadow-[0_16px_36px_-10px_rgba(100,27,52,0.40)]'
-                    : 'bg-[#FFFFFF]/92 border-[#DDD0FF] text-[#111315] shadow-[0_12px_28px_-12px_rgba(26,17,21,0.12)]'
+                    ? 'bg-[#A61E2A] border-[#A61E2A] text-[#FFFFFF] shadow-[0_16px_36px_-10px_rgba(100, 27, 52,0.40)]'
+                    : 'bg-[#FFFFFF]/92 border-[#E9E6E8] text-[#111315] shadow-[0_12px_28px_-12px_rgba(26, 17, 21,0.12)]'
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -380,7 +380,7 @@ export function AboutPartnerShowcase() {
                     className={`w-6 h-6 sm:w-7 sm:h-7 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isActive
                         ? 'bg-[#FFFFFF]/15 text-[#FFFFFF]'
-                        : 'bg-[#F5F2FF] text-[#6C44D9] border border-[#DDD0FF]'
+                        : 'bg-[#F9F8F9] text-[#A61E2A] border border-[#E9E6E8]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -391,7 +391,7 @@ export function AboutPartnerShowcase() {
                     </div>
                     <div
                       className={`text-[9.5px] leading-tight mt-0.5 truncate ${
-                        isActive ? 'text-[#DDD0FF]' : 'text-[#3F434D]'
+                        isActive ? 'text-[#E9E6E8]' : 'text-[#3F434D]'
                       }`}
                     >
                       {node.sub}

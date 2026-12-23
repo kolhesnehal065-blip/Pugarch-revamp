@@ -147,10 +147,10 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
           />
           <defs>
             <linearGradient id="silverRibbon" x1="-80" y1="210" x2="1520" y2="210" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-              <stop offset="30%" stopColor="rgba(255,255,255,0.55)" />
-              <stop offset="70%" stopColor="rgba(255,255,255,0.45)" />
-              <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+              <stop offset="0%" stopColor="rgba(255, 255, 255,0)" />
+              <stop offset="30%" stopColor="rgba(255, 255, 255,0.55)" />
+              <stop offset="70%" stopColor="rgba(255, 255, 255,0.45)" />
+              <stop offset="100%" stopColor="rgba(255, 255, 255,0)" />
             </linearGradient>
           </defs>
         </motion.svg>
@@ -159,7 +159,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
         {FLOATING_CUBES.map((cube) => (
           <motion.div
             key={cube.id}
-            className={`hidden md:block absolute bg-gradient-to-br from-[#2D3238] to-[#1A1D21] shadow-[0_12px_24px_-8px_rgba(17,19,21,0.28)] border border-white/10 ${cube.className}`}
+            className={`hidden md:block absolute bg-gradient-to-br from-[#2D3238] to-[#1A1D21] shadow-[0_12px_24px_-8px_rgba(17, 19, 21,0.28)] border border-white/10 ${cube.className}`}
             animate={shouldReduceMotion ? undefined : cube.animate}
             transition={{
               duration: cube.duration,
@@ -189,7 +189,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
                   ease: ARCHITECTURAL_EASE,
                 }}
                 whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-                className="group relative overflow-hidden rounded-2xl bg-white/75 backdrop-blur-md border border-[#111315]/[0.08] hover:border-[#111315]/[0.22] shadow-[0_8px_28px_-12px_rgba(17,19,21,0.08)] hover:shadow-[0_20px_44px_-16px_rgba(17,19,21,0.16)] flex flex-col cursor-pointer transition-[border-color,box-shadow] duration-500"
+                className="group relative overflow-hidden rounded-2xl bg-white/75 backdrop-blur-md border border-[#111315]/[0.08] hover:border-[#111315]/[0.22] shadow-[0_8px_28px_-12px_rgba(17, 19, 21,0.08)] hover:shadow-[0_20px_44px_-16px_rgba(17, 19, 21,0.16)] flex flex-col cursor-pointer transition-[border-color,box-shadow] duration-500"
               >
                 {/* Animated hairline #111315 top bar */}
                 <div
@@ -271,7 +271,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
           <button
             type="button"
             onClick={() => setActiveArticle(BLOG_POSTS[0] ?? null)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111315] text-white hover:bg-[#272B30] text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-300 cursor-pointer shadow-[0_8px_20px_-8px_rgba(17,19,21,0.35)]"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#111315] text-white hover:bg-[#272B30] text-[13.5px] font-medium tracking-[-0.01em] transition-colors duration-300 cursor-pointer shadow-[0_8px_20px_-8px_rgba(17, 19, 21,0.35)]"
           >
             <span>View All Articles</span>
             <ArrowRight className="w-4 h-4" />

@@ -53,7 +53,7 @@ export function HomeContactSection() {
           Got a Project?
           <br />
           Let{' '}
-          <span className="bg-gradient-to-r from-[#5F1536] to-[#6C44D9] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#5F1536] to-[#A61E2A] bg-clip-text text-transparent">
             PugArch
           </span>{' '}
           Bring It To Life!
@@ -81,7 +81,7 @@ export function HomeContactSection() {
 
       {/* Right Interactive Card */}
       <div className="lg:col-span-6">
-        <div className="bg-[#FFFDF9]/95 border border-[#D8C79F]/70 rounded-3xl p-6 sm:p-8 max-w-lg lg:ml-auto shadow-[0_20px_50px_-14px_rgba(95,21,54,0.14)]">
+        <div className="bg-[#FFFDF9]/95 border border-[#D8C79F]/70 rounded-3xl p-6 sm:p-8 max-w-lg lg:ml-auto shadow-[0_20px_50px_-14px_rgba(95, 21, 54,0.14)]">
           {step === 'select' && (
             <div className="space-y-5 animate-fade-slide-up">
               <h3 className="font-display font-bold text-lg sm:text-xl text-[#111315]">
