@@ -192,11 +192,11 @@ function ClientMedallion({
               fill
               sizes="(max-width: 768px) 84px, 112px"
               onError={() => onImageError(client.id)}
-              className="object-contain p-3.5 md:p-4 transition-all duration-300"
+              className="object-contain p-3.5 md:p-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 filter: isHovered
-                  ? 'grayscale(0%) contrast(1) opacity(1)'
-                  : 'grayscale(100%) contrast(1.05) opacity(0.75)',
+                  ? 'grayscale(0%) contrast(1.02) opacity(1)'
+                  : 'grayscale(100%) contrast(1.12) opacity(0.72)',
               }}
             />
           </div>
