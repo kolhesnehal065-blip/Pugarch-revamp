@@ -8,7 +8,7 @@ import {
 import { CinematicJourney } from '../components/journey/CinematicJourney';
 import { FloatingCubes, StudioBackdrop } from '../components/motion/StudioBackdrop';
 import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
-import { ProductShowcases } from '../components/ProductShowcases';
+import { ProductsJourney } from '../components/products/ProductsJourney';
 import { SmoothReveal } from '../components/SmoothReveal';
 import { SplitHeadline } from '../components/SplitHeadline';
 import { StaggerReveal } from '../components/StaggerReveal';
@@ -53,21 +53,9 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-products"
         ref={productsRef}
-        className="relative scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-gradient-to-b from-[#DFE2E7] via-[#E2E4E9] to-[#E5E7EC]"
+        className="relative scroll-mt-20 overflow-x-clip"
       >
-        <StudioBackdrop variant="ribbon" targetRef={productsRef} />
-        <StudioBackdrop variant="grid" />
-        <FloatingCubes targetRef={productsRef} />
-        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProductShowcases
-            onOpenSandbox={(proto) => {
-              onSelectPrototype(proto);
-              onNavigate('work');
-            }}
-            onNavigate={onNavigate}
-            sectionLabel="03. Company Product Suite"
-          />
-        </SmoothReveal>
+        <ProductsJourney onNavigate={onNavigate} />
       </section>
 
       {/* OUR CLIENTS (Positioned Above Footer) */}
