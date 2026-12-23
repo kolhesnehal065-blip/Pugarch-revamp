@@ -432,11 +432,11 @@ export function Circular3DCarousel({
 
         {/* Soft Edge Vignettes */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-30 bg-gradient-to-r from-[#F2E9DC]/90 via-[#F2E9DC]/35 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-14 z-30 bg-gradient-to-r from-[#E2E4E9]/90 via-[#E2E4E9]/35 to-transparent"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-30 bg-gradient-to-l from-[#F2E9DC]/90 via-[#F2E9DC]/35 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-14 z-30 bg-gradient-to-l from-[#E2E4E9]/90 via-[#E2E4E9]/35 to-transparent"
           aria-hidden="true"
         />
 

@@ -185,15 +185,15 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
         <span style={{ display: 'block', color: '#5c5e68' }}>{second}</span>
       </h2>
 
-        <Paragraph
-          x={88}
-          y={425}
-          lines={ABOUT_COPY.description}
-          size={16}
-          line={22}
-          centre={false}
-          width={650}
-        />
+      <Paragraph
+        x={88}
+        y={425}
+        lines={ABOUT_COPY.description}
+        size={16}
+        line={22}
+        centre={false}
+        width={650}
+      />
       {ABOUT_COPY.certifications.map(([code, label], i) => (
         <div
           key={code}
@@ -286,7 +286,7 @@ export const FoundationCopy = forwardRef<HTMLDivElement>(function FoundationCopy
           font: `500 14px ${BODY_FONT}`, color: INK, whiteSpace: 'nowrap',
         })}
       >
-        <span aria-hidden="true">●</span>
+        <span aria-hidden="true">â—</span>
         {FOUNDATION_COPY.eyebrow}
       </div>
       <h2 aria-label={FOUNDATION_COPY.headline} style={{ margin: 0 }}>
@@ -392,11 +392,10 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 data-work-industry-btn
                 data-idx={idx}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`group flex items-center gap-4 w-full min-h-[88px] px-5 py-4 lg:px-6 lg:py-5 rounded-[14px] text-left cursor-pointer transition-all backdrop-blur-md ${
-                  isSelected
-                    ? 'bg-white border border-slate-900/20 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)]'
-                    : 'bg-white/90 border border-white/80 shadow-sm hover:border-slate-300/80'
-                }`}
+                className={`group flex items-center gap-4 w-full min-h-[88px] px-5 py-4 lg:px-6 lg:py-5 rounded-[14px] text-left cursor-pointer transition-all backdrop-blur-md ${isSelected
+                  ? 'bg-white border border-slate-900/20 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)]'
+                  : 'bg-white/90 border border-white/80 shadow-sm hover:border-slate-300/80'
+                  }`}
               >
                 <span
                   aria-hidden="true"
@@ -425,11 +424,10 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`shrink-0 text-sm transition-colors ${
-                    isSelected
-                      ? 'text-slate-800'
-                      : 'text-slate-300 group-hover:text-slate-700'
-                  }`}
+                  className={`shrink-0 text-sm transition-colors ${isSelected
+                    ? 'text-slate-800'
+                    : 'text-slate-300 group-hover:text-slate-700'
+                    }`}
                 >
                   →
                 </span>
