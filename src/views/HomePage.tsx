@@ -8,7 +8,7 @@ import { CinematicJourney } from '../components/journey/CinematicJourney';
 import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
 import { LiveProjectsShowcase } from '../components/LiveProjectsShowcase';
 import { OurServicesShowcase } from '../components/OurServicesShowcase';
-import { ProductShowcases } from '../components/ProductShowcases';
+import { ProductsJourney } from '../components/products/ProductsJourney';
 import { SectorTelemetryGrid } from '../components/SectorTelemetryGrid';
 import { SmoothReveal } from '../components/SmoothReveal';
 import { SplitHeadline } from '../components/SplitHeadline';
@@ -41,18 +41,9 @@ export function HomePage({ onNavigate, onSelectPrototype }: HomePageProps) {
         <OurServicesShowcase />
       </section>
 
-      {/* HOME SECTION 3B / OUR PRODUCTS: FACILITY & FIELD MANAGEMENT SOLUTIONS */}
-      <section id="home-products" className="scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-gradient-to-b from-[#FAF6F0] via-[#F2E9DC] to-[#EAE0D0] border-t border-[#E2D4C3]">
-        <SmoothReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProductShowcases
-            onOpenSandbox={(proto) => {
-              onSelectPrototype(proto);
-              onNavigate('work');
-            }}
-            onNavigate={onNavigate}
-            sectionLabel="03. Company Product Suite"
-          />
-        </SmoothReveal>
+      {/* HOME SECTION 3B / OUR PRODUCTS: scroll-driven 3D product world */}
+      <section id="home-products" style={{ scrollMarginTop: 73 }}>
+        <ProductsJourney onNavigate={onNavigate} />
       </section>
 
       {/* HOME SECTION 5: OUR CLIENTS */}

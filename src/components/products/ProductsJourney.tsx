@@ -1,0 +1,224 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { RouteKey } from '../../data/pugarchData';
+import { quadMatrix } from '../journey/homography';
+import type { Quad } from '../journey/design';
+import { PRODUCTS, type Product } from './data';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
+
+const HEADER = 73;
+const CARD_W = 300;
+const CARD_H = 170;
+
+const ICONS: Record<Product['icon'], string> = {
+  pin: 'M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z',
+  boxes: 'M8 3h8v8H8zM3 13h8v8H3zM13 13h8v8h-8z',
+  people: 'M9 11a4 4 0 100-8 4 4 0 000 8zm8 0a3 3 0 100-6 3 3 0 000 6zM1 20c0-4 4-7 8-7s8 3 8 7zm17 0c0-3-1-5-3-6.500 4-1 8 2 8 6.500z',
+  tree: 'M12 2l6 8h-3l5 7h-6.500v5h-3v-5H4l5-7H6z',
+};
+
+const focusWithoutScroll = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true });
+
+function CardBody({ product }: { product: Product }) {
+  return (
+    <>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#2b2d35" aria-hidden="true" className="shrink-0">
+        <path d={ICONS[product.icon]} />
+      </svg>
+      <span className="block min-w-0">
+        <span className="block text-[18px] font-bold leading-[21px] text-[#0b0b0f]">
+          {product.title[0]}<br />{product.title[1]}
+        </span>
+        <span className="mt-2 block text-[12.5px] text-[#22232a]">{product.tagline}</span>
+        <span data-p-desc className="mt-2 block text-[11.5px] leading-[15px] text-[#474953]">{product.description}</span>
+      </span>
+    </>
+  );
+}
+
+const glass =
+  'border-2 border-white/90 bg-white/45 backdrop-blur-md shadow-[0_20px_40px_-20px_rgba(30,32,44,0.45),inset_0_0_20px_rgba(255,255,255,0.7)]';
+
+interface Props {
+  onNavigate: (route: RouteKey) => void;
+}
+
+export function ProductsJourney({ onNavigate }: Props) {
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const progress = useRef(0);
+  const [cinematic, setCinematic] = useState(false);
+  const [active, setActive] = useState(false);
+  const [scale, setScale] = useState(1);
+  const [selected, setSelected] = useState<Product | null>(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px) and (min-aspect-ratio: 6/5)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const webgl = !!document.createElement('canvas').getContext('webgl2');
+    const decide = () => setCinematic(webgl && desktop.matches && !reduced.matches);
+    decide();
+    desktop.addEventListener('change', decide);
+    reduced.addEventListener('change', decide);
+    return () => {
+      desktop.removeEventListener('change', decide);
+      reduced.removeEventListener('change', decide);
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = stage.current;
+    const root = track.current;
+    if (!cinematic || !el || !root) return;
+    const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
+    resize.observe(el);
+    // Mount WebGL only when the section is close, and pause it when it is not.
+    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' });
+    near.observe(root);
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.out' },
+        scrollTrigger: {
+          trigger: root,
+          start: `top top+=${HEADER}`,
+          end: 'bottom bottom',
+          scrub: 1,
+        },
+        onUpdate: () => void (progress.current = tl.progress()),
+      });
+      tl.to({}, { duration: 1 }, 0);
+      // The heading arrives as the section scrolls into view, before the stage sticks.
+      gsap.fromTo(
+        '[data-p-head]',
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: root, start: 'top 80%', end: `top top+=${HEADER}`, scrub: 1 } },
+      );
+      PRODUCTS.forEach((_, i) => {
+        const at = 0.18 + i * 0.13;
+        tl.fromTo(`[data-p-card="${i}"]`, { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.14 }, at);
+      });
+    }, root);
+
+    return () => {
+      resize.disconnect();
+      near.disconnect();
+      ctx.revert();
+      progress.current = 0;
+    };
+  }, [cinematic]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setSelected(null);
+    window.addEventListener('keydown', close);
+    // Hold the page still behind the popup.
+    const overflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', close);
+      document.documentElement.style.overflow = overflow;
+      opener?.focus({ preventScroll: true });
+    };
+  }, [selected]);
+
+  const heading = (
+    <>
+      <p data-p-head className="flex items-center justify-center gap-4 text-[15px] font-semibold uppercase tracking-[0.14em]">
+        <span className="h-px w-16 sm:w-56 bg-gradient-to-l from-black to-transparent" aria-hidden="true" />
+        Our Products
+        <span className="h-px w-16 sm:w-56 bg-gradient-to-r from-black to-transparent" aria-hidden="true" />
+      </p>
+      <h2 data-p-head className="mt-4 font-bold leading-[1.18] tracking-[-0.02em] text-[#0b0b0f]" style={{ fontSize: cinematic ? 46 : 'clamp(1.8rem,7vw,2.9rem)', fontFamily: 'var(--font-inter)' }}>
+        Innovative Solutions<br />for a <span className="text-[#6a6c76]">Smarter</span> Tomorrow.
+      </h2>
+      <p data-p-head className="mt-4 text-[17px] leading-6 text-[#2b2d35]">
+        Powering efficiency, productivity and sustainability<br className="hidden sm:block" /> across diverse industries.
+      </p>
+    </>
+  );
+
+  return (
+    <div style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 30%,#f4f4f6,#dcdde3 60%,#c9cbd3)' }}>
+      {cinematic ? (
+        <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
+          <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
+            {active && <ProductsScene progress={progress} active={active} />}
+            <div
+              className="absolute left-1/2 top-1/2 pointer-events-none"
+              style={{ width: 1672, height: 875, transform: `translate(-50%,-50%) scale(${scale})` }}
+            >
+              <div className="absolute inset-x-0 text-center" style={{ top: 27 }}>{heading}</div>
+              {PRODUCTS.map((product, i) => {
+                const quad = product.card.map(([x, y]) => [x, y - 33]) as Quad;
+                return (
+                  <div key={product.key} data-p-card={i} className="absolute inset-0">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(product)}
+                      aria-label={`${product.title.join(' ')}: view features`}
+                      className={`${glass} pointer-events-auto absolute left-0 top-0 flex items-center gap-4 rounded-xl px-5 text-left cursor-pointer hover:bg-white/75`}
+                      style={{ width: CARD_W, height: CARD_H, transformOrigin: '0 0', transform: quadMatrix(CARD_W, CARD_H, quad), transition: 'background-color .25s' }}
+                    >
+                      <CardBody product={product} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="px-5 py-16 text-center">
+          {heading}
+          <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+            {PRODUCTS.map((product) => (
+              <button key={product.key} type="button" onClick={() => setSelected(product)} className={`${glass} flex items-start gap-4 rounded-xl p-5 text-left cursor-pointer`}>
+                <CardBody product={product} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Rendered on <body>: the page wrapper is transformed, which would otherwise
+          position this "fixed" popup against the whole page and scroll away. */}
+      {selected && createPortal(
+        <div data-lenis-prevent className="fixed inset-0 z-[60] grid place-items-center overscroll-contain bg-black/50 p-4" onClick={() => setSelected(null)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title.join(' ')}
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-7 shadow-2xl animate-fade-slide-up"
+          >
+            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 hover:bg-black/10 cursor-pointer">
+              <X className="h-5 w-5" />
+            </button>
+            <h3 className="pr-10 text-2xl font-bold">{selected.title.join(' ')}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#3d3f49]">{selected.description}</p>
+            <ul className="mt-4 space-y-1.5 text-sm">
+              {selected.features.map((f) => <li key={f} className="flex gap-2"><span aria-hidden="true">✦</span>{f}</li>)}
+            </ul>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={() => onNavigate('contact')} className="rounded-full bg-black px-5 py-3 text-sm font-semibold text-white cursor-pointer">
+                Contact Us
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+    </div>
+  );
+}

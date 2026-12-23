@@ -23,7 +23,6 @@ import { ContactPage } from './views/ContactPage';
 import { TalkToUsPage } from './views/TalkToUsPage';
 import { PoliciesPage } from './views/PoliciesPage';
 import { CinematicFooter } from './components/cinematic/CinematicFooter';
-
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash.replace('#', '') as RouteKey;
