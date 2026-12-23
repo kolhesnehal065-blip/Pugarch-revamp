@@ -22,19 +22,28 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // 0. Landing entrance animation when section enters viewport
-        gsap.from(bg.querySelectorAll<HTMLElement>('[data-speed]'), {
-          opacity: 0,
-          scale: 0.94,
-          duration: 0.9,
-          stagger: 0.06,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 85%',
-            once: true,
-          },
-        });
+        // 0. Dedicated landing entrance animation (decoupled from parallax y so both run cleanly)
+        const landEls = bg.querySelectorAll<HTMLElement>('[data-land]');
+        if (landEls.length > 0) {
+          gsap.fromTo(
+            landEls,
+            { opacity: 0, y: -42, scale: 0.92 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.95,
+              stagger: 0.08,
+              ease: 'power4.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 84%',
+                once: true,
+              },
+            },
+          );
+        }
 
         // 1. Scrubbed Parallax by data-speed (GPU-only transform)
         const parallaxEls = bg.querySelectorAll<HTMLElement>('[data-speed]');
@@ -224,130 +233,144 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         />
       </svg>
 
-      {/* Mid BG (medium + subtle tilt): Sharp 90° Frosted Glass Code Panels (Left) */}
+      {/* Mid BG (medium + subtle tilt): Light Frosted Glass Code Panels (Left) */}
       <div
         data-speed="0.65"
         data-tilt="4"
         data-float="4"
         className="hidden md:block absolute left-[3%] lg:left-[5%] top-20 w-56 lg:w-64 will-change-transform"
       >
-        <div className="[transform:perspective(900px)_rotateY(16deg)] border border-white/85 bg-white/65 backdrop-blur-md shadow-[0_14px_32px_rgba(15,23,42,0.08)] p-3 rounded-none">
-          <div className="flex items-center gap-1.5 mb-2.5">
-            <span className="w-2 h-2 bg-slate-600 rounded-none" />
-            <span className="w-2 h-2 bg-slate-600 rounded-none" />
-            <span className="w-2 h-2 bg-slate-600 rounded-none" />
+        <div data-land className="will-change-transform">
+          <div className="[transform:perspective(900px)_rotateY(16deg)] border border-white/90 bg-white/55 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(30,41,59,0.1)] p-3.5 rounded-sm">
+            <div className="flex items-center gap-1.5 mb-2.5">
+              <span className="w-2 h-2 bg-slate-300/90 rounded-[1px]" />
+              <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
+              <span className="w-2 h-2 bg-slate-300/60 rounded-[1px]" />
+            </div>
+            <div className="font-mono text-[10px] text-slate-400 space-y-1.5">
+              <div className="flex gap-2">
+                <span className="text-slate-400/75">1</span>
+                <span>
+                  <span className="text-slate-600/85">import</span> {'{ deploy }'}
+                </span>
+              </div>
+              <div className="flex gap-2 items-center">
+                <span className="text-slate-400/75">2</span>
+                <span className="h-1.5 w-24 bg-slate-400/40 rounded-[1px]" />
+              </div>
+              <div className="flex gap-2 items-center">
+                <span className="text-slate-400/75">3</span>
+                <span className="h-1.5 w-16 bg-slate-500/40 ml-3 rounded-[1px]" />
+              </div>
+              <div className="flex gap-2 items-center">
+                <span className="text-slate-400/75">4</span>
+                <span className="h-1.5 w-28 bg-slate-400/35 ml-3 rounded-[1px]" />
+              </div>
+              <div className="flex gap-2">
+                <span className="text-slate-400/75">5</span>
+                <span>{'}'}</span>
+              </div>
+            </div>
           </div>
-          <div className="font-mono text-[10px] text-slate-300 space-y-1.5">
-            <div className="flex gap-2">
-              <span className="text-slate-500">1</span>
-              <span>
-                <span className="text-indigo-400">import</span> {'{ deploy }'}
-              </span>
-            </div>
-            <div className="flex gap-2 items-center">
-              <span className="text-slate-500">2</span>
-              <span className="h-1.5 w-24 bg-slate-600/70" />
-            </div>
-            <div className="flex gap-2 items-center">
-              <span className="text-slate-500">3</span>
-              <span className="h-1.5 w-16 bg-slate-700/90 ml-3" />
-            </div>
-            <div className="flex gap-2 items-center">
-              <span className="text-slate-500">4</span>
-              <span className="h-1.5 w-28 bg-slate-600/60 ml-3" />
-            </div>
-            <div className="flex gap-2">
-              <span className="text-slate-500">5</span>
-              <span>{'}'}</span>
-            </div>
-          </div>
-        </div>
 
-        <div className="-mt-4 ml-24 w-28 border border-white/15 bg-slate-900/75 backdrop-blur-md shadow-[0_10px_24px_rgba(0,0,0,0.45)] p-2.5 rounded-none">
-          <div className="space-y-1.5">
-            <div className="h-1.5 w-14 bg-slate-600/80" />
-            <div className="h-1.5 w-20 bg-slate-700" />
-            <div className="h-1.5 w-12 bg-slate-600/60" />
+          <div
+            data-land
+            className="-mt-4 ml-24 w-28 border border-white/85 bg-white/75 backdrop-blur-md shadow-[0_14px_28px_-10px_rgba(30,41,59,0.14)] p-2.5 rounded-sm will-change-transform"
+          >
+            <div className="space-y-1.5">
+              <div className="h-1.5 w-14 bg-slate-400/55 rounded-[1px]" />
+              <div className="h-1.5 w-20 bg-slate-400/40 rounded-[1px]" />
+              <div className="h-1.5 w-12 bg-slate-300/75 rounded-[1px]" />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Mid BG (medium + subtle tilt): Sharp 90° Glass Server Stack & Code Panels (Right) */}
+      {/* Mid BG (medium + subtle tilt): Light Frosted Server Stack & Code Panels (Right) */}
       <div
         data-speed="0.65"
         data-tilt="-4"
         data-float="4"
         className="hidden md:flex flex-col items-end absolute right-[3%] lg:right-[4%] top-10 will-change-transform"
       >
-        {/* Top-right small code window */}
-        <div className="mr-36 mb-3 w-32 border border-white/15 bg-slate-900/70 backdrop-blur-md shadow-[0_10px_24px_rgba(0,0,0,0.45)] p-2 rounded-none">
+        {/* Top-right small glass window */}
+        <div
+          data-land
+          className="mr-36 mb-3 w-32 border border-white/85 bg-white/55 backdrop-blur-md shadow-[0_12px_26px_-10px_rgba(30,41,59,0.1)] p-2.5 rounded-sm will-change-transform"
+        >
           <div className="flex gap-1 mb-1.5">
-            <span className="w-1.5 h-1.5 bg-slate-600" />
-            <span className="w-1.5 h-1.5 bg-slate-600" />
+            <span className="w-1.5 h-1.5 bg-slate-300/90 rounded-[1px]" />
+            <span className="w-1.5 h-1.5 bg-slate-300/70 rounded-[1px]" />
           </div>
           <div className="space-y-1">
-            <div className="h-1 w-16 bg-slate-600/80" />
-            <div className="h-1 w-20 bg-slate-700" />
+            <div className="h-1 w-16 bg-slate-400/45 rounded-[1px]" />
+            <div className="h-1 w-20 bg-slate-300/70 rounded-[1px]" />
           </div>
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="[transform:perspective(800px)_rotateY(-18deg)] flex flex-col gap-1.5 mt-2">
+          <div
+            data-land
+            className="[transform:perspective(800px)_rotateY(-18deg)] flex flex-col gap-1.5 mt-2 will-change-transform"
+          >
             {[0, 1, 2, 3].map((unit) => (
               <div
                 key={unit}
-                className="w-20 h-6 border border-white/15 bg-gradient-to-r from-slate-800/90 via-slate-900/95 to-slate-800/90 shadow-[0_6px_14px_rgba(0,0,0,0.45)] flex items-center justify-between px-2.5 rounded-none"
+                className="w-20 h-6 border border-white/90 bg-gradient-to-r from-white/75 via-slate-100/70 to-white/65 backdrop-blur-md shadow-[0_8px_18px_-8px_rgba(30,41,59,0.16)] flex items-center justify-between px-2.5 rounded-[2px]"
               >
                 <div className="flex gap-1">
-                  <span className="w-1 h-1 bg-cyan-400 animate-pulse" />
-                  <span className="w-1 h-1 bg-slate-500" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-500/75 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300/90" />
                 </div>
-                <span className="h-1 w-6 bg-slate-600/75" />
+                <span className="h-1 w-6 bg-slate-400/50 rounded-[1px]" />
               </div>
             ))}
           </div>
 
-          <div className="[transform:perspective(900px)_rotateY(-16deg)] w-44 lg:w-48 border border-white/85 bg-white/65 backdrop-blur-md shadow-[0_14px_32px_rgba(15,23,42,0.08)] p-3 rounded-none">
+          <div
+            data-land
+            className="[transform:perspective(900px)_rotateY(-16deg)] w-44 lg:w-48 border border-white/90 bg-white/55 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(30,41,59,0.1)] p-3.5 rounded-sm will-change-transform"
+          >
             <div className="flex items-center gap-1.5 mb-2.5">
-              <span className="w-2 h-2 bg-slate-600 rounded-none" />
-              <span className="w-2 h-2 bg-slate-600 rounded-none" />
-              <span className="w-2 h-2 bg-slate-600 rounded-none" />
+              <span className="w-2 h-2 bg-slate-300/90 rounded-[1px]" />
+              <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
+              <span className="w-2 h-2 bg-slate-300/60 rounded-[1px]" />
             </div>
             <div className="font-mono text-[10px] text-slate-400 space-y-1.5">
               <div>{'{'}</div>
-              <div className="h-1.5 w-24 bg-slate-600/75 ml-3" />
-              <div className="h-1.5 w-28 bg-slate-700 ml-3" />
-              <div className="h-1.5 w-20 bg-slate-600/60 ml-3" />
+              <div className="h-1.5 w-24 bg-slate-400/40 ml-3 rounded-[1px]" />
+              <div className="h-1.5 w-28 bg-slate-500/40 ml-3 rounded-[1px]" />
+              <div className="h-1.5 w-20 bg-slate-400/35 ml-3 rounded-[1px]" />
               <div>{'}'}</div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Foreground (fast + gentle rotate): Sharp 90° Micro-Cubes */}
+      {/* Foreground (fast + gentle rotate): Soft Silver Micro-Cubes */}
       <div
         data-speed="1.15"
         data-rot="18"
         data-float="10"
-        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-slate-600 to-slate-800 rounded-none shadow-md opacity-80 will-change-transform"
+        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/90 to-slate-300/80 border border-white rounded-[2px] shadow-[0_8px_18px_-6px_rgba(30,41,59,0.18)] opacity-85 will-change-transform"
       />
       <div
         data-speed="1.2"
         data-rot="-22"
         data-float="12"
-        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-slate-600 to-slate-900 rounded-none shadow-md opacity-75 will-change-transform"
+        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-slate-200/90 to-slate-400/65 border border-white/90 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(30,41,59,0.16)] opacity-80 will-change-transform"
       />
       <div
         data-speed="1.1"
         data-rot="-16"
         data-float="9"
-        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-slate-600 to-slate-800 rounded-none shadow-lg opacity-80 will-change-transform"
+        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/85 to-slate-300/70 border border-white rounded-[2px] shadow-[0_10px_22px_-8px_rgba(30,41,59,0.16)] opacity-85 will-change-transform"
       />
       <div
         data-speed="1.25"
         data-rot="20"
         data-float="11"
-        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-slate-300 border border-white rounded-none shadow-md opacity-90 will-change-transform"
+        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-slate-200 border border-white rounded-[2px] shadow-[0_8px_18px_-6px_rgba(30,41,59,0.14)] opacity-90 will-change-transform"
       />
     </div>
   );

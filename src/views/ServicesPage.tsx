@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Check,
@@ -94,26 +95,40 @@ const HANDOVER_POINTS = [
 export function ServicesPage({ onNavigate }: ServicesPageProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [reduced]);
 
   return (
-    <main className="relative z-10 bg-white text-zinc-950 overflow-hidden">
+    <main className="relative z-10 bg-gradient-to-b from-[#f4f5f8] via-[#eef0f5] to-[#d9dde6] text-zinc-950 overflow-x-clip">
       {/* 1. Hero Banner */}
-      <section className="relative bg-zinc-950 text-white py-12 sm:py-16 overflow-hidden border-b border-zinc-800">
+      <section className="relative bg-[#08080a] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
         <img
           src="/images/services-hero-bg.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-40 grayscale"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-35 grayscale"
         />
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(9, 9, 11, 0.78) 0%, rgba(9, 9, 11, 0.68) 50%, rgba(9, 9, 11, 0.88) 100%)',
+              'linear-gradient(180deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.68) 50%, rgba(8, 8, 10, 0.92) 100%)',
           }}
         />
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-400">
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 18 }}
+          animate={reduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3"
+        >
+          <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.24em] text-zinc-400">
             Our Offerings
           </div>
           <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white">
@@ -122,7 +137,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto pt-1">
             End-to-end digital product engineering, cloud operations, and enterprise technology consultancy.
           </p>
-        </div>
+        </motion.div>
       </section>
 
       {/* 2. What We Offer — 2x2 Core Services Grid */}
@@ -193,9 +208,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 3. Project Journey Band */}
-      <section className="bg-zinc-950 text-white py-10 sm:py-12 border-y border-zinc-800">
+      <section className="bg-zinc-950 text-white py-12 sm:py-16 border-y border-zinc-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-1.5 mb-8">
+          <div className="text-center space-y-1.5 mb-10">
             <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
               Our Process
             </div>
@@ -204,34 +219,63 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-6 sm:gap-4 relative">
+          <div className="relative grid grid-cols-2 sm:grid-cols-5 gap-6 sm:gap-4">
+            {/* Continuous progressive horizontal track (desktop/tablet) */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute top-6 left-[10%] right-[10%] h-[2px] rounded-full bg-white/15 overflow-hidden"
+            >
+              <motion.div
+                className="h-full w-full origin-left bg-gradient-to-r from-zinc-400 via-white to-white shadow-[0_0_12px_rgba(255,255,255,0.65)]"
+                initial={false}
+                animate={{
+                  scaleX: activeStep / (PROCESS_STEPS.length - 1),
+                }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+
             {PROCESS_STEPS.map((step, i) => {
               const isActive = activeStep === i;
+              const isDone = i < activeStep;
               return (
                 <button
                   key={step.num}
                   type="button"
                   onClick={() => setActiveStep(i)}
-                  className="relative flex flex-col items-center text-center cursor-pointer group focus:outline-none"
+                  className="relative flex flex-col items-center text-center cursor-pointer group rounded-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35"
                 >
-                  {i < PROCESS_STEPS.length - 1 && (
-                    <div
-                      className="hidden sm:block absolute top-6 left-[60%] w-[80%] h-px bg-[#A1A1AA]/35"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div
-                    className={`relative z-10 w-12 h-12 rounded-full border font-display font-bold text-sm flex items-center justify-center mb-3 transition-all ${
-                      isActive
-                        ? 'bg-white text-zinc-950 border-white scale-105 shadow-md'
-                        : 'border-zinc-700 bg-zinc-900 text-zinc-400 group-hover:border-zinc-400 group-hover:text-white'
-                    }`}
-                  >
-                    {step.num}
+                  <div className="relative z-10 mb-3 flex h-12 w-12 items-center justify-center">
+                    {/* Expanding ambient pulse ring on active step */}
+                    {isActive && !reduced && (
+                      <motion.span
+                        key={`pulse-${activeStep}`}
+                        aria-hidden="true"
+                        initial={{ scale: 0.9, opacity: 0.55 }}
+                        animate={{ scale: 1.55, opacity: 0 }}
+                        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
+                        className="absolute inset-0 rounded-full border border-white/60"
+                      />
+                    )}
+
+                    <motion.div
+                      animate={{ scale: isActive ? 1.08 : 1 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+                      className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm transition-colors duration-300 ${
+                        isActive
+                          ? 'bg-white text-zinc-950 border-white shadow-[0_0_24px_rgba(255,255,255,0.35)]'
+                          : isDone
+                            ? 'bg-zinc-200 text-zinc-950 border-zinc-200'
+                            : 'border-zinc-700 bg-zinc-900 text-zinc-400 group-hover:border-zinc-400 group-hover:text-white'
+                      }`}
+                    >
+                      {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
+                    </motion.div>
                   </div>
+
                   <div
-                    className={`font-semibold text-sm transition-colors ${
-                      isActive ? 'text-[#A1A1AA]' : 'text-white'
+                    className={`font-semibold text-sm transition-colors duration-300 ${
+                      isActive ? 'text-white' : isDone ? 'text-zinc-200' : 'text-zinc-400 group-hover:text-white'
                     }`}
                   >
                     {step.title}
@@ -242,25 +286,51 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             })}
           </div>
 
-          <div className="mt-8 rounded-2xl bg-[#09090B]/55 border border-[#A1A1AA]/25 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1 max-w-2xl">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
-                Step {PROCESS_STEPS[activeStep].num} · {PROCESS_STEPS[activeStep].title}
-              </div>
-              <p className="text-xs sm:text-sm text-[#FFFFFF]/90 leading-relaxed">
-                {PROCESS_STEPS[activeStep].detail}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2 shrink-0">
-              {PROCESS_STEPS[activeStep].deliverables.map((d) => (
-                <span
-                  key={d}
-                  className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-300"
-                >
-                  {d}
-                </span>
-              ))}
-            </div>
+          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#09090B]/70 border border-white/15">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeStep}
+                initial={reduced ? undefined : { opacity: 0, y: 12 }}
+                animate={reduced ? undefined : { opacity: 1, y: 0 }}
+                exit={reduced ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+              >
+                <div className="space-y-1.5 max-w-2xl">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                    Step {PROCESS_STEPS[activeStep].num} / 0{PROCESS_STEPS.length} · {PROCESS_STEPS[activeStep].title}
+                  </div>
+                  <p className="text-xs sm:text-sm text-zinc-100 leading-relaxed">
+                    {PROCESS_STEPS[activeStep].detail}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  {PROCESS_STEPS[activeStep].deliverables.map((d, di) => (
+                    <motion.span
+                      key={d}
+                      initial={reduced ? undefined : { opacity: 0, y: 6 }}
+                      animate={reduced ? undefined : { opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
+                      className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-300"
+                    >
+                      {d}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Hairline auto-advance progress bar */}
+            {!reduced && (
+              <motion.div
+                key={`bar-${activeStep}`}
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 3.2, ease: 'linear' }}
+                className="h-[2px] w-full origin-left bg-gradient-to-r from-zinc-500 via-white to-white/90"
+              />
+            )}
           </div>
         </div>
       </section>

@@ -83,26 +83,23 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             className="text-center max-w-2xl mx-auto mb-10"
             stagger={0.1}
           >
-            {/* Bracketed OUR CLIENTS + 03 // PARTNERSHIPS */}
+            {/* Clean centered OUR CLIENTS badge matching the portal theme */}
             <div
               data-reveal
-              className="relative inline-flex items-center justify-center"
+              className="flex items-center justify-center gap-4"
             >
-              <span className="hidden sm:block h-px w-24 bg-gradient-to-r from-transparent to-slate-500/50 mr-4" />
-              <div className="relative px-4 py-1.5 border border-slate-500/45 bg-white/35 backdrop-blur-sm">
-                {/* Corner ticks */}
-                <span className="absolute -top-px -left-px w-2 h-2 border-t-2 border-l-2 border-slate-800" />
-                <span className="absolute -top-px -right-px w-2 h-2 border-t-2 border-r-2 border-slate-800" />
-                <span className="absolute -bottom-px -left-px w-2 h-2 border-b-2 border-l-2 border-slate-800" />
-                <span className="absolute -bottom-px -right-px w-2 h-2 border-b-2 border-r-2 border-slate-800" />
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.22em] text-[#18181B]">
-                  Our Clients
-                </span>
-              </div>
-              <span className="hidden sm:block h-px w-24 bg-gradient-to-l from-transparent to-slate-500/50 ml-4" />
-              <span className="hidden md:inline-block ml-3 text-[10px] font-mono tracking-[0.18em] text-slate-600 uppercase">
-                03 // Partnerships
+              <span
+                aria-hidden="true"
+                className="h-px w-12 sm:w-28 bg-gradient-to-l from-slate-800/45 to-transparent"
+              />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/60 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#18181B] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.14)] backdrop-blur-md">
+                <span aria-hidden="true" className="text-[9px] text-slate-700">✦</span>
+                Our Clients
               </span>
+              <span
+                aria-hidden="true"
+                className="h-px w-12 sm:w-28 bg-gradient-to-r from-slate-800/45 to-transparent"
+              />
             </div>
 
             <SplitHeadline

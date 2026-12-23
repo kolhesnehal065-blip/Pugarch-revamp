@@ -1,8 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { RouteKey } from '../data/pugarchData';
+
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface ProductsPageProps {
   onNavigate: (route: RouteKey) => void;
@@ -36,8 +39,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'GOVERNMENT · FOREST',
     title: 'VanRakshak Forest Suite',
     tagline: 'Smart Conservation Management for forest departments.',
-    image:
-      'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/forest-live.jpg',
     bullets: [
       'Beat-wise attendance with face recognition',
       'KML-based territory mapping & wildlife monitoring',
@@ -50,8 +52,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'FIELD SERVICE SUITE · fsm.pugarch.in',
     title: 'PugArch FSM',
     tagline: 'Real-time field force coordination, beat tracking & order telemetry.',
-    image:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/fsm-live.jpg',
     bullets: [
       'Attendance with face recognition & route mapping',
       'Expense claim submission & custom data forms',
@@ -64,8 +65,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'DIGITAL OPERATIONS · sahaj.pugarch.in',
     title: 'Sahaj Portal',
     tagline: 'Unified citizen & departmental operations portal for transparent governance.',
-    image:
-      'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/sahaj.jpg',
     bullets: [
       'Role-based workflows & real-time case tracking',
       'Automated notifications & document verification',
@@ -78,8 +78,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'FACILITY MANAGEMENT',
     title: 'FacilityOps',
     tagline: 'Effortless facility oversight across workforce, assets & maintenance.',
-    image:
-      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/facility-management.jpg',
     bullets: [
       'Real-time workforce & asset inventory tracking',
       'Maintenance scheduling, alerts & incident logs',
@@ -92,8 +91,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'SCHOOL & CAMPUS',
     title: 'PugArch EMS',
     tagline: 'Smarter staff attendance, rosters, payroll & campus administration.',
-    image:
-      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/school.jpg',
     bullets: [
       'Face recognition & GPS-based check-in/out',
       'Payroll integration & shift roster management',
@@ -106,8 +104,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'MINING OPERATIONS',
     title: 'Mining Fleet & Safety',
     tagline: 'Geo-fenced shift tracking, compliance & site safety telemetry.',
-    image:
-      'https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/mining.jpg',
     bullets: [
       'Geo-fenced zone attendance & shift logs',
       'Incident reporting with photo/video proof',
@@ -120,8 +117,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'SECURITY GUARD',
     title: 'Guard Patrol & SOS',
     tagline: 'Live checkpoint patrolling, QR/NFC scans & instant SOS alerts.',
-    image:
-      'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/security-guard.jpg',
     bullets: [
       'Night-patrol checkpoint verification',
       'Instant SOS emergency alerts & live GPS',
@@ -134,8 +130,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'AGRICULTURE',
     title: 'AgriField & Supply',
     tagline: 'Field officer visits, crop inspection forms & farmer outreach.',
-    image:
-      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/agriculture.jpg',
     bullets: [
       'Custom crop & soil data collection forms',
       'Offline field visit logging in rural zones',
@@ -148,8 +143,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     eyebrow: 'LOGISTICS & FLEET',
     title: 'JSG Smile & Dispatch',
     tagline: 'End-to-end fleet dispatch, delivery verification & route telemetry.',
-    image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/projects/jsgsmile-live.jpg',
     bullets: [
       'Real-time route tracking & proof of delivery',
       'Multi-hub inventory & dispatch coordination',
@@ -173,6 +167,7 @@ const CATEGORIES: ProductCategory[] = [
 export function ProductsPage({ onNavigate }: ProductsPageProps) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
   const [selectedProduct, setSelectedProduct] = useState<ProductCardItem | null>(null);
+  const reduced = useReducedMotion();
 
   const filteredProducts =
     activeCategory === 'All'
@@ -180,22 +175,21 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       : PRODUCT_CARDS.filter((item) => item.category === activeCategory);
 
   return (
-    <main className="relative z-10 pb-24 font-sans bg-[#FAF6F0]">
-      {/* Full-Bleed Editorial Hero Banner */}
+    <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#f4f5f8] via-[#eaedf2] to-[#d9dde6]">
+      {/* Full-Bleed Studio Hero Banner */}
       <section
         aria-label="Our Products Hero"
-        className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1A1115]"
+        className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#0c0e12]"
       >
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-55"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-40"
           style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=80')",
+            backgroundImage: "url('/assets/projects/fsm-live.jpg')",
           }}
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-900/70 to-zinc-950/90"
+          className="absolute inset-0 bg-gradient-to-b from-[#08080a]/82 via-[#08080a]/72 to-[#08080a]/92"
           aria-hidden="true"
         />
         <div
@@ -203,8 +197,13 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 text-center px-6 py-14">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 18 }}
+          animate={reduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+          className="relative z-10 text-center px-6 py-14"
+        >
+          <p className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
             Company Product Suite
           </p>
           <h1
@@ -214,21 +213,27 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             <span className="text-white">Our </span>
             <span className="text-zinc-400">Products</span>
           </h1>
-        </div>
+        </motion.div>
       </section>
 
       {/* Centered Editorial Intro */}
-      <section className="bg-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center">
-        <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
+      <motion.section
+        initial={reduced ? undefined : { opacity: 0, y: 16 }}
+        whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.55, ease: EASE_OUT }}
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center"
+      >
+        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
           At PugArch Technology, we specialize in delivering comprehensive, enterprise-grade software platforms
           across mission-critical sectors. Our product suite powers Forest Conservation, On-Field Operations,
           Workforce &amp; Employee Management, and Multi-Location Facility Oversight.
         </p>
-      </section>
+      </motion.section>
 
-      {/* Monochrome Filter Bar */}
-      <section className="w-full bg-zinc-950 py-5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-3">
+      {/* Monochrome Animated Filter Bar */}
+      <section className="w-full bg-[#08080a] py-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -236,15 +241,20 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                className={`relative px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none ${
                   isActive
-                    ? 'bg-white text-zinc-950 shadow-md'
-                    : category === 'All'
-                      ? 'text-zinc-300 hover:bg-white/10'
-                      : 'bg-zinc-800 text-zinc-200 hover:bg-zinc-700'
+                    ? 'text-[#08080a]'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/10'
                 }`}
               >
-                {category}
+                {isActive && (
+                  <motion.span
+                    layoutId="products-filter-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-white shadow-md"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
               </button>
             );
           })}
@@ -253,49 +263,57 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
       {/* 3-Column Visual Product Grid */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {filteredProducts.map((item) => (
-            <article
-              key={item.id}
-              onClick={() => setSelectedProduct(item)}
-              className="group relative h-[340px] sm:h-[360px] rounded-2xl overflow-hidden bg-zinc-950 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.22)] cursor-pointer"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-85"
-                loading="lazy"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/45 to-transparent"
-                aria-hidden="true"
-              />
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <AnimatePresence mode="popLayout">
+            {filteredProducts.map((item, i) => (
+              <motion.article
+                key={item.id}
+                layout
+                initial={reduced ? undefined : { opacity: 0, y: 20, scale: 0.97 }}
+                animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                exit={reduced ? undefined : { opacity: 0, scale: 0.95 }}
+                whileTap={reduced ? undefined : { scale: 0.985 }}
+                transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24), ease: EASE_OUT }}
+                onClick={() => setSelectedProduct(item)}
+                className="group relative h-[330px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#08080a] border border-white/15 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.24)] cursor-pointer"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#08080a]/95 via-[#08080a]/50 to-transparent"
+                  aria-hidden="true"
+                />
 
-              <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-1.5">
-                  {item.eyebrow}
-                </span>
-                <h2
-                  style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                  className="text-2xl font-light text-white tracking-tight leading-snug"
-                >
-                  {item.title}
-                </h2>
-                <p className="text-xs text-zinc-300 mt-1.5 line-clamp-2">
-                  {item.tagline}
-                </p>
+                <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-300 mb-1.5">
+                    {item.eyebrow}
+                  </span>
+                  <h2
+                    style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                    className="text-2xl font-light text-white tracking-tight leading-snug"
+                  >
+                    {item.title}
+                  </h2>
+                  <p className="text-xs text-zinc-300 mt-1.5 line-clamp-2">
+                    {item.tagline}
+                  </p>
 
-                <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-[11px] text-zinc-400 hidden group-hover:block">
-                  {item.bullets.map((b) => (
-                    <li key={b} className="truncate">
-                      • {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+                  <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-[11px] text-zinc-300 hidden sm:group-hover:block">
+                    {item.bullets.map((b) => (
+                      <li key={b} className="truncate">
+                        • {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </section>
 
       {/* Bottom Demo CTA */}
@@ -375,13 +393,13 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               </p>
 
               <div className="space-y-2.5">
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#D8B48A]">
+                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
                   Key Capabilities
                 </div>
                 <ul className="space-y-2">
                   {selectedProduct.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-[#EDE6E0]">
-                      <CheckCircle2 className="w-4 h-4 text-[#D8B48A] shrink-0 mt-0.5" />
+                    <li key={b} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <CheckCircle2 className="w-4 h-4 text-zinc-300 shrink-0 mt-0.5" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -395,7 +413,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     setSelectedProduct(null);
                     onNavigate('talk-to-us');
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D8B48A] hover:bg-[#E5C59E] text-[#1A1115] text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-[#08080a] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <span>Request a Demo</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -403,7 +421,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 <button
                   type="button"
                   onClick={() => setSelectedProduct(null)}
-                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[#E8DFD5] text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Close
                 </button>
