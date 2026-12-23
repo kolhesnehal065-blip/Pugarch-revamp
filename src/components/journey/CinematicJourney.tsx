@@ -268,6 +268,15 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
           </div>
         </div>
       </div>
+      {/* Soft bottom seam blend into ProductsJourney */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 sm:h-44"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(217, 219, 225, 0) 0%, rgba(217, 219, 225, 0.6) 55%, rgba(217, 219, 225, 0.96) 88%, #d9dbe1 100%)',
+        }}
+      />
     </div>
   );
 }

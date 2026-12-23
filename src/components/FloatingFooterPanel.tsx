@@ -40,12 +40,14 @@ export function FloatingFooterPanel({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
-    if (reducedMotion || isCoarsePointer) return;
+    if (reducedMotion) return;
+
+    const amplitude = isCoarsePointer ? floatAmplitude * 0.65 : floatAmplitude;
 
     gsap.set(el, { transformPerspective: 1100, transformStyle: 'preserve-3d' });
 
     floatTweenRef.current = gsap.to(el, {
-      y: -floatAmplitude,
+      y: -amplitude,
       duration: floatDuration,
       delay: floatDelay,
       repeat: -1,

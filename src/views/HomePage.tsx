@@ -7,8 +7,9 @@ import {
 } from '../data/pugarchData';
 import { CinematicJourney } from '../components/journey/CinematicJourney';
 import { FloatingCubes, StudioBackdrop } from '../components/motion/StudioBackdrop';
+import ClientsParallaxBg from '../components/ClientsParallaxBg';
 import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
-import { ProductShowcases } from '../components/ProductShowcases';
+import { ProductsJourney } from '../components/products/ProductsJourney';
 import { SmoothReveal } from '../components/SmoothReveal';
 import { SplitHeadline } from '../components/SplitHeadline';
 import { StaggerReveal } from '../components/StaggerReveal';
@@ -53,59 +54,69 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-products"
         ref={productsRef}
-        className="relative scroll-mt-20 py-14 sm:py-20 overflow-x-clip bg-gradient-to-b from-[#DFE2E7] via-[#E2E4E9] to-[#E5E7EC]"
+        className="relative scroll-mt-20 overflow-x-clip"
       >
-        <StudioBackdrop variant="ribbon" targetRef={productsRef} />
-        <StudioBackdrop variant="grid" />
-        <FloatingCubes targetRef={productsRef} />
-        <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProductShowcases
-            onOpenSandbox={(proto) => {
-              onSelectPrototype(proto);
-              onNavigate('work');
-            }}
-            onNavigate={onNavigate}
-            sectionLabel="03. Company Product Suite"
-          />
-        </SmoothReveal>
+        <ProductsJourney onNavigate={onNavigate} />
       </section>
 
       {/* OUR CLIENTS (Positioned Above Footer) */}
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 py-14 bg-gradient-to-b from-[#E5E7EC] via-[#ECEEF2] to-[#E5E7EC] overflow-x-clip"
+        className="relative scroll-mt-20 py-20 sm:py-24 bg-[#CFD4DC] overflow-hidden"
       >
-        <StudioBackdrop variant="ribbon" targetRef={clientsRef} />
-        <StudioBackdrop variant="slabs" />
-        <FloatingCubes targetRef={clientsRef} />
+        {/* Top atmospheric fade so the seam from Products dissolves smoothly */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 sm:h-36"
+          style={{
+            background:
+              'linear-gradient(180deg, #CFD4DC 0%, rgba(207, 212, 220, 0.72) 45%, rgba(207, 212, 220, 0) 100%)',
+          }}
+        />
+
+        {/* GSAP ScrollTrigger 60fps Parallax Background */}
+        <ClientsParallaxBg sectionRef={clientsRef} />
+
         <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <StaggerReveal
-            className="text-center max-w-2xl mx-auto mb-8"
+            className="text-center max-w-2xl mx-auto mb-10"
             stagger={0.1}
           >
+            {/* Clean centered OUR CLIENTS badge matching the portal theme */}
             <div
               data-reveal
-              className="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#52525B]"
+              className="flex items-center justify-center gap-4"
             >
-              05. Trusted Collaborations
+              <span
+                aria-hidden="true"
+                className="h-px w-12 sm:w-28 bg-gradient-to-l from-slate-800/45 to-transparent"
+              />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/60 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#18181B] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.14)] backdrop-blur-md">
+                <span aria-hidden="true" className="text-[9px] text-slate-700">✦</span>
+                Our Clients
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-px w-12 sm:w-28 bg-gradient-to-r from-slate-800/45 to-transparent"
+              />
             </div>
 
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-bold text-3xl sm:text-4xl text-[#18181B] mt-2 tracking-tight"
+              className="font-bold text-4xl sm:text-5xl text-[#09090B] mt-5 tracking-tight leading-[1.08]"
               style={{ textWrap: 'balance', fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
             >
-              Our{' '}
-              <span className="font-light text-[#52525B] px-1">
-                Clients
+              Trusted{' '}
+              <span className="font-bold text-[#4B5563]">
+                Collaborations.
               </span>
             </SplitHeadline>
 
             <p
               data-reveal
-              className="text-sm sm:text-base text-[#52525B] mt-3 leading-relaxed"
+              className="text-sm sm:text-base text-[#3F3F46] mt-3.5 leading-relaxed max-w-xl mx-auto"
             >
               We&apos;re proud to collaborate with industry-leading organizations that trust us to deliver
               innovation and results.
@@ -114,10 +125,10 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         </SmoothReveal>
 
         {/* Client Logo Marquee */}
-        <div className="relative w-full pt-4 pb-2 overflow-hidden">
-          <div className="marquee-wrapper relative z-10 w-full overflow-hidden py-3">
+        <div className="relative w-full pt-4 pb-6 overflow-hidden">
+          <div className="marquee-wrapper relative z-10 w-full overflow-hidden py-4">
             <div
-              className="marquee-track-left flex items-center"
+              className="marquee-track-left flex items-center hover:[animation-play-state:paused]"
               style={{ animationDuration: '36s' }}
             >
               {[0, 1].map((halfIdx) => (
@@ -147,13 +158,18 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
                         title={client.name}
                         aria-label={client.name}
                         style={{ animationDelay: `${(idx % 6) * 0.45}s` }}
-                        className="client-ribbon-item group shrink-0 w-14 h-14 sm:w-18 sm:h-18 lg:w-20 lg:h-20 flex items-center justify-center"
+                        className="client-ribbon-item group relative shrink-0 w-16 h-16 sm:w-20 sm:h-20 lg:w-22 lg:h-22 flex flex-col items-center justify-center"
                       >
                         <img
                           src={client.logo}
                           alt={`${client.name} logo`}
                           loading="lazy"
-                          className="w-full h-full object-contain mix-blend-multiply opacity-90 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110"
+                          className="w-full h-full object-contain mix-blend-multiply opacity-95 group-hover:opacity-100 transition-all duration-300 group-hover:scale-110"
+                        />
+                        {/* Soft elliptical floor shadow */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -bottom-3 left-1/2 -translate-x-1/2 w-12 h-2 rounded-full bg-slate-900/15 blur-[4px] transition-all duration-300 group-hover:w-14 group-hover:bg-slate-900/20"
                         />
                       </div>
                     )),
@@ -162,50 +178,17 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
               ))}
             </div>
           </div>
-
-          {/* Monochrome Animated Ribbon */}
-          <div
-            className="relative w-full h-10 mt-3 overflow-hidden"
-            aria-hidden="true"
-          >
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-[200%] flex items-center svg-ribbon-flow">
-              {[0, 1].map((waveIdx) => (
-                <svg
-                  key={`ribbon-${waveIdx}`}
-                  viewBox="0 0 1440 48"
-                  preserveAspectRatio="none"
-                  className="w-1/2 h-10 shrink-0"
-                >
-                  <path
-                    d="M0,24 C180,6 360,42 540,24 C720,6 900,42 1080,24 C1260,6 1350,34 1440,24"
-                    fill="none"
-                    stroke="#D4D4D8"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-
-                  <path
-                    d="M0,24 C180,6 360,42 540,24 C720,6 900,42 1080,24 C1260,6 1350,34 1440,24"
-                    fill="none"
-                    stroke="#52525B"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-
-                  <path
-                    d="M0,24 C180,6 360,42 540,24 C720,6 900,42 1080,24 C1260,6 1350,34 1440,24"
-                    fill="none"
-                    stroke="#A1A1AA"
-                    strokeWidth="3"
-                    strokeDasharray="48 72"
-                    strokeLinecap="round"
-                    className="burgundy-ribbon-dash"
-                  />
-                </svg>
-              ))}
-            </div>
-          </div>
         </div>
+
+        {/* Soft bottom seam blend into CinematicFooter */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 sm:h-36"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(217, 221, 230, 0) 0%, rgba(217, 221, 230, 0.58) 55%, rgba(217, 221, 230, 0.96) 90%, #d9dde6 100%)',
+          }}
+        />
       </section>
     </main>
   );

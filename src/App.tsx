@@ -1,7 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUp, ArrowUpRight, Building2, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -99,6 +101,21 @@ export default function App() {
   useEffect(() => {
     document.title = ROUTE_META[route].title;
   }, [route]);
+
+  // Lock body scroll & close on Escape while mobile side drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -236,7 +253,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative">
+    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative overflow-x-clip">
       <SmoothScrollController />
 
       <div
@@ -328,72 +345,136 @@ export default function App() {
             </button>
           </div>
         </div>
-
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white/98 backdrop-blur-md border-b border-slate-200 px-4 py-4 space-y-1.5 text-sm font-medium text-slate-700 shadow-lg animate-drawer-down">
-            {NAV_LINKS.map((item) => {
-              const active = !item.sectionId && route === item.key;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    if (item.sectionId) {
-                      navigate(item.key, true, false);
-                      window.setTimeout(() => {
-                        document.getElementById(item.sectionId!)?.scrollIntoView({
-                          behavior: 'smooth',
-                          block: 'start',
-                        });
-                      }, 60);
-                    } else {
-                      navigate(item.key);
-                    }
-                  }}
-                  aria-current={active ? 'page' : undefined}
-                  className={`block w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer transition-colors ${active ? 'bg-[#F7ECF0] text-[#641B34] font-semibold' : 'hover:bg-[#FAF7F2]'
-                    }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-            <div className="sm:hidden pt-2">
-              <button
-                type="button"
-                onClick={() => navigate('contact')}
-                className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl btn-brand-primary text-xs font-semibold cursor-pointer"
-              >
-                <span>Get in Touch</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="border-t border-slate-100 pt-2.5 mt-2 grid grid-cols-3 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => navigate('terms')}
-                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
-              >
-                Terms
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('privacy')}
-                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
-              >
-                Privacy
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('whatsapp-policy')}
-                className="px-2.5 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 text-center font-semibold cursor-pointer"
-              >
-                WhatsApp
-              </button>
-            </div>
-          </div>
-        )}
       </header>
+
+      {/* Mobile Slide-In Side Drawer (rendered via Portal to avoid sticky/backdrop clipping) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <div
+                className="fixed inset-0 z-[90] lg:hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile navigation menu"
+              >
+                {/* Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
+                />
+
+                {/* Right Slide-In Sidebar */}
+                <motion.aside
+                  initial={{ x: '100%' }}
+                  animate={{ x: 0 }}
+                  exit={{ x: '100%' }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 34, mass: 0.9 }}
+                  className="absolute right-0 top-0 flex h-[100dvh] w-[min(84vw,320px)] flex-col bg-white/98 shadow-[-20px_0_50px_-15px_rgba(8,8,10,0.3)] backdrop-blur-xl"
+                >
+                  {/* Drawer Header */}
+                  <div className="flex items-center justify-between border-b border-slate-200/80 px-5 h-16 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => navigate('home')}
+                      aria-label="PugArch Technology Home"
+                      className="cursor-pointer"
+                    >
+                      <PugArchLogo variant="header" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMobileMenuOpen(false)}
+                      aria-label="Close menu"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors cursor-pointer"
+                    >
+                      <X className="h-4.5 w-4.5" />
+                    </button>
+                  </div>
+
+                  {/* Navigation Links */}
+                  <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Mobile navigation">
+                    {NAV_LINKS.map((item, idx) => {
+                      const active = !item.sectionId && route === item.key;
+                      return (
+                        <motion.button
+                          key={item.id}
+                          type="button"
+                          initial={{ opacity: 0, x: 16 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.04 + idx * 0.035, duration: 0.28 }}
+                          onClick={() => {
+                            if (item.sectionId) {
+                              navigate(item.key, true, false);
+                              window.setTimeout(() => {
+                                document.getElementById(item.sectionId!)?.scrollIntoView({
+                                  behavior: 'smooth',
+                                  block: 'start',
+                                });
+                              }, 80);
+                            } else {
+                              navigate(item.key);
+                            }
+                          }}
+                          aria-current={active ? 'page' : undefined}
+                          className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-[#08080a] text-white font-semibold shadow-sm'
+                              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                        </motion.button>
+                      );
+                    })}
+                  </nav>
+
+                  {/* Drawer Footer CTA & Legal Links */}
+                  <div className="border-t border-slate-200/80 px-4 py-4 space-y-3 shrink-0 bg-slate-50/70">
+                    <button
+                      type="button"
+                      onClick={() => navigate('contact')}
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#08080a] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(8,8,10,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
+                    >
+                      <span>Get in Touch</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+
+                    <div className="grid grid-cols-3 gap-1.5 text-[11.5px]">
+                      <button
+                        type="button"
+                        onClick={() => navigate('terms')}
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        Terms
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate('privacy')}
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        Privacy
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigate('whatsapp-policy')}
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                      >
+                        WhatsApp
+                      </button>
+                    </div>
+                  </div>
+                </motion.aside>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
 
       <div ref={pageContainerRef} className="flex-1 relative z-10">
         <div key={route} className="animate-fade-slide-up">
@@ -431,6 +512,7 @@ export default function App() {
       </div>
 
       <CinematicFooter
+        routeKey={route}
         onNavigate={navigate}
         onJoinTeam={() => {
           navigate('careers', true, false);
