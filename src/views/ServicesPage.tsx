@@ -155,55 +155,63 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </p>
         </div>
 
-        <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
-          {SERVICES_LIST.slice(0, 4).map((svc, idx) => {
-            const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
-            return (
-              <div
-                key={svc.index}
-                onClick={() => setSelectedService(svc)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedService(svc);
-                  }
-                }}
-                className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] snap-start group relative bg-white border border-zinc-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(9,9,11,0.08)] hover:shadow-[0_18px_40px_-14px_rgba(9,9,11,0.16)] hover:border-zinc-400 transition-all cursor-pointer overflow-hidden"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#A1A1AA]/50 border border-[#E4E4E7] text-[#18181B] flex items-center justify-center mb-5">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+        <div className="marquee-wrapper overflow-hidden py-2">
+          <div
+            className="marquee-track-left items-stretch gap-6 pr-6"
+            style={{ animationDuration: '28s' }}
+          >
+            {[0, 1].map((dupIdx) =>
+              SERVICES_LIST.slice(0, 4).map((svc, idx) => {
+                const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
+                return (
+                  <div
+                    key={`${dupIdx}-${svc.index}`}
+                    onClick={() => setSelectedService(svc)}
+                    role="button"
+                    tabIndex={dupIdx === 0 ? 0 : -1}
+                    aria-hidden={dupIdx === 1 ? true : undefined}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedService(svc);
+                      }
+                    }}
+                    className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] group relative bg-white border border-zinc-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(9,9,11,0.08)] hover:shadow-[0_18px_40px_-14px_rgba(9,9,11,0.16)] hover:border-zinc-400 transition-all cursor-pointer overflow-hidden"
+                  >
+                    <div>
+                      <div className="w-10 h-10 rounded-xl bg-[#A1A1AA]/50 border border-[#E4E4E7] text-[#18181B] flex items-center justify-center mb-5">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      </div>
+
+                      <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B] group-hover:text-[#18181B] transition-colors mb-2.5">
+                        {svc.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed mb-4">
+                        {svc.description}
+                      </p>
+
+                      <ul className="space-y-1.5 text-xs text-[#3B2A30] mb-5">
+                        {svc.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <span className="mt-1.5 w-1 h-1 rounded-full bg-[#18181B] shrink-0" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-3 flex items-center justify-between text-[11px] font-mono text-[#7A686E]">
+                      <span className="truncate">{svc.tags.join(' · ')}</span>
+                      <span className="text-[#18181B] font-semibold shrink-0">Details →</span>
+                    </div>
+
+                    {/* Bottom accent bar matching reference */}
+                    <div className="absolute bottom-0 inset-x-0 h-1.5 bg-[#18181B]/85 group-hover:bg-[#18181B] transition-colors" />
                   </div>
-
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B] group-hover:text-[#18181B] transition-colors mb-2.5">
-                    {svc.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed mb-4">
-                    {svc.description}
-                  </p>
-
-                  <ul className="space-y-1.5 text-xs text-[#3B2A30] mb-5">
-                    {svc.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1.5 w-1 h-1 rounded-full bg-[#18181B] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-3 flex items-center justify-between text-[11px] font-mono text-[#7A686E]">
-                  <span className="truncate">{svc.tags.join(' · ')}</span>
-                  <span className="text-[#18181B] font-semibold shrink-0">Details →</span>
-                </div>
-
-                {/* Bottom accent bar matching reference */}
-                <div className="absolute bottom-0 inset-x-0 h-1.5 bg-[#18181B]/85 group-hover:bg-[#18181B] transition-colors" />
-              </div>
-            );
-          })}
+                );
+              })
+            )}
+          </div>
         </div>
       </section>
 

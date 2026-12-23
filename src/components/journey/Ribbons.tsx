@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RibbonKey, RIBBONS, smooth, toWorld, ZONES } from './design';
 import type { JourneyState } from './journey';
 
-const SEGMENTS = 180;
+const SEGMENTS = 120;
 
 export const vertexShader = /* glsl */ `
   varying vec2 vUv;

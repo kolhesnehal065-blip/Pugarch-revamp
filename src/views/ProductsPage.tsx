@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { RouteKey } from '../data/pugarchData';
@@ -341,95 +342,128 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           </button>
         </div>
       </section>
-      {/* Product Information Modal */}
-      {selectedProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-fade-slide-up"
-          onClick={() => setSelectedProduct(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProduct.title}
-        >
-          <div
-            className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-zinc-800 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.75)] overflow-hidden text-white"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header Image */}
-            <div className="relative h-52 sm:h-60 w-full overflow-hidden">
-              <img
-                src={selectedProduct.image}
-                alt={selectedProduct.title}
-                className="w-full h-full object-cover opacity-80"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-transparent"
-                aria-hidden="true"
-              />
-              <button
-                type="button"
-                onClick={() => setSelectedProduct(null)}
-                aria-label="Close product details"
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <div className="absolute bottom-4 left-6 right-6">
-                <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-1">
-                  {selectedProduct.eyebrow}
-                </span>
-                <h2
-                  style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                  className="text-2xl sm:text-3xl font-light text-white tracking-tight"
-                >
-                  {selectedProduct.title}
-                </h2>
-              </div>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-5">
-              <p className="text-sm sm:text-base text-[#E8DFD5] leading-relaxed">
-                {selectedProduct.tagline}
-              </p>
-
-              <div className="space-y-2.5">
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
-                  Key Capabilities
-                </div>
-                <ul className="space-y-2">
-                  {selectedProduct.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-zinc-200">
-                      <CheckCircle2 className="w-4 h-4 text-zinc-300 shrink-0 mt-0.5" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedProduct(null);
-                    onNavigate('talk-to-us');
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-[#08080a] text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  <span>Request a Demo</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProduct(null)}
-                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Product Information Modal — portaled to <body> so transformed route wrappers never offset fixed positioning */}
+      {selectedProduct && typeof document !== 'undefined' && createPortal(
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          onRequestDemo={() => {
+            setSelectedProduct(null);
+            onNavigate('talk-to-us');
+          }}
+        />,
+        document.body,
       )}
     </main>
+  );
+}
+
+function ProductDetailModal({
+  product,
+  onClose,
+  onRequestDemo,
+}: {
+  product: ProductCardItem;
+  onClose: () => void;
+  onRequestDemo: () => void;
+}) {
+  useEffect(() => {
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      data-lenis-prevent
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm overscroll-contain"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={product.title}
+    >
+      <div
+        className="relative w-full max-w-xl max-h-[90svh] flex flex-col rounded-3xl bg-zinc-950 border border-zinc-800 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.75)] overflow-hidden text-white animate-fade-slide-up"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Modal Header Image */}
+        <div className="relative h-40 sm:h-48 w-full shrink-0 overflow-hidden">
+          <img
+            src={product.image}
+            alt={product.title}
+            className="w-full h-full object-cover opacity-80"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-transparent"
+            aria-hidden="true"
+          />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close product details"
+            className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+          <div className="absolute bottom-3.5 left-5 right-5 sm:left-6 sm:right-6">
+            <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-300 mb-1">
+              {product.eyebrow}
+            </span>
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-2xl sm:text-[28px] font-light text-white tracking-tight leading-tight"
+            >
+              {product.title}
+            </h2>
+          </div>
+        </div>
+
+        {/* Modal Body — fits completely inside the centered viewport card without scrolling */}
+        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto">
+          <p className="text-sm sm:text-[15px] text-zinc-200 leading-relaxed">
+            {product.tagline}
+          </p>
+
+          <div className="space-y-2">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
+              Key Capabilities
+            </div>
+            <ul className="space-y-1.5">
+              {product.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 text-[13.5px] text-zinc-200 leading-snug">
+                  <CheckCircle2 className="w-4 h-4 text-zinc-300 shrink-0 mt-0.5" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={onRequestDemo}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-[#08080a] text-xs font-semibold transition-colors cursor-pointer"
+            >
+              <span>Request a Demo</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

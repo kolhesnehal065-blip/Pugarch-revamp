@@ -323,7 +323,7 @@ const PATHS: [number, number, number][][] = [
   [[330, 330, -2], [170, 370, -0.5], [130, 440, 0.6], [240, 495, 1], [500, 490, 0.2], [700, 420, -2]],
   [[560, 610, -1], [300, 660, 0], [260, 720, 1.1], [420, 765, 1.2], [700, 720, 0], [860, 590, -2], [1150, 510, -1], [1440, 420, 0], [1600, 310, 0.3], [1540, 250, -1.5], [1330, 330, -3]],
 ];
-const SEG = 160;
+const SEG = 96;
 
 function Ribbons({ progress }: { progress: Progress }) {
   const ribbons = useMemo(
@@ -469,8 +469,8 @@ export default function ProductsScene({ progress, active }: { progress: Progress
     <Canvas
       flat
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.6]}
-      gl={{ antialias: true, alpha: true }}
+      dpr={[1, 1.35]}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, near: 0.1, far: 60, position: [0, 0, CAMERA_D] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
       aria-hidden="true"

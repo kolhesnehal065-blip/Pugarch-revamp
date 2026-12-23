@@ -414,7 +414,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 data-work-industry-btn
                 data-idx={idx}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`work-card group relative overflow-hidden flex items-center gap-4 w-full min-h-[86px] px-5 py-4 lg:px-6 lg:py-5 rounded-[16px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                className={`work-card group relative overflow-hidden flex items-center gap-4 w-full min-h-[86px] px-5 py-4 lg:px-6 lg:py-5 rounded-[16px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
                   isSelected
                     ? 'bg-white/95 border border-slate-900/18 shadow-[0_20px_42px_-16px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1'
                     : 'bg-white/70 border border-white/90 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.08)] hover:bg-white/92 hover:border-white hover:shadow-[0_16px_32px_-14px_rgba(15,23,42,0.16)] hover:-translate-y-1'

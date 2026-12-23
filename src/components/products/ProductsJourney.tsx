@@ -59,6 +59,7 @@ export function ProductsJourney({ onNavigate }: Props) {
   const progress = useRef(0);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(false);
   const [scale, setScale] = useState(1);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -83,8 +84,23 @@ export function ProductsJourney({ onNavigate }: Props) {
     if (!cinematic || !el || !root) return;
     const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
     resize.observe(el);
-    // Mount WebGL only when the section is close, and pause it when it is not.
-    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' });
+    // Pre-mount WebGL once during idle time (well before scrolling down) so there is zero
+    // shader-compile / PMREM hitch when entering Products; only toggle frameloop on scroll.
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const idleId = win.requestIdleCallback
+      ? win.requestIdleCallback(() => setMounted(true), { timeout: 1800 })
+      : window.setTimeout(() => setMounted(true), 1200);
+
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) setMounted(true);
+        setActive(e.isIntersecting);
+      },
+      { rootMargin: '120px 0px' },
+    );
     near.observe(root);
 
     const ctx = gsap.context(() => {
@@ -94,16 +110,27 @@ export function ProductsJourney({ onNavigate }: Props) {
           trigger: root,
           start: `top top+=${HEADER}`,
           end: 'bottom bottom',
-          scrub: 1,
+          scrub: true,
         },
         onUpdate: () => void (progress.current = tl.progress()),
       });
       tl.to({}, { duration: 1 }, 0);
-      // The heading arrives as the section scrolls into view, before the stage sticks.
+      // The heading arrives smoothly as the section scrolls into view, before the stage sticks.
       gsap.fromTo(
         '[data-p-head]',
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: root, start: 'top 80%', end: `top top+=${HEADER}`, scrub: 1 } },
+        { y: 48, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 86%',
+            end: `top top+=${HEADER}`,
+            scrub: true,
+          },
+        },
       );
       PRODUCTS.forEach((_, i) => {
         const at = 0.18 + i * 0.13;
@@ -112,6 +139,8 @@ export function ProductsJourney({ onNavigate }: Props) {
     }, root);
 
     return () => {
+      if (win.cancelIdleCallback) win.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
       resize.disconnect();
       near.disconnect();
       ctx.revert();
@@ -172,8 +201,12 @@ export function ProductsJourney({ onNavigate }: Props) {
       />
       {cinematic ? (
         <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
-          <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
-            {active && <ProductsScene progress={progress} active={active} />}
+          <div
+            ref={stage}
+            className="sticky overflow-hidden will-change-transform"
+            style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)`, contain: 'layout style paint' }}
+          >
+            {mounted && <ProductsScene progress={progress} active={active} />}
             <div
               className="absolute left-1/2 top-1/2 pointer-events-none"
               style={{ width: 1672, height: 875, transform: `translate(-50%,-50%) scale(${scale})` }}
