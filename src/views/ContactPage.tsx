@@ -2,8 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { COMPANY_INFO, RouteKey } from '../data/pugarchData';
-import { TiltCard } from '../components/TiltCard';
-import { ArchitecturalReveal, FloatingCubes, StudioBackdrop } from '../components/motion/StudioBackdrop';
+import { StudioBackdrop } from '../components/motion/StudioBackdrop';
 
 interface ContactPageProps {
   onNavigate: (route: RouteKey) => void;
@@ -65,7 +64,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     <main ref={mainRef} className="relative z-10 pt-12 pb-24 studio-bright overflow-x-clip">
       <StudioBackdrop variant="ribbon" targetRef={mainRef} />
       <StudioBackdrop variant="grid" />
-      <FloatingCubes targetRef={mainRef} />
       <div className="relative z-10 w-full max-w-[min(92vw,1600px)] mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
         <div>
           {/* Header */}
@@ -85,54 +83,50 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </p>
           </div>
 
-          <ArchitecturalReveal delay={0.05} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Office Locations & Direct Contact Channels */}
             <div className="lg:col-span-5 space-y-5">
               {/* Registered Office */}
-              <TiltCard className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)">
-                <div className="tilt-inner space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                    <span className="font-bold text-slate-700">Registered Office</span>
-                    <span className="text-slate-500">Nagpur, Maharashtra</span>
-                  </div>
-                  <div className="font-display font-bold text-base text-slate-900 pt-1">
-                    PugArch Technology Pvt Ltd
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    L-18 LIG Mahada Colony,
-                    <br />
-                    Laxman Nagar, Manewada,
-                    <br />
-                    Nagpur, Maharashtra - 440027
-                    <br />
-                    India
-                  </p>
+              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                  <span className="font-bold text-slate-700">Registered Office</span>
+                  <span className="text-slate-500">Nagpur, Maharashtra</span>
                 </div>
-              </TiltCard>
+                <div className="font-display font-bold text-base text-slate-900 pt-1">
+                  PugArch Technology Pvt Ltd
+                </div>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  L-18 LIG Mahada Colony,
+                  <br />
+                  Laxman Nagar, Manewada,
+                  <br />
+                  Nagpur, Maharashtra - 440027
+                  <br />
+                  India
+                </p>
+              </div>
 
               {/* Branch Office */}
-              <TiltCard className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft)">
-                <div className="tilt-inner space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                    <span className="font-bold text-slate-700">Branch Office</span>
-                    <span className="text-slate-500">Mumbai, Maharashtra</span>
-                  </div>
-                  <div className="font-display font-bold text-base text-slate-900 pt-1">
-                    PugArch Technology Pvt Ltd
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Off No. 128, 1st Floor,
-                    <br />
-                    Raghuleela Mega Mall,
-                    <br />
-                    Boraspada Road, Behind Poisar Bus Depot,
-                    <br />
-                    Kandivali (W), Mumbai - 400067,
-                    <br />
-                    Maharashtra, India
-                  </p>
+              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-1.5">
+                <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                  <span className="font-bold text-slate-700">Branch Office</span>
+                  <span className="text-slate-500">Mumbai, Maharashtra</span>
                 </div>
-              </TiltCard>
+                <div className="font-display font-bold text-base text-slate-900 pt-1">
+                  PugArch Technology Pvt Ltd
+                </div>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Off No. 128, 1st Floor,
+                  <br />
+                  Raghuleela Mega Mall,
+                  <br />
+                  Boraspada Road, Behind Poisar Bus Depot,
+                  <br />
+                  Kandivali (W), Mumbai - 400067,
+                  <br />
+                  Maharashtra, India
+                </p>
+              </div>
 
               {/* Email, Call & Business Hours */}
               <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 divide-y divide-slate-200/80 text-xs space-y-4">
@@ -533,71 +527,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </form>
               </div>
             </div>
-          </ArchitecturalReveal>
+          </div>
         </div>
 
-        {/* Get Support: Technical Support & Business Inquiries */}
-        <ArchitecturalReveal delay={0.1}>
-        <section className="pt-14 border-t border-slate-900/[0.08]">
-          <div className="mb-8">
-            <div className="text-xs font-mono font-semibold text-slate-700">
-              Dedicated Channels
-            </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
-              Get Support
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-            <TiltCard className="p-7 rounded-3xl bg-white/80 border border-slate-900/[0.08] shadow-(--shadow-soft) flex flex-col justify-between h-full">
-              <div className="tilt-inner space-y-3">
-                <div className="text-xs font-mono font-bold text-slate-700">01. Technical Desk</div>
-                <h3 className="font-display font-extrabold text-xl text-slate-900">
-                  Technical Support
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  For technical assistance with our platforms, API integrations, or service-related
-                  queries, please contact us via email with detailed information about your issue.
-                </p>
-                <div className="pt-3 border-t border-slate-200/80">
-                  <a
-                    href="mailto:info@pugarch.in"
-                    className="font-mono font-bold text-sm text-slate-700 hover:underline"
-                  >
-                    info@pugarch.in
-                  </a>
-                </div>
-              </div>
-            </TiltCard>
-
-            <TiltCard className="p-7 rounded-3xl bg-white/80 border border-slate-900/[0.08] shadow-(--shadow-soft) flex flex-col justify-between h-full">
-              <div className="tilt-inner space-y-3">
-                <div className="text-xs font-mono font-bold text-slate-700">02. Partnerships &amp; Sales</div>
-                <h3 className="font-display font-extrabold text-xl text-slate-900">
-                  Business Inquiries
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  For partnership opportunities, enterprise solutions, or general business inquiries,
-                  reach out to our business development team.
-                </p>
-                <div className="pt-3 border-t border-slate-200/80">
-                  <a
-                    href="tel:+918180006916"
-                    className="font-mono font-bold text-sm text-slate-700 hover:underline tabular-nums"
-                  >
-                    +91 8180006916
-                  </a>
-                </div>
-              </div>
-            </TiltCard>
-          </div>
-        </section>
-        </ArchitecturalReveal>
+      
 
         {/* Important Notice & We Value Your Time */}
-        <ArchitecturalReveal delay={0.12}>
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 p-7 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-900/[0.08] space-y-3 flex flex-col justify-between">
+          <div className="lg:col-span-7 p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-3 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="text-xs font-mono font-semibold text-slate-900">
                 Private Entity &amp; WhatsApp Governance
@@ -620,7 +557,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('whatsapp-policy')}
-                  className="text-slate-700 font-semibold underline cursor-pointer"
+                  className="text-slate-900 font-semibold underline cursor-pointer"
                 >
                   WhatsApp Usage Policy
                 </button>{' '}
@@ -629,7 +566,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-7 rounded-3xl bg-white/80 border border-slate-900/[0.08] shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="text-xs font-mono font-semibold text-slate-700">
                 Response Commitment
@@ -640,7 +577,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <p className="text-sm text-slate-600 leading-relaxed">
                 Our team strives to respond to all inquiries within <strong>24-48 business hours</strong>.
                 For urgent technical issues affecting active services, please mention{' '}
-                <code className="px-1.5 py-0.5 rounded bg-white/90 backdrop-blur-md border border-slate-900/[0.08] font-mono text-xs font-bold text-slate-900">
+                <code className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-900">
                   &ldquo;URGENT&rdquo;
                 </code>{' '}
                 in your email subject line.
@@ -656,7 +593,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
           </div>
         </section>
-        </ArchitecturalReveal>
       </div>
     </main>
   );
