@@ -37,6 +37,7 @@ const GOVERNANCE: { routeKey: RouteKey; label: string }[] = [
 ];
 
 export interface CinematicFooterProps {
+  routeKey?: RouteKey;
   onNavigate: (route: RouteKey) => void;
   onJoinTeam: () => void;
   onRequestDemo: () => void;
@@ -149,6 +150,7 @@ function LinkColumn({
 }
 
 export function CinematicFooter({
+  routeKey,
   onNavigate,
   onJoinTeam,
   onRequestDemo,
@@ -158,6 +160,20 @@ export function CinematicFooter({
   sitemapHref,
 }: CinematicFooterProps) {
   const rootRef = useRef<HTMLElement>(null);
+
+  // Recalculate ScrollTrigger whenever the active route changes so the footer
+  // never gets stuck off-screen or invisible on shorter/dynamically loaded pages.
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    const t1 = window.setTimeout(refresh, 80);
+    const t2 = window.setTimeout(refresh, 420);
+    const t3 = window.setTimeout(refresh, 900);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [routeKey]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -202,112 +218,111 @@ export function CinematicFooter({
           }
         );
 
-        // Scroll-controlled 3D entrance
+        // Scroll-triggered entrance that completes reliably on every page height & mobile viewport
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: root,
-            start: 'top bottom',
-            end: 'bottom bottom',
-            scrub: 1,
+            start: 'top 92%',
+            once: true,
             invalidateOnRefresh: true,
           },
+          defaults: { ease: 'power3.out' },
         });
 
         timeline
           .fromTo(
             '[data-ft="ribbon-a"]',
-            { y: -140, x: -70, opacity: 0 },
-            { y: 0, x: 0, opacity: 1, duration: 0.8 },
+            { y: -40, x: -30, opacity: 0 },
+            { y: 0, x: 0, opacity: 1, duration: 0.7 },
             0
           )
           .fromTo(
             '[data-ft="ribbon-b"]',
-            { y: 120, x: 100, opacity: 0 },
-            { y: 0, x: 0, opacity: 1, duration: 0.8 },
-            0.05
+            { y: 40, x: 30, opacity: 0 },
+            { y: 0, x: 0, opacity: 1, duration: 0.7 },
+            0.04
           )
           .fromTo(
             '[data-ft="slab"]',
-            { y: 120, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7 },
-            0.1
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6 },
+            0.06
           )
           .fromTo(
             '[data-ft="floor"]',
-            { opacity: 0, yPercent: 25 },
-            { opacity: 1, yPercent: 0, duration: 0.7 },
-            0.2
+            { opacity: 0, yPercent: 12 },
+            { opacity: 1, yPercent: 0, duration: 0.6 },
+            0.08
           )
           .fromTo(
             '[data-ft="pill"]',
             {
-              y: 80,
-              rotateX: 25,
+              y: 36,
               opacity: 0,
               transformPerspective: 1200,
             },
             {
               y: 0,
-              rotateX: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.55,
+              clearProps: 'transform,opacity',
             },
-            0.32
+            0.08
           )
           .fromTo(
             '[data-ft="panel"]',
             {
-              y: 150,
-              rotateX: 18,
-              scale: 0.94,
+              y: 48,
+              scale: 0.97,
               opacity: 0,
               transformPerspective: 1400,
             },
             {
               y: 0,
-              rotateX: 0,
               scale: 1,
               opacity: 1,
-              duration: 0.7,
+              duration: 0.6,
+              clearProps: 'transform,opacity',
             },
-            0.42
+            0.14
           )
           .fromTo(
             '[data-ft="col"]',
-            { y: 25, opacity: 0 },
+            { y: 18, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.3,
-              stagger: 0.04,
+              duration: 0.4,
+              stagger: 0.05,
+              clearProps: 'transform,opacity',
             },
-            0.68
+            0.22
           )
           .fromTo(
             '[data-ft="rule"]',
             { scaleX: 0 },
-            { scaleX: 1, duration: 0.3 },
-            0.88
+            { scaleX: 1, duration: 0.4 },
+            0.3
           )
           .fromTo(
             '[data-ft="bar"]',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.25 },
-            0.9
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
+            0.34
           )
           .fromTo(
             '[data-ft="top"]',
-            { scale: 0, rotation: -90 },
-            { scale: 1, rotation: 0, duration: 0.25 },
-            0.95
+            { scale: 0.7, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' },
+            0.38
           );
 
         cubes.forEach((cube, index) => {
           timeline.fromTo(
             cube,
-            { y: 150 + index * 50, opacity: 0, scale: 0.6 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.7 },
-            0.12 + index * 0.06
+            { y: 50 + index * 18, opacity: 0, scale: 0.8 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.6 },
+            0.1 + index * 0.05
           );
         });
 
@@ -387,7 +402,7 @@ export function CinematicFooter({
             maxTilt={1.6}
             className="block"
           >
-            <div className="relative overflow-hidden rounded-[2.25rem] border border-white/90 bg-gradient-to-br from-white/55 via-white/30 to-white/25 px-7 pb-6 pt-8 shadow-[0_50px_100px_-45px_rgba(30,34,48,.55)] backdrop-blur-2xl sm:px-10 lg:px-12">
+            <div className="relative overflow-hidden rounded-[2rem] border border-white/90 bg-gradient-to-br from-white/55 via-white/30 to-white/25 px-5 pb-5 pt-7 shadow-[0_50px_100px_-45px_rgba(30,34,48,.55)] backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-10 sm:pb-6 sm:pt-8 lg:px-12">
 
               {/* Moving light reflection */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">

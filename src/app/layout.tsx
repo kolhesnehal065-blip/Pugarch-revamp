@@ -72,6 +72,11 @@ export const metadata: Metadata = {
   title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',
   description:
     'PugArch Technology Pvt. Ltd. — Turning complex enterprise, field, and public-sector workflows into high-precision web, mobile, GIS, and AI-powered platforms.',
+  icons: {
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
   openGraph: {
     title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',
     description:
