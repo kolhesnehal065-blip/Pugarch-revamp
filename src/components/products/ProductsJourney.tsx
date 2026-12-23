@@ -151,7 +151,25 @@ export function ProductsJourney({ onNavigate }: Props) {
   );
 
   return (
-    <div style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 30%,#f4f4f6,#dcdde3 60%,#c9cbd3)' }}>
+    <div className="relative" style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 30%,#f4f4f6,#dcdde3 60%,#c9cbd3)' }}>
+      {/* Soft top seam blend from CinematicJourney */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 sm:h-36"
+        style={{
+          background:
+            'linear-gradient(180deg, #d9dbe1 0%, rgba(217, 219, 225, 0.65) 45%, rgba(217, 219, 225, 0) 100%)',
+        }}
+      />
+      {/* Soft bottom seam blend into the Clients section (#CFD4DC) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 sm:h-48"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(207, 212, 220, 0) 0%, rgba(207, 212, 220, 0.55) 52%, rgba(207, 212, 220, 0.96) 88%, #CFD4DC 100%)',
+        }}
+      />
       {cinematic ? (
         <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>

@@ -65,6 +65,15 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         ref={clientsRef}
         className="relative scroll-mt-20 py-20 sm:py-24 bg-[#CFD4DC] overflow-hidden"
       >
+        {/* Top atmospheric fade so the seam from Products dissolves smoothly */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 sm:h-36"
+          style={{
+            background:
+              'linear-gradient(180deg, #CFD4DC 0%, rgba(207, 212, 220, 0.72) 45%, rgba(207, 212, 220, 0) 100%)',
+          }}
+        />
 
         {/* GSAP ScrollTrigger 60fps Parallax Background */}
         <ClientsParallaxBg sectionRef={clientsRef} />
@@ -173,6 +182,16 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             </div>
           </div>
         </div>
+
+        {/* Soft bottom seam blend into CinematicFooter */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 sm:h-36"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(217, 221, 230, 0) 0%, rgba(217, 221, 230, 0.58) 55%, rgba(217, 221, 230, 0.96) 90%, #d9dde6 100%)',
+          }}
+        />
       </section>
     </main>
   );

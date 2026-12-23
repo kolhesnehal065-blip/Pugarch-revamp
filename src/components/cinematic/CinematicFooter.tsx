@@ -349,7 +349,17 @@ export function CinematicFooter({
     >
       <FooterBackdrop />
 
-      <div className="relative mx-auto w-[min(94%,92rem)] pb-8 pt-14 md:pt-20">
+      {/* Soft top seam blend from preceding section */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 sm:h-32"
+        style={{
+          background:
+            'linear-gradient(180deg, #d9dde6 0%, rgba(217, 221, 230, 0.65) 45%, rgba(217, 221, 230, 0) 100%)',
+        }}
+      />
+
+      <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-8 pt-14 md:pt-20">
 
         {/* Enterprise and careers */}
         <div data-ft="pill" className="will-change-transform">
