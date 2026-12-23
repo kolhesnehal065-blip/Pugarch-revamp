@@ -77,7 +77,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   };
 
   return (
-      <main className="relative z-10 pb-24 font-sans bg-gradient-to-b from-[#FAF6F0] via-[#F4EFE8] to-[#EDE3D5]">
+      <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#f4f5f8] via-[#eaedf2] to-[#d9dde6]">
       {(() => {
         const heroMeta: Record<
           PoliciesPageProps['policyType'],
@@ -87,7 +87,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             eyebrow: 'About Us',
             lead: 'Our',
             accent: 'Story',
-            image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=80',
+            image: '/assets/projects/sahaj.jpg',
           },
           'legal-contact': {
             eyebrow: 'Legal & Compliance',

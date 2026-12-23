@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 export type JourneyLoadStage = 'init' | 'canvas' | 'rendering' | 'ready';
 
 const STAGE_TARGET: Record<JourneyLoadStage, { pct: number; label: string }> = {
-  init: { pct: 24, label: 'Initializing 3D Studio' },
-  canvas: { pct: 58, label: 'Compiling Chrome Shaders' },
-  rendering: { pct: 88, label: 'Rendering First Frame' },
+  init: { pct: 28, label: 'Loading' },
+  canvas: { pct: 64, label: 'Loading' },
+  rendering: { pct: 90, label: 'Almost ready' },
   ready: { pct: 100, label: 'Ready' },
 };
 
@@ -19,21 +19,58 @@ interface PageLoaderProps {
 }
 
 export function PageLoader({ stage }: PageLoaderProps) {
-  const [progress, setProgress] = useState(12);
+  const [displayProgress, setDisplayProgress] = useState(10);
   const [showSkip, setShowSkip] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+
   const dismissedRef = useRef(false);
+  const targetRef = useRef(STAGE_TARGET[stage].pct);
+  const currentRef = useRef(10);
 
   const dismiss = useCallback(() => {
     if (dismissedRef.current) return;
     dismissedRef.current = true;
-    setProgress(100);
+    targetRef.current = 100;
+    currentRef.current = 100;
+    setDisplayProgress(100);
     setIsFadingOut(true);
-    window.setTimeout(() => setIsDismissed(true), 420);
+    window.setTimeout(() => setIsDismissed(true), 480);
   }, []);
 
-  // Lock page scroll while the studio loader curtain is active
+  useEffect(() => {
+    if (dismissedRef.current) return;
+    targetRef.current = STAGE_TARGET[stage].pct;
+
+    if (stage === 'ready') {
+      const settle = window.setTimeout(() => dismiss(), 200);
+      return () => window.clearTimeout(settle);
+    }
+  }, [stage, dismiss]);
+
+  // Smooth 60fps progress interpolation
+  useEffect(() => {
+    if (isDismissed) return;
+    let rafId = 0;
+
+    const tick = () => {
+      const target = targetRef.current;
+      const current = currentRef.current;
+      const delta = target - current;
+
+      if (Math.abs(delta) > 0.05) {
+        currentRef.current = Math.min(100, current + delta * (target === 100 ? 0.16 : 0.055));
+        setDisplayProgress(currentRef.current);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isDismissed]);
+
+  // Lock page scroll while loader is visible
   useEffect(() => {
     if (isFadingOut || isDismissed) return;
     const prevOverflow = document.body.style.overflow;
@@ -43,7 +80,7 @@ export function PageLoader({ stage }: PageLoaderProps) {
     };
   }, [isFadingOut, isDismissed]);
 
-  // Safety timers so a slow/unsupported GPU never traps the visitor
+  // Safety timers so a slow load never traps the visitor
   useEffect(() => {
     const skipTimer = window.setTimeout(() => {
       if (!dismissedRef.current) setShowSkip(true);
@@ -59,90 +96,88 @@ export function PageLoader({ stage }: PageLoaderProps) {
     };
   }, [dismiss]);
 
-  // Advance progress smoothly toward the active real milestone; dismiss only when ready
-  useEffect(() => {
-    if (dismissedRef.current) return;
-    const ceiling = STAGE_TARGET[stage].pct;
-
-    if (stage === 'ready') {
-      setProgress(100);
-      const settle = window.setTimeout(() => dismiss(), 180);
-      return () => window.clearTimeout(settle);
-    }
-
-    setProgress((prev) => Math.max(prev, Math.max(12, ceiling - 16)));
-    const tick = window.setInterval(() => {
-      setProgress((prev) => (prev < ceiling ? prev + 1 : prev));
-    }, 110);
-
-    return () => window.clearInterval(tick);
-  }, [stage, dismiss]);
-
   if (isDismissed) return null;
 
+  const pct = Math.min(100, Math.round(displayProgress));
   const statusLabel = isFadingOut ? 'Ready' : STAGE_TARGET[stage].label;
 
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label="Initializing 3D studio experience"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-[#08080a] transition-opacity duration-400 ease-out ${
-        isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      aria-label="Loading PugArch"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-[#08080a] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+        isFadingOut ? 'opacity-0 scale-[1.02] pointer-events-none' : 'opacity-100 scale-100'
       }`}
       style={{
-        background: 'radial-gradient(ellipse 70% 60% at 50% 35%, #f1f1f4, #dcdde3 60%, #c6c8d0)',
+        background:
+          'radial-gradient(ellipse 72% 62% at 50% 35%, #f4f5f7 0%, #dfe1e7 58%, #c9cbd4 100%)',
       }}
     >
-      <div className="relative z-10 flex w-full max-w-lg flex-col items-center text-center">
-        {/* Eyebrow pill with flanking hairline rules matching Hero */}
-        <div className="flex items-center justify-center gap-4 w-full max-w-md">
-          <span className="h-px flex-1 bg-[#5a5c65]/75" aria-hidden="true" />
-          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#33343a] px-4 py-1 text-[12px] font-medium tracking-[0.04em] text-[#08080a]">
-            <span aria-hidden="true">✦</span>
-            <span>Studio • 3D Experience</span>
-          </div>
-          <span className="h-px flex-1 bg-[#5a5c65]/75" aria-hidden="true" />
-        </div>
+      <style>{`
+        @keyframes loader-shimmer {
+          0% { transform: translateX(-120%); }
+          100% { transform: translateX(260%); }
+        }
+        @keyframes loader-breathe {
+          0%, 100% { opacity: 0.92; transform: scale(1); }
+          50% { opacity: 1; transform: scale(1.025); }
+        }
+        .loader-shimmer { animation: loader-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+        .loader-logo-breathe { animation: loader-breathe 2.8s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .loader-shimmer, .loader-logo-breathe { animation: none; }
+        }
+      `}</style>
 
-        {/* Stretched Archivo Display Wordmark matching Hero */}
-        <div
-          className="mt-6 text-5xl sm:text-6xl leading-none text-[#08080a]"
-          style={{
-            fontFamily: 'var(--font-journey-display), "Archivo", sans-serif',
-            fontWeight: 700,
-            fontStretch: '125%',
-            fontVariationSettings: '"wdth" 125, "wght" 700',
-            letterSpacing: '-0.025em',
-          }}
-        >
-          PugArch<span className="text-[#55565d]">.</span>
-        </div>
-        <span className="mt-3 text-[11.5px] font-medium uppercase tracking-[0.22em] text-[#55565d]">
-          THINK. CREATE. TRANSFORM.
-        </span>
+      {/* Soft ambient light behind logo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute h-[320px] w-[320px] rounded-full opacity-70 blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(205,208,218,0.12) 65%, transparent 100%)',
+        }}
+      />
 
-        {/* Compositor-Only Progress Track */}
-        <div className="mt-9 w-full max-w-xs h-[2.5px] rounded-full bg-[#08080a]/12 overflow-hidden">
-          <div
-            className="h-full w-full origin-left transition-transform duration-200 ease-out will-change-transform"
-            style={{
-              background: 'linear-gradient(90deg, #08080a 0%, #3a3c44 65%, #727582 100%)',
-              transform: `scaleX(${Math.max(0.08, progress / 100)})`,
-            }}
+      <div className="relative z-10 flex w-full max-w-[260px] flex-col items-center text-center">
+        {/* PugArch Logo with crisp frosted presence */}
+        <div className="loader-logo-breathe mb-7 flex items-center justify-center">
+          <img
+            src="/assets/aistudio/image_1b6b2826.png"
+            alt="PugArch Technology"
+            className="h-auto w-[142px] sm:w-[156px] object-contain select-none drop-shadow-[0_10px_22px_rgba(18,20,28,0.12)]"
           />
         </div>
 
-        <div className="mt-3 w-full max-w-xs flex items-center justify-between text-[12px] font-medium tracking-[0.03em] text-[#464852]">
-          <span>{statusLabel}</span>
-          <span className="tabular-nums font-semibold text-[#08080a]">{progress}%</span>
+        {/* Sleek monochrome progress bar */}
+        <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[#08080a]/12">
+          <div
+            className="relative h-full w-full origin-left overflow-hidden rounded-full bg-[#08080a] will-change-transform"
+            style={{
+              transform: `scaleX(${Math.max(0.04, displayProgress / 100)})`,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="loader-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+            />
+          </div>
+        </div>
+
+        {/* Minimal status row */}
+        <div className="mt-3 flex w-full items-center justify-between text-[12px] tracking-[0.02em] text-[#4a4d57]">
+          <span className="font-medium">{statusLabel}</span>
+          <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#08080a]">
+            {pct}%
+          </span>
         </div>
 
         {showSkip && !isFadingOut && (
           <button
             type="button"
             onClick={dismiss}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#050506] px-5 py-2 text-[12px] font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
+            className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#08080a] px-5 py-2 text-[12px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(8,8,10,0.4)] transition-transform duration-200 hover:scale-[1.02] hover:opacity-95"
           >
             <span>Enter Site</span>
             <span aria-hidden="true">→</span>

@@ -318,13 +318,14 @@ export interface WorkCopyProps extends Actions {
   onSelectIndustry: (id: IndustryKey) => void;
 }
 
-/** Scene 4 overlay inside the 1672 x 875 Three.js stage: Left floating industries + Right 3D-tilted vertical floating portals. */
+/** Scene 4 overlay inside the 1672 x 875 Three.js stage: Minimalist, aesthetic, animated 3x3 sector grid. */
 export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkCopy(
-  { selectedIndustry, onSelectIndustry, onWork, onOpenSandbox },
+  { selectedIndustry, onSelectIndustry, onWork },
   ref,
 ) {
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
   const portals = getPortalsForIndustry(selectedIndustry);
+  const leadPortal = portals[0];
 
   return (
     <div
@@ -337,22 +338,42 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
         boxSizing: 'border-box',
       }}
     >
-      <div className="w-full max-w-[1320px] flex flex-col items-center">
+      <style>{`
+        @keyframes work-swap-in {
+          from { opacity: 0; transform: translateY(6px); filter: blur(2px); }
+          to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+        @keyframes work-sheen {
+          from { transform: translateX(-140%) skewX(-18deg); }
+          to { transform: translateX(260%) skewX(-18deg); }
+        }
+        .work-swap {
+          animation: work-swap-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .work-card:hover .work-card-sheen {
+          animation: work-sheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .work-swap, .work-card:hover .work-card-sheen {
+            animation: none;
+          }
+        }
+      `}</style>
+
+      <div className="w-full max-w-[1260px] flex flex-col items-center">
         {/* Header Group */}
         <div className="flex flex-col items-center text-center">
-          {/* Eyebrow pill */}
-          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/80 border border-slate-300/60 px-4 py-1.5 text-[11px] uppercase tracking-[0.12em] font-semibold text-slate-600 whitespace-nowrap backdrop-blur-sm">
-            <span aria-hidden="true">✦</span>
-            Industries • Deployed Portals
+          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/75 border border-white/90 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-600 whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(15,23,42,0.16)] backdrop-blur-md">
+            <span aria-hidden="true" className="text-[9px] text-slate-800">✦</span>
+            <span>Industries</span>
           </div>
 
-          {/* Clean Un-stretched Display Headline */}
           <h2
             style={{
               margin: 0,
               textAlign: 'center',
               fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
-              fontSize: 'clamp(2.5rem, 5.2vw, 5rem)',
+              fontSize: 'clamp(2.5rem, 5vw, 4.75rem)',
               whiteSpace: 'nowrap',
             }}
             className="font-bold tracking-[-0.04em] leading-[1.02] text-[#0F172A]"
@@ -360,24 +381,25 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
             Industries <span className="text-[#64748B]">We Serve</span>
           </h2>
 
+          {/* Smoothly animated capability subtitle */}
           <p
-            style={{
-              fontSize: 'clamp(0.95rem, 1.15vw, 1.15rem)',
-            }}
-            className="mt-4 mb-9 max-w-[65ch] leading-[1.35]"
+            key={selectedIndustry}
+            style={{ fontSize: 'clamp(0.95rem, 1.12vw, 1.1rem)' }}
+            className="work-swap mt-4 mb-9 max-w-[62ch] leading-[1.4] text-slate-600"
           >
             <span className="font-semibold text-slate-900">{activeIndustry.name}</span>
-            <span className="font-normal text-slate-600"> — {activeIndustry.capability}</span>
+            <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
+            <span>{activeIndustry.capability}</span>
           </p>
         </div>
 
-        {/* Fluid 3x3 Industries Grid */}
+        {/* Clean, airy 3x3 Industries Grid */}
         <div
           role="tablist"
           aria-label="Industries we serve"
           className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           style={{
-            gap: 'clamp(0.85rem, 1.25vw, 1.5rem)',
+            gap: 'clamp(0.9rem, 1.3vw, 1.35rem)',
             pointerEvents: 'auto',
           }}
         >
@@ -392,42 +414,66 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 data-work-industry-btn
                 data-idx={idx}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`group flex items-center gap-4 w-full min-h-[88px] px-5 py-4 lg:px-6 lg:py-5 rounded-[14px] text-left cursor-pointer transition-all backdrop-blur-md ${isSelected
-                  ? 'bg-white border border-slate-900/20 shadow-[0_8px_24px_-8px_rgba(15,23,42,0.12)]'
-                  : 'bg-white/90 border border-white/80 shadow-sm hover:border-slate-300/80'
-                  }`}
+                className={`work-card group relative overflow-hidden flex items-center gap-4 w-full min-h-[86px] px-5 py-4 lg:px-6 lg:py-5 rounded-[16px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                  isSelected
+                    ? 'bg-white/95 border border-slate-900/18 shadow-[0_20px_42px_-16px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1'
+                    : 'bg-white/70 border border-white/90 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.08)] hover:bg-white/92 hover:border-white hover:shadow-[0_16px_32px_-14px_rgba(15,23,42,0.16)] hover:-translate-y-1'
+                }`}
               >
+                {/* Hover sheen sweep */}
+                <span
+                  aria-hidden="true"
+                  className="work-card-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[140%] bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                />
+
+                {/* Animated bottom hairline indicator */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-6 right-6 h-[1.5px] origin-center rounded-full bg-gradient-to-r from-transparent via-slate-900/75 to-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-30'
+                  }`}
+                />
+
+                {/* Icon Tile */}
                 <span
                   aria-hidden="true"
                   style={{
-                    width: 'clamp(2.4rem, 2.9vw, 3.2rem)',
-                    height: 'clamp(2.4rem, 2.9vw, 3.2rem)',
-                    borderRadius: 10,
-                    background: isSelected ? '#0F172A' : 'rgba(241, 245, 249, 0.9)',
-                    color: isSelected ? '#ffffff' : '#334155',
+                    width: 'clamp(2.5rem, 2.9vw, 3.05rem)',
+                    height: 'clamp(2.5rem, 2.9vw, 3.05rem)',
+                    borderRadius: 12,
                     display: 'grid',
                     placeItems: 'center',
                     flexShrink: 0,
                   }}
+                  className={`relative z-10 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
+                    isSelected
+                      ? 'bg-[#0F172A] text-white shadow-[0_10px_22px_-8px_rgba(15,23,42,0.55)]'
+                      : 'bg-slate-900/[0.05] text-slate-700 group-hover:bg-[#0F172A] group-hover:text-white'
+                  }`}
                 >
-                  <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9">
                     {WORK_SECTOR_ICONS[industry.icon]}
                   </svg>
                 </span>
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[15px] lg:text-[16px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug truncate">
+
+                {/* Text */}
+                <span className="relative z-10 flex-1 min-w-0">
+                  <span className="block text-[15.5px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug truncate">
                     {industry.name}
                   </span>
-                  <span className="block text-[13px] lg:text-[13.5px] font-normal leading-[1.4] text-slate-600 mt-1 truncate">
+                  <span className="block text-[13px] font-normal leading-[1.4] text-slate-500 group-hover:text-slate-600 transition-colors mt-0.5 truncate">
                     {industry.subtitle}
                   </span>
                 </span>
+
+                {/* Gliding arrow */}
                 <span
                   aria-hidden="true"
-                  className={`shrink-0 text-sm transition-colors ${isSelected
-                    ? 'text-slate-800'
-                    : 'text-slate-300 group-hover:text-slate-700'
-                    }`}
+                  className={`relative z-10 shrink-0 text-[15px] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isSelected
+                      ? 'text-slate-900 translate-x-0 opacity-100'
+                      : 'text-slate-400 -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                  }`}
                 >
                   →
                 </span>
@@ -436,16 +482,34 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           })}
         </div>
 
-        {/* Centered CTA Button */}
-        <div className="mt-9" style={{ pointerEvents: 'auto' }}>
+        {/* Minimal centered CTA + whisper-quiet active portal link */}
+        <div className="mt-9 flex flex-col items-center gap-3.5" style={{ pointerEvents: 'auto' }}>
           <button
             type="button"
             onClick={onWork}
             style={pillButton}
-            className="px-7 py-3.5 text-[14.5px] font-medium tracking-[0.01em] shadow-md hover:shadow-lg transition-shadow"
+            className="group relative overflow-hidden px-7 py-3.5 text-[14px] font-medium tracking-[0.01em] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.4)] hover:shadow-[0_20px_38px_-10px_rgba(15,23,42,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
-            Explore All Work <span aria-hidden="true">→</span>
+            Explore All Work{' '}
+            <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
           </button>
+
+          {leadPortal && (
+            <a
+              key={`${selectedIndustry}-${leadPortal.id}`}
+              href={leadPortal.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="work-swap inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-500 hover:text-slate-900 transition-colors"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-slate-900/60" />
+              <span>Featured: {leadPortal.name}</span>
+              <span className="font-mono text-[11px] text-slate-400">({leadPortal.domain})</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

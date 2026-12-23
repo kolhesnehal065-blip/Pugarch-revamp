@@ -8,7 +8,7 @@ import type { JourneyState } from './journey';
 
 const SEGMENTS = 180;
 
-const vertexShader = /* glsl */ `
+export const vertexShader = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vNormalW;
   varying vec3 vView;
@@ -22,7 +22,7 @@ const vertexShader = /* glsl */ `
 `;
 
 /** Silver chrome with banded studio reflections, bright edges and a travelling light. */
-const fragmentShader = /* glsl */ `
+export const fragmentShader = /* glsl */ `
   uniform float uTime;
   uniform float uOpacity;
   varying vec2 vUv;

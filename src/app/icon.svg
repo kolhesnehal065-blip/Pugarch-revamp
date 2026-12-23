@@ -1,8 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#641B34" />
+  <rect width="64" height="64" rx="16" fill="#FFFFFF" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#E2E4EB" stroke-width="1.5" />
+  <!-- Signal waves -->
   <path
-    d="M18 46V18h15.5c6.904 0 11.5 4.029 11.5 10.25S40.404 38.5 33.5 38.5H25.5V46H18zm7.5-13.5h7.6c3.038 0 4.9-1.608 4.9-4.25S36.138 24 33.1 24h-7.6v8.5z"
-    fill="#FAF7F2"
+    d="M17.5 14.5C25.5 7.5 38.5 7.5 46.5 14.5"
+    stroke="#5D297D"
+    stroke-width="3.6"
+    stroke-linecap="round"
   />
-  <circle cx="46" cy="46" r="4.5" fill="#D4A373" />
+  <path
+    d="M21.8 19.5C27.5 14.5 36.5 14.5 42.2 19.5"
+    stroke="#5D297D"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M26 24.4C29.4 21.6 34.6 21.6 38 24.4"
+    stroke="#5D297D"
+    stroke-width="3.1"
+    stroke-linecap="round"
+  />
+  <!-- Apex beacon dot -->
+  <circle cx="32" cy="29.5" r="3" fill="#BC1823" />
+  <!-- Twin arch pillars (signature PugArch A) -->
+  <path
+    d="M14.5 52.5L26.8 34.5C27.6 33.4 29 33.7 29.4 35L23.5 52.5H14.5Z"
+    fill="#5D297D"
+  />
+  <path
+    d="M49.5 52.5L37.2 34.5C36.4 33.4 35 33.7 34.6 35L40.5 52.5H49.5Z"
+    fill="#5D297D"
+  />
+  <!-- Subtle red directional arrow accent -->
+  <path
+    d="M50.5 16L56 12.5L54.2 18.8L52.8 16.8L50.5 16Z"
+    fill="#BC1823"
+  />
 </svg>

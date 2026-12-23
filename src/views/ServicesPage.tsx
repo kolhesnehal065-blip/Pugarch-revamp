@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
   Check,
@@ -94,6 +95,15 @@ const HANDOVER_POINTS = [
 export function ServicesPage({ onNavigate }: ServicesPageProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reduced) return;
+    const timer = window.setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [reduced]);
 
   return (
     <main className="relative z-10 font-sans studio-bright text-zinc-950 overflow-hidden">
@@ -117,7 +127,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 text-center px-6 py-14 max-w-4xl mx-auto">
+        <motion.div className="relative z-10 text-center px-6 py-14 max-w-4xl mx-auto">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
             Our Offerings
           </p>
@@ -131,7 +141,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto mt-4 leading-relaxed">
             End-to-end digital product engineering, cloud operations, and enterprise technology consultancy.
           </p>
-        </div>
+        </motion.div>
       </section>
 
       {/* 2. What We Offer — 2x2 Core Services Grid */}
