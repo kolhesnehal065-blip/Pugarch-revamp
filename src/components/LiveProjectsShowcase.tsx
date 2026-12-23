@@ -721,9 +721,9 @@ export function LiveProjectsShowcase({
         <StaggerReveal stagger={0.08}>
           <div
             data-reveal
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFDFA]/80 border border-[#641B34]/20 text-[#641B34] text-[11px] font-mono font-semibold tracking-wider uppercase shadow-2xs"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF]/80 border border-[#A61E2A]/20 text-[#A61E2A] text-[11px] font-mono font-semibold tracking-wider uppercase shadow-2xs"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#641B34]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A61E2A]" />
             <span>Live Client Portals &amp; Deployed Applications</span>
           </div>
         </StaggerReveal>
@@ -733,7 +733,7 @@ export function LiveProjectsShowcase({
               type="button"
               onClick={() => scrollProjects('left')}
               aria-label="Scroll projects left"
-              className="w-9 h-9 rounded-full bg-[#FFFDFA]/85 border border-[#D4BC96] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[#FFFFFF]/85 border border-[#D4BC96] text-[#111315] hover:border-[#A61E2A] hover:text-[#A61E2A] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -741,12 +741,12 @@ export function LiveProjectsShowcase({
               type="button"
               onClick={() => scrollProjects('right')}
               aria-label="Scroll projects right"
-              className="w-9 h-9 rounded-full bg-[#FFFDFA]/85 border border-[#D4BC96] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-[#FFFFFF]/85 border border-[#D4BC96] text-[#111315] hover:border-[#A61E2A] hover:text-[#A61E2A] shadow-2xs flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#641B34]/8 border border-[#641B34]/20 text-[#641B34] text-xs font-mono font-semibold whitespace-nowrap">
+          <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A61E2A]/8 border border-[#A61E2A]/20 text-[#A61E2A] text-xs font-mono font-semibold whitespace-nowrap">
             <span>Deployed Portals &amp; Live Systems</span>
           </div>
         </div>
@@ -763,7 +763,7 @@ export function LiveProjectsShowcase({
         >
           <div
             data-hero-eyebrow
-            className="text-[10.5px] font-mono font-semibold tracking-[0.22em] uppercase text-[#5B4E53] mb-3 will-change-transform"
+            className="text-[10.5px] font-mono font-semibold tracking-[0.22em] uppercase text-[#3F434D] mb-3 will-change-transform"
           >
             THE PUGARCH MINDSET
           </div>
@@ -771,7 +771,7 @@ export function LiveProjectsShowcase({
             style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
             className="font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.06] overflow-visible [text-wrap:balance]"
           >
-            <span className="block text-[#1A1115]">
+            <span className="block text-[#111315]">
               <span data-hero-projects className="inline-block will-change-transform">
                 Think
               </span>{' '}
@@ -782,7 +782,7 @@ export function LiveProjectsShowcase({
             <span className="block mt-1">
               <span
                 data-hero-live
-                className="inline-block font-script font-bold text-[#641B34] text-[1.22em] leading-[0.88] tracking-normal pr-1 will-change-transform"
+                className="inline-block font-script font-bold text-[#A61E2A] text-[1.22em] leading-[0.88] tracking-normal pr-1 will-change-transform"
               >
                 the expected.
               </span>
@@ -799,7 +799,7 @@ export function LiveProjectsShowcase({
             <button
               type="button"
               onClick={() => scrollProjects('right')}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#1A1115] hover:bg-[#641B34] text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#111315] hover:bg-[#A61E2A] text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <span>Next Card</span>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -942,8 +942,8 @@ export function LiveProjectsShowcase({
                   aria-label={`${project.name} — inspect project details`}
                   className={`relative w-[260px] sm:w-[310px] h-[270px] sm:h-[310px] shrink-0 rounded-3xl overflow-hidden border border-white/60 bg-slate-900 flex flex-col justify-between cursor-pointer transition-shadow duration-300 ${
                     isHovered
-                      ? 'shadow-[0_28px_60px_-14px_rgba(15,23,42,0.42)] ring-2 ring-[#641B34]/35'
-                      : 'shadow-[0_18px_42px_-14px_rgba(15,23,42,0.24)]'
+                      ? 'shadow-[0_28px_60px_-14px_rgba(15, 23, 42,0.42)] ring-2 ring-[#A61E2A]/35'
+                      : 'shadow-[0_18px_42px_-14px_rgba(15, 23, 42,0.24)]'
                   }`}
                 >
                   {project.image && (
@@ -997,7 +997,7 @@ export function LiveProjectsShowcase({
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Visit ${project.name}`}
-                        className="group/visit inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.4)] transition-all"
+                        className="group/visit inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37, 99, 235,0.4)] transition-all"
                       >
                         <span>Visit</span>
                         <ArrowUpRight
@@ -1023,7 +1023,7 @@ export function LiveProjectsShowcase({
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 bg-[#FAFAFC]/82 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#FBFBFB]/82 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
         >
           <div
             ref={modalCardRef}
@@ -1056,7 +1056,7 @@ export function LiveProjectsShowcase({
             </div>
 
             {/* Zoomed Rounded Card Surface */}
-            <div className="relative w-full overflow-hidden rounded-[24px] bg-white border border-slate-200/90 shadow-[0_32px_90px_-20px_rgba(15,23,42,0.22)]">
+            <div className="relative w-full overflow-hidden rounded-[24px] bg-white border border-slate-200/90 shadow-[0_32px_90px_-20px_rgba(15, 23, 42,0.22)]">
               {/* Visual Header: Project Image + Subtle Three.js 3D Overlay */}
               <div
                 className={`relative h-64 sm:h-80 overflow-hidden ${selectedProject.accent === 'red'
@@ -1144,7 +1144,7 @@ export function LiveProjectsShowcase({
                         }}
                         className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <Layers className="w-3.5 h-3.5 text-[#5D297D]" aria-hidden="true" />
+                        <Layers className="w-3.5 h-3.5 text-[#A61E2A]" aria-hidden="true" />
                         <span>Launch Sandbox</span>
                       </button>
                     )}

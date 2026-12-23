@@ -13,9 +13,9 @@ type Progress = MutableRefObject<number>;
 /** toWorld() is centred on the journey frame; this reference is centred 33px higher. */
 const world = (px: number, py: number, z = 0) => toWorld(px, py + 33, z);
 
-const SILVER = '#c4c6cf';
-const STEEL = '#8b8e99';
-const DARK = '#3b3d46';
+const SILVER = '#DED9DC';
+const STEEL = '#A61E2A';
+const DARK = '#573A46';
 
 function Metal({ color = SILVER, rough = 0.25 }: { color?: string; rough?: number }) {
   return <meshStandardMaterial color={color} metalness={0.8} roughness={rough} />;
@@ -51,7 +51,7 @@ function Tree({ x, z, s = 1 }: { x: number; z: number; s?: number }) {
       {[0, 1, 2].map((i) => (
         <mesh key={i} position={[0, 0.26 + i * 0.15, 0]}>
           <coneGeometry args={[0.2 - i * 0.045, 0.26, 9]} />
-          <meshStandardMaterial color="#4a4d57" roughness={0.8} flatShading />
+          <meshStandardMaterial color="#61404E" roughness={0.8} flatShading />
         </mesh>
       ))}
     </group>
@@ -69,7 +69,7 @@ function SmallBuilding({ x, z, rotation = 0 }: { x: number; z: number; rotation?
       {/* Main body */}
       <mesh position={[0, 0.24, 0]}>
         <boxGeometry args={[0.42, 0.38, 0.3]} />
-        <Metal color="#a9acb8" rough={0.14} />
+        <Metal color="#B6ABB0" rough={0.14} />
       </mesh>
       {/* Roof slab & small rooftop unit */}
       <mesh position={[0, 0.445, 0]}>
@@ -89,7 +89,7 @@ function SmallBuilding({ x, z, rotation = 0 }: { x: number; z: number; rotation?
       {[-0.12, 0.12].map((wx) => (
         <mesh key={wx} position={[wx, 0.31, 0.155]}>
           <boxGeometry args={[0.085, 0.095, 0.02]} />
-          <Metal color="#4d515d" rough={0.08} />
+          <Metal color="#664452" rough={0.08} />
         </mesh>
       ))}
       {/* Mid floor trim */}
@@ -130,7 +130,7 @@ function FieldMan({ x, z, rotation = 0 }: { x: number; z: number; rotation?: num
       {/* Head */}
       <mesh position={[0, 0.375, 0]}>
         <sphereGeometry args={[0.052, 20, 16]} />
-        <Metal color="#b8bbc4" rough={0.22} />
+        <Metal color="#C3B9BD" rough={0.22} />
       </mesh>
     </group>
   );
@@ -164,7 +164,7 @@ function FieldModel() {
         {[[-0.18, 0.14], [0.18, 0.14], [-0.18, -0.14], [0.18, -0.14]].map(([x, z]) => (
           <mesh key={`${x}${z}`} position={[x, -0.08, z]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.07, 0.07, 0.05, 14]} />
-            <meshStandardMaterial color="#17181d" />
+            <meshStandardMaterial color="#1F1519" />
           </mesh>
         ))}
       </group>
@@ -173,8 +173,8 @@ function FieldModel() {
       <FieldMan x={0.46} z={0.56} rotation={-0.2} />
       {/* Location pin */}
       <group position={[0.55, 1.05, -0.35]} name="pin">
-        <mesh><torusGeometry args={[0.19, 0.09, 12, 28]} /><Metal color="#e3e4ea" /></mesh>
-        <mesh position={[0, -0.39, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.2, 0.38, 20]} /><Metal color="#e3e4ea" /></mesh>
+        <mesh><torusGeometry args={[0.19, 0.09, 12, 28]} /><Metal color="#E8E5E7" /></mesh>
+        <mesh position={[0, -0.39, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.2, 0.38, 20]} /><Metal color="#E8E5E7" /></mesh>
       </group>
       <Tree x={1.05} z={-0.15} s={1.15} />
       <Tree x={1.45} z={0.05} />
@@ -186,13 +186,13 @@ function FacilityModel() {
   const floors = [0.2, 0.44, 0.68, 0.92];
   return (
     <group>
-      <mesh position={[-0.05, 0.58, -0.15]}><boxGeometry args={[1.55, 1.16, 0.7]} /><Metal color="#a9acb8" rough={0.12} /></mesh>
+      <mesh position={[-0.05, 0.58, -0.15]}><boxGeometry args={[1.55, 1.16, 0.7]} /><Metal color="#B6ABB0" rough={0.12} /></mesh>
       <mesh position={[-0.45, 0.72, 0.02]}><boxGeometry args={[0.28, 1.44, 0.62]} /><Metal color={DARK} /></mesh>
       {floors.map((y) => (
         <group key={y}>
           <mesh position={[0.02, y + 0.11, 0.21]}><boxGeometry args={[1.66, 0.035, 0.04]} /><meshBasicMaterial color="#ffffff" /></mesh>
           {[-0.68, -0.18, 0.03, 0.24, 0.45, 0.66].map((x) => (
-            <mesh key={x} position={[x, y, 0.205]}><boxGeometry args={[0.16, 0.16, 0.02]} /><Metal color="#4d515d" rough={0.08} /></mesh>
+            <mesh key={x} position={[x, y, 0.205]}><boxGeometry args={[0.16, 0.16, 0.02]} /><Metal color="#664452" rough={0.08} /></mesh>
           ))}
         </group>
       ))}
@@ -306,12 +306,12 @@ function Mark({ progress }: { progress: Progress }) {
   return (
     <>
       <group ref={ref}>
-        <mesh geometry={geometry}><Metal color="#e1e2e8" rough={0.16} /></mesh>
+        <mesh geometry={geometry}><Metal color="#E6E3E5" rough={0.16} /></mesh>
       </group>
-      {[1.15, 1.75].map((r) => (
+      {[1.15, 1.75].map((r, i) => (
         <mesh key={r} position={world(845, 482, -0.5)} rotation={[-1.3, 0, 0]}>
           <torusGeometry args={[r, 0.012, 6, 100]} />
-          <meshBasicMaterial color="#ffffff" />
+          <meshBasicMaterial color={i === 0 ? '#C4535E' : '#E9E6E8'} transparent opacity={i === 0 ? 0.55 : 0.7} />
         </mesh>
       ))}
     </>
@@ -408,18 +408,18 @@ function Scenery({ progress }: { progress: Progress }) {
   });
   return (
     <>
-      <lineSegments geometry={grid}><lineBasicMaterial color="#ffffff" transparent opacity={0.8} /></lineSegments>
+      <lineSegments geometry={grid}><lineBasicMaterial color="#C4535E" transparent opacity={0.34} /></lineSegments>
       <mesh position={world(838, 825, -1)} rotation={[0.13, 0, 0]}>
         <cylinderGeometry args={[4.1, 4.15, 0.12, 80]} />
         <Metal />
       </mesh>
       <mesh position={world(836, 790, -0.5)} rotation={[-1.45, 0, 0]} scale={[1, 0.55, 1]}>
-        <torusGeometry args={[7.7, 0.012, 6, 180]} />
-        <meshBasicMaterial color="#ffffff" />
+        <torusGeometry args={[7.7, 0.014, 6, 180]} />
+        <meshBasicMaterial color="#A61E2A" transparent opacity={0.55} />
       </mesh>
       <instancedMesh ref={cubes} args={[undefined, undefined, CUBES.length]} frustumCulled={false}>
         <boxGeometry />
-        <Metal color="#9a9da8" rough={0.14} />
+        <Metal color="#A61E2A" rough={0.18} />
       </instancedMesh>
     </>
   );

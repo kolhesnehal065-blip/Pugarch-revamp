@@ -29,7 +29,7 @@ function Rings() {
     <group ref={ref} position={toWorld(1185, 480, -1)}>
       {geometries.map((g, i) => (
         <mesh key={i} geometry={g} rotation={[-1.17 + i * 0.05, 0.08 * i, -0.1]}>
-          <meshBasicMaterial color="#ffffff" transparent opacity={0.85 - i * 0.18} toneMapped={false} />
+          <meshBasicMaterial color={i === 0 ? '#A61E2A' : i === 1 ? '#C4535E' : '#D6CFD2'} transparent opacity={0.7 - i * 0.14} toneMapped={false} />
         </mesh>
       ))}
     </group>

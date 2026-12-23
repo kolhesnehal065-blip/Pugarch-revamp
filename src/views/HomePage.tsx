@@ -63,7 +63,11 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 py-20 sm:py-24 bg-[#CFD4DC] overflow-hidden"
+        className="relative scroll-mt-20 py-20 sm:py-24 overflow-hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, #F5F3F4 0%, #FAFAFA 48%, #F0EEEF 100%)',
+        }}
       >
         {/* Top atmospheric fade so the seam from Products dissolves smoothly */}
         <div
@@ -71,7 +75,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
           className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 sm:h-36"
           style={{
             background:
-              'linear-gradient(180deg, #CFD4DC 0%, rgba(207, 212, 220, 0.72) 45%, rgba(207, 212, 220, 0) 100%)',
+              'linear-gradient(180deg, #F5F3F4 0%, rgba(245, 243, 244, 0.72) 45%, rgba(245, 243, 244, 0) 100%)',
           }}
         />
 
@@ -90,26 +94,26 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             >
               <span
                 aria-hidden="true"
-                className="h-px w-12 sm:w-28 bg-gradient-to-l from-slate-800/45 to-transparent"
+                className="h-px w-12 sm:w-28 bg-gradient-to-l from-[var(--lav-300)]/60 to-transparent"
               />
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/85 bg-white/60 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#18181B] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.14)] backdrop-blur-md">
-                <span aria-hidden="true" className="text-[9px] text-slate-700">✦</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(106, 71, 86,0.1)] backdrop-blur-md">
+                <span aria-hidden="true" className="text-[9px] text-[var(--lav-700)]">✦</span>
                 Our Clients
               </span>
               <span
                 aria-hidden="true"
-                className="h-px w-12 sm:w-28 bg-gradient-to-r from-slate-800/45 to-transparent"
+                className="h-px w-12 sm:w-28 bg-gradient-to-r from-[var(--lav-300)]/60 to-transparent"
               />
             </div>
 
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-bold text-4xl sm:text-5xl text-[#09090B] mt-5 tracking-tight leading-[1.08]"
+              className="font-bold text-4xl sm:text-5xl text-[#0C080A] mt-5 tracking-tight leading-[1.08]"
               style={{ textWrap: 'balance', fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
             >
               Trusted{' '}
-              <span className="font-bold text-[#4B5563]">
+              <span className="font-bold text-[var(--lav-700)]">
                 Collaborations.
               </span>
             </SplitHeadline>
@@ -186,7 +190,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 sm:h-36"
           style={{
             background:
-              'linear-gradient(180deg, rgba(217, 221, 230, 0) 0%, rgba(217, 221, 230, 0.58) 55%, rgba(217, 221, 230, 0.96) 90%, #d9dde6 100%)',
+              'linear-gradient(180deg, rgba(240, 238, 239, 0) 0%, rgba(240, 238, 239, 0.58) 55%, rgba(240, 238, 239, 0.96) 90%, #F0EEEF 100%)',
           }}
         />
       </section>

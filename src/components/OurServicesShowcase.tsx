@@ -247,10 +247,10 @@ export function OurServicesShowcase() {
                 className={`w-2 h-2 rounded-full shrink-0 ${
                   activeService
                     ? activeStationIndex !== null && activeStationIndex % 2 === 0
-                      ? 'bg-[#7e22ce]'
+                      ? 'bg-[#A61E2A]'
                       : 'bg-[#be185d]'
                     : isWalking
-                      ? 'bg-[#7e22ce] animate-pulse'
+                      ? 'bg-[#A61E2A] animate-pulse'
                       : 'bg-[#0F172A]'
                 }`}
                 aria-hidden="true"
@@ -280,7 +280,7 @@ export function OurServicesShowcase() {
                       onClick={() => walkToStation(idx)}
                       className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#be185d] to-[#7e22ce] text-white shadow-xs'
+                          ? 'bg-gradient-to-r from-[#be185d] to-[#A61E2A] text-white shadow-xs'
                           : 'text-[#475569] hover:text-[#0F172A] hover:bg-slate-100'
                       }`}
                     >
@@ -297,7 +297,7 @@ export function OurServicesShowcase() {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-slate-200 shadow-2xs text-[11px] font-mono font-semibold uppercase tracking-wider text-[#0F172A] hover:bg-white hover:border-slate-300 transition-colors cursor-pointer shrink-0"
               >
                 <span>Skip</span>
-                <SkipForward className="w-3.5 h-3.5 text-[#7e22ce]" aria-hidden="true" />
+                <SkipForward className="w-3.5 h-3.5 text-[#A61E2A]" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -310,7 +310,7 @@ export function OurServicesShowcase() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md border border-slate-200 text-xs font-mono font-semibold text-[#0F172A] shadow-2xs">
               <span>Scroll to walk through studio</span>
-              <ArrowDown className="w-3.5 h-3.5 text-[#7e22ce] animate-bounce" aria-hidden="true" />
+              <ArrowDown className="w-3.5 h-3.5 text-[#A61E2A] animate-bounce" aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -327,17 +327,17 @@ export function OurServicesShowcase() {
           <article
             className={`${
               activeService ? 'pointer-events-auto' : 'pointer-events-none'
-            } rounded-2xl overflow-hidden bg-white/94 backdrop-blur-xl border border-[#e2e8f0] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] max-h-[44vh] md:max-h-none overflow-y-auto`}
+            } rounded-2xl overflow-hidden bg-white/94 backdrop-blur-xl border border-[#e2e8f0] shadow-[0_24px_60px_-15px_rgba(15, 23, 42,0.14)] max-h-[44vh] md:max-h-none overflow-y-auto`}
           >
-            <div className="h-[3px] w-full bg-gradient-to-r from-[#be185d] to-[#7e22ce]" />
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#be185d] to-[#A61E2A]" />
             <div className="p-4 sm:p-6">
               {/* Index & Tag Header */}
               <div className="flex items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2.5">
-                  <span className="px-2.5 py-1 rounded-md bg-gradient-to-r from-[#be185d] to-[#7e22ce] text-white text-xs font-mono font-bold tabular-nums shadow-2xs">
+                  <span className="px-2.5 py-1 rounded-md bg-gradient-to-r from-[#be185d] to-[#A61E2A] text-white text-xs font-mono font-bold tabular-nums shadow-2xs">
                     {displayedService.index}
                   </span>
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#9333ea]">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#A61E2A]">
                     {displayedService.tag}
                   </span>
                 </div>
@@ -365,7 +365,7 @@ export function OurServicesShowcase() {
                   >
                     <CheckCircle2
                       className={`w-4 h-4 shrink-0 mt-0.5 ${
-                        bIdx % 2 === 0 ? 'text-[#7e22ce]' : 'text-[#be185d]'
+                        bIdx % 2 === 0 ? 'text-[#A61E2A]' : 'text-[#be185d]'
                       }`}
                       aria-hidden="true"
                     />

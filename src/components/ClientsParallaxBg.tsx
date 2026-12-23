@@ -118,7 +118,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
     >
-      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + faint glowing pulse */}
+      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #C4535E glow */}
       <svg
         viewBox="0 0 1440 520"
         fill="none"
@@ -128,8 +128,9 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         <path
           data-orbital-arc
           d="M -60 360 C 260 110, 1180 110, 1500 340"
-          stroke="rgba(129,140,248,0.35)"
+          stroke="rgba(196, 83, 94,0.34)"
           strokeWidth="2"
+          style={{ filter: 'drop-shadow(0 0 8px rgba(196, 83, 94,0.28))' }}
           className="animate-pulse"
         />
       </svg>
@@ -172,7 +173,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.3"
         data-float="6"
         viewBox="0 0 100 100"
-        className="hidden lg:block absolute left-[19%] top-12 w-20 h-20 text-slate-400/65 will-change-transform"
+        className="hidden lg:block absolute left-[19%] top-12 w-20 h-20 text-[var(--lav-300)]/45 will-change-transform"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
@@ -195,7 +196,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.3"
         data-float="6"
         viewBox="0 0 100 100"
-        className="hidden lg:block absolute right-[6%] top-10 w-20 h-20 text-slate-400/60 will-change-transform"
+        className="hidden lg:block absolute right-[6%] top-10 w-20 h-20 text-[var(--lav-300)]/45 will-change-transform"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
@@ -212,7 +213,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         <circle cx="50" cy="50" r="2.2" fill="currentColor" />
       </svg>
 
-      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + faint glowing pulse */}
+      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #C4535E highlight */}
       <svg
         viewBox="0 0 1440 520"
         fill="none"
@@ -222,13 +223,14 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         <path
           data-orbital-arc
           d="M -60 360 C 260 110, 1180 110, 1500 340"
-          stroke="rgba(255,255,255,0.9)"
-          strokeWidth="2.5"
+          stroke="rgba(233, 230, 232,0.72)"
+          strokeWidth="1.75"
+          style={{ filter: 'drop-shadow(0 0 6px rgba(196, 83, 94,0.2))' }}
           className="animate-pulse"
         />
         <path
           d="M 0 430 Q 720 470 1440 430"
-          stroke="rgba(148,163,184,0.28)"
+          stroke="rgba(233, 230, 232,0.4)"
           strokeWidth="1"
         />
       </svg>
@@ -241,7 +243,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         className="hidden md:block absolute left-[3%] lg:left-[5%] top-20 w-56 lg:w-64 will-change-transform"
       >
         <div data-land className="will-change-transform">
-          <div className="[transform:perspective(900px)_rotateY(16deg)] border border-white/90 bg-white/55 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(30,41,59,0.1)] p-3.5 rounded-sm">
+          <div className="[transform:perspective(900px)_rotateY(16deg)] border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(106, 71, 86,0.08)] p-3.5 rounded-sm">
             <div className="flex items-center gap-1.5 mb-2.5">
               <span className="w-2 h-2 bg-slate-300/90 rounded-[1px]" />
               <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
@@ -275,7 +277,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
 
           <div
             data-land
-            className="-mt-4 ml-24 w-28 border border-white/85 bg-white/75 backdrop-blur-md shadow-[0_14px_28px_-10px_rgba(30,41,59,0.14)] p-2.5 rounded-sm will-change-transform"
+            className="-mt-4 ml-24 w-28 border border-[var(--lav-100)]/40 bg-[var(--lav-50)]/80 backdrop-blur-md shadow-[0_14px_28px_-10px_rgba(106, 71, 86,0.1)] p-2.5 rounded-sm will-change-transform"
           >
             <div className="space-y-1.5">
               <div className="h-1.5 w-14 bg-slate-400/55 rounded-[1px]" />
@@ -296,7 +298,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         {/* Top-right small glass window */}
         <div
           data-land
-          className="mr-36 mb-3 w-32 border border-white/85 bg-white/55 backdrop-blur-md shadow-[0_12px_26px_-10px_rgba(30,41,59,0.1)] p-2.5 rounded-sm will-change-transform"
+          className="mr-36 mb-3 w-32 border border-white/85 bg-white/55 backdrop-blur-md shadow-[0_12px_26px_-10px_rgba(30, 41, 59,0.1)] p-2.5 rounded-sm will-change-transform"
         >
           <div className="flex gap-1 mb-1.5">
             <span className="w-1.5 h-1.5 bg-slate-300/90 rounded-[1px]" />
@@ -316,11 +318,11 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
             {[0, 1, 2, 3].map((unit) => (
               <div
                 key={unit}
-                className="w-20 h-6 border border-white/90 bg-gradient-to-r from-white/75 via-slate-100/70 to-white/65 backdrop-blur-md shadow-[0_8px_18px_-8px_rgba(30,41,59,0.16)] flex items-center justify-between px-2.5 rounded-[2px]"
+                className="w-20 h-6 border border-[var(--lav-100)]/40 bg-gradient-to-r from-white/80 via-[var(--lav-50)]/75 to-white/70 backdrop-blur-md shadow-[0_8px_18px_-8px_rgba(106, 71, 86,0.1)] flex items-center justify-between px-2.5 rounded-[2px]"
               >
                 <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-500/75 animate-pulse" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300/90" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--lav-500)] shadow-[0_0_6px_rgba(196, 83, 94,0.75)] animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--lav-300)]/65" />
                 </div>
                 <span className="h-1 w-6 bg-slate-400/50 rounded-[1px]" />
               </div>
@@ -329,7 +331,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
 
           <div
             data-land
-            className="[transform:perspective(900px)_rotateY(-16deg)] w-44 lg:w-48 border border-white/90 bg-white/55 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(30,41,59,0.1)] p-3.5 rounded-sm will-change-transform"
+            className="[transform:perspective(900px)_rotateY(-16deg)] w-44 lg:w-48 border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(106, 71, 86,0.08)] p-3.5 rounded-sm will-change-transform"
           >
             <div className="flex items-center gap-1.5 mb-2.5">
               <span className="w-2 h-2 bg-slate-300/90 rounded-[1px]" />
@@ -347,30 +349,30 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         </div>
       </div>
 
-      {/* Foreground (fast + gentle rotate): Soft Silver Micro-Cubes */}
+      {/* Foreground (fast + gentle rotate): Soft Silver Micro-Cubes with faint #C4535E rim */}
       <div
         data-speed="1.15"
         data-rot="18"
         data-float="10"
-        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/90 to-slate-300/80 border border-white rounded-[2px] shadow-[0_8px_18px_-6px_rgba(30,41,59,0.18)] opacity-85 will-change-transform"
+        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/95 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(196, 83, 94,0.22)] opacity-85 will-change-transform"
       />
       <div
         data-speed="1.2"
         data-rot="-22"
         data-float="12"
-        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-slate-200/90 to-slate-400/65 border border-white/90 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(30,41,59,0.16)] opacity-80 will-change-transform"
+        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-[var(--lav-50)] to-[var(--lav-300)]/40 border border-[var(--lav-300)]/40 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(196, 83, 94,0.18)] opacity-80 will-change-transform"
       />
       <div
         data-speed="1.1"
         data-rot="-16"
         data-float="9"
-        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/85 to-slate-300/70 border border-white rounded-[2px] shadow-[0_10px_22px_-8px_rgba(30,41,59,0.16)] opacity-85 will-change-transform"
+        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/90 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_10px_22px_-8px_rgba(196, 83, 94,0.2)] opacity-85 will-change-transform"
       />
       <div
         data-speed="1.25"
         data-rot="20"
         data-float="11"
-        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-slate-200 border border-white rounded-[2px] shadow-[0_8px_18px_-6px_rgba(30,41,59,0.14)] opacity-90 will-change-transform"
+        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-[var(--lav-50)] border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(196, 83, 94,0.18)] opacity-90 will-change-transform"
       />
     </div>
   );

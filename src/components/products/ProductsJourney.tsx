@@ -32,14 +32,14 @@ const focusWithoutScroll = (el: HTMLButtonElement | null) => el?.focus({ prevent
 function CardBody({ product }: { product: Product }) {
   return (
     <>
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="#2b2d35" aria-hidden="true" className="shrink-0">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="#6A4756" aria-hidden="true" className="shrink-0">
         <path d={ICONS[product.icon]} />
       </svg>
       <span className="block min-w-0">
-        <span className="block text-[18px] font-bold leading-[21px] text-[#0b0b0f]">
+        <span className="block text-[18px] font-bold leading-[21px] text-[#100A0D]">
           {product.title[0]}<br />{product.title[1]}
         </span>
-        <span className="mt-2 block text-[12.5px] text-[#22232a]">{product.tagline}</span>
+        <span className="mt-2 block text-[12.5px] text-[#2E1E25]">{product.tagline}</span>
         <span data-p-desc className="mt-2 block text-[11.5px] leading-[15px] text-[#474953]">{product.description}</span>
       </span>
     </>
@@ -47,7 +47,7 @@ function CardBody({ product }: { product: Product }) {
 }
 
 const glass =
-  'border-2 border-white/90 bg-white/45 backdrop-blur-md shadow-[0_20px_40px_-20px_rgba(30,32,44,0.45),inset_0_0_20px_rgba(255,255,255,0.7)]';
+  'border border-[#D6CFD2]/80 bg-gradient-to-br from-white/80 via-[#F9F8F9]/72 to-[#E9E6E8]/45 backdrop-blur-md shadow-[0_20px_40px_-20px_rgba(106, 71, 86,0.28),inset_0_0_20px_rgba(255, 255, 255,0.75)]';
 
 interface Props {
   onNavigate: (route: RouteKey) => void;
@@ -136,38 +136,41 @@ export function ProductsJourney({ onNavigate }: Props) {
 
   const heading = (
     <>
-      <p data-p-head className="flex items-center justify-center gap-4 text-[15px] font-semibold uppercase tracking-[0.14em]">
-        <span className="h-px w-16 sm:w-56 bg-gradient-to-l from-black to-transparent" aria-hidden="true" />
-        Our Products
-        <span className="h-px w-16 sm:w-56 bg-gradient-to-r from-black to-transparent" aria-hidden="true" />
+      <p data-p-head className="flex items-center justify-center gap-4 text-[15px] font-semibold uppercase tracking-[0.14em] text-[#111315]">
+        <span className="h-px w-16 sm:w-56 bg-gradient-to-l from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
+          Our Products
+        </span>
+        <span className="h-px w-16 sm:w-56 bg-gradient-to-r from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
       </p>
-      <h2 data-p-head className="mt-4 font-bold leading-[1.18] tracking-[-0.02em] text-[#0b0b0f]" style={{ fontSize: cinematic ? 46 : 'clamp(1.8rem,7vw,2.9rem)', fontFamily: 'var(--font-inter)' }}>
-        Innovative Solutions<br />for a <span className="text-[#6a6c76]">Smarter</span> Tomorrow.
+      <h2 data-p-head className="mt-4 font-bold leading-[1.18] tracking-[-0.02em] text-[#100A0D]" style={{ fontSize: cinematic ? 46 : 'clamp(1.8rem,7vw,2.9rem)', fontFamily: 'var(--font-inter)' }}>
+        Innovative Solutions<br />for a <span className="text-[var(--lav-700)]">Smarter</span> Tomorrow.
       </h2>
-      <p data-p-head className="mt-4 text-[17px] leading-6 text-[#2b2d35]">
+      <p data-p-head className="mt-4 text-[17px] leading-6 text-[#3A262E]">
         Powering efficiency, productivity and sustainability<br className="hidden sm:block" /> across diverse industries.
       </p>
     </>
   );
 
   return (
-    <div className="relative" style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 30%,#f4f4f6,#dcdde3 60%,#c9cbd3)' }}>
+    <div className="relative" style={{ background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F9F8F9 40%, #EFECEE 76%, #E4E1E3 100%)' }}>
       {/* Soft top seam blend from CinematicJourney */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 sm:h-36"
         style={{
           background:
-            'linear-gradient(180deg, #d9dbe1 0%, rgba(217, 219, 225, 0.65) 45%, rgba(217, 219, 225, 0) 100%)',
+            'linear-gradient(180deg, #F2EFF1 0%, rgba(242, 239, 241, 0.65) 45%, rgba(242, 239, 241, 0) 100%)',
         }}
       />
-      {/* Soft bottom seam blend into the Clients section (#CFD4DC) */}
+      {/* Soft bottom seam blend into the Clients section */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 sm:h-48"
         style={{
           background:
-            'linear-gradient(180deg, rgba(207, 212, 220, 0) 0%, rgba(207, 212, 220, 0.55) 52%, rgba(207, 212, 220, 0.96) 88%, #CFD4DC 100%)',
+            'linear-gradient(180deg, rgba(242, 239, 241, 0) 0%, rgba(242, 239, 241, 0.55) 52%, rgba(244, 243, 244, 0.96) 88%, #F5F3F4 100%)',
         }}
       />
       {cinematic ? (
@@ -241,15 +244,15 @@ export function ProductsJourney({ onNavigate }: Props) {
             aria-modal="true"
             aria-label={selected.title.join(' ')}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-5 sm:p-7 shadow-2xl animate-fade-slide-up"
+            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#F6F4F5] p-5 sm:p-7 shadow-2xl animate-fade-slide-up"
           >
             <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 hover:bg-black/10 cursor-pointer">
               <X className="h-5 w-5" />
             </button>
             <h3 className="pr-10 text-2xl font-bold">{selected.title.join(' ')}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#3d3f49]">{selected.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#503641]">{selected.description}</p>
             <ul className="mt-4 space-y-1.5 text-sm">
-              {selected.features.map((f) => <li key={f} className="flex gap-2"><span aria-hidden="true">✦</span>{f}</li>)}
+              {selected.features.map((f) => <li key={f} className="flex gap-2"><span aria-hidden="true" className="text-[var(--lav-700)]">✦</span>{f}</li>)}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={() => onNavigate('contact')} className="rounded-full bg-black px-5 py-3 text-sm font-semibold text-white cursor-pointer">

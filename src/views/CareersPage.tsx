@@ -83,7 +83,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
         <div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mb-12">
             <div className="lg:col-span-7 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#BC1823]">
+              <div className="text-xs font-mono font-semibold text-[#A61E2A]">
                 Careers at {COMPANY_INFO.name}
               </div>
               <h1
@@ -128,7 +128,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                 <div className="tilt-inner flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
-                      <span className="text-[#5D297D] font-semibold">{role.department}</span>
+                      <span className="text-[#A61E2A] font-semibold">{role.department}</span>
                       <span aria-hidden="true">·</span>
                       <span>{role.location}</span>
                       <span aria-hidden="true">·</span>
@@ -145,7 +145,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                     <button
                       type="button"
                       onClick={() => handleSelectRole(role.title)}
-                      className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#BC1823] to-[#5D297D] text-white text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                      className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#A61E2A] to-[#A61E2A] text-white text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Apply for Role →
                     </button>
@@ -158,7 +158,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
           {/* Industry-Academia Internship Highlight */}
           <section className="mt-10 p-5 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
             <div className="lg:col-span-8 space-y-2">
-              <div className="text-xs font-mono font-bold text-[#5D297D]">
+              <div className="text-xs font-mono font-bold text-[#A61E2A]">
                 Campus &amp; Industry Collaboration
               </div>
               <h2 className="font-display font-extrabold text-2xl text-slate-900">
@@ -196,7 +196,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
         >
           <div className="max-w-3xl mx-auto p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-elevated)">
             <div className="mb-7">
-              <div className="text-xs font-mono font-semibold text-[#5D297D]">Join Us</div>
+              <div className="text-xs font-mono font-semibold text-[#A61E2A]">Join Us</div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
                 Be a Part of the PugArch Journey
               </h2>
@@ -239,7 +239,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="First Name"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -253,7 +253,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Last Name"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                   />
                 </div>
               </div>
@@ -270,7 +270,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                 />
               </div>
 
@@ -287,7 +287,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Phone Number"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -300,7 +300,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                     value={linkedinUrl}
                     onChange={(e) => setLinkedinUrl(e.target.value)}
                     placeholder="LinkedIn Profile URL"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                   />
                 </div>
               </div>
@@ -319,7 +319,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                     value={rolePosition}
                     onChange={(e) => setRolePosition(e.target.value)}
                     placeholder="Role/Position"
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                   />
                   <datalist id="pugarch-role-options">
                     {CAREER_ROLES.map((r) => (
@@ -328,7 +328,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                   </datalist>
                 </div>
 
-                <div className="min-w-0 flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-[#5D297D] focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/15 transition-colors">
+                <div className="min-w-0 flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus-within:border-[#A61E2A] focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/15 transition-colors">
                   <input
                     ref={fileInputRef}
                     id="join-resume"
@@ -339,7 +339,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                   />
                   <label
                     htmlFor="join-resume"
-                    className="px-3.5 py-1.5 rounded-lg bg-[#5D297D] hover:bg-[#3F1A57] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#A61E2A] hover:bg-[#442D37] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Choose File
                   </label>
@@ -365,7 +365,7 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                   value={portfolioUrl}
                   onChange={(e) => setPortfolioUrl(e.target.value)}
                   placeholder="Portfolio"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                 />
               </div>
 
@@ -381,13 +381,13 @@ export function CareersPage({ onNavigate, focusJoinFormSignal = 0 }: CareersPage
                   value={motivation}
                   onChange={(e) => setMotivation(e.target.value)}
                   placeholder="Why Do You Want to Join PugArch?"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#5D297D] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:border-[#A61E2A] focus:ring-2 focus:ring-blue-500/15 focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#BC1823] to-[#5D297D] text-white text-sm font-semibold shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#A61E2A] to-[#A61E2A] text-white text-sm font-semibold shadow-md hover:opacity-95 transition-opacity cursor-pointer"
               >
                 Apply Now
               </button>

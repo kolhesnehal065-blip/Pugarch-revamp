@@ -14,7 +14,7 @@ import {
 
 export const DISPLAY_FONT = 'var(--font-journey-display), "Archivo", system-ui, sans-serif';
 export const BODY_FONT = 'var(--font-inter), "Inter", system-ui, sans-serif';
-const INK = '#08080a';
+const INK = '#0B0709';
 
 export interface Actions {
   onWork: () => void;
@@ -66,7 +66,7 @@ function Paragraph({ x, y, lines, size, line, centre = true, width }: {
         margin: 0,
         width,
         font: `400 ${size}px/${line}px ${BODY_FONT}`,
-        color: '#17181c',
+        color: '#1F1419',
         textAlign: centre ? 'center' : 'left',
         transform: centre ? 'translateX(-50%)' : undefined,
         whiteSpace: width ? 'normal' : 'nowrap',
@@ -81,8 +81,9 @@ function Paragraph({ x, y, lines, size, line, centre = true, width }: {
 
 const pillButton: CSSProperties = {
   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, height: 50,
-  borderRadius: 999, border: 0, background: '#050506', color: '#fff', cursor: 'pointer',
-  font: `600 16px ${BODY_FONT}`,
+  borderRadius: 999, border: '1px solid #A61E2A', background: '#A61E2A',
+  color: '#fff', cursor: 'pointer', font: `600 16px ${BODY_FONT}`,
+  boxShadow: '0 14px 28px -10px rgba(106, 71, 86, 0.45)',
 };
 
 function ScrollCue({ x, y, side = false }: { x: number; y: number; side?: boolean }) {
@@ -91,7 +92,7 @@ function ScrollCue({ x, y, side = false }: { x: number; y: number; side?: boolea
       aria-hidden="true"
       style={at(x, y, {
         display: 'flex', flexDirection: side ? 'row' : 'column', alignItems: 'center', gap: side ? 12 : 6,
-        font: `400 14px ${BODY_FONT}`, color: '#17181c', whiteSpace: 'nowrap',
+        font: `500 14px ${BODY_FONT}`, color: '#6A4756', whiteSpace: 'nowrap',
         transform: side ? undefined : 'translateX(-50%)',
       })}
     >
@@ -108,23 +109,23 @@ export const HeroCopy = forwardRef<HTMLDivElement, Actions>(function HeroCopy({ 
   return (
     <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
       <svg width="1672" height="875" style={svgLayer} aria-hidden="true">
-        <path d="M490 128H706M971 128H1181" stroke="#5a5c65" />
+        <path d="M490 128H706M971 128H1181" stroke="#D6CFD2" strokeOpacity="0.65" />
       </svg>
       <div
         style={at(838, 178, {
           transform: 'translateX(-50%)', width: 246, height: 32, boxSizing: 'border-box', borderRadius: 999,
-          border: '1px solid #55575f', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
-          font: `500 17px ${BODY_FONT}`, color: INK,
+          border: '1px solid #D6CFD2', background: 'rgba(233, 230, 232, 0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10,
+          font: `600 16px ${BODY_FONT}`, color: '#6A4756',
         })}
       >
-        <span aria-hidden="true">✦</span>
+        <span aria-hidden="true" style={{ color: '#A61E2A' }}>✦</span>
         {HERO_COPY.eyebrow.join(' • ')}
       </div>
       <h1 aria-label={HERO_COPY.headline.join(' ')} style={{ margin: 0 }}>
         <svg width="1672" height="875" style={svgLayer} aria-hidden="true">
-          <Line x={835} y={312} width={528} size={76}>{HERO_COPY.headline[0]}</Line>
-          <Line x={836} y={387} width={594} size={76}>{HERO_COPY.headline[1]}</Line>
-          <Line x={840} y={459} width={398} size={76} fill="#55565d">{HERO_COPY.headline[2]}</Line>
+          <Line x={835} y={312} width={528} size={76} fill="#33172F">{HERO_COPY.headline[0]}</Line>
+          <Line x={836} y={387} width={594} size={76} fill="#33172F">{HERO_COPY.headline[1]}</Line>
+          <Line x={840} y={459} width={398} size={76} fill="#33172F">{HERO_COPY.headline[2]}</Line>
         </svg>
       </h1>
       <Paragraph x={835} y={485} lines={HERO_COPY.description} size={21} line={28} />
@@ -136,11 +137,11 @@ export const HeroCopy = forwardRef<HTMLDivElement, Actions>(function HeroCopy({ 
         onClick={onAbout}
         style={at(887, 571, {
           display: 'flex', alignItems: 'center', gap: 20, height: 42, padding: 0, border: 0,
-          background: 'none', cursor: 'pointer', font: `600 16px ${BODY_FONT}`, color: INK,
+          background: 'none', cursor: 'pointer', font: `600 16px ${BODY_FONT}`, color: '#6A4756',
         })}
       >
         About Us
-        <span aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 999, border: '1px solid #222', display: 'grid', placeItems: 'center', fontSize: 12 }}>▶</span>
+        <span aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 999, border: '1.5px solid #C4535E', background: 'rgba(249, 248, 249, 0.75)', color: '#A61E2A', display: 'grid', placeItems: 'center', fontSize: 12 }}>▶</span>
       </button>
       <ScrollCue x={835} y={842} />
     </div>
@@ -157,19 +158,20 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
           padding: '0 18px',
           boxSizing: 'border-box',
           borderRadius: 999,
-          border: '1px solid #8b8d96',
+          border: '1px solid rgba(214, 207, 210, 0.5)',
+          background: 'rgba(249, 248, 249, 0.55)',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
           font: `600 13px ${BODY_FONT}`,
           letterSpacing: '0.02em',
           whiteSpace: 'nowrap',
-          color: INK,
+          color: '#6A4756',
         })}
       >
         {ABOUT_COPY.eyebrow}
       </div>
-      <div aria-hidden="true" style={at(280, 228, { width: 178, height: 1, background: 'linear-gradient(90deg,#777,transparent)' })} />
+      <div aria-hidden="true" style={at(280, 228, { width: 178, height: 1, background: 'linear-gradient(90deg, rgba(214, 207, 210,0.6), transparent)' })} />
       <h2
         style={at(88, 272, {
           margin: 0,
@@ -182,7 +184,7 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
         })}
       >
         <span style={{ display: 'block' }}>{first}</span>
-        <span style={{ display: 'block', color: '#5c5e68' }}>{second}</span>
+        <span style={{ display: 'block', color: '#A61E2A' }}>{second}</span>
       </h2>
 
       <Paragraph
@@ -210,7 +212,7 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
         </div>
       ))}
       {[261, 459].map((x) => (
-        <div key={x} aria-hidden="true" style={at(x, 642, { width: 1, height: 87, background: '#777983' })} />
+        <div key={x} aria-hidden="true" style={at(x, 642, { width: 1, height: 87, background: 'rgba(214, 207, 210, 0.45)' })} />
       ))}
       <button type="button" onClick={onWork} style={at(89, 750, { ...pillButton, width: 182, height: 45 })}>
         Explore Our Work <span aria-hidden="true">→</span>
@@ -251,13 +253,13 @@ function FoundationPanel({ quad, index }: { quad: Quad; index: number }) {
         style={{
           position: 'absolute', left: 0, top: 0, width: PANEL_W, height: PANEL_H, transformOrigin: '0 0',
           transform: quadMatrix(PANEL_W, PANEL_H, local), boxSizing: 'border-box', borderRadius: 14,
-          border: '2px solid rgba(255,255,255,.95)',
-          background: 'linear-gradient(135deg,rgba(255,255,255,.5),rgba(196,199,210,.42) 55%,rgba(255,255,255,.55))',
-          backdropFilter: 'blur(5px)', WebkitBackdropFilter: 'blur(5px)',
-          boxShadow: '0 24px 40px -18px rgba(30,32,44,.35), inset 0 0 18px rgba(255,255,255,.7)',
+          border: '1.5px solid #D6CFD2',
+          background: 'linear-gradient(135deg,rgba(249, 248, 249,.82),rgba(233, 230, 232,.55) 55%,rgba(255, 255, 255,.78))',
+          backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+          boxShadow: '0 24px 42px -18px rgba(106, 71, 86,.26), inset 0 0 18px rgba(255, 255, 255,.78)',
         }}
       >
-        <div style={{ position: 'absolute', left: 48, top: 44, width: 58, height: 58, borderRadius: 12, background: '#15161b', display: 'grid', placeItems: 'center' }}>
+        <div style={{ position: 'absolute', left: 48, top: 44, width: 58, height: 58, borderRadius: 12, background: 'linear-gradient(135deg, #6A4756, #A61E2A)', display: 'grid', placeItems: 'center', boxShadow: '0 10px 20px -8px rgba(106, 71, 86,.45)' }}>
           <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#fff" strokeWidth="2" aria-hidden="true">
             {ICONS[panel.icon]}
           </svg>
@@ -265,12 +267,12 @@ function FoundationPanel({ quad, index }: { quad: Quad; index: number }) {
         <h3 style={{ position: 'absolute', left: 128, top: 56, margin: 0, font: `700 25px/30px ${BODY_FONT}`, color: INK, whiteSpace: 'nowrap' }}>
           {panel.title}
         </h3>
-        <p style={{ position: 'absolute', left: 128, top: 96, margin: 0, font: `400 13px/20px ${BODY_FONT}`, letterSpacing: -0.2, color: '#15161b', whiteSpace: 'nowrap' }}>
+        <p style={{ position: 'absolute', left: 128, top: 96, margin: 0, font: `400 13px/20px ${BODY_FONT}`, letterSpacing: -0.2, color: '#1D1317', whiteSpace: 'nowrap' }}>
           {panel.lines.map((l) => (
             <span key={l} style={{ display: 'block' }}>{l}</span>
           ))}
         </p>
-        <div aria-hidden="true" style={{ position: 'absolute', left: 128, top: 172, width: 32, height: 2, background: INK }} />
+        <div aria-hidden="true" style={{ position: 'absolute', left: 128, top: 172, width: 32, height: 2, background: '#A61E2A' }} />
       </article>
     </div>
   );
@@ -282,11 +284,11 @@ export const FoundationCopy = forwardRef<HTMLDivElement>(function FoundationCopy
       <div
         style={at(836, 125, {
           transform: 'translateX(-50%)', width: 188, height: 26, boxSizing: 'border-box', borderRadius: 999,
-          border: '1px solid #33343a', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+          border: '1px solid rgba(214, 207, 210, 0.5)', background: 'rgba(249, 248, 249, 0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
           font: `500 14px ${BODY_FONT}`, color: INK, whiteSpace: 'nowrap',
         })}
       >
-        <span aria-hidden="true">â—</span>
+        <span aria-hidden="true" style={{ color: '#A61E2A' }}>•</span>
         {FOUNDATION_COPY.eyebrow}
       </div>
       <h2 aria-label={FOUNDATION_COPY.headline} style={{ margin: 0 }}>
@@ -295,7 +297,7 @@ export const FoundationCopy = forwardRef<HTMLDivElement>(function FoundationCopy
         </svg>
       </h2>
       <Paragraph x={836} y={256} lines={FOUNDATION_COPY.description} size={18.5} line={26} />
-      <div aria-hidden="true" style={at(836, 328, { width: 1, height: 22, background: '#44454d' })} />
+      <div aria-hidden="true" style={at(836, 328, { width: 1, height: 22, background: 'rgba(214, 207, 210, 0.55)' })} />
       {FOUNDATION_PANELS.map((quad, i) => (
         <FoundationPanel key={i} quad={quad} index={i} />
       ))}
@@ -306,11 +308,11 @@ export const FoundationCopy = forwardRef<HTMLDivElement>(function FoundationCopy
 
 const GLASS_SURFACE: CSSProperties = {
   borderRadius: 16,
-  border: '2px solid rgba(255,255,255,0.95)',
-  background: 'linear-gradient(135deg, rgba(255,255,255,0.54), rgba(196,199,210,0.42) 55%, rgba(255,255,255,0.58))',
+  border: '2px solid rgba(255, 255, 255,0.95)',
+  background: 'linear-gradient(135deg, rgba(255, 255, 255,0.54), rgba(207, 199, 202,0.42) 55%, rgba(255, 255, 255,0.58))',
   backdropFilter: 'blur(7px)',
   WebkitBackdropFilter: 'blur(7px)',
-  boxShadow: '0 24px 40px -18px rgba(30,32,44,0.34), inset 0 0 18px rgba(255,255,255,0.72)',
+  boxShadow: '0 24px 40px -18px rgba(44, 30, 36,0.34), inset 0 0 18px rgba(255, 255, 255,0.72)',
 };
 
 export interface WorkCopyProps extends Actions {
@@ -363,8 +365,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
       <div className="w-full max-w-[1260px] flex flex-col items-center">
         {/* Header Group */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/75 border border-white/90 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-slate-600 whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(15,23,42,0.16)] backdrop-blur-md">
-            <span aria-hidden="true" className="text-[9px] text-slate-800">✦</span>
+          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/80 border border-[var(--lav-100)] px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#111315] whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(106, 71, 86,0.12)] backdrop-blur-md">
+            <span aria-hidden="true" className="text-[9px] text-[var(--lav-700)]">✦</span>
             <span>Industries</span>
           </div>
 
@@ -378,7 +380,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
             }}
             className="font-bold tracking-[-0.04em] leading-[1.02] text-[#0F172A]"
           >
-            Industries <span className="text-[#64748B]">We Serve</span>
+            Industries <span className="text-[var(--lav-700)]">We Serve</span>
           </h2>
 
           {/* Smoothly animated capability subtitle */}
@@ -414,10 +416,10 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 data-work-industry-btn
                 data-idx={idx}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`work-card group relative overflow-hidden flex items-center gap-4 w-full min-h-[86px] px-5 py-4 lg:px-6 lg:py-5 rounded-[16px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                className={`work-card group relative overflow-hidden flex items-center gap-4 w-full min-h-[86px] px-5 py-4 lg:px-6 lg:py-5 rounded-[16px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lav-500)]/45 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
                   isSelected
-                    ? 'bg-white/95 border border-slate-900/18 shadow-[0_20px_42px_-16px_rgba(15,23,42,0.2),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1'
-                    : 'bg-white/70 border border-white/90 shadow-[0_4px_16px_-8px_rgba(15,23,42,0.08)] hover:bg-white/92 hover:border-white hover:shadow-[0_16px_32px_-14px_rgba(15,23,42,0.16)] hover:-translate-y-1'
+                    ? 'bg-white/95 border border-[var(--lav-300)]/70 shadow-[0_20px_42px_-16px_rgba(106, 71, 86,0.16),inset_0_1px_0_rgba(255, 255, 255,1)] -translate-y-1'
+                    : 'bg-white/75 border border-[var(--lav-100)]/45 shadow-[0_4px_16px_-8px_rgba(17, 19, 21,0.06)] hover:bg-white/95 hover:border-[var(--lav-300)]/55 hover:shadow-[0_16px_32px_-14px_rgba(106, 71, 86,0.12)] hover:-translate-y-1'
                 }`}
               >
                 {/* Hover sheen sweep */}
@@ -429,8 +431,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 {/* Animated bottom hairline indicator */}
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-6 right-6 h-[1.5px] origin-center rounded-full bg-gradient-to-r from-transparent via-slate-900/75 to-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-30'
+                  className={`absolute bottom-0 left-6 right-6 h-[1.5px] origin-center rounded-full bg-gradient-to-r from-transparent via-[var(--lav-700)]/80 to-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-45'
                   }`}
                 />
 
@@ -447,8 +449,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                   }}
                   className={`relative z-10 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
                     isSelected
-                      ? 'bg-[#0F172A] text-white shadow-[0_10px_22px_-8px_rgba(15,23,42,0.55)]'
-                      : 'bg-slate-900/[0.05] text-slate-700 group-hover:bg-[#0F172A] group-hover:text-white'
+                      ? 'bg-[var(--lav-900)] text-white shadow-[0_10px_22px_-8px_rgba(106, 71, 86,0.5)]'
+                      : 'bg-[var(--lav-100)]/60 text-[var(--lav-900)] group-hover:bg-[var(--lav-700)] group-hover:text-white'
                   }`}
                 >
                   <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9">
@@ -471,8 +473,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                   aria-hidden="true"
                   className={`relative z-10 shrink-0 text-[15px] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isSelected
-                      ? 'text-slate-900 translate-x-0 opacity-100'
-                      : 'text-slate-400 -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                      ? 'text-[var(--lav-700)] translate-x-0 opacity-100'
+                      : 'text-slate-400 -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-[var(--lav-700)]'
                   }`}
                 >
                   →
@@ -488,7 +490,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
             type="button"
             onClick={onWork}
             style={pillButton}
-            className="group relative overflow-hidden px-7 py-3.5 text-[14px] font-medium tracking-[0.01em] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.4)] hover:shadow-[0_20px_38px_-10px_rgba(15,23,42,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="group relative overflow-hidden px-7 py-3.5 text-[14px] font-medium tracking-[0.01em] shadow-[0_14px_30px_-10px_rgba(15, 23, 42,0.4)] hover:shadow-[0_20px_38px_-10px_rgba(15, 23, 42,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             Explore All Work{' '}
             <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
@@ -502,9 +504,9 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
               href={leadPortal.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="work-swap inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-500 hover:text-slate-900 transition-colors"
+              className="work-swap inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-600 hover:text-[var(--lav-700)] transition-colors"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-slate-900/60" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
               <span>Featured: {leadPortal.name}</span>
               <span className="font-mono text-[11px] text-slate-400">({leadPortal.domain})</span>
               <span aria-hidden="true">↗</span>

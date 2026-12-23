@@ -9,9 +9,9 @@ import type { JourneyState } from './journey';
 
 /** Dark-chrome architectural foreground slabs framing the Our Work stage. */
 const WORK_SLABS: { quad: Quad; z: number; color: string; opacity: number }[] = [
-  { quad: [[-70, 720], [115, 785], [115, 960], [-70, 900]], z: 1.4, color: '#17181d', opacity: 0.9 },
-  { quad: [[1540, 120], [1740, 60], [1740, 310], [1540, 355]], z: 1.1, color: '#33353f', opacity: 0.72 },
-  { quad: [[1480, 790], [1730, 720], [1730, 975], [1480, 975]], z: 1.5, color: '#2b2d36', opacity: 0.84 },
+  { quad: [[-70, 720], [115, 785], [115, 960], [-70, 900]], z: 1.4, color: '#412B34', opacity: 0.9 },
+  { quad: [[1540, 120], [1740, 60], [1740, 310], [1540, 355]], z: 1.1, color: '#6A4756', opacity: 0.72 },
+  { quad: [[1480, 790], [1730, 720], [1730, 975], [1480, 975]], z: 1.5, color: '#573A46', opacity: 0.84 },
 ];
 
 /** Subtle flowing background arcs (no rigid vertical column lines). */
@@ -70,7 +70,7 @@ export function WorkWorld({ journey }: { journey: MutableRefObject<JourneyState>
       ))}
       {lines.map((geometry, i) => (
         <mesh key={i} geometry={geometry}>
-          <meshBasicMaterial color="#ffffff" transparent opacity={0.75} toneMapped={false} />
+          <meshBasicMaterial color="#E9E6E8" transparent opacity={0.55} toneMapped={false} />
         </mesh>
       ))}
     </group>

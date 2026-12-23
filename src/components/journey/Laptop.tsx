@@ -69,13 +69,13 @@ export function Laptop({ journey }: { journey: MutableRefObject<JourneyState> })
     <>
       <group ref={ref} position={pivot}>
         <mesh geometry={lid}>
-          <meshStandardMaterial color="#3a3d47" metalness={0.85} roughness={0.28} side={THREE.DoubleSide} />
+          <meshStandardMaterial color="#543844" emissive="#6A4756" emissiveIntensity={0.08} metalness={0.82} roughness={0.25} side={THREE.DoubleSide} />
         </mesh>
         <mesh geometry={base}>
-          <meshStandardMaterial color="#6b6e79" metalness={0.9} roughness={0.25} side={THREE.DoubleSide} />
+          <meshStandardMaterial color="#9C6A7F" metalness={0.85} roughness={0.24} side={THREE.DoubleSide} />
         </mesh>
         <mesh geometry={keys} position={[0, 0.012, 0.012]}>
-          <meshStandardMaterial color="#25272e" metalness={0.5} roughness={0.45} side={THREE.DoubleSide} />
+          <meshStandardMaterial color="#37242C" metalness={0.5} roughness={0.45} side={THREE.DoubleSide} />
         </mesh>
         <mesh position={[logo[0] - pivot.x, logo[1] - pivot.y, logo[2] - pivot.z + 0.08]} rotation={[0, 0, 0.3]}>
           <planeGeometry args={[0.66, 0.66]} />

@@ -106,9 +106,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   }, [reduced]);
 
   return (
-    <main className="relative z-10 bg-gradient-to-b from-[#f4f5f8] via-[#eef0f5] to-[#d9dde6] text-zinc-950 overflow-x-clip">
+    <main className="relative z-10 bg-gradient-to-b from-[#F7F5F6] via-[#eef0f5] to-[#d9dde6] text-zinc-950 overflow-x-clip">
       {/* 1. Hero Banner */}
-      <section className="relative bg-[#08080a] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#0B0709] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
         <img
           src="/images/services-hero-bg.jpg"
           alt=""
@@ -119,7 +119,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.68) 50%, rgba(8, 8, 10, 0.92) 100%)',
+              'linear-gradient(180deg, rgba(11, 7, 9, 0.78) 0%, rgba(11, 7, 9, 0.68) 50%, rgba(11, 7, 9, 0.92) 100%)',
           }}
         />
         <motion.div
@@ -170,14 +170,14 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     setSelectedService(svc);
                   }
                 }}
-                className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] snap-start group relative bg-white border border-zinc-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(9,9,11,0.08)] hover:shadow-[0_18px_40px_-14px_rgba(9,9,11,0.16)] hover:border-zinc-400 transition-all cursor-pointer overflow-hidden"
+                className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] snap-start group relative bg-white border border-zinc-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(12, 8, 10,0.08)] hover:shadow-[0_18px_40px_-14px_rgba(12, 8, 10,0.16)] hover:border-zinc-400 transition-all cursor-pointer overflow-hidden"
               >
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-[#A1A1AA]/50 border border-[#E4E4E7] text-[#18181B] flex items-center justify-center mb-5">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
 
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B] group-hover:text-[#18181B] transition-colors mb-2.5">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#0C080A] group-hover:text-[#18181B] transition-colors mb-2.5">
                     {svc.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed mb-4">
@@ -226,7 +226,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               className="hidden sm:block absolute top-6 left-[10%] right-[10%] h-[2px] rounded-full bg-white/15 overflow-hidden"
             >
               <motion.div
-                className="h-full w-full origin-left bg-gradient-to-r from-zinc-400 via-white to-white shadow-[0_0_12px_rgba(255,255,255,0.65)]"
+                className="h-full w-full origin-left bg-gradient-to-r from-zinc-400 via-white to-white shadow-[0_0_12px_rgba(255, 255, 255,0.65)]"
                 initial={false}
                 animate={{
                   scaleX: activeStep / (PROCESS_STEPS.length - 1),
@@ -263,7 +263,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                       className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm transition-colors duration-300 ${
                         isActive
-                          ? 'bg-white text-zinc-950 border-white shadow-[0_0_24px_rgba(255,255,255,0.35)]'
+                          ? 'bg-white text-zinc-950 border-white shadow-[0_0_24px_rgba(255, 255, 255,0.35)]'
                           : isDone
                             ? 'bg-zinc-200 text-zinc-950 border-zinc-200'
                             : 'border-zinc-700 bg-zinc-900 text-zinc-400 group-hover:border-zinc-400 group-hover:text-white'
@@ -286,7 +286,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             })}
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#09090B]/70 border border-white/15">
+          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#0C080A]/70 border border-white/15">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep}
@@ -338,7 +338,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* 4. Our Expertise — 2-Column Capability Rows */}
       <section className="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-7 sm:mb-8">
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#09090B]">
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0C080A]">
             Our <span className="text-[#18181B]">Expertise</span>
           </h2>
         </div>
@@ -352,7 +352,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <span className="w-6 h-6 rounded-full bg-[#A1A1AA]/60 text-[#18181B] flex items-center justify-center shrink-0">
                 <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
-              <span className="text-xs sm:text-sm font-medium text-[#09090B]">{item}</span>
+              <span className="text-xs sm:text-sm font-medium text-[#0C080A]">{item}</span>
             </div>
           ))}
         </div>
@@ -365,7 +365,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#18181B]">
               Our Process
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#09090B] leading-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#0C080A] leading-tight">
               Project Journey: From First Idea to Final Handover
             </h2>
             <p className="text-sm text-[#52525B] leading-relaxed">
@@ -382,7 +382,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-[#09090B] text-[#FFFFFF] p-7 sm:p-9 border border-[#E4E4E7]/40 shadow-[0_20px_50px_-14px_rgba(9,9,11,0.28)] space-y-5">
+            <div className="rounded-2xl bg-[#0C080A] text-[#FFFFFF] p-7 sm:p-9 border border-[#E4E4E7]/40 shadow-[0_20px_50px_-14px_rgba(12, 8, 10,0.28)] space-y-5">
               <div className="flex items-center justify-between border-b border-[#A1A1AA]/20 pb-4">
                 <div className="flex items-center gap-2.5">
                   <Layers className="w-5 h-5 text-[#A1A1AA]" aria-hidden="true" />
@@ -414,7 +414,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#09090B]/60 border border-[#A1A1AA]/30 p-8 text-center space-y-4">
+              <div className="rounded-2xl bg-[#0C080A]/60 border border-[#A1A1AA]/30 p-8 text-center space-y-4">
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-[#A1A1AA]/15 border border-[#A1A1AA]/40 flex items-center justify-center text-[#A1A1AA]">
                   <ShieldCheck className="w-7 h-7" aria-hidden="true" />
                 </div>
@@ -427,7 +427,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('talk-to-us')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#A1A1AA] text-[#09090B] text-xs font-semibold hover:bg-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#A1A1AA] text-[#0C080A] text-xs font-semibold hover:bg-white transition-colors cursor-pointer"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -456,7 +456,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-[#A1A1AA]/35 bg-[#09090B]/35 px-5 py-4 text-center"
+                    className="rounded-xl border border-[#A1A1AA]/35 bg-[#0C080A]/35 px-5 py-4 text-center"
                   >
                     <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">
                       {stat.value}

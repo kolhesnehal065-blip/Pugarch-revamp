@@ -175,7 +175,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       : PRODUCT_CARDS.filter((item) => item.category === activeCategory);
 
   return (
-    <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#f4f5f8] via-[#eaedf2] to-[#d9dde6]">
+    <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#F7F5F6] via-[#eaedf2] to-[#d9dde6]">
       {/* Full-Bleed Studio Hero Banner */}
       <section
         aria-label="Our Products Hero"
@@ -189,11 +189,11 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#08080a]/82 via-[#08080a]/72 to-[#08080a]/92"
+          className="absolute inset-0 bg-gradient-to-b from-[#0B0709]/82 via-[#0B0709]/72 to-[#0B0709]/92"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_65%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255, 255, 255,0.08)_0%,transparent_65%)]"
           aria-hidden="true"
         />
 
@@ -232,7 +232,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       </motion.section>
 
       {/* Monochrome Animated Filter Bar */}
-      <section className="w-full bg-[#08080a] py-4 px-4 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#0B0709] py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -243,7 +243,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 onClick={() => setActiveCategory(category)}
                 className={`relative px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none ${
                   isActive
-                    ? 'text-[#08080a]'
+                    ? 'text-[#0B0709]'
                     : 'text-zinc-300 hover:text-white hover:bg-white/10'
                 }`}
               >
@@ -275,7 +275,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 whileTap={reduced ? undefined : { scale: 0.985 }}
                 transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24), ease: EASE_OUT }}
                 onClick={() => setSelectedProduct(item)}
-                className="group relative h-[330px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#08080a] border border-white/15 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.24)] cursor-pointer"
+                className="group relative h-[330px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#0B0709] border border-white/15 shadow-[0_18px_45px_-15px_rgba(12, 8, 10,0.24)] cursor-pointer"
               >
                 <img
                   src={item.image}
@@ -284,7 +284,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   loading="lazy"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#08080a]/95 via-[#08080a]/50 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B0709]/95 via-[#0B0709]/50 to-transparent"
                   aria-hidden="true"
                 />
 
@@ -318,7 +318,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
       {/* Bottom Demo CTA */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-8 sm:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-zinc-800 shadow-[0_24px_60px_-15px_rgba(9,9,11,0.35)]">
+        <div className="rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-8 sm:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-zinc-800 shadow-[0_24px_60px_-15px_rgba(12, 8, 10,0.35)]">
           <div className="space-y-2 max-w-2xl">
             <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-zinc-400">
               Enterprise Deployment
@@ -351,7 +351,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           aria-label={selectedProduct.title}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-zinc-800 shadow-[0_32px_90px_-15px_rgba(0,0,0,0.75)] overflow-hidden text-white"
+            className="relative w-full max-w-2xl rounded-3xl bg-zinc-950 border border-zinc-800 shadow-[0_32px_90px_-15px_rgba(0, 0, 0,0.75)] overflow-hidden text-white"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Image */}
@@ -388,7 +388,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
             {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-5">
-              <p className="text-sm sm:text-base text-[#E8DFD5] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#E9E6E8] leading-relaxed">
                 {selectedProduct.tagline}
               </p>
 
@@ -413,7 +413,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     setSelectedProduct(null);
                     onNavigate('talk-to-us');
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-[#08080a] text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-[#0B0709] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <span>Request a Demo</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

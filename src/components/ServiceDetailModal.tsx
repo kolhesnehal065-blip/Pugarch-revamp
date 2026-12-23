@@ -47,9 +47,9 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
         </button>
 
         {/* Left Visual Dashboard Preview */}
-        <div className="md:col-span-5 bg-gradient-to-br from-[#140A24] via-[#261147] to-[#3F1A57] p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
+        <div className="md:col-span-5 bg-gradient-to-br from-[#1C1216] via-[#35232B] to-[#442D37] p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
           <div
-            className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#5D297D]/40 blur-2xl pointer-events-none"
+            className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#A61E2A]/40 blur-2xl pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative z-10 flex items-center justify-between gap-2 text-xs text-purple-200/90">
@@ -69,7 +69,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
                 key={item}
                 className={`p-3 rounded-xl border ${
                   idx === 0
-                    ? 'bg-gradient-to-br from-[#5D297D]/70 to-indigo-600/50 border-purple-400/40'
+                    ? 'bg-gradient-to-br from-[#A61E2A]/70 to-indigo-600/50 border-purple-400/40'
                     : 'bg-white/5 border-white/10'
                 }`}
               >
@@ -101,8 +101,8 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
             <div
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold ${
                 service.accent === 'red'
-                  ? 'bg-[#FDF2F3] text-[#BC1823]'
-                  : 'bg-[#F5F0F9] text-[#5D297D]'
+                  ? 'bg-[#FDF2F3] text-[#A61E2A]'
+                  : 'bg-[#F5F4F5] text-[#A61E2A]'
               }`}
             >
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
                   className="flex items-start gap-2.5 text-sm text-slate-700"
                 >
                   <CheckCircle2
-                    className="w-4 h-4 text-[#5D297D] mt-0.5 shrink-0"
+                    className="w-4 h-4 text-[#A61E2A] mt-0.5 shrink-0"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -145,7 +145,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
                 onClose();
                 onNavigate('contact');
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#BC1823] to-[#5D297D] hover:opacity-95 text-white text-xs font-semibold transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#A61E2A] to-[#A61E2A] hover:opacity-95 text-white text-xs font-semibold transition-all cursor-pointer"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
