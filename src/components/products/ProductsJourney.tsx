@@ -15,6 +15,7 @@ import { PRODUCTS, type Product } from './data';
 gsap.registerPlugin(ScrollTrigger);
 
 const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
+const MobileProductsCanvas = dynamic(() => import('./MobileProductsCanvas'), { ssr: false });
 
 const HEADER = 73;
 const CARD_W = 300;
@@ -56,9 +57,15 @@ interface Props {
 export function ProductsJourney({ onNavigate }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const mobileRoot = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const mobileProgress = useRef(0);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
+  const [canRenderMobile3D, setCanRenderMobile3D] = useState(false);
+  const [mobileCanvasReady, setMobileCanvasReady] = useState(false);
+  const [mobileMounted, setMobileMounted] = useState(false);
+  const [mobileActive, setMobileActive] = useState(false);
   const [active, setActive] = useState(false);
   const [scale, setScale] = useState(1);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -66,8 +73,21 @@ export function ProductsJourney({ onNavigate }: Props) {
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1024px) and (min-aspect-ratio: 6/5)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const webgl = !!document.createElement('canvas').getContext('webgl2');
-    const decide = () => setCinematic(webgl && desktop.matches && !reduced.matches);
+    let webgl = false;
+    try {
+      webgl = !!document.createElement('canvas').getContext('webgl2');
+    } catch {
+      webgl = false;
+    }
+    const decide = () => {
+      const isDesktopCinematic = webgl && desktop.matches && !reduced.matches;
+      setCinematic(isDesktopCinematic);
+      setCanRenderMobile3D(webgl && !reduced.matches && !isDesktopCinematic);
+      if (isDesktopCinematic) {
+        setMobileCanvasReady(false);
+        setMobileMounted(false);
+      }
+    };
     decide();
     desktop.addEventListener('change', decide);
     reduced.addEventListener('change', decide);
@@ -76,6 +96,43 @@ export function ProductsJourney({ onNavigate }: Props) {
       reduced.removeEventListener('change', decide);
     };
   }, []);
+
+  useEffect(() => {
+    const el = mobileRoot.current;
+    if (cinematic || !canRenderMobile3D || !el) return;
+
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        setMobileActive(entry.isIntersecting);
+        if (entry.isIntersecting) setMobileMounted(true);
+      },
+      { rootMargin: '250px' },
+    );
+    near.observe(el);
+
+    let rafId = 0;
+    const measure = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const total = Math.max(1, rect.height + window.innerHeight);
+      const raw = (window.innerHeight - rect.top) / total;
+      mobileProgress.current = Math.min(1, Math.max(0, raw));
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      near.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [cinematic, canRenderMobile3D]);
 
   useEffect(() => {
     const el = stage.current;
@@ -199,35 +256,55 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : (
-        <div className="px-5 py-16 sm:py-20 text-center overflow-x-clip">
-          <motion.div
-            initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
-            whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {heading}
-          </motion.div>
-          <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
-            {PRODUCTS.map((product, i) => (
-              <motion.button
-                key={product.key}
-                type="button"
-                onClick={() => setSelected(product)}
-                initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
-                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.12 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`${glass} group relative flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/70`}
+        <div ref={mobileRoot} className="relative px-5 py-16 sm:py-20 text-center overflow-x-clip">
+          {/* Sticky lightweight Three.js backdrop (chrome ribbons, orbital rings, metallic cubes) */}
+          {canRenderMobile3D && (
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+              <div
+                className="sticky top-16 sm:top-[72px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-72px)] w-full overflow-hidden transition-opacity duration-700"
+                style={{ opacity: mobileCanvasReady ? 1 : 0 }}
               >
-                <CardBody product={product} />
-                <ChevronRight
-                  aria-hidden="true"
-                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-slate-900"
-                />
-              </motion.button>
-            ))}
+                {mobileMounted && (
+                  <MobileProductsCanvas
+                    scrollProgress={mobileProgress}
+                    active={mobileActive}
+                    onReady={() => setMobileCanvasReady(true)}
+                  />
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="relative z-10">
+            <motion.div
+              initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
+              whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {heading}
+            </motion.div>
+            <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+              {PRODUCTS.map((product, i) => (
+                <motion.button
+                  key={product.key}
+                  type="button"
+                  onClick={() => setSelected(product)}
+                  initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
+                  whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className={`${glass} group relative flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/70`}
+                >
+                  <CardBody product={product} />
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="ml-auto mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-slate-900"
+                  />
+                </motion.button>
+              ))}
+            </div>
           </div>
         </div>
       )}

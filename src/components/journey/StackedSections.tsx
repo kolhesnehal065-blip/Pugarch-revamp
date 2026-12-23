@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ABOUT_COPY, FOUNDATION_COPY, HERO_COPY } from './content';
 import { PROJECT_PANELS } from './design';
@@ -11,12 +12,64 @@ import {
   getPortalsForIndustry,
 } from '../../data/pugarchData';
 
+const MobileJourneyCanvas = dynamic(() => import('./MobileJourneyCanvas'), { ssr: false });
+
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+function hasWebGL2() {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2');
+  } catch {
+    return false;
+  }
+}
 
 /** Minimalist, GPU-animated mobile & tablet journey (used when WebGL desktop stage is inactive). */
 export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryKey>('government');
+  const [canRender3D, setCanRender3D] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [inView, setInView] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const scrollProgress = useRef(0);
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    setCanRender3D(!reduced && hasWebGL2());
+  }, [reduced]);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!canRender3D || !el) return;
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting);
+    });
+    visibility.observe(el);
+
+    let rafId = 0;
+    const measure = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      const raw = -rect.top / scrollable;
+      scrollProgress.current = Math.min(1, Math.max(0, raw));
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      visibility.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [canRender3D]);
 
   const reveal = (delay = 0) =>
     reduced
@@ -24,7 +77,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
       : {
           initial: { opacity: 0, y: 22 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.12 as const },
+          viewport: { once: true, amount: 'some' as const },
           transition: { duration: 0.6, delay, ease: EASE_OUT },
         };
 
@@ -47,6 +100,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
 
   return (
     <div
+      ref={rootRef}
       className="relative overflow-x-clip text-[#08080a]"
       style={{
         fontFamily: BODY_FONT,
@@ -74,7 +128,23 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
         }
       `}</style>
 
-      {/* Ambient GPU-only floating studio accents */}
+      {/* Sticky lightweight Three.js backdrop (chrome ribbons, metallic cubes, orbital arcs) */}
+      {canRender3D && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">
+          <div
+            className="sticky top-16 sm:top-[72px] h-[calc(100svh-4rem)] sm:h-[calc(100svh-72px)] w-full overflow-hidden transition-opacity duration-700"
+            style={{ opacity: canvasReady ? 1 : 0 }}
+          >
+            <MobileJourneyCanvas
+              scrollProgress={scrollProgress}
+              active={inView}
+              onReady={() => setCanvasReady(true)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Ambient studio radial glow + CSS fallback cubes when WebGL is inactive */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
           className="m-ring absolute -top-24 left-1/2 -translate-x-1/2 h-[340px] w-[340px] rounded-full border border-white/80"
@@ -83,24 +153,28 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
               'radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(198,202,214,0.16) 55%, transparent 75%)',
           }}
         />
-        <span
-          className="m-float-a absolute right-6 top-20 h-9 w-9 rounded-lg border border-white/90 shadow-[0_14px_26px_-10px_rgba(24,26,34,0.35)]"
-          style={{
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(140,145,158,0.5))',
-          }}
-        />
-        <span
-          className="m-float-b absolute left-5 top-[34rem] h-7 w-7 rounded-md border border-white/80 shadow-[0_12px_22px_-10px_rgba(24,26,34,0.35)]"
-          style={{
-            background: 'linear-gradient(135deg, rgba(60,64,74,0.75), rgba(205,208,218,0.85))',
-          }}
-        />
-        <span
-          className="m-float-a absolute right-8 top-[68rem] h-6 w-6 rounded-md border border-white/85 shadow-[0_10px_20px_-8px_rgba(24,26,34,0.3)]"
-          style={{
-            background: 'linear-gradient(135deg, rgba(255,255,255,0.85), rgba(130,134,148,0.45))',
-          }}
-        />
+        {!canvasReady && (
+          <>
+            <span
+              className="m-float-a absolute right-6 top-20 h-9 w-9 rounded-lg border border-white/90 shadow-[0_14px_26px_-10px_rgba(24,26,34,0.35)]"
+              style={{
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.9), rgba(140,145,158,0.5))',
+              }}
+            />
+            <span
+              className="m-float-b absolute left-5 top-[34rem] h-7 w-7 rounded-md border border-white/80 shadow-[0_12px_22px_-10px_rgba(24,26,34,0.35)]"
+              style={{
+                background: 'linear-gradient(135deg, rgba(60,64,74,0.75), rgba(205,208,218,0.85))',
+              }}
+            />
+            <span
+              className="m-float-a absolute right-8 top-[68rem] h-6 w-6 rounded-md border border-white/85 shadow-[0_10px_20px_-8px_rgba(24,26,34,0.3)]"
+              style={{
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.85), rgba(130,134,148,0.45))',
+              }}
+            />
+          </>
+        )}
       </div>
 
       {/* Hero Section */}
@@ -394,6 +468,16 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
           </motion.button>
         </motion.div>
       </section>
+
+      {/* Soft bottom seam blend into ProductsJourney */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 sm:h-36"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(217, 219, 225, 0) 0%, rgba(217, 219, 225, 0.6) 55%, rgba(217, 219, 225, 0.96) 88%, #d9dbe1 100%)',
+        }}
+      />
     </div>
   );
 }
