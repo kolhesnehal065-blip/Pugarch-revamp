@@ -9,14 +9,7 @@ import { CinematicJourney } from '../components/journey/CinematicJourney';
 import { FloatingCubes, StudioBackdrop } from '../components/motion/StudioBackdrop';
 import ClientsParallaxBg from '../components/ClientsParallaxBg';
 import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
-<<<<<<< HEAD
-import { LiveProjectsShowcase } from '../components/LiveProjectsShowcase';
-import { OurServicesShowcase } from '../components/OurServicesShowcase';
 import { ProductsJourney } from '../components/products/ProductsJourney';
-import { SectorTelemetryGrid } from '../components/SectorTelemetryGrid';
-=======
-import { ProductsJourney } from '../components/products/ProductsJourney';
->>>>>>> origin/main
 import { SmoothReveal } from '../components/SmoothReveal';
 import { SplitHeadline } from '../components/SplitHeadline';
 import { StaggerReveal } from '../components/StaggerReveal';
@@ -66,12 +59,6 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         <ProductsJourney onNavigate={onNavigate} />
       </section>
 
-<<<<<<< HEAD
-      {/* HOME SECTION 3B / OUR PRODUCTS: scroll-driven 3D product world */}
-      <section id="home-products" style={{ scrollMarginTop: 73 }}>
-        <ProductsJourney onNavigate={onNavigate} />
-      </section>
-=======
       {/* OUR CLIENTS (Positioned Above Footer) */}
       <section
         id="home-clients"
@@ -87,7 +74,6 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
               'linear-gradient(180deg, #CFD4DC 0%, rgba(207, 212, 220, 0.72) 45%, rgba(207, 212, 220, 0) 100%)',
           }}
         />
->>>>>>> origin/main
 
         {/* GSAP ScrollTrigger 60fps Parallax Background */}
         <ClientsParallaxBg sectionRef={clientsRef} />

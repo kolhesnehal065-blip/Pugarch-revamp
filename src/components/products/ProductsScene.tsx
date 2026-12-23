@@ -58,8 +58,6 @@ function Tree({ x, z, s = 1 }: { x: number; z: number; s?: number }) {
   );
 }
 
-<<<<<<< HEAD
-=======
 function SmallBuilding({ x, z, rotation = 0 }: { x: number; z: number; rotation?: number }) {
   return (
     <group position={[x, 0, z]} rotation={[0, rotation, 0]} name="field-building">
@@ -138,7 +136,6 @@ function FieldMan({ x, z, rotation = 0 }: { x: number; z: number; rotation?: num
   );
 }
 
->>>>>>> origin/main
 function FieldModel() {
   const road = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3(
@@ -171,12 +168,9 @@ function FieldModel() {
           </mesh>
         ))}
       </group>
-<<<<<<< HEAD
-=======
       {/* Small building & field worker */}
       <SmallBuilding x={0.82} z={0.4} rotation={-0.28} />
       <FieldMan x={0.46} z={0.56} rotation={-0.2} />
->>>>>>> origin/main
       {/* Location pin */}
       <group position={[0.55, 1.05, -0.35]} name="pin">
         <mesh><torusGeometry args={[0.19, 0.09, 12, 28]} /><Metal color="#e3e4ea" /></mesh>
