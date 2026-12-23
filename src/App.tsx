@@ -48,8 +48,8 @@ const NAV_LINKS: NavLinkItem[] = [
   { id: 'about', key: 'legal-about', label: 'About Us' },
   { id: 'products', key: 'products', label: 'Products' },
   { id: 'services', key: 'services', label: 'Services' },
-  { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' },
-  { id: 'blog', key: 'blogs', label: 'Blog' },
+  { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' }
+  // { id: 'blog', key: 'blogs', label: 'Blog' },
 ];
 
 export default function App() {
