@@ -63,10 +63,10 @@ export function Lighting() {
 
   return (
     <>
-      <fog attach="fog" args={['#d9dae1', CAMERA_D + 4, CAMERA_D + 24]} />
-      <hemisphereLight args={['#ffffff', '#9a9ca8', 0.7]} />
+      <fog attach="fog" args={['#EAE2FF', CAMERA_D + 4, CAMERA_D + 24]} />
+      <hemisphereLight args={['#FFFFFF', '#B7A2F5', 0.88]} />
       <directionalLight position={[5, 8, 9]} intensity={1.1} />
-      <directionalLight position={[-7, 2, 4]} intensity={0.4} />
+      <directionalLight position={[-7, 2, 4]} color="#BCA6FF" intensity={0.62} />
     </>
   );
 }

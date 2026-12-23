@@ -388,7 +388,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
             {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-5">
-              <p className="text-sm sm:text-base text-[#E8DFD5] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#DDD0FF] leading-relaxed">
                 {selectedProduct.tagline}
               </p>
 

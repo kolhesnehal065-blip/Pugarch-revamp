@@ -495,13 +495,13 @@ export function Circular3DCarousel({
             onClick={() => stepBy(-1)}
             disabled={activeIndex === 0}
             aria-label="Previous product"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDFA] border border-[#DFD4C6] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFFFF] border border-[#DFD4C6] text-[#111315] hover:border-[#6C44D9] hover:text-[#6C44D9] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back</span>
           </button>
 
-          <span className="text-xs font-mono font-semibold text-[#5B4E53] px-2 tabular-nums">
+          <span className="text-xs font-mono font-semibold text-[#3F434D] px-2 tabular-nums">
             {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
           </span>
 
@@ -510,7 +510,7 @@ export function Circular3DCarousel({
             onClick={() => stepBy(1)}
             disabled={activeIndex === count - 1}
             aria-label="Next product"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFDFA] border border-[#DFD4C6] text-[#1A1115] hover:border-[#641B34] hover:text-[#641B34] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FFFFFF] border border-[#DFD4C6] text-[#111315] hover:border-[#6C44D9] hover:text-[#6C44D9] disabled:opacity-40 disabled:pointer-events-none shadow-xs text-xs font-semibold transition-colors cursor-pointer"
           >
             <span>Next</span>
             <ChevronRight className="w-4 h-4" aria-hidden="true" />

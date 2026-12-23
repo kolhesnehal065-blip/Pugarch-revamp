@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Intelligent Enterprise & GovTech Solutions — Turning complex enterprise, field, and public-sector workflows into high-precision web, mobile, GIS, and AI-powered platforms.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAF7F2',
-    theme_color: '#641B34',
+    background_color: '#FFFFFF',
+    theme_color: '#4B2E83',
     icons: [
       {
         src: '/icon.svg',

@@ -12,10 +12,10 @@ interface HeroSignalTower3DProps {
 }
 
 const ORBIT_NODES = [
-  { label: 'jsgSmile', color: '#5D297D', radius: 2.35, speed: 0.42, phase: 0, yOffset: 0.35 },
-  { label: 'EMS', color: '#BC1823', radius: 2.55, speed: 0.36, phase: Math.PI * 0.5, yOffset: -0.25 },
-  { label: 'FSM', color: '#5D297D', radius: 2.25, speed: 0.48, phase: Math.PI, yOffset: 0.5 },
-  { label: 'Forest & Facility', color: '#E51922', radius: 2.65, speed: 0.33, phase: Math.PI * 1.5, yOffset: -0.4 },
+  { label: 'jsgSmile', color: '#6C44D9', radius: 2.35, speed: 0.42, phase: 0, yOffset: 0.35 },
+  { label: 'EMS', color: '#6C44D9', radius: 2.55, speed: 0.36, phase: Math.PI * 0.5, yOffset: -0.25 },
+  { label: 'FSM', color: '#6C44D9', radius: 2.25, speed: 0.48, phase: Math.PI, yOffset: 0.5 },
+  { label: 'Forest & Facility', color: '#9671F6', radius: 2.65, speed: 0.33, phase: Math.PI * 1.5, yOffset: -0.4 },
 ];
 
 /**
@@ -115,7 +115,7 @@ export function HeroSignalTower3D({ heroSectionRef }: HeroSignalTower3DProps) {
       towerGroup.add(mesh);
     });
 
-    // Signal Apex Beacon (#E51922)
+    // Signal Apex Beacon (#9671F6)
     const beaconMaterial = new THREE.MeshStandardMaterial({
       color: 0xe51922,
       emissive: 0xe51922,
@@ -131,7 +131,7 @@ export function HeroSignalTower3D({ heroSectionRef }: HeroSignalTower3DProps) {
     beaconGlow.position.set(0, 1.45, 0);
     towerGroup.add(beaconGlow);
 
-    // Concentric Frosted Glass Rings (#5D297D)
+    // Concentric Frosted Glass Rings (#6C44D9)
     const glassRingMaterial = new THREE.MeshPhysicalMaterial({
       color: 0x5d297d,
       roughness: 0.18,
@@ -316,12 +316,12 @@ export function HeroSignalTower3D({ heroSectionRef }: HeroSignalTower3DProps) {
         aria-hidden="true"
       >
         <svg viewBox="0 0 280 280" className="w-64 h-64 drop-shadow-sm">
-          <circle cx="140" cy="140" r="108" fill="none" stroke="#5D297D" strokeWidth="1.5" strokeOpacity="0.25" />
-          <circle cx="140" cy="140" r="76" fill="none" stroke="#5D297D" strokeWidth="1.5" strokeOpacity="0.4" />
+          <circle cx="140" cy="140" r="108" fill="none" stroke="#6C44D9" strokeWidth="1.5" strokeOpacity="0.25" />
+          <circle cx="140" cy="140" r="76" fill="none" stroke="#6C44D9" strokeWidth="1.5" strokeOpacity="0.4" />
           <rect x="128" y="88" width="24" height="108" rx="6" fill="#FFFFFF" stroke="#E2E6EF" strokeWidth="2" />
-          <polygon points="140,56 156,74 140,92 124,74" fill="#E51922" />
-          <rect x="52" y="108" width="18" height="18" rx="4" fill="#5D297D" />
-          <rect x="210" y="148" width="18" height="18" rx="4" fill="#BC1823" />
+          <polygon points="140,56 156,74 140,92 124,74" fill="#9671F6" />
+          <rect x="52" y="108" width="18" height="18" rx="4" fill="#6C44D9" />
+          <rect x="210" y="148" width="18" height="18" rx="4" fill="#6C44D9" />
         </svg>
       </div>
     );
@@ -331,7 +331,7 @@ export function HeroSignalTower3D({ heroSectionRef }: HeroSignalTower3DProps) {
     <div className="relative w-full h-[340px] sm:h-[400px] lg:h-[430px]" aria-hidden="true">
       <div ref={containerRef} className="w-full h-full" />
       <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 text-[10px] font-mono text-slate-600 shadow-xs">
-        <span className="w-2 h-2 rounded-full bg-[#E51922]" />
+        <span className="w-2 h-2 rounded-full bg-[#9671F6]" />
         <span>jsgSmile · EMS · FSM · Forest</span>
       </div>
     </div>
