@@ -29,7 +29,6 @@ const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.Co
 const TalkToUsPage = dynamic(() => import('./views/TalkToUsPage').then((m) => m.TalkToUsPage));
 const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
 import { CinematicFooter } from './components/cinematic/CinematicFooter';
-
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash.replace('#', '') as RouteKey;

@@ -159,6 +159,7 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
           borderRadius: 999,
           border: '1px solid #8b8d96',
           display: 'inline-flex',
+          gap: 8,
           alignItems: 'center',
           justifyContent: 'center',
           font: `600 13px ${BODY_FONT}`,
@@ -167,6 +168,7 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
           color: INK,
         })}
       >
+        <span aria-hidden="true">✦</span>
         {ABOUT_COPY.eyebrow}
       </div>
       <div aria-hidden="true" style={at(280, 228, { width: 178, height: 1, background: 'linear-gradient(90deg,#777,transparent)' })} />
@@ -286,7 +288,7 @@ export const FoundationCopy = forwardRef<HTMLDivElement>(function FoundationCopy
           font: `500 14px ${BODY_FONT}`, color: INK, whiteSpace: 'nowrap',
         })}
       >
-        <span aria-hidden="true">â—</span>
+        <span aria-hidden="true">✦</span>
         {FOUNDATION_COPY.eyebrow}
       </div>
       <h2 aria-label={FOUNDATION_COPY.headline} style={{ margin: 0 }}>
