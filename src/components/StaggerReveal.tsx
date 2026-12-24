@@ -4,6 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { isCompactScreen, playOnEnter } from './motion/revealOnEnter';
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface StaggerRevealProps {
@@ -40,6 +42,9 @@ export function StaggerReveal({
     const targets = tagged.length > 0 ? Array.from(tagged) : Array.from(container.children);
     if (targets.length === 0) return;
 
+    const compact = !immediate && isCompactScreen();
+    let stopWatching: (() => void) | undefined;
+
     const ctx = gsap.context(() => {
       const vars: gsap.TweenVars = {
         y,
@@ -51,7 +56,9 @@ export function StaggerReveal({
         clearProps: 'transform,opacity',
       };
 
-      if (!immediate) {
+      if (compact) {
+        vars.paused = true;
+      } else if (!immediate) {
         vars.scrollTrigger = {
           trigger: container,
           start: 'top 86%',
@@ -59,10 +66,14 @@ export function StaggerReveal({
         };
       }
 
-      gsap.from(targets, vars);
+      const tween = gsap.from(targets, vars);
+      if (compact) stopWatching = playOnEnter(tween, container);
     }, container);
 
-    return () => ctx.revert();
+    return () => {
+      stopWatching?.();
+      ctx.revert();
+    };
   }, [stagger, delay, y, duration, immediate]);
 
   return (

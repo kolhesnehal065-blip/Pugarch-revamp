@@ -55,9 +55,10 @@ export function FloatingFooterPanel({
       ease: 'sine.inOut',
     });
 
+    rotXTo.current = gsap.quickTo(el, 'rotationX', { duration: 0.35, ease: 'power3.out' });
+    rotYTo.current = gsap.quickTo(el, 'rotationY', { duration: 0.35, ease: 'power3.out' });
+    // Touch keeps the idle float running; only a mouse pauses it to lift the panel.
     if (!isCoarsePointer) {
-      rotXTo.current = gsap.quickTo(el, 'rotationX', { duration: 0.35, ease: 'power3.out' });
-      rotYTo.current = gsap.quickTo(el, 'rotationY', { duration: 0.35, ease: 'power3.out' });
       hoverYTo.current = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
     }
 
@@ -67,12 +68,13 @@ export function FloatingFooterPanel({
     };
   }, [floatAmplitude, floatDuration, floatDelay]);
 
-  const handleMouseEnter = () => {
+  const handleMouseEnter = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
     floatTweenRef.current?.pause();
     hoverYTo.current?.(-floatAmplitude - 3);
   };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = panelRef.current;
     if (!el || !rotXTo.current || !rotYTo.current) return;
 
@@ -102,9 +104,12 @@ export function FloatingFooterPanel({
   return (
     <div
       ref={panelRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handleMouseEnter}
+      onPointerDown={handleMouseMove}
+      onPointerMove={handleMouseMove}
+      onPointerUp={(e) => e.pointerType !== 'mouse' && handleMouseLeave()}
+      onPointerCancel={handleMouseLeave}
+      onPointerLeave={handleMouseLeave}
       className={`will-change-transform ${className}`}
     >
       {children}

@@ -513,7 +513,7 @@ return (
             className="text-sm sm:text-base text-[#3F434D] mt-3 leading-relaxed"
           >
             Explore our 4 core solutions. Select a product to preview its
-            interactive website, or hover over the tablet to discover its
+            interactive website, or <span className="[@media(hover:none)]:hidden">hover over</span><span className="hidden [@media(hover:none)]:inline">tap</span> the tablet to discover its
             capabilities.
           </p>
         </StaggerReveal>
@@ -643,7 +643,8 @@ return (
 
             {/* Tablet Hover Hint */}
             <div className="pointer-events-none absolute bottom-[-30px] left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] sm:text-xs font-mono tracking-wider text-slate-500 opacity-100 xl:opacity-0 xl:group-hover/stage:opacity-100 transition-opacity duration-300">
-              HOVER TO EXPLORE CAPABILITIES
+              <span className="[@media(hover:none)]:hidden">HOVER TO EXPLORE CAPABILITIES</span>
+              <span className="hidden [@media(hover:none)]:inline">TAP TO EXPLORE CAPABILITIES</span>
             </div>
           </div>
 

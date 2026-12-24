@@ -456,11 +456,17 @@ button:not(:disabled):active,
   animation: marqueeRight 28s linear infinite;
 }
 
-.marquee-wrapper:hover .marquee-track-left,
 .marquee-wrapper:focus-within .marquee-track-left,
-.marquee-wrapper:hover .marquee-track-right,
 .marquee-wrapper:focus-within .marquee-track-right {
   animation-play-state: paused;
+}
+
+/* Hover-pause only for real pointers: on touch, a tap would leave the ribbon stuck. */
+@media (hover: hover) {
+  .marquee-wrapper:hover .marquee-track-left,
+  .marquee-wrapper:hover .marquee-track-right {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes logoFloat {
@@ -1437,4 +1443,44 @@ button:not(:disabled):active,
   background: linear-gradient(145deg, #1e2127 0%, #0e1013 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 44px -12px rgba(11, 12, 14, 0.35);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Touch devices                                                              */
+/* -------------------------------------------------------------------------- */
+
+@media (pointer: coarse) {
+  /* Below 16px, iOS Safari zooms the page when a field is focused. */
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Large blurs over a live WebGL canvas are costly on phones. */
+  [data-mobile-stage-host] [class*='backdrop-blur'] {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* Slow drift for the narrow-screen footer ribbons (CSS `translate`, so it stacks with GSAP). */
+@keyframes ftDrift {
+  50% {
+    translate: 0 14px;
+  }
+}
+
+.ft-drift {
+  animation: ftDrift 7s ease-in-out infinite;
+}
+
+.ft-drift-late {
+  animation-delay: -3.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-drift {
+    animation: none;
+  }
 }

@@ -81,7 +81,7 @@ export function FooterBackdrop() {
 
       {/* Chrome ribbons */}
       <svg
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 hidden h-full w-full lg:block"
         viewBox="0 0 1456 819"
         preserveAspectRatio="xMidYMid slice"
       >
@@ -150,6 +150,42 @@ export function FooterBackdrop() {
           <path d="M968 0 L968 230" />
         </g>
       </svg>
+
+      {/* Phones and tablets: the wide artboard above crops its ribbons away, so each one
+          is re-anchored to an edge of the tall footer. */}
+      <div className="lg:hidden">
+        <svg data-ft="ribbon-a" viewBox="-20 -20 640 200" className="absolute left-0 top-16 w-[88%]">
+          <linearGradient id="ftMobileA" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#B81020" />
+            <stop offset=".3" stopColor="#E9DCEB" />
+            <stop offset=".5" stopColor="#FFFFFF" />
+            <stop offset=".75" stopColor="#E0506A" />
+            <stop offset="1" stopColor="#EDE7FF" />
+          </linearGradient>
+          <g className="ft-drift">
+            <path d="M-20 30 C120 5 300 50 470 -20 L620 -20 C430 70 230 120 -20 175 Z" fill="url(#ftMobileA)" />
+          </g>
+        </svg>
+        <svg data-ft="ribbon-b" viewBox="880 100 600 600" className="absolute right-0 top-[34%] w-[80%] opacity-90">
+          <linearGradient id="ftMobileB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#7C56E0" />
+            <stop offset=".4" stopColor="#F7F3F5" />
+            <stop offset=".65" stopColor="#A574C8" />
+            <stop offset="1" stopColor="#E6DCFF" />
+          </linearGradient>
+          <g className="ft-drift ft-drift-late">
+            <path d="M1480 100 C1450 270 1340 430 1110 640 C1050 695 970 700 880 688 C1130 690 1330 590 1480 390 Z" fill="url(#ftMobileB)" stroke="rgba(255,255,255,.8)" strokeWidth="2" />
+          </g>
+        </svg>
+        <svg data-ft="slab" viewBox="-20 690 450 150" className="absolute bottom-0 left-0 w-[70%]">
+          <linearGradient id="ftMobileDark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#2E1A58" />
+            <stop offset=".6" stopColor="#502870" />
+            <stop offset="1" stopColor="#E0506A" />
+          </linearGradient>
+          <path d="M-20 690 L-20 840 L430 840 C260 790 100 745 -20 690 Z" fill="url(#ftMobileDark)" />
+        </svg>
+      </div>
 
       {/* Floating 3D glass cubes */}
       <GlassCube

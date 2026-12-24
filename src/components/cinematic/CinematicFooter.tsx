@@ -16,6 +16,7 @@ import {
 import type { RouteKey } from '../../data/pugarchData';
 import { FloatingFooterPanel } from '../FloatingFooterPanel';
 import { FooterBackdrop } from './FooterBackdrop';
+import { isCompactScreen, playOnEnter } from '../motion/revealOnEnter';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,7 +50,7 @@ export interface CinematicFooterProps {
 }
 
 const socialBtn =
-  'grid h-10 w-10 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
+  'grid h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
 
 function SocialLinks({
   email,
@@ -131,13 +132,13 @@ function LinkColumn({
         {title}
       </h4>
 
-      <ul className="mt-5 space-y-2.5">
+      <ul className="mt-5 space-y-2.5 pointer-coarse:mt-3 pointer-coarse:space-y-0">
         {items.map((item) => (
           <li key={item.label}>
             <button
               type="button"
               onClick={() => onNavigate(item.routeKey)}
-              className="group relative text-left text-[14px] text-[#292d37] transition-transform duration-300 hover:translate-x-1 hover:text-[var(--lav-700)]"
+              className="group relative text-left pointer-coarse:min-h-11 text-[14px] text-[#292d37] transition-transform duration-300 hover:translate-x-1 hover:text-[var(--lav-700)]"
             >
               {item.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-[var(--lav-700)] transition-all duration-300 group-hover:w-full" />
@@ -218,9 +219,35 @@ export function CinematicFooter({
           }
         );
 
+        // The stacked phone footer is several screens tall, so its lower items get
+        // their own triggers; otherwise they finish animating before they are seen.
+        const compact = isCompactScreen();
+        const stopWatching: (() => void)[] = [];
+        const stacked = window.matchMedia('(max-width: 767px)').matches;
+        if (stacked) {
+          gsap.utils
+            .toArray<HTMLElement>('[data-ft="col"], [data-ft="bar"]', root)
+            .forEach((element) => {
+              const item = gsap.fromTo(
+                element,
+                { x: -22, opacity: 0 },
+                {
+                  x: 0,
+                  opacity: 1,
+                  duration: 0.5,
+                  ease: 'power3.out',
+                  clearProps: 'transform,opacity',
+                  paused: true,
+                }
+              );
+              stopWatching.push(playOnEnter(item, element));
+            });
+        }
+
         // Scroll-triggered entrance that completes reliably on every page height & mobile viewport
         const timeline = gsap.timeline({
-          scrollTrigger: {
+          paused: compact,
+          scrollTrigger: compact ? undefined : {
             trigger: root,
             start: 'top 92%',
             once: true,
@@ -287,35 +314,39 @@ export function CinematicFooter({
             0.14
           )
           .fromTo(
-            '[data-ft="col"]',
-            { y: 18, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.4,
-              stagger: 0.05,
-              clearProps: 'transform,opacity',
-            },
-            0.22
-          )
-          .fromTo(
             '[data-ft="rule"]',
             { scaleX: 0 },
             { scaleX: 1, duration: 0.4 },
             0.3
-          )
-          .fromTo(
-            '[data-ft="bar"]',
-            { y: 14, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
-            0.34
-          )
-          .fromTo(
-            '[data-ft="top"]',
-            { scale: 0.7, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' },
-            0.38
           );
+
+        if (!stacked) {
+          timeline
+            .fromTo(
+              '[data-ft="col"]',
+              { y: 18, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.4,
+                stagger: 0.05,
+                clearProps: 'transform,opacity',
+              },
+              0.22
+            )
+            .fromTo(
+              '[data-ft="bar"]',
+              { y: 14, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
+              0.34
+            )
+            .fromTo(
+              '[data-ft="top"]',
+              { scale: 0.7, opacity: 0 },
+              { scale: 1, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' },
+              0.38
+            );
+        }
 
         cubes.forEach((cube, index) => {
           timeline.fromTo(
@@ -326,7 +357,10 @@ export function CinematicFooter({
           );
         });
 
+        if (compact) stopWatching.push(playOnEnter(timeline, root));
+
         return () => {
+          stopWatching.forEach((stop) => stop());
           timeline.scrollTrigger?.kill();
           timeline.kill();
           gsap.killTweensOf(spins);
@@ -387,7 +421,7 @@ export function CinematicFooter({
                 <button
                   type="button"
                   onClick={onJoinTeam}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+                  className="inline-flex items-center gap-2 rounded-full pointer-coarse:min-h-11 bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 transition-all hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   Join Our Team <ArrowUpRight size={16} />
                 </button>
@@ -395,7 +429,7 @@ export function CinematicFooter({
                 <button
                   type="button"
                   onClick={onRequestDemo}
-                  className="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-60"
+                  className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-sm font-medium transition-opacity hover:opacity-60"
                 >
                   Request a Demo <ArrowUpRight size={16} />
                 </button>
@@ -504,7 +538,7 @@ export function CinematicFooter({
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-1">
                       <a
                         href={`mailto:${email}`}
-                        className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-60"
+                        className="inline-flex items-center gap-2.5 pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
                       >
                         <Mail size={18} />
                         {email}
@@ -512,7 +546,7 @@ export function CinematicFooter({
 
                       <a
                         href={telHref}
-                        className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-60"
+                        className="inline-flex items-center gap-2.5 pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
                       >
                         <Phone size={18} />
                         {phone}
@@ -545,7 +579,7 @@ export function CinematicFooter({
                     <button
                       type="button"
                       onClick={() => onNavigate('privacy')}
-                      className="transition-opacity hover:opacity-60"
+                      className="pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
                     >
                       Privacy Policy
                     </button>
@@ -555,7 +589,7 @@ export function CinematicFooter({
                     <button
                       type="button"
                       onClick={() => onNavigate('terms')}
-                      className="transition-opacity hover:opacity-60"
+                      className="pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
                     >
                       Terms of Service
                     </button>
@@ -582,7 +616,7 @@ export function CinematicFooter({
                     })
                   }
                   aria-label="Scroll back to top"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-lg shadow-[var(--lav-900)]/25 transition-transform hover:-translate-y-0.5 cursor-pointer"
+                  className="grid h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 shrink-0 place-items-center rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-lg shadow-[var(--lav-900)]/25 transition-transform hover:-translate-y-0.5 cursor-pointer"
                 >
                   <ArrowUp size={18} />
                 </button>

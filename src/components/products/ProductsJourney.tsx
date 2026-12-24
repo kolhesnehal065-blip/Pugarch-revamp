@@ -11,10 +11,12 @@ import type { RouteKey } from '../../data/pugarchData';
 import { quadMatrix } from '../journey/homography';
 import type { Quad } from '../journey/design';
 import { PRODUCTS, type Product } from './data';
+import { MobileStage } from '../motion/MobileStage';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
+const MobileProductsCanvas = dynamic(() => import('./MobileProductsCanvas'), { ssr: false });
 
 const HEADER = 73;
 const CARD_W = 300;
@@ -202,8 +204,11 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : (
-        <div className="px-5 py-16 sm:py-20 text-center overflow-x-clip">
+        <div data-mobile-stage-host className="relative px-5 py-16 sm:py-20 text-center overflow-x-clip">
+          {/* Orbital rings, chrome ribbons and cubes, driven by scroll */}
+          <MobileStage Canvas={MobileProductsCanvas} />
           <motion.div
+            className="relative"
             initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
             whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -211,7 +216,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           >
             {heading}
           </motion.div>
-          <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
             {PRODUCTS.map((product, i) => (
               <motion.button
                 key={product.key}
@@ -246,7 +251,7 @@ export function ProductsJourney({ onNavigate }: Props) {
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-5 sm:p-7 shadow-2xl animate-fade-slide-up"
           >
-            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 hover:bg-black/10 cursor-pointer">
+            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 pointer-coarse:p-3 hover:bg-black/10 cursor-pointer">
               <X className="h-5 w-5" />
             </button>
             <h3 className="pr-10 text-2xl font-bold">{selected.title.join(' ')}</h3>
