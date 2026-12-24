@@ -63,6 +63,7 @@ export function ProductsJourney({ onNavigate }: Props) {
   const [portrait, setPortrait] = useState(false);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
+  const [sceneMounted, setSceneMounted] = useState(false);
   const [active, setActive] = useState(false);
   const [scale, setScale] = useState(1);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -88,14 +89,40 @@ export function ProductsJourney({ onNavigate }: Props) {
     };
   }, []);
 
+  // Pre-warm the WebGL scene once during idle time so first scroll never stalls
+  // on context creation, RoomEnvironment PMREM generation, or shader compilation.
+  useEffect(() => {
+    if (!cinematic) {
+      setSceneMounted(false);
+      return;
+    }
+    if (sceneMounted) return;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setSceneMounted(true), { timeout: 1500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setSceneMounted(true), 600);
+    return () => window.clearTimeout(timer);
+  }, [cinematic, sceneMounted]);
+
   useEffect(() => {
     const el = stage.current;
     const root = track.current;
     if (!cinematic || !el || !root) return;
     const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
     resize.observe(el);
-    // Mount WebGL early when the section is approaching, and pause it when it is not.
-    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '1000px' });
+    // Keep WebGL mounted once warmed up; toggle frameloop when near/in view so scrolling never re-creates the context.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) setSceneMounted(true);
+        setActive(e.isIntersecting);
+      },
+      { rootMargin: '600px' },
+    );
     near.observe(root);
 
     const ctx = gsap.context(() => {
@@ -105,7 +132,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           trigger: root,
           start: `top top+=${HEADER}`,
           end: 'bottom bottom',
-          scrub: 1,
+          scrub: 0.6,
         },
         onUpdate: () => void (progress.current = tl.progress()),
       });
@@ -114,7 +141,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       gsap.fromTo(
         '[data-p-head]',
         { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: root, start: 'top 80%', end: `top top+=${HEADER}`, scrub: 1 } },
+        { y: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: root, start: 'top 80%', end: `top top+=${HEADER}`, scrub: 0.6 } },
       );
       PRODUCTS.forEach((_, i) => {
         const at = 0.18 + i * 0.13;
@@ -187,7 +214,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       {portrait ? (
         <div ref={track} className="relative" style={{ height: '320svh' }}>
           <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100svh-73px)]">
-            {active && <ProductsScene progress={progress} active={active} anchors={anchors} />}
+            {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
             <div className="relative px-5 pt-[2svh] text-center [&_h2]:!text-[clamp(1.5rem,7vw,2.6rem)] [&_h2+p]:!mt-2 [&_h2+p]:!text-[13px] [&_h2+p]:!leading-5">
               {heading}
             </div>
@@ -195,7 +222,7 @@ export function ProductsJourney({ onNavigate }: Props) {
               {PRODUCTS.map((product, i) => (
                 <div key={product.key} className="flex min-h-0 flex-col">
                   <div data-p-slot className="min-h-0 flex-1" />
-                  <div data-p-card={i}>
+                  <div data-p-card={i} className="will-change-[transform,opacity]">
                     <button
                       type="button"
                       onClick={() => setSelected(product)}
@@ -214,7 +241,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       ) : cinematic ? (
         <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
-            {active && <ProductsScene progress={progress} active={active} />}
+            {sceneMounted && <ProductsScene progress={progress} active={active} />}
             <div
               className="absolute left-1/2 top-1/2 pointer-events-none"
               style={{ width: 1672, height: 875, transform: `translate(-50%,-50%) scale(${scale})` }}
@@ -223,7 +250,7 @@ export function ProductsJourney({ onNavigate }: Props) {
               {PRODUCTS.map((product, i) => {
                 const quad = product.card.map(([x, y]) => [x, y - 33]) as Quad;
                 return (
-                  <div key={product.key} data-p-card={i} className="absolute inset-0">
+                  <div key={product.key} data-p-card={i} className="absolute inset-0 will-change-[transform,opacity]">
                     <button
                       type="button"
                       onClick={() => setSelected(product)}

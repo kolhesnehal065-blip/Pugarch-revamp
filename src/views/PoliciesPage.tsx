@@ -77,7 +77,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   };
 
   return (
-      <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45">
+      <main className="relative z-10 font-sans overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DFFF]">
       {(() => {
         const heroMeta: Record<
           PoliciesPageProps['policyType'],
@@ -91,8 +91,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           },
           'legal-contact': {
             eyebrow: 'Legal & Compliance',
-            lead: 'Contact',
-            accent: 'Us',
+            lead: 'Legal',
+            accent: 'Desk',
             image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=80',
           },
           privacy: {
@@ -384,7 +384,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         };
         const page = EDITORIAL_PAGES[policyType];
         return (
-        <div className="animate-fade-slide-up studio-bright">
+        <div className="animate-fade-slide-up">
           {/* Section 1: 2-Column Editorial Layout */}
           <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -482,7 +482,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           </section>
 
           {/* Section 3: Centered Editorial Section */}
-          <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6">
+          <section className="py-14 sm:py-20 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#B81020]">
               {page.sec3Eyebrow}
             </p>

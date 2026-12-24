@@ -50,7 +50,7 @@ export interface CinematicFooterProps {
 }
 
 const socialBtn =
-  'grid h-8 w-8 md:h-10 md:w-10 md:pointer-coarse:h-11 md:pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
+  'grid h-8 w-8 md:h-10 md:w-10 md:pointer-coarse:h-11 md:pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md';
 
 function SocialLinks({
   email,
@@ -138,10 +138,9 @@ function LinkColumn({
             <button
               type="button"
               onClick={() => onNavigate(item.routeKey)}
-              className="group relative text-left text-xs leading-snug text-[#292d37] transition-transform duration-300 hover:translate-x-1 hover:text-[var(--lav-700)] md:text-[14px] md:pointer-coarse:min-h-11"
+              className="relative text-left text-xs leading-snug text-[#292d37] md:text-[14px] md:pointer-coarse:min-h-11"
             >
               {item.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-[var(--lav-700)] transition-all duration-300 group-hover:w-full" />
             </button>
           </li>
         ))}
@@ -383,31 +382,20 @@ export function CinematicFooter({
     >
       <FooterBackdrop />
 
-      {/* Soft top seam blend from preceding section */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 sm:h-32"
-        style={{
-          background:
-            'linear-gradient(180deg, #E9DFFF 0%, rgba(233, 223, 255, 0.65) 45%, rgba(233, 223, 255, 0) 100%)',
-        }}
-      />
-
       <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-4 pt-6 md:pb-8 md:pt-20">
 
-        {/* Enterprise and careers */}
+        {/* Enterprise CTA */}
         <div data-ft="pill" className="will-change-transform">
           <FloatingFooterPanel
             floatAmplitude={3}
             floatDelay={0.4}
-            maxTilt={2}
             className="block"
           >
             <div className="relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-black/[0.06] bg-white/75 px-4 py-3.5 shadow-[0_24px_60px_-30px_rgba(75,46,131,0.2)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-full md:border-[var(--lav-100)]/60 md:bg-white/62 md:px-10 md:py-4">
               <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-5">
                 <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#111315] md:gap-2 md:text-[13px] md:tracking-wide">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)] md:h-2 md:w-2" />
-                  Enterprise &amp; Careers
+                  Enterprise &amp; Contact
                 </span>
 
                 <span className="hidden h-5 w-px bg-[var(--lav-100)] md:block" />
@@ -421,15 +409,15 @@ export function CinematicFooter({
                 <button
                   type="button"
                   onClick={onJoinTeam}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 transition-all hover:-translate-y-0.5 hover:shadow-xl md:gap-2 md:px-6 md:py-2.5 md:text-sm md:pointer-coarse:min-h-11"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 md:gap-2 md:px-6 md:py-2.5 md:text-sm md:pointer-coarse:min-h-11"
                 >
-                  Join Our Team <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
+                  Get in Touch <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 </button>
 
                 <button
                   type="button"
                   onClick={onRequestDemo}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#12141a] transition-opacity hover:opacity-60 md:gap-2 md:text-sm md:font-medium md:pointer-coarse:min-h-11"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#12141a] md:gap-2 md:text-sm md:font-medium md:pointer-coarse:min-h-11"
                 >
                   Request a Demo <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 </button>
@@ -443,7 +431,6 @@ export function CinematicFooter({
           <FloatingFooterPanel
             floatAmplitude={4}
             floatDelay={0.9}
-            maxTilt={1.6}
             className="block"
           >
             <div className="relative overflow-hidden rounded-2xl border border-black/[0.06] bg-gradient-to-br from-white/85 via-white/70 to-[var(--lav-50)]/70 px-4 pb-3.5 pt-4 shadow-[0_50px_100px_-45px_rgba(75,46,131,0.22)] backdrop-blur-2xl sm:rounded-[2.25rem] md:border-[var(--lav-100)]/60 md:from-white/75 md:via-white/55 md:to-[var(--lav-50)]/60 md:px-10 md:pb-6 md:pt-8 lg:px-12">
@@ -536,7 +523,7 @@ export function CinematicFooter({
                     <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-medium text-[#12141a] md:mt-0 md:gap-x-6 md:gap-y-2.5 md:pt-1 md:text-[13px] md:font-normal md:text-current">
                       <a
                         href={`mailto:${email}`}
-                        className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-60 md:gap-2.5 md:pointer-coarse:min-h-11"
+                        className="inline-flex items-center gap-1.5 md:gap-2.5 md:pointer-coarse:min-h-11"
                       >
                         <Mail className="h-3.5 w-3.5 text-[var(--lav-900)]/75 md:h-[18px] md:w-[18px] md:text-current" />
                         {email}
@@ -544,7 +531,7 @@ export function CinematicFooter({
 
                       <a
                         href={telHref}
-                        className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-60 md:gap-2.5 md:pointer-coarse:min-h-11"
+                        className="inline-flex items-center gap-1.5 md:gap-2.5 md:pointer-coarse:min-h-11"
                       >
                         <Phone className="h-3.5 w-3.5 text-[var(--lav-900)]/75 md:h-[18px] md:w-[18px] md:text-current" />
                         {phone}
@@ -577,7 +564,7 @@ export function CinematicFooter({
                     <button
                       type="button"
                       onClick={() => onNavigate('privacy')}
-                      className="transition-opacity hover:opacity-60 md:pointer-coarse:min-h-11"
+                      className="md:pointer-coarse:min-h-11"
                     >
                       Privacy Policy
                     </button>
@@ -587,7 +574,7 @@ export function CinematicFooter({
                     <button
                       type="button"
                       onClick={() => onNavigate('terms')}
-                      className="transition-opacity hover:opacity-60 md:pointer-coarse:min-h-11"
+                      className="md:pointer-coarse:min-h-11"
                     >
                       Terms of Service
                     </button>
@@ -595,7 +582,7 @@ export function CinematicFooter({
                     {sitemapHref && (
                       <>
                         <span className="h-3 w-px bg-black/25 md:h-3.5" aria-hidden="true" />
-                        <a href={sitemapHref} className="transition-opacity hover:opacity-60">
+                        <a href={sitemapHref}>
                           Sitemap
                         </a>
                       </>
@@ -614,7 +601,7 @@ export function CinematicFooter({
                     })
                   }
                   aria-label="Scroll back to top"
-                  className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-lg shadow-[var(--lav-900)]/25 transition-transform hover:-translate-y-0.5 md:flex md:pointer-coarse:h-11 md:pointer-coarse:w-11"
+                  className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-lg shadow-[var(--lav-900)]/25 md:flex md:pointer-coarse:h-11 md:pointer-coarse:w-11"
                 >
                   <ArrowUp size={18} />
                 </button>

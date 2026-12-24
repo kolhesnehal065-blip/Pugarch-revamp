@@ -62,12 +62,12 @@ export function FooterBackdrop() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Lavender studio background */}
+      {/* Lavender studio background — matches #E9DFFF bottom edge of every page seamlessly */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #E9DFFF 0%, #F7F3F5 48%, #E4D8FF 100%)',
+            'linear-gradient(180deg, #E9DFFF 0%, #EFE8FC 28%, #F7F3F5 54%, #E4D8FF 100%)',
         }}
       />
 
@@ -75,15 +75,25 @@ export function FooterBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 65% 50% at 50% 25%,rgba(255,255,255,.9),transparent 75%)',
+            'radial-gradient(ellipse 65% 50% at 50% 34%,rgba(255,255,255,.78),transparent 75%)',
+          maskImage:
+            'linear-gradient(180deg, transparent 0%, black 22%, black 100%)',
+          WebkitMaskImage:
+            'linear-gradient(180deg, transparent 0%, black 22%, black 100%)',
         }}
       />
 
-      {/* Chrome ribbons */}
+      {/* Chrome ribbons (softly masked along the top edge so they never clip harshly) */}
       <svg
         className="absolute inset-0 hidden h-full w-full lg:block"
         viewBox="0 0 1456 819"
         preserveAspectRatio="xMidYMid slice"
+        style={{
+          maskImage:
+            'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 100%)',
+          WebkitMaskImage:
+            'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.45) 14%, black 28%, black 100%)',
+        }}
       >
         <defs>
           <linearGradient id="ftChromeA" x1="0" y1="0" x2="1" y2="0">

@@ -56,9 +56,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   };
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10';
+    'w-full px-4 py-3 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
   const fileInputClass =
-    'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600 transition-colors file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-800 focus:bg-white focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10';
+    'w-full px-4 py-2.5 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-sm text-slate-600 transition-colors file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-r file:from-[var(--lav-900)] file:to-[var(--lav-700)] file:text-white hover:file:opacity-90 focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
 
   return (
     <main ref={mainRef} className="relative z-10 pt-12 pb-24 studio-bright overflow-x-clip">
@@ -68,11 +68,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         <div>
           {/* Header */}
           <div className="max-w-3xl mb-10">
-            <div className="text-xs font-mono font-semibold text-slate-700 mb-2">
+            <div className="text-xs font-mono font-semibold text-[var(--lav-700)] mb-2">
               Connect With PugArch Technology Pvt Ltd
             </div>
             <h1
-              className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight"
+              className="font-display font-extrabold text-3xl sm:text-5xl bg-gradient-to-r from-[var(--lav-900)] via-[#7E1B4A] to-[var(--lav-700)] bg-clip-text text-transparent tracking-tight"
               style={{ textWrap: 'balance' }}
             >
               Contact Us
@@ -87,12 +87,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             {/* Left Office Locations & Direct Contact Channels */}
             <div className="lg:col-span-5 space-y-5">
               {/* Registered Office */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-1.5">
+              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                  <span className="font-bold text-slate-700">Registered Office</span>
-                  <span className="text-slate-500">Nagpur, Maharashtra</span>
+                  <span className="font-bold text-[var(--lav-700)]">Registered Office</span>
+                  <span className="text-[var(--lav-900)]/70">Nagpur, Maharashtra</span>
                 </div>
-                <div className="font-display font-bold text-base text-slate-900 pt-1">
+                <div className="font-display font-bold text-base text-[var(--lav-900)] pt-1">
                   PugArch Technology Pvt Ltd
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -107,12 +107,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
 
               {/* Branch Office */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-1.5">
+              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-1.5">
                 <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                  <span className="font-bold text-slate-700">Branch Office</span>
-                  <span className="text-slate-500">Mumbai, Maharashtra</span>
+                  <span className="font-bold text-[var(--lav-700)]">Branch Office</span>
+                  <span className="text-[var(--lav-900)]/70">Mumbai, Maharashtra</span>
                 </div>
-                <div className="font-display font-bold text-base text-slate-900 pt-1">
+                <div className="font-display font-bold text-base text-[var(--lav-900)] pt-1">
                   PugArch Technology Pvt Ltd
                 </div>
                 <p className="text-sm text-slate-600 leading-relaxed">
@@ -129,12 +129,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
 
               {/* Email, Call & Business Hours */}
-              <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200 divide-y divide-slate-200/80 text-xs space-y-4">
+              <div className="p-6 rounded-3xl bg-[var(--lav-50)]/90 border border-[var(--lav-100)] divide-y divide-[var(--lav-100)] text-xs space-y-4">
                 <div className="pb-3.5">
-                  <div className="font-mono font-semibold text-slate-500">Email Us</div>
+                  <div className="font-mono font-semibold text-[var(--lav-900)]/70">Email Us</div>
                   <a
                     href="mailto:info@pugarch.in"
-                    className="font-mono font-bold text-sm text-slate-700 hover:underline mt-1 inline-block"
+                    className="font-mono font-bold text-sm text-[var(--lav-700)] hover:text-[var(--lav-900)] hover:underline mt-1 inline-block"
                   >
                     info@pugarch.in
                   </a>
@@ -142,10 +142,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="pb-3.5">
-                  <div className="font-mono font-semibold text-slate-500">Call Us</div>
+                  <div className="font-mono font-semibold text-[var(--lav-900)]/70">Call Us</div>
                   <a
                     href="tel:+918180006916"
-                    className="font-mono font-bold text-sm text-slate-900 hover:text-slate-700 mt-1 inline-block"
+                    className="font-mono font-bold text-sm text-[var(--lav-900)] hover:text-[var(--lav-700)] mt-1 inline-block"
                   >
                     +91 8180006916
                   </a>
@@ -153,8 +153,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div>
-                  <div className="font-mono font-semibold text-slate-500">Business Hours</div>
-                  <div className="font-mono font-bold text-sm text-slate-900 mt-1">
+                  <div className="font-mono font-semibold text-[var(--lav-900)]/70">Business Hours</div>
+                  <div className="font-mono font-bold text-sm text-[var(--lav-900)] mt-1">
                     Mon - Sat: 10:00 AM - 6:00 PM
                   </div>
                   <div className="text-slate-600 mt-0.5">Indian Standard Time (IST)</div>
@@ -164,16 +164,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
             {/* Right Inquiry Forms (Partnership / Join Us / Service) */}
             <div className="lg:col-span-7">
-              <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-elevated)">
+              <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-elevated)">
                 {/* Form Type Selection */}
                 <div className="mb-6">
-                  <div className="block text-xs font-semibold text-slate-700 mb-2">
+                  <div className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-2">
                     Select Inquiry Type
                   </div>
                   <div
                     role="tablist"
                     aria-label="Select form type"
-                    className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200"
+                    className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[var(--lav-50)] border border-[var(--lav-100)]"
                   >
                     {FORM_OPTIONS.map((option) => {
                       const isActive = activeForm === option.id;
@@ -186,8 +186,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           onClick={() => handleFormSwitch(option.id)}
                           className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-slate-900 text-white shadow-sm'
-                              : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                              ? 'bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-sm shadow-[var(--lav-900)]/20'
+                              : 'text-[var(--lav-900)]/75 hover:text-[var(--lav-900)] hover:bg-white/80'
                           }`}
                         >
                           {option.label}
@@ -198,10 +198,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="mb-6">
-                  <div className="text-xs font-mono font-semibold text-slate-500 uppercase tracking-wider mb-1">
+                  <div className="text-xs font-mono font-semibold text-[var(--lav-700)] uppercase tracking-wider mb-1">
                     {currentFormMeta.eyebrow}
                   </div>
-                  <h2 className="font-display font-extrabold text-2xl text-slate-900">
+                  <h2 className="font-display font-extrabold text-2xl text-[var(--lav-900)]">
                     {currentFormMeta.title}
                   </h2>
                   <p className="text-xs text-slate-500 mt-1.5">
@@ -213,7 +213,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Shared First Name & Last Name */}
                     <div>
-                      <label htmlFor={`${activeForm}-firstName`} className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label htmlFor={`${activeForm}-firstName`} className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                         First Name *
                       </label>
                       <input
@@ -226,7 +226,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       />
                     </div>
                     <div>
-                      <label htmlFor={`${activeForm}-lastName`} className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label htmlFor={`${activeForm}-lastName`} className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                         Last Name *
                       </label>
                       <input
@@ -241,7 +241,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                     {/* Shared Email */}
                     <div className="sm:col-span-2">
-                      <label htmlFor={`${activeForm}-email`} className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      <label htmlFor={`${activeForm}-email`} className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                         Email *
                       </label>
                       <input
@@ -264,7 +264,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     {activeForm === 'partnership' && (
                       <>
                         <div>
-                          <label htmlFor="partnership-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="partnership-company" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Company Name *
                           </label>
                           <input
@@ -277,7 +277,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="partnership-designation" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="partnership-designation" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Designation
                           </label>
                           <input
@@ -289,7 +289,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="partnership-website" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="partnership-website" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Website URL
                           </label>
                           <input
@@ -301,7 +301,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="partnership-industry" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="partnership-industry" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Industry
                           </label>
                           <input
@@ -313,7 +313,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="partnership-goal" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="partnership-goal" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Collaboration Goal
                           </label>
                           <input
@@ -325,7 +325,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="partnership-message" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="partnership-message" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Message
                           </label>
                           <input
@@ -343,7 +343,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     {activeForm === 'joinUs' && (
                       <>
                         <div>
-                          <label htmlFor="joinUs-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="joinUs-phone" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Phone Number
                           </label>
                           <input
@@ -356,7 +356,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="joinUs-linkedin" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="joinUs-linkedin" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             LinkedIn Profile URL
                           </label>
                           <input
@@ -368,7 +368,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="joinUs-role" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="joinUs-role" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Role/Position
                           </label>
                           <input
@@ -380,7 +380,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="joinUs-resume" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="joinUs-resume" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Resume (.pdf, .doc, .docx) *
                           </label>
                           <input
@@ -393,7 +393,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div className="sm:col-span-2">
-                          <label htmlFor="joinUs-portfolio" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="joinUs-portfolio" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Portfolio
                           </label>
                           <input
@@ -405,7 +405,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div className="sm:col-span-2">
-                          <label htmlFor="joinUs-whyJoin" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="joinUs-whyJoin" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Why Do You Want to Join PugArch?
                           </label>
                           <textarea
@@ -423,7 +423,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     {activeForm === 'service' && (
                       <>
                         <div>
-                          <label htmlFor="service-contact" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="service-contact" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Contact Number
                           </label>
                           <input
@@ -435,7 +435,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="service-organization" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="service-organization" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Organization
                           </label>
                           <input
@@ -447,7 +447,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="service-serviceType" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="service-serviceType" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Type of Service needed
                           </label>
                           <input
@@ -459,7 +459,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           />
                         </div>
                         <div>
-                          <label htmlFor="service-projectBrief" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          <label htmlFor="service-projectBrief" className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-1.5">
                             Project Brief
                           </label>
                           <input
@@ -478,7 +478,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     <input
                       type="checkbox"
                       defaultChecked
-                      className="mt-0.5 rounded border-slate-300 text-slate-700"
+                      className="mt-0.5 rounded border-[var(--lav-300)] accent-[var(--lav-700)]"
                     />
                     <span>
                       I explicitly opt in to receive consultation updates via email or official WhatsApp
@@ -486,7 +486,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate('whatsapp-policy')}
-                        className="text-slate-700 underline cursor-pointer"
+                        className="text-[var(--lav-700)] hover:text-[var(--lav-900)] underline cursor-pointer"
                       >
                         WhatsApp Policy
                       </button>{' '}
@@ -494,7 +494,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate('privacy')}
-                        className="text-slate-700 underline cursor-pointer"
+                        className="text-[var(--lav-700)] hover:text-[var(--lav-900)] underline cursor-pointer"
                       >
                         Privacy Policy
                       </button>
@@ -504,7 +504,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-md hover:opacity-95 transition-opacity cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white text-sm font-semibold shadow-md shadow-[var(--lav-900)]/20 hover:opacity-95 transition-opacity cursor-pointer"
                   >
                     {currentFormMeta.buttonLabel} →
                   </button>
@@ -534,17 +534,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
         {/* Important Notice & We Value Your Time */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) space-y-3 flex flex-col justify-between">
+          <div className="lg:col-span-7 p-7 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-3 flex flex-col justify-between">
             <div className="space-y-3">
-              <div className="text-xs font-mono font-semibold text-slate-900">
+              <div className="text-xs font-mono font-semibold text-[var(--lav-700)]">
                 Private Entity &amp; WhatsApp Governance
               </div>
-              <h2 className="font-display font-extrabold text-xl text-slate-900">
+              <h2 className="font-display font-extrabold text-xl text-[var(--lav-900)]">
                 Important Notice
               </h2>
               <p className="text-sm text-slate-700 leading-relaxed">
-                <strong className="text-slate-900">PugArch Technology Pvt Ltd</strong> is a private
-                technology service provider. We are <strong className="text-slate-900">NOT</strong> a
+                <strong className="text-[var(--lav-900)]">PugArch Technology Pvt Ltd</strong> is a private
+                technology service provider. We are <strong className="text-[var(--lav-700)]">NOT</strong> a
                 government authority or government department.
               </p>
               <p className="text-sm text-slate-700 leading-relaxed">
@@ -557,7 +557,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('whatsapp-policy')}
-                  className="text-slate-900 font-semibold underline cursor-pointer"
+                  className="text-[var(--lav-700)] hover:text-[var(--lav-900)] font-semibold underline cursor-pointer"
                 >
                   WhatsApp Usage Policy
                 </button>{' '}
@@ -566,27 +566,27 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-7 rounded-3xl bg-white border border-slate-200 shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 p-7 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
             <div className="space-y-3">
-              <div className="text-xs font-mono font-semibold text-slate-700">
+              <div className="text-xs font-mono font-semibold text-[var(--lav-700)]">
                 Response Commitment
               </div>
-              <h2 className="font-display font-extrabold text-xl text-slate-900">
+              <h2 className="font-display font-extrabold text-xl text-[var(--lav-900)]">
                 We Value Your Time
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Our team strives to respond to all inquiries within <strong>24-48 business hours</strong>.
                 For urgent technical issues affecting active services, please mention{' '}
-                <code className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-900">
+                <code className="px-1.5 py-0.5 rounded bg-[var(--lav-50)] border border-[var(--lav-100)] font-mono text-xs font-bold text-[var(--lav-700)]">
                   &ldquo;URGENT&rdquo;
                 </code>{' '}
                 in your email subject line.
               </p>
             </div>
-            <div className="pt-4 border-t border-slate-200/80 flex flex-wrap gap-3">
+            <div className="pt-4 border-t border-[var(--lav-100)] flex flex-wrap gap-3">
               <a
                 href="mailto:info@pugarch.in?subject=URGENT%20-%20Technical%20Support"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] hover:opacity-95 text-white text-xs font-semibold shadow-sm shadow-[var(--lav-900)]/20 transition-opacity whitespace-nowrap shrink-0"
               >
                 Email Urgent Support →
               </a>
@@ -594,6 +594,15 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           </div>
         </section>
       </div>
+      {/* Smooth bottom blend into the footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 sm:h-36"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(233, 223, 255, 0) 0%, rgba(233, 223, 255, 0.55) 55%, #E9DFFF 100%)',
+        }}
+      />
     </main>
   );
 }

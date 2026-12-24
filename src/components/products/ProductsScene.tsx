@@ -298,25 +298,29 @@ function ForestModel() {
 /** A product island: rises out of depth as its scroll beat arrives, then floats. */
 function Island({ index, width, progress, anchors, children }: { index: number; width: number; progress: Progress; anchors?: Anchors; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null);
+  const pinRef = useRef<THREE.Object3D | null>(null);
   const [x, y] = PRODUCTS[index].island;
   const home = useMemo(() => world(x, y), [x, y]);
+  useEffect(() => {
+    if (ref.current) pinRef.current = ref.current.getObjectByName('pin') ?? null;
+  }, []);
   useFrame(({ clock, size }) => {
     const g = ref.current;
     if (!g) return;
+    const enter = smooth(0.08 + index * 0.13, 0.36 + index * 0.13, progress.current);
+    g.visible = enter > 0.001;
+    if (!g.visible) return;
     const anchor = anchors?.current[index];
     const unit = (size.width / PORTRAIT_W) * 100;
     const px = anchor ? (anchor[0] - size.width / 2) / unit : home[0];
     const py = anchor ? (size.height / 2 - anchor[1]) / unit : home[1];
     g.scale.setScalar(anchor ? 0.88 : 1);
-    const enter = smooth(0.08 + index * 0.13, 0.36 + index * 0.13, progress.current);
     const rest = 1 - enter;
     const t = clock.elapsedTime;
     const side = px < 0 ? -1 : 1;
     g.position.set(px + side * rest * 5, py - rest * 3 + Math.sin(t * 0.8 + index * 1.7) * 0.06, -rest * 8);
     g.rotation.set(0.3, rest * side * -1.8 + Math.sin(t * 0.3 + index) * 0.07, 0);
-    g.visible = enter > 0.001;
-    const pin = g.getObjectByName('pin');
-    if (pin) pin.position.y = 1.05 + Math.sin(t * 2) * 0.08;
+    if (pinRef.current) pinRef.current.position.y = 1.05 + Math.sin(t * 2) * 0.08;
   });
   return (
     <group ref={ref}>
@@ -390,7 +394,7 @@ const PATHS: [number, number, number][][] = [
   [[330, 330, -2], [170, 370, -0.5], [130, 440, 0.6], [240, 495, 1], [500, 490, 0.2], [700, 420, -2]],
   [[560, 610, -1], [300, 660, 0], [260, 720, 1.1], [420, 765, 1.2], [700, 720, 0], [860, 590, -2], [1150, 510, -1], [1440, 420, 0], [1600, 310, 0.3], [1540, 250, -1.5], [1330, 330, -3]],
 ];
-const SEG = 80;
+const SEG = 56;
 
 function Ribbons({ progress }: { progress: Progress }) {
   const ribbons = useMemo(
@@ -423,7 +427,7 @@ function Ribbons({ progress }: { progress: Progress }) {
   useFrame(({ clock }) => {
     const drawn = Math.max(0.001, smooth(0.02, 0.72, progress.current));
     const time = clock.elapsedTime;
-    const needsGeometry = Math.abs(drawn - lastUpdate.current.drawn) > 0.0005 || time - lastUpdate.current.time > 0.05;
+    const needsGeometry = Math.abs(drawn - lastUpdate.current.drawn) > 0.0015 || time - lastUpdate.current.time > 0.066;
     if (needsGeometry) {
       lastUpdate.current.drawn = drawn;
       lastUpdate.current.time = time;
@@ -503,18 +507,21 @@ function Scenery({ progress }: { progress: Progress }) {
 function World({ progress, anchors }: { progress: Progress; anchors?: Anchors }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const room = new RoomEnvironment();
     const target = pmrem.fromScene(room, 0.04);
     scene.environment = target.texture;
+    // Pre-compile all shaders before the first scroll enters this section.
+    gl.compile(scene, camera);
     return () => {
       scene.environment = null;
       target.dispose();
       room.dispose();
       pmrem.dispose();
     };
-  }, [gl, scene]);
+  }, [gl, scene, camera]);
   useFrame(({ camera, size }) => {
     const cam = camera as THREE.PerspectiveCamera;
     const scale = anchors ? size.width / PORTRAIT_W : Math.min(size.width / 1672, size.height / 875);
@@ -550,7 +557,7 @@ export default function ProductsScene({ progress, active, anchors }: { progress:
       flat
       frameloop={active ? 'always' : 'never'}
       dpr={[1, 1.25]}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, near: 0.1, far: 60, position: [0, 0, CAMERA_D] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
       aria-hidden="true"

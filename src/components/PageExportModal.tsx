@@ -28,7 +28,6 @@ export function PageExportModal({ isOpen, onClose, onDownloadPage }: PageExportM
     'services',
     'work',
     'blogs',
-    'careers',
     'contact',
     'terms',
     'privacy',

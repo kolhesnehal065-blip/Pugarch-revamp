@@ -333,7 +333,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('talk-to-us')}
+            onClick={() => onNavigate('contact')}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F3F5] text-[#502870] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-lg"
           >
             <span>Request a Demo</span>
@@ -411,7 +411,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                   type="button"
                   onClick={() => {
                     setSelectedProduct(null);
-                    onNavigate('talk-to-us');
+                    onNavigate('contact');
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] hover:brightness-110 text-white text-xs font-semibold transition-all cursor-pointer shadow-lg"
                 >
@@ -430,6 +430,15 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           </div>
         </div>
       )}
+      {/* Smooth bottom blend into the footer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-28 sm:h-36"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(233, 223, 255, 0) 0%, rgba(233, 223, 255, 0.55) 55%, #E9DFFF 100%)',
+        }}
+      />
     </main>
   );
 }

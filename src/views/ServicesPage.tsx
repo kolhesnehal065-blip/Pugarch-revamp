@@ -204,7 +204,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 3. Project Journey Band */}
-      <section className="bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] text-white py-12 sm:py-16 border-y border-[#E0506A]/25">
+      <section className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-white py-12 sm:py-16 border-y border-[#E0506A]/30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-1.5 mb-10">
             <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
@@ -262,7 +262,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                           ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_24px_rgba(224,80,106,0.45)]'
                           : isDone
                             ? 'bg-[#E9DCEB] text-[#502870] border-[#E9DCEB]'
-                            : 'border-white/20 bg-[#2b1340] text-[#E9DCEB]/70 group-hover:border-[#E0506A]/60 group-hover:text-white'
+                            : 'border-white/25 bg-[#462666] text-[#F2E9F5]/85 group-hover:border-[#E0506A]/65 group-hover:text-white'
                       }`}
                     >
                       {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
@@ -282,7 +282,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             })}
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#160a22]/80 border border-[#E0506A]/25">
+          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep}
@@ -307,7 +307,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       initial={reduced ? undefined : { opacity: 0, y: 6 }}
                       animate={reduced ? undefined : { opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
-                      className="px-3 py-1 rounded-full bg-[#2b1340] border border-[#E0506A]/35 text-xs text-[#E9DCEB]"
+                      className="px-3 py-1 rounded-full bg-[#462666]/80 border border-[#E0506A]/40 text-xs text-[#F2E9F5]"
                     >
                       {d}
                     </motion.span>
@@ -406,11 +406,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 6. Engineering Excellence Split Band */}
-      <section className="bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] text-[#FFFFFF] py-12 sm:py-16 border-t border-[#E0506A]/25">
+      <section className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-[#FFFFFF] py-12 sm:py-16 border-t border-[#E0506A]/30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#160a22]/75 border border-[#E0506A]/30 p-8 text-center space-y-4">
+              <div className="rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm p-8 text-center space-y-4">
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#502870] to-[#B81020] flex items-center justify-center text-white shadow-lg">
                   <ShieldCheck className="w-7 h-7" aria-hidden="true" />
                 </div>
@@ -422,7 +422,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </p>
                 <button
                   type="button"
-                  onClick={() => onNavigate('talk-to-us')}
+                  onClick={() => onNavigate('contact')}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] text-white text-xs font-semibold hover:brightness-110 transition-all cursor-pointer shadow-lg"
                 >
                   <span>Start a Project</span>
@@ -452,7 +452,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-[#E0506A]/30 bg-[#160a22]/55 px-5 py-4 text-center"
+                    className="rounded-xl border border-[#E0506A]/35 bg-[#2d1845]/45 backdrop-blur-sm px-5 py-4 text-center"
                   >
                     <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">
                       {stat.value}

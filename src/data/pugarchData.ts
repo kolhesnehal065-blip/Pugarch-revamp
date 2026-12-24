@@ -5,9 +5,7 @@ export type RouteKey =
   | 'services'
   | 'work'
   | 'blogs'
-  | 'careers'
   | 'contact'
-  | 'talk-to-us'
   | 'legal-about'
   | 'legal-contact'
   | 'terms'
@@ -67,26 +65,12 @@ export const ROUTE_META: Record<RouteKey, RouteMeta> = {
     title: 'Insights & Engineering Blogs — PugArch Technology Pvt. Ltd.',
     filename: 'blogs.html',
   },
-  careers: {
-    key: 'careers',
-    label: 'Careers',
-    shortLabel: 'Careers',
-    title: 'Careers & Internships — PugArch Technology Pvt. Ltd.',
-    filename: 'careers.html',
-  },
   contact: {
     key: 'contact',
     label: 'Contact',
     shortLabel: 'Contact',
     title: 'Contact Us — PugArch Technology Pvt. Ltd.',
     filename: 'contact.html',
-  },
-  'talk-to-us': {
-    key: 'talk-to-us',
-    label: 'Talk to Us',
-    shortLabel: 'Talk to Us',
-    title: 'Talk to Us — PugArch Technology Pvt. Ltd.',
-    filename: 'talk-to-us.html',
   },
   'legal-about': {
     key: 'legal-about',
@@ -793,75 +777,6 @@ export const BLOG_POSTS: BlogArticle[] = [
       'PugArch safety platforms combine RFID/biometric attendance, live school-bus GPS tracking, geofenced campus alerts, and instant parent notifications—building verifiable accountability into everyday educational operations.',
     ],
     tags: ['Child Safety', 'EdTech', 'Campus Security'],
-  },
-];
-
-export interface CareerRole {
-  id: string;
-  title: string;
-  department: string;
-  location: string;
-  type: string;
-  experience: string;
-  summary: string;
-  skills: string[];
-}
-
-export const CAREER_ROLES: CareerRole[] = [
-  {
-    id: 'fullstack-ts',
-    title: 'Full-Stack Software Engineer (React / Node.js)',
-    department: 'Enterprise Web Engineering',
-    location: 'Nagpur HQ / Mumbai',
-    type: 'Full-Time',
-    experience: '1–4 Years',
-    summary:
-      'Architect and maintain multi-tenant SaaS dashboards, REST/GraphQL APIs, and PostgreSQL data pipelines for PugArch EMS, jsgSmile, and custom client portals.',
-    skills: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-  },
-  {
-    id: 'mobile-flutter',
-    title: 'Mobile Application Developer (Flutter / Android Kotlin)',
-    department: 'Field Mobility & Offline Systems',
-    location: 'Nagpur HQ',
-    type: 'Full-Time',
-    experience: '1–3 Years',
-    summary:
-      'Build offline-first mobile applications with SQLite local vaults, background location telemetry, and camera/QR integrations for PugArch FSM and Forest solutions.',
-    skills: ['Flutter', 'Kotlin', 'SQLite', 'Geofencing', 'REST APIs'],
-  },
-  {
-    id: 'gis-backend',
-    title: 'GIS & Backend Systems Engineer',
-    department: 'Spatial Telemetry & GovTech',
-    location: 'Nagpur HQ / Hybrid',
-    type: 'Full-Time',
-    experience: '2–5 Years',
-    summary:
-      'Design spatial PostGIS queries, KML/GeoJSON layer pipelines, and high-availability API gateways integrated with WhatsApp Business and SMS communication services.',
-    skills: ['PostGIS', 'Python / Node.js', 'KML / GeoJSON', 'AWS / Linux'],
-  },
-  {
-    id: 'ui-ux-designer',
-    title: 'UI/UX Product Designer',
-    department: 'Human-Centric Design Studio',
-    location: 'Nagpur HQ / Mumbai',
-    type: 'Full-Time',
-    experience: '1–3 Years',
-    summary:
-      'Craft accessible, low-friction web and mobile workflows tailored for frontline field users, facility managers, and executive command dashboards.',
-    skills: ['Figma', 'Design Systems', 'WCAG AA', 'Interactive Prototyping'],
-  },
-  {
-    id: 'engineering-intern',
-    title: 'Software & IoT Engineering Internship Program',
-    department: 'Industry-Academia Collaboration',
-    location: 'Nagpur HQ (On-Site / Hybrid)',
-    type: 'Internship (Multi-Month)',
-    experience: 'Final-Year CSE / IT / Electronics',
-    summary:
-      'Structured hands-on industry training program (including collaborations with institutions such as Sipna College of Engineering & Technology) covering real-world web, mobile, and embedded workflows.',
-    skills: ['CSE / IT / Electronics', 'React / Flutter', 'Git & Agile', 'Mentored Delivery'],
   },
 ];
 

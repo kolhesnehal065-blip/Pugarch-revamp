@@ -27,9 +27,7 @@ const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.
 const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
 const WorkPage = dynamic(() => import('./views/WorkPage').then((m) => m.WorkPage));
 const BlogsPage = dynamic(() => import('./views/BlogsPage').then((m) => m.BlogsPage));
-const CareersPage = dynamic(() => import('./views/CareersPage').then((m) => m.CareersPage));
 const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
-const TalkToUsPage = dynamic(() => import('./views/TalkToUsPage').then((m) => m.TalkToUsPage));
 const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
 import { CinematicFooter } from './components/cinematic/CinematicFooter';
 
@@ -37,7 +35,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
-  const hash = window.location.hash.replace('#', '') as RouteKey;
+  const rawHash = window.location.hash.replace('#', '');
+  if (rawHash === 'talk-to-us' || rawHash === 'careers') return 'contact';
+  const hash = rawHash as RouteKey;
   return ROUTE_META[hash] ? hash : 'home';
 }
 
@@ -64,7 +64,6 @@ export default function App() {
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [focusJoinFormSignal, setFocusJoinFormSignal] = useState(0);
   const [loadStage, setLoadStage] = useState<JourneyLoadStage>('init');
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
@@ -274,7 +273,6 @@ export default function App() {
         <a href="services.html">Services</a>
         <a href="work.html">Our Work</a>
         <a href="blogs.html">Blogs</a>
-        <a href="careers.html">Careers</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>
@@ -550,11 +548,7 @@ export default function App() {
             />
           )}
           {route === 'blogs' && <BlogsPage onNavigate={navigate} />}
-          {route === 'careers' && (
-            <CareersPage onNavigate={navigate} focusJoinFormSignal={focusJoinFormSignal} />
-          )}
           {route === 'contact' && <ContactPage onNavigate={navigate} />}
-          {route === 'talk-to-us' && <TalkToUsPage />}
           {(route === 'legal-about' ||
             route === 'legal-contact' ||
             route === 'terms' ||
@@ -568,11 +562,8 @@ export default function App() {
       <CinematicFooter
         routeKey={route}
         onNavigate={navigate}
-        onJoinTeam={() => {
-          navigate('careers', true, false);
-          setFocusJoinFormSignal((prev) => prev + 1);
-        }}
-        onRequestDemo={() => navigate('talk-to-us')}
+        onJoinTeam={() => navigate('contact')}
+        onRequestDemo={() => navigate('contact')}
         onExportHtml={() => setExportModalOpen(true)}
         email={COMPANY_INFO.email}
         phone={COMPANY_INFO.phone}
