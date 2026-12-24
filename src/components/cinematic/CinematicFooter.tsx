@@ -22,9 +22,9 @@ gsap.registerPlugin(ScrollTrigger);
 const PLATFORM: { routeKey: RouteKey; label: string }[] = [
   { routeKey: 'home', label: 'Home' },
   { routeKey: 'services', label: 'Services' },
-  { routeKey: 'about', label: 'About Us' },
-  { routeKey: 'work', label: 'Products' },
-  { routeKey: 'blogs', label: 'Blog' },
+  { routeKey: 'legal-about', label: 'About Us' },
+  { routeKey: 'products', label: 'Products' },
+  // { routeKey: 'blogs', label: 'Blog' },
   { routeKey: 'contact', label: 'Contact Us' },
 ];
 
