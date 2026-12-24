@@ -25,7 +25,7 @@ const PLATFORM: { routeKey: RouteKey; label: string }[] = [
   { routeKey: 'services', label: 'Services' },
   { routeKey: 'about', label: 'About Us' },
   { routeKey: 'work', label: 'Products' },
-  { routeKey: 'blogs', label: 'Blog' },
+  // { routeKey: 'blogs', label: 'Blog' },
   { routeKey: 'contact', label: 'Contact Us' },
 ];
 
