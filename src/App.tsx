@@ -1,37 +1,66 @@
+
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, ArrowUpRight, Building2, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Menu,
+  X,
+} from 'lucide-react';
+
 import {
   COMPANY_INFO,
   PrototypeKey,
   ROUTE_META,
   RouteKey,
 } from './data/pugarchData';
+
 import { PugArchLogo } from './components/PugArchLogo';
 import { PageExportModal } from './components/PageExportModal';
 import { PageLoader, type JourneyLoadStage } from './components/PageLoader';
 import { MagneticButton } from './components/MagneticButton';
-import { SmoothScrollController, scrollImmediate } from './components/SmoothScrollController';
+import { scrollImmediate } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
 import { HomePage } from './views/HomePage';
-
-const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
-const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.ProductsPage));
-const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
-const WorkPage = dynamic(() => import('./views/WorkPage').then((m) => m.WorkPage));
-const BlogsPage = dynamic(() => import('./views/BlogsPage').then((m) => m.BlogsPage));
-const CareersPage = dynamic(() => import('./views/CareersPage').then((m) => m.CareersPage));
-const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
-const TalkToUsPage = dynamic(() => import('./views/TalkToUsPage').then((m) => m.TalkToUsPage));
-const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
 import { CinematicFooter } from './components/cinematic/CinematicFooter';
+
+const AboutPage = dynamic(() =>
+  import('./views/AboutPage').then((m) => m.AboutPage),
+);
+const ProductsPage = dynamic(() =>
+  import('./views/ProductsPage').then((m) => m.ProductsPage),
+);
+const ServicesPage = dynamic(() =>
+  import('./views/ServicesPage').then((m) => m.ServicesPage),
+);
+const WorkPage = dynamic(() =>
+  import('./views/WorkPage').then((m) => m.WorkPage),
+);
+const BlogsPage = dynamic(() =>
+  import('./views/BlogsPage').then((m) => m.BlogsPage),
+);
+const CareersPage = dynamic(() =>
+  import('./views/CareersPage').then((m) => m.CareersPage),
+);
+const ContactPage = dynamic(() =>
+  import('./views/ContactPage').then((m) => m.ContactPage),
+);
+const TalkToUsPage = dynamic(() =>
+  import('./views/TalkToUsPage').then((m) => m.TalkToUsPage),
+);
+const PoliciesPage = dynamic(() =>
+  import('./views/PoliciesPage').then((m) => m.PoliciesPage),
+);
+
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
+
   const hash = window.location.hash.replace('#', '') as RouteKey;
+
   return ROUTE_META[hash] ? hash : 'home';
 }
 
@@ -47,7 +76,12 @@ const NAV_LINKS: NavLinkItem[] = [
   { id: 'about', key: 'legal-about', label: 'About Us' },
   { id: 'products', key: 'products', label: 'Products' },
   { id: 'services', key: 'services', label: 'Services' },
-  { id: 'clients', key: 'home', label: 'Clients', sectionId: 'home-clients' }
+  {
+    id: 'clients',
+    key: 'home',
+    label: 'Clients',
+    sectionId: 'home-clients',
+  },
   // { id: 'blog', key: 'blogs', label: 'Blog' },
 ];
 
@@ -62,34 +96,51 @@ export default function App() {
   const [sectionScrollSignal, setSectionScrollSignal] = useState(0);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [loadStage, setLoadStage] = useState<JourneyLoadStage>('init');
+
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
   const pendingSectionRef = useRef<string | null>(null);
   const skipAutoTopRef = useRef(false);
 
-  const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
-    const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
-    skipAutoTopRef.current = !scrollTop;
-    if (scrollTop) {
-      pendingSectionRef.current = null;
-      setActiveSection(null);
-      scrollImmediate(0);
-      window.requestAnimationFrame(() => scrollImmediate(0));
-    }
-    setRoute(validRoute);
-    setMobileMenuOpen(false);
-    document.title = ROUTE_META[validRoute].title;
+  const navigate = useCallback(
+    (nextRoute: RouteKey, pushState = true, scrollTop = true) => {
+      const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
 
-    if (pushState && window.location.hash !== `#${validRoute}`) {
-      window.history.pushState({ route: validRoute }, ROUTE_META[validRoute].title, `#${validRoute}`);
-    }
-  }, []);
+      skipAutoTopRef.current = !scrollTop;
+
+      if (scrollTop) {
+        pendingSectionRef.current = null;
+        setActiveSection(null);
+        scrollImmediate(0);
+
+        window.requestAnimationFrame(() => scrollImmediate(0));
+      }
+
+      setRoute(validRoute);
+      setMobileMenuOpen(false);
+      document.title = ROUTE_META[validRoute].title;
+
+      if (
+        pushState &&
+        window.location.hash !== `#${validRoute}`
+      ) {
+        window.history.pushState(
+          { route: validRoute },
+          ROUTE_META[validRoute].title,
+          `#${validRoute}`,
+        );
+      }
+    },
+    [],
+  );
 
   const navigateToSection = useCallback(
     (targetRoute: RouteKey, sectionId: string) => {
       pendingSectionRef.current = sectionId;
       setActiveSection(sectionId);
+
       navigate(targetRoute, false, false);
+
       if (window.location.hash !== `#${sectionId}`) {
         window.history.pushState(
           { route: targetRoute, sectionId },
@@ -97,26 +148,39 @@ export default function App() {
           `#${sectionId}`,
         );
       }
+
       setSectionScrollSignal((prev) => prev + 1);
     },
     [navigate],
   );
 
-  // Guarantee instant top-of-page scroll on route switches, or direct jump to a target section (e.g. #home-clients).
+  // Handle route changes and section navigation.
   useEffect(() => {
     const targetSection = pendingSectionRef.current;
+
     if (targetSection) {
       let cancelled = false;
+
       const cancel = () => {
         cancelled = true;
         pendingSectionRef.current = null;
       };
+
       const jumpToTarget = () => {
         if (cancelled) return;
+
         const el = document.getElementById(targetSection);
         if (!el) return;
-        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 73;
-        const targetY = el.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+        const headerHeight =
+          document.querySelector('header')?.getBoundingClientRect().height ??
+          73;
+
+        const targetY =
+          el.getBoundingClientRect().top +
+          window.scrollY -
+          headerHeight;
+
         scrollImmediate(targetY);
       };
 
@@ -124,22 +188,36 @@ export default function App() {
         jumpToTarget();
         window.requestAnimationFrame(jumpToTarget);
       });
-      // Re-align briefly if HomePage's CinematicJourney/ProductsJourney height settles after mount.
+
       const t1 = window.setTimeout(jumpToTarget, 140);
+
       const t2 = window.setTimeout(() => {
         jumpToTarget();
         pendingSectionRef.current = null;
       }, 340);
 
-      window.addEventListener('wheel', cancel, { passive: true, once: true });
-      window.addEventListener('touchstart', cancel, { passive: true, once: true });
-      window.addEventListener('keydown', cancel, { passive: true, once: true });
+      window.addEventListener('wheel', cancel, {
+        passive: true,
+        once: true,
+      });
+
+      window.addEventListener('touchstart', cancel, {
+        passive: true,
+        once: true,
+      });
+
+      window.addEventListener('keydown', cancel, {
+        passive: true,
+        once: true,
+      });
 
       return () => {
         cancelled = true;
+
         window.cancelAnimationFrame(raf1);
         window.clearTimeout(t1);
         window.clearTimeout(t2);
+
         window.removeEventListener('wheel', cancel);
         window.removeEventListener('touchstart', cancel);
         window.removeEventListener('keydown', cancel);
@@ -152,19 +230,26 @@ export default function App() {
     }
 
     scrollImmediate(0);
+
     const raf = window.requestAnimationFrame(() => scrollImmediate(0));
+
     return () => window.cancelAnimationFrame(raf);
   }, [route, sectionScrollSignal]);
 
+  // Handle initial URL hash.
   useEffect(() => {
     const rawHash = window.location.hash.replace('#', '');
+
     if (rawHash === 'home-clients') {
       pendingSectionRef.current = 'home-clients';
       setSectionScrollSignal((prev) => prev + 1);
     }
+
     const initialRoute = parseHashRoute();
+
     if (initialRoute !== 'home') {
       setRoute(initialRoute);
+
       const waitFonts =
         typeof document !== 'undefined' && 'fonts' in document
           ? Promise.race([
@@ -172,6 +257,7 @@ export default function App() {
               new Promise((resolve) => window.setTimeout(resolve, 1000)),
             ])
           : Promise.resolve();
+
       void waitFonts.then(() => {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => setLoadStage('ready'));
@@ -184,92 +270,169 @@ export default function App() {
     document.title = ROUTE_META[route].title;
   }, [route]);
 
-  // Highlight the Clients nav tab while #home-clients is in view on the Home page.
+  // Highlight Clients navigation while its section is visible.
   useEffect(() => {
     if (route !== 'home') {
       setActiveSection(null);
       return;
     }
+
     const el = document.getElementById('home-clients');
+
     if (!el) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setActiveSection(entry.isIntersecting ? 'home-clients' : null);
+        setActiveSection(
+          entry.isIntersecting ? 'home-clients' : null,
+        );
       },
-      { rootMargin: '-15% 0px -25% 0px', threshold: 0 },
+      {
+        rootMargin: '-15% 0px -25% 0px',
+        threshold: 0,
+      },
     );
+
     observer.observe(el);
+
     return () => observer.disconnect();
   }, [route]);
 
-  // Lock body scroll & close on Escape while mobile side drawer is open
+  // Lock body scrolling while mobile navigation is open.
   useEffect(() => {
     if (!mobileMenuOpen) return;
+
     const prevOverflow = document.body.style.overflow;
+
     document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
+
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);
 
+  // Handle browser back and forward navigation.
   useEffect(() => {
     const handlePopState = () => {
       const nextRoute = parseHashRoute();
       navigate(nextRoute, false);
     };
+
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, [navigate]);
 
+  // Scroll progress bar and back-to-top visibility.
   useEffect(() => {
     let rafId = 0;
+
     const update = () => {
       rafId = 0;
-      const maxScroll = Math.max(document.body.scrollHeight - window.innerHeight, 1);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
+      const maxScroll = Math.max(
+        document.body.scrollHeight - window.innerHeight,
+        1,
+      );
+
+      const ratio = Math.min(
+        1,
+        Math.max(0, window.scrollY / maxScroll),
+      );
+
       if (scrollBarRef.current) {
-        scrollBarRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        scrollBarRef.current.style.transform =
+          `scaleX(${ratio.toFixed(4)})`;
       }
+
       const nextScrolled = window.scrollY > 24;
-      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+
+      setIsScrolled((prev) =>
+        prev === nextScrolled ? prev : nextScrolled,
+      );
+
       const nextShowTop = ratio > 0.18;
-      setShowScrollTop((prev) => (prev === nextShowTop ? prev : nextShowTop));
+
+      setShowScrollTop((prev) =>
+        prev === nextShowTop ? prev : nextShowTop,
+      );
     };
+
     const handleScroll = () => {
       if (!rafId) {
         rafId = requestAnimationFrame(update);
       }
     };
+
     update();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (rafId) cancelAnimationFrame(rafId);
+
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+      }
     };
   }, []);
 
+  // Update cursor position without running work on every pointer event.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
     let rafId: number | null = null;
+
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return;
+
       const x = e.clientX;
       const y = e.clientY;
-      if (rafId !== null) cancelAnimationFrame(rafId);
+
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+
       rafId = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--cursor-x', `${x}px`);
-        document.documentElement.style.setProperty('--cursor-y', `${y}px`);
+        document.documentElement.style.setProperty(
+          '--cursor-x',
+          `${x}px`,
+        );
+
+        document.documentElement.style.setProperty(
+          '--cursor-y',
+          `${y}px`,
+        );
       });
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    window.addEventListener('pointermove', onPointerMove, {
+      passive: true,
+    });
+
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
-      if (rafId !== null) cancelAnimationFrame(rafId);
+
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
     };
   }, []);
 
@@ -279,15 +442,22 @@ export default function App() {
         setMobileMenuOpen(false);
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleDownloadStandalonePage = (targetRoute: RouteKey) => {
     const meta = ROUTE_META[targetRoute];
+
     if (!meta) return;
 
-    const currentHtml = pageContainerRef.current?.innerHTML ?? '';
+    const currentHtml =
+      pageContainerRef.current?.innerHTML ?? '';
+
     const noteIfDifferent =
       targetRoute !== route
         ? `<div style="max-width:1120px;margin:16px auto;padding:12px 16px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;font-size:12px;color:#475569;">Exported view snapshot for <strong>${meta.label}</strong> (${meta.filename}). Open the live portal to switch interactive routes dynamically.</div>`
@@ -341,24 +511,30 @@ export default function App() {
 </body>
 </html>`;
 
-    const blob = new Blob([standaloneHtml], { type: 'text/html;charset=utf-8' });
+    const blob = new Blob([standaloneHtml], {
+      type: 'text/html;charset=utf-8',
+    });
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
+
     link.href = url;
     link.download = meta.filename;
+
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+
     URL.revokeObjectURL(url);
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative overflow-x-clip">
-      <SmoothScrollController />
-
       <div
         className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/assets/site-background.jpg')" }}
+        style={{
+          backgroundImage: "url('/assets/site-background.jpg')",
+        }}
         aria-hidden="true"
       />
 
@@ -369,7 +545,6 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Consistent Studio Page Loader (stays visible until CinematicJourney is ready) */}
       <PageLoader stage={loadStage} />
 
       {/* Top Scroll Progress Bar */}
@@ -382,7 +557,9 @@ export default function App() {
 
       <header
         className={`sticky top-0 z-40 glass-nav nav-dark ${
-          isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
+          isScrolled
+            ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]'
+            : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
@@ -395,11 +572,20 @@ export default function App() {
             <PugArchLogo variant="header" />
           </button>
 
-          <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
+          <nav
+            className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600"
+            aria-label="Main navigation"
+          >
             {NAV_LINKS.map((item) => {
               const active = item.sectionId
-                ? route === item.key && activeSection === item.sectionId
-                : route === item.key && !(item.key === 'home' && activeSection === 'home-clients');
+                ? route === item.key &&
+                  activeSection === item.sectionId
+                : route === item.key &&
+                  !(
+                    item.key === 'home' &&
+                    activeSection === 'home-clients'
+                  );
+
               return (
                 <button
                   key={item.id}
@@ -412,8 +598,9 @@ export default function App() {
                     }
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${active ? 'nav-active' : ''
-                    }`}
+                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    active ? 'nav-active' : ''
+                  }`}
                 >
                   {item.label}
                 </button>
@@ -427,7 +614,10 @@ export default function App() {
               className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full btn-brand-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
             >
               <span>Get in Touch</span>
-              <ArrowUpRight className="w-3.5 h-3.5 magnetic-arrow" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3.5 h-3.5 magnetic-arrow"
+                aria-hidden="true"
+              />
             </MagneticButton>
 
             <button
@@ -437,13 +627,17 @@ export default function App() {
               aria-expanded={mobileMenuOpen}
               className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Slide-In Side Drawer (rendered via Portal to avoid sticky/backdrop clipping) */}
+      {/* Mobile Slide-In Side Drawer */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -454,7 +648,6 @@ export default function App() {
                 aria-modal="true"
                 aria-label="Mobile navigation menu"
               >
-                {/* Backdrop */}
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -464,15 +657,18 @@ export default function App() {
                   className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
                 />
 
-                {/* Right Slide-In Sidebar */}
                 <motion.aside
                   initial={{ x: '100%' }}
                   animate={{ x: 0 }}
                   exit={{ x: '100%' }}
-                  transition={{ type: 'spring', stiffness: 360, damping: 34, mass: 0.9 }}
+                  transition={{
+                    type: 'spring',
+                    stiffness: 360,
+                    damping: 34,
+                    mass: 0.9,
+                  }}
                   className="absolute right-0 top-0 flex h-[100dvh] w-[min(84vw,320px)] flex-col bg-white/98 shadow-[-20px_0_50px_-15px_rgba(8,8,10,0.3)] backdrop-blur-xl"
                 >
-                  {/* Drawer Header */}
                   <div className="flex items-center justify-between border-b border-slate-200/80 px-5 h-16 shrink-0">
                     <button
                       type="button"
@@ -482,6 +678,7 @@ export default function App() {
                     >
                       <PugArchLogo variant="header" />
                     </button>
+
                     <button
                       type="button"
                       onClick={() => setMobileMenuOpen(false)}
@@ -492,19 +689,30 @@ export default function App() {
                     </button>
                   </div>
 
-                  {/* Navigation Links */}
-                  <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5" aria-label="Mobile navigation">
+                  <nav
+                    className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5"
+                    aria-label="Mobile navigation"
+                  >
                     {NAV_LINKS.map((item, idx) => {
                       const active = item.sectionId
-                ? route === item.key && activeSection === item.sectionId
-                : route === item.key && !(item.key === 'home' && activeSection === 'home-clients');
+                        ? route === item.key &&
+                          activeSection === item.sectionId
+                        : route === item.key &&
+                          !(
+                            item.key === 'home' &&
+                            activeSection === 'home-clients'
+                          );
+
                       return (
                         <motion.button
                           key={item.id}
                           type="button"
                           initial={{ opacity: 0, x: 16 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.04 + idx * 0.035, duration: 0.28 }}
+                          transition={{
+                            delay: 0.04 + idx * 0.035,
+                            duration: 0.28,
+                          }}
                           onClick={() => {
                             if (item.sectionId) {
                               navigateToSection(item.key, item.sectionId);
@@ -520,13 +728,15 @@ export default function App() {
                           }`}
                         >
                           <span>{item.label}</span>
-                          {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+
+                          {active && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                          )}
                         </motion.button>
                       );
                     })}
                   </nav>
 
-                  {/* Drawer Footer CTA & Legal Links */}
                   <div className="border-t border-slate-200/80 px-4 py-4 space-y-3 shrink-0 bg-slate-50/70">
                     <button
                       type="button"
@@ -534,7 +744,10 @@ export default function App() {
                       className="flex w-full items-center justify-center gap-2 rounded-full bg-[#08080a] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(8,8,10,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
                     >
                       <span>Get in Touch</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
                     </button>
 
                     <div className="grid grid-cols-3 gap-1.5 text-[11.5px]">
@@ -545,6 +758,7 @@ export default function App() {
                       >
                         Terms
                       </button>
+
                       <button
                         type="button"
                         onClick={() => navigate('privacy')}
@@ -552,6 +766,7 @@ export default function App() {
                       >
                         Privacy
                       </button>
+
                       <button
                         type="button"
                         onClick={() => navigate('whatsapp-policy')}
@@ -568,7 +783,10 @@ export default function App() {
           document.body,
         )}
 
-      <div ref={pageContainerRef} className="flex-1 relative z-10">
+      <div
+        ref={pageContainerRef}
+        className="flex-1 relative z-10"
+      >
         <div key={route} className="animate-fade-slide-up">
           {route === 'home' && (
             <HomePage
@@ -577,9 +795,19 @@ export default function App() {
               onJourneyStage={setLoadStage}
             />
           )}
-          {route === 'about' && <AboutPage onNavigate={navigate} />}
-          {route === 'products' && <ProductsPage onNavigate={navigate} />}
-          {route === 'services' && <ServicesPage onNavigate={navigate} />}
+
+          {route === 'about' && (
+            <AboutPage onNavigate={navigate} />
+          )}
+
+          {route === 'products' && (
+            <ProductsPage onNavigate={navigate} />
+          )}
+
+          {route === 'services' && (
+            <ServicesPage onNavigate={navigate} />
+          )}
+
           {route === 'work' && (
             <WorkPage
               activeProto={activeProto}
@@ -587,18 +815,33 @@ export default function App() {
               onNavigate={navigate}
             />
           )}
-          {route === 'blogs' && <BlogsPage onNavigate={navigate} />}
-          {route === 'careers' && (
-            <CareersPage onNavigate={navigate} focusJoinFormSignal={focusJoinFormSignal} />
+
+          {route === 'blogs' && (
+            <BlogsPage onNavigate={navigate} />
           )}
-          {route === 'contact' && <ContactPage onNavigate={navigate} />}
+
+          {route === 'careers' && (
+            <CareersPage
+              onNavigate={navigate}
+              focusJoinFormSignal={focusJoinFormSignal}
+            />
+          )}
+
+          {route === 'contact' && (
+            <ContactPage onNavigate={navigate} />
+          )}
+
           {route === 'talk-to-us' && <TalkToUsPage />}
+
           {(route === 'legal-about' ||
             route === 'legal-contact' ||
             route === 'terms' ||
             route === 'privacy' ||
             route === 'whatsapp-policy') && (
-            <PoliciesPage policyType={route} onNavigate={navigate} />
+            <PoliciesPage
+              policyType={route}
+              onNavigate={navigate}
+            />
           )}
         </div>
       </div>
@@ -620,7 +863,7 @@ export default function App() {
       {showScrollTop && (
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => scrollImmediate(0)}
           aria-label="Scroll back to top"
           className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#D4D4D8] text-[#18181B] hover:text-white hover:bg-[#18181B] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(24,24,27,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
@@ -628,7 +871,6 @@ export default function App() {
         </button>
       )}
 
-      {/* Standalone .HTML Page Exporter Modal */}
       <PageExportModal
         isOpen={exportModalOpen}
         onClose={() => setExportModalOpen(false)}
