@@ -9,7 +9,7 @@ import type { JourneyState } from './journey';
 gsap.registerPlugin(ScrollTrigger);
 
 /** Scroll progress (0..1) at which each composition is at rest: Hero, About, Foundation, Our Work. */
-export const STOPS = [0, 0.28, 0.54, 0.76];
+export const STOPS = [0, 0.31, 0.61, 0.94];
 
 interface Refs {
   track: RefObject<HTMLDivElement | null>;
@@ -56,7 +56,7 @@ export function useJourneyTimeline(enabled: boolean, headerHeight: number, refs:
     };
 
     const ctx = gsap.context(() => {
-      // Holds at each composition, eased travel between them, then vertical portal scrub in Scene 4.
+      // Holds at each composition with crisp travel between them and a compact hold on Industries We Serve.
       gsap
         .timeline({
           onUpdate: apply,
@@ -64,18 +64,17 @@ export function useJourneyTimeline(enabled: boolean, headerHeight: number, refs:
             trigger: track,
             start: `top top+=${headerHeight}`,
             end: 'bottom bottom',
-            scrub: 1,
+            scrub: 0.7,
             invalidateOnRefresh: true,
           },
         })
         .to(state, { s: 0, workScroll: 0, duration: 0.05, ease: 'none' })
-        .to(state, { s: 1, duration: 0.2, ease: 'power1.inOut' })
-        .to(state, { s: 1, duration: 0.06, ease: 'none' })
-        .to(state, { s: 2, duration: 0.2, ease: 'power1.inOut' })
-        .to(state, { s: 2, duration: 0.06, ease: 'none' })
-        .to(state, { s: 3, duration: 0.18, ease: 'power1.inOut' })
-        .to(state, { workScroll: 1, duration: 0.21, ease: 'none' })
-        .to(state, { workScroll: 1, duration: 0.04, ease: 'none' });
+        .to(state, { s: 1, duration: 0.22, ease: 'power1.inOut' })
+        .to(state, { s: 1, duration: 0.08, ease: 'none' })
+        .to(state, { s: 2, duration: 0.22, ease: 'power1.inOut' })
+        .to(state, { s: 2, duration: 0.08, ease: 'none' })
+        .to(state, { s: 3, duration: 0.22, ease: 'power1.inOut' })
+        .to(state, { workScroll: 1, duration: 0.13, ease: 'none' });
     }, track);
     apply();
 

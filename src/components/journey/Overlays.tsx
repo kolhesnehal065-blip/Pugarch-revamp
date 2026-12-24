@@ -354,24 +354,46 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           from { transform: translateX(-140%) skewX(-18deg); }
           to { transform: translateX(260%) skewX(-18deg); }
         }
+        @keyframes work-icon-float {
+          0%, 100% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-2.5px) scale(1.04); }
+        }
+        @keyframes work-icon-ring {
+          0% { transform: scale(0.92); opacity: 0.55; }
+          70%, 100% { transform: scale(1.26); opacity: 0; }
+        }
+        @keyframes work-sparkle-pulse {
+          0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+          50% { transform: scale(1.22) rotate(18deg); opacity: 0.78; }
+        }
         .work-swap {
           animation: work-swap-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .work-card:hover .work-card-sheen {
           animation: work-sheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
         }
+        .work-icon-active {
+          animation: work-icon-float 2.8s ease-in-out infinite;
+        }
+        .work-icon-halo {
+          animation: work-icon-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        .work-sparkle {
+          display: inline-block;
+          animation: work-sparkle-pulse 2.6s ease-in-out infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .work-swap, .work-card:hover .work-card-sheen {
+          .work-swap, .work-card:hover .work-card-sheen, .work-icon-active, .work-icon-halo, .work-sparkle {
             animation: none;
           }
         }
       `}</style>
 
-      <div className="w-full max-w-[1260px] flex flex-col items-center">
+      <div className="w-full max-w-[1440px] flex flex-col items-center">
         {/* Header Group */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/80 border border-[var(--lav-100)] px-4 py-1.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#111315] whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(75,46,131,0.12)] backdrop-blur-md">
-            <span aria-hidden="true" className="text-xs text-[var(--lav-700)]">✦</span>
+          <div className="mb-4 inline-flex items-center justify-center gap-2.5 rounded-full bg-white/85 border border-[var(--lav-100)] px-5 py-2 text-[15px] uppercase tracking-[0.16em] font-semibold text-[#111315] whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(75,46,131,0.14)] backdrop-blur-md">
+            <span aria-hidden="true" className="work-sparkle text-[15px] text-[var(--lav-700)]">✦</span>
             <span>Industries</span>
           </div>
 
@@ -380,7 +402,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
               margin: 0,
               textAlign: 'center',
               fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
-              fontSize: 'clamp(2.5rem, 5vw, 4.75rem)',
+              fontSize: '78px',
               whiteSpace: 'nowrap',
             }}
             className="font-bold tracking-[-0.04em] leading-[1.02] text-[#0F172A]"
@@ -391,11 +413,11 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           {/* Smoothly animated capability subtitle */}
           <p
             key={selectedIndustry}
-            style={{ fontSize: 'clamp(0.95rem, 1.12vw, 1.1rem)' }}
-            className="work-swap mt-4 mb-9 max-w-[62ch] leading-[1.4] text-slate-600"
+            style={{ fontSize: '22px' }}
+            className="work-swap mt-4 mb-9 max-w-[64ch] leading-[1.35] text-slate-600"
           >
             <span className="font-semibold text-slate-900">{activeIndustry.name}</span>
-            <span className="mx-2 text-slate-400" aria-hidden="true">·</span>
+            <span className="mx-2.5 text-slate-400" aria-hidden="true">·</span>
             <span>{activeIndustry.capability}</span>
           </p>
         </div>
@@ -406,7 +428,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           aria-label="Industries we serve"
           className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           style={{
-            gap: 'clamp(0.9rem, 1.3vw, 1.35rem)',
+            gap: '22px',
             pointerEvents: 'auto',
           }}
         >
@@ -421,54 +443,70 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 data-work-industry-btn
                 data-idx={idx}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`work-card group relative overflow-hidden flex items-center gap-4 w-full min-h-[86px] px-5 py-4 lg:px-6 lg:py-5 rounded-[16px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lav-500)]/45 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                className={`work-card group relative overflow-hidden flex items-center gap-5 w-full min-h-[118px] px-7 py-6 rounded-[20px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lav-500)]/45 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
                   isSelected
-                    ? 'bg-white/95 border border-[var(--lav-300)]/70 shadow-[0_20px_42px_-16px_rgba(75,46,131,0.16),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1'
-                    : 'bg-white/75 border border-[var(--lav-100)]/45 shadow-[0_4px_16px_-8px_rgba(17,19,21,0.06)] hover:bg-white/95 hover:border-[var(--lav-300)]/55 hover:shadow-[0_16px_32px_-14px_rgba(75,46,131,0.12)] hover:-translate-y-1'
+                    ? 'bg-white/95 border-[1.5px] border-[var(--lav-300)]/85 shadow-[0_24px_48px_-16px_rgba(75,46,131,0.2),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1'
+                    : 'bg-white/80 border border-[var(--lav-100)]/65 shadow-[0_6px_18px_-8px_rgba(17,19,21,0.08)] hover:bg-white/95 hover:border-[var(--lav-300)]/70 hover:shadow-[0_18px_36px_-14px_rgba(75,46,131,0.16)] hover:-translate-y-1'
                 }`}
               >
                 {/* Hover sheen sweep */}
                 <span
                   aria-hidden="true"
-                  className="work-card-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[140%] bg-gradient-to-r from-transparent via-white/70 to-transparent"
+                  className="work-card-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[140%] bg-gradient-to-r from-transparent via-white/75 to-transparent"
                 />
 
                 {/* Animated bottom hairline indicator */}
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-0 left-6 right-6 h-[1.5px] origin-center rounded-full bg-gradient-to-r from-transparent via-[var(--lav-700)]/80 to-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-45'
+                  className={`absolute bottom-0 left-7 right-7 h-[2px] origin-center rounded-full bg-gradient-to-r from-transparent via-[var(--lav-700)]/85 to-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-50'
                   }`}
                 />
 
-                {/* Icon Tile */}
+                {/* Animated Icon Tile */}
                 <span
                   aria-hidden="true"
                   style={{
-                    width: 'clamp(2.5rem, 2.9vw, 3.05rem)',
-                    height: 'clamp(2.5rem, 2.9vw, 3.05rem)',
-                    borderRadius: 12,
+                    width: 60,
+                    height: 60,
+                    borderRadius: 15,
                     display: 'grid',
                     placeItems: 'center',
                     flexShrink: 0,
                   }}
-                  className={`relative z-10 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
+                  className={`relative z-10 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-6 ${
                     isSelected
-                      ? 'bg-[var(--lav-900)] text-white shadow-[0_10px_22px_-8px_rgba(75,46,131,0.5)]'
-                      : 'bg-[var(--lav-100)]/60 text-[var(--lav-900)] group-hover:bg-[var(--lav-700)] group-hover:text-white'
+                      ? 'bg-gradient-to-br from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-[0_12px_26px_-8px_rgba(75,46,131,0.52)] work-icon-active'
+                      : 'bg-[var(--lav-100)]/70 text-[var(--lav-900)] group-hover:bg-[var(--lav-700)] group-hover:text-white'
                   }`}
                 >
-                  <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9">
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="work-icon-halo pointer-events-none absolute inset-0 rounded-[15px] border-2 border-[var(--lav-500)]/60"
+                    />
+                  )}
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="relative z-10 transition-transform duration-300 group-hover:scale-105"
+                  >
                     {WORK_SECTOR_ICONS[industry.icon]}
                   </svg>
                 </span>
 
                 {/* Text */}
                 <span className="relative z-10 flex-1 min-w-0">
-                  <span className="block text-[18px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug truncate">
+                  <span className="block text-[23px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.2] truncate">
                     {industry.name}
                   </span>
-                  <span className="block text-[14.5px] font-normal leading-[1.4] text-slate-500 group-hover:text-slate-600 transition-colors mt-0.5 truncate">
+                  <span className="block text-[16.5px] font-normal leading-[1.35] text-slate-600 group-hover:text-slate-700 transition-colors mt-1 line-clamp-2">
                     {industry.subtitle}
                   </span>
                 </span>
@@ -476,10 +514,10 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 {/* Gliding arrow */}
                 <span
                   aria-hidden="true"
-                  className={`relative z-10 shrink-0 text-[15px] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`relative z-10 shrink-0 text-[20px] font-semibold transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isSelected
                       ? 'text-[var(--lav-700)] translate-x-0 opacity-100'
-                      : 'text-slate-400 -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-[var(--lav-700)]'
+                      : 'text-slate-400 -translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-[var(--lav-700)]'
                   }`}
                 >
                   →
@@ -489,13 +527,13 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           })}
         </div>
 
-        {/* Minimal centered CTA + whisper-quiet active portal link */}
-        <div className="mt-9 flex flex-col items-center gap-3.5" style={{ pointerEvents: 'auto' }}>
+        {/* Minimal centered CTA + active portal link */}
+        <div className="mt-10 flex flex-col items-center gap-4" style={{ pointerEvents: 'auto' }}>
           <button
             type="button"
             onClick={onWork}
-            style={pillButton}
-            className="group relative overflow-hidden px-7 py-3.5 text-[14px] font-medium tracking-[0.01em] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.4)] hover:shadow-[0_20px_38px_-10px_rgba(15,23,42,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ ...pillButton, height: 58, fontSize: 18 }}
+            className="group relative overflow-hidden px-9 font-semibold tracking-[0.01em] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.4)] hover:shadow-[0_20px_38px_-10px_rgba(15,23,42,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             Explore All Work{' '}
             <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
@@ -509,11 +547,11 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
               href={leadPortal.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="work-swap inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-600 hover:text-[var(--lav-700)] transition-colors"
+              className="work-swap inline-flex items-center gap-2 text-[15.5px] font-medium text-slate-600 hover:text-[var(--lav-700)] transition-colors"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--lav-700)] animate-pulse" />
               <span>Featured: {leadPortal.name}</span>
-              <span className="font-mono text-xs text-slate-400">({leadPortal.domain})</span>
+              <span className="font-mono text-[14px] text-slate-400">({leadPortal.domain})</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}

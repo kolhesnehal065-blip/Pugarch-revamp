@@ -237,7 +237,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
     <div
       ref={track}
       className={`${archivo.variable} relative`}
-      style={{ height: `calc(920${unit} - ${header}px)`, background: portrait ? '#E4D8F8' : undefined }}
+      style={{ height: `calc(660${unit} - ${header}px)`, background: portrait ? '#E4D8F8' : undefined }}
     >
       {/* Scroll target for the About navigation link: the point where scene 2 rests. */}
       <div
@@ -245,7 +245,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((920${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[1]})`,
+          top: `calc((660${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[1]})`,
           height: 1,
           scrollMarginTop: header,
         }}
@@ -256,7 +256,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((920${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[3]})`,
+          top: `calc((660${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[3]})`,
           height: 1,
           scrollMarginTop: header,
         }}
