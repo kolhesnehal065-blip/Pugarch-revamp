@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import { RouteKey } from '../data/pugarchData';
@@ -30,33 +31,141 @@ interface ProductCardItem {
   tagline: string;
   image: string;
   bullets: string[];
+  benefits?: string[];
 }
 
 const PRODUCT_CARDS: ProductCardItem[] = [
   {
+    id: 'msme-procurement',
+    category: 'Government',
+    eyebrow: '01 · DIGITAL PROCUREMENT',
+    title: 'MSME Procurement Portal',
+    tagline: 'Empowering Local Businesses Through Digital Procurement.',
+    image: '/assets/projects/msme-procurement.jpg',
+    bullets: [
+      'Vendor Registration & E-Tender Management',
+      'Product Catalog & Quotation Comparison',
+      'Approval Workflows & Procurement Analytics',
+    ],
+    benefits: [
+      'Transparent Procurement',
+      'Increased MSME Participation',
+      'Faster Purchasing Process',
+      'Complete Audit Trail',
+    ],
+  },
+  {
+    id: 'whatsapp-grievance',
+    category: 'Government',
+    eyebrow: '02 · CITIZEN SERVICES',
+    title: 'WhatsApp Chatbot Grievance Portal',
+    tagline: 'Citizen Services Through WhatsApp.',
+    image: '/assets/projects/whatsapp-grievance.jpg',
+    bullets: [
+      'Complaint Registration & Auto Ticket Generation',
+      'Status Notifications & Multilingual Support',
+      'Escalation Matrix & Monitoring Dashboard',
+    ],
+    benefits: [
+      '24×7 Citizen Access',
+      'Faster Resolution',
+      'Reduced Manual Work',
+      'Higher Citizen Satisfaction',
+    ],
+  },
+  {
+    id: 'tour-diary',
+    category: 'Government',
+    eyebrow: '03 · FIELD MONITORING',
+    title: 'Tour Diary Management System',
+    tagline: 'Digital Monitoring of Field Officers.',
+    image: '/assets/projects/tour-diary.jpg',
+    bullets: [
+      'GPS-Based Tracking & Tour Planning',
+      'Geo-tagged Photos & Auto Tour Diary Generation',
+      'Performance Reports & Offline Functionality',
+    ],
+    benefits: [
+      'No Manual Tour Diaries',
+      'Real-Time Monitoring',
+      'Better Field Accountability',
+      'Improved Productivity',
+    ],
+  },
+  {
+    id: 'tapaal-management',
+    category: 'Government',
+    eyebrow: '04 · PAPERLESS CORRESPONDENCE',
+    title: 'Tapaal Management System',
+    tagline: 'Paperless Office Correspondence.',
+    image: '/assets/projects/tapaal-management.jpg',
+    bullets: [
+      'Inward Register & Outward Register',
+      'Digital File Tracking & Smart Search',
+      'Document Archive & Pending Alerts',
+    ],
+    benefits: [
+      'Faster File Movement',
+      'Paperless Operations',
+      'Complete Traceability',
+      'Better Governance',
+    ],
+  },
+  {
     id: 'forest',
     category: 'Government',
-    eyebrow: 'GOVERNMENT · FOREST',
-    title: 'VanRakshak Forest Suite',
-    tagline: 'Smart Conservation Management for forest departments.',
+    eyebrow: '05 · GOVERNMENT · FOREST',
+    title: 'Forest Management System',
+    tagline: 'GIS-Powered Forest Governance Platform.',
     image: '/assets/projects/forest-live.jpg',
     bullets: [
-      'Beat-wise attendance with face recognition',
-      'KML-based territory mapping & wildlife monitoring',
-      'Offline sync-enabled dashboard & incident proof',
+      'Forest Asset Mapping & GPS Patrolling',
+      'Wildlife Monitoring & Geo-tagged Inspections',
+      'Division Dashboard & Offline Mobile App',
+    ],
+    benefits: [
+      'Improved Forest Protection',
+      'Real-Time Monitoring',
+      'Better Resource Management',
+      'Data-Driven Decisions',
     ],
   },
   {
     id: 'pugarch-fsm',
     category: 'FMCG',
-    eyebrow: 'FIELD SERVICE SUITE · fsm.pugarch.in',
-    title: 'PugArch FSM',
-    tagline: 'Real-time field force coordination, beat tracking & order telemetry.',
+    eyebrow: '06 · SMART WORKFORCE · fsm.pugarch.in',
+    title: 'Field Service Management System',
+    tagline: 'Smart Workforce Management.',
     image: '/assets/projects/fsm-live.jpg',
     bullets: [
-      'Attendance with face recognition & route mapping',
-      'Expense claim submission & custom data forms',
-      'SOS emergency alerts & offline mode',
+      'Work Order Management & Live GPS Tracking',
+      'Mobile Workforce App & Attendance Tracking',
+      'Photo Verification & SLA Monitoring',
+    ],
+    benefits: [
+      'Increased Productivity',
+      'Faster Service Delivery',
+      'Reduced Operational Costs',
+      'Improved Customer Satisfaction',
+    ],
+  },
+  {
+    id: 'land-governance',
+    category: 'Government',
+    eyebrow: '07 · REVENUE & LAND RECORDS',
+    title: 'Land Governance Portal',
+    tagline: 'Digital Revenue & Land Records Management.',
+    image: '/assets/projects/land-governance.jpg',
+    bullets: [
+      'Backward Title Linkage & Quasi-Judicial Enforcement',
+      'Physical-to-Digital DMS Vault & Statutory Prapatra-3 Exports',
+      'Cadastral GIS, Parcel Explorer & Hearing Lifecycle',
+    ],
+    benefits: [
+      'Faster Quasi-Judicial Disposals',
+      'Reduced Title Fraud',
+      'Smart DMS: No File Misplacement',
+      'MLRC 1966 Statutory Compliance',
     ],
   },
   {
@@ -168,6 +277,20 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
   const [selectedProduct, setSelectedProduct] = useState<ProductCardItem | null>(null);
   const reduced = useReducedMotion();
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProduct(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.documentElement.style.overflow = prevOverflow;
+    };
+  }, [selectedProduct]);
 
   const filteredProducts =
     activeCategory === 'All'
@@ -317,16 +440,16 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       </section>
 
       {/* Bottom Demo CTA */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="rounded-3xl bg-gradient-to-br from-[#1f0d30] via-[#502870] to-[#8f1430] p-8 sm:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#E0506A]/30 shadow-[0_24px_60px_-15px_rgba(80,40,112,0.4)]">
+      <section className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <div className="rounded-3xl bg-gradient-to-br from-white/95 via-[#F6F0FC]/95 to-[#EDE2F7]/95 p-8 sm:p-12 text-[#1b0e28] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#A574C8]/45 shadow-[0_24px_60px_-20px_rgba(80,40,112,0.18)] backdrop-blur-md">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.24em] text-[#E9DCEB]">
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-[#B81020]">
               Enterprise Deployment
             </p>
-            <h2 className="font-jakarta text-2xl sm:text-3xl font-bold tracking-tight">
+            <h2 className="font-jakarta text-2xl sm:text-3xl font-bold tracking-tight text-[#1b0e28]">
               Ready to see our platforms in action?
             </h2>
-            <p className="text-sm text-[#E9DCEB]/90 leading-relaxed">
+            <p className="text-sm text-[#4a4158] leading-relaxed">
               Schedule a tailored walkthrough of VanRakshak, FieldPulse, PugArch EMS, or FacilityOps with our
               engineering team.
             </p>
@@ -334,24 +457,25 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('contact')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#F7F3F5] text-[#502870] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 shadow-lg"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] hover:brightness-110 text-white text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-[0_14px_28px_-10px_rgba(80,40,112,0.45)]"
           >
             <span>Request a Demo</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
       </section>
-      {/* Product Information Modal */}
-      {selectedProduct && (
+      {/* Product Information Modal (portaled to body so transforms never offset fixed centering) */}
+      {selectedProduct && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1b0e28]/75 backdrop-blur-sm animate-fade-slide-up"
+          data-lenis-prevent
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-[#1b0e28]/75 backdrop-blur-sm overscroll-contain"
           onClick={() => setSelectedProduct(null)}
           role="dialog"
           aria-modal="true"
           aria-label={selectedProduct.title}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-[#1b0e28] border border-[#E0506A]/30 shadow-[0_32px_90px_-15px_rgba(27,14,40,0.85)] overflow-hidden text-white"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#1b0e28] border border-[#E0506A]/30 shadow-[0_32px_90px_-15px_rgba(27,14,40,0.85)] text-white animate-fade-slide-up"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header Image */}
@@ -406,6 +530,24 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 </ul>
               </div>
 
+              {selectedProduct.benefits && selectedProduct.benefits.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#E0506A]">
+                    Key Benefits
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProduct.benefits.map((benefit) => (
+                      <span
+                        key={benefit}
+                        className="px-3 py-1.5 rounded-full bg-white/10 border border-[#E0506A]/35 text-xs text-[#E9DCEB]"
+                      >
+                        ✓ {benefit}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
@@ -428,7 +570,8 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
       {/* Smooth bottom blend into the footer */}
       <div

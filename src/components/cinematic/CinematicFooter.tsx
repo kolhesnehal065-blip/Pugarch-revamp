@@ -406,13 +406,13 @@ export function CinematicFooter({
               </div>
 
               <div className="flex flex-wrap items-center gap-3 md:gap-5">
-                <button
+                {/* <button
                   type="button"
                   onClick={onJoinTeam}
                   className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 md:gap-2 md:px-6 md:py-2.5 md:text-sm md:pointer-coarse:min-h-11"
                 >
                   Get in Touch <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                </button>
+                </button> */}
 
                 <button
                   type="button"
