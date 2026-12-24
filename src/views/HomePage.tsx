@@ -6,7 +6,6 @@ import {
   RouteKey,
 } from '../data/pugarchData';
 import { CinematicJourney } from '../components/journey/CinematicJourney';
-import { FloatingCubes, StudioBackdrop } from '../components/motion/StudioBackdrop';
 import ClientsParallaxBg from '../components/ClientsParallaxBg';
 import { ORGANISATION_JSON_LD } from '../data/organisationJsonLd';
 import { ProductsJourney } from '../components/products/ProductsJourney';
