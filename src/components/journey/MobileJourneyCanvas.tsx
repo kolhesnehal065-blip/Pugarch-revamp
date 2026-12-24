@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { smooth } from './design';
 import { fragmentShader, vertexShader } from './Ribbons';
 
-const RIBBON_SEGMENTS = 96;
+const RIBBON_SEGMENTS = 48;
 
 /** [nx (-1..1), ny (-1..1), z, relative half-width] */
 type MobileRibbonKey = [number, number, number, number];
@@ -203,6 +203,7 @@ function createMobileRibbon(def: MobileRibbonDef) {
 function MobileRibbons({ scrollProgress }: { scrollProgress: MutableRefObject<number> }) {
   const ribbons = useMemo(() => MOBILE_RIBBONS.map(createMobileRibbon), []);
   const smoothScroll = useRef(0);
+  const lastUpdate = useRef({ scroll: -1, time: -1 });
 
   useEffect(
     () => () => {
@@ -222,7 +223,18 @@ function MobileRibbons({ scrollProgress }: { scrollProgress: MutableRefObject<nu
       delta,
     );
     const t = clock.elapsedTime;
-    ribbons.forEach((r) => r.update(smoothScroll.current, t, viewport.width, viewport.height));
+    const needsGeometry =
+      Math.abs(smoothScroll.current - lastUpdate.current.scroll) > 0.001 ||
+      t - lastUpdate.current.time > 0.05;
+    if (needsGeometry) {
+      lastUpdate.current.scroll = smoothScroll.current;
+      lastUpdate.current.time = t;
+      ribbons.forEach((r) => r.update(smoothScroll.current, t, viewport.width, viewport.height));
+    } else {
+      ribbons.forEach((r) => {
+        r.material.uniforms.uTime.value = t;
+      });
+    }
   });
 
   return (
@@ -241,6 +253,17 @@ function MobileCubes({ scrollProgress }: { scrollProgress: MutableRefObject<numb
 
   useEffect(() => {
     const mesh = meshRef.current;
+    if (mesh) {
+      const accent = new THREE.Color('#B81020');
+      const chrome = new THREE.Color('#7d808c');
+      const deep = new THREE.Color('#4b4e59');
+      MOBILE_CUBES.forEach((_, i) => {
+        // Echo desktop's signature crimson accent cubes alongside metallic chrome.
+        const col = i === 1 || i === 4 || i === 9 ? accent : i % 2 === 0 ? chrome : deep;
+        mesh.setColorAt(i, col);
+      });
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
     return () => {
       mesh?.geometry.dispose();
       if (mesh && !Array.isArray(mesh.material)) {
@@ -284,7 +307,7 @@ function MobileCubes({ scrollProgress }: { scrollProgress: MutableRefObject<numb
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, MOBILE_CUBES.length]} frustumCulled={false}>
       <boxGeometry />
-      <meshStandardMaterial color="#4b4e59" metalness={0.9} roughness={0.12} transparent opacity={0.85} />
+      <meshStandardMaterial color="#ffffff" metalness={0.86} roughness={0.16} transparent opacity={0.88} />
     </instancedMesh>
   );
 }
@@ -311,7 +334,7 @@ function MobileArcs() {
     ];
     return defs.map((pts) => {
       const curve = new THREE.CatmullRomCurve3(pts.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
-      const geometry = new THREE.TubeGeometry(curve, 64, 0.012, 5, false);
+      const geometry = new THREE.TubeGeometry(curve, 48, 0.012, 5, false);
       return { curve, geometry };
     });
   }, []);

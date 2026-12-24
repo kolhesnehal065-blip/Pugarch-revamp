@@ -45,7 +45,7 @@ export function MobileStage({ Canvas }: { Canvas: ComponentType<MobileCanvasProp
         setNear(entries[entries.length - 1].isIntersecting);
         update();
       },
-      { rootMargin: '20% 0px' },
+      { rootMargin: '60% 0px' },
     );
     observer.observe(el);
     window.addEventListener('scroll', update, { passive: true });

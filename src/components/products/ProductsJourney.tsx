@@ -205,6 +205,22 @@ export function ProductsJourney({ onNavigate }: Props) {
         </div>
       ) : (
         <div data-mobile-stage-host className="relative px-5 py-16 sm:py-20 text-center overflow-x-clip">
+          <style>{`
+            @keyframes p-mob-sheen {
+              0% { transform: translateX(-140%) skewX(-18deg); }
+              42%, 100% { transform: translateX(340%) skewX(-18deg); }
+            }
+            @keyframes p-mob-bob {
+              0%, 100% { transform: translate3d(0, 0, 0); }
+              50% { transform: translate3d(0, -5px, 0); }
+            }
+            .p-mob-sheen { animation: p-mob-sheen 7s ease-in-out infinite; }
+            .p-mob-bob { animation: p-mob-bob 6s ease-in-out infinite; }
+            .p-mob-bob-delay { animation: p-mob-bob 6.6s ease-in-out infinite; animation-delay: 1.4s; }
+            @media (prefers-reduced-motion: reduce) {
+              .p-mob-sheen, .p-mob-bob, .p-mob-bob-delay { animation: none; }
+            }
+          `}</style>
           {/* Orbital rings, chrome ribbons and cubes, driven by scroll */}
           <MobileStage Canvas={MobileProductsCanvas} />
           <motion.div
@@ -216,23 +232,24 @@ export function ProductsJourney({ onNavigate }: Props) {
           >
             {heading}
           </motion.div>
-          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2 [perspective:900px]">
             {PRODUCTS.map((product, i) => (
               <motion.button
                 key={product.key}
                 type="button"
                 onClick={() => setSelected(product)}
-                initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
-                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                initial={prefersReduced ? undefined : { opacity: 0, y: 28, rotateX: 10, scale: 0.97 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`${glass} group relative flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/70`}
+                whileTap={prefersReduced ? undefined : { scale: 0.975 }}
+                transition={{ duration: 0.58, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                className={`${glass} ${i % 2 === 0 ? 'p-mob-bob' : 'p-mob-bob-delay'} group relative overflow-hidden flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/95`}
               >
+                <span aria-hidden="true" className="p-mob-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
                 <CardBody product={product} />
                 <ChevronRight
                   aria-hidden="true"
-                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-slate-900"
+                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-[#502870]/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#B81020]"
                 />
               </motion.button>
             ))}
