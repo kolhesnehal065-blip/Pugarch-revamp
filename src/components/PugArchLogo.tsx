@@ -34,7 +34,7 @@ export function PugArchLogo({ variant = 'header', showSubtitle = false }: PugArc
         )}
       </span>
       {showSubtitle && (
-        <span className="text-[11px] font-mono font-semibold tracking-wide whitespace-nowrap text-slate-600">
+        <span className="text-xs font-mono font-semibold tracking-wide whitespace-nowrap text-slate-600">
           Technology Pvt. Ltd.
         </span>
       )}

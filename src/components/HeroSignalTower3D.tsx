@@ -330,7 +330,7 @@ export function HeroSignalTower3D({ heroSectionRef }: HeroSignalTower3DProps) {
   return (
     <div className="relative w-full h-[340px] sm:h-[400px] lg:h-[430px]" aria-hidden="true">
       <div ref={containerRef} className="w-full h-full" />
-      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 text-[10px] font-mono text-slate-600 shadow-xs">
+      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-slate-200/80 text-xs font-mono text-slate-600 shadow-xs">
         <span className="w-2 h-2 rounded-full bg-[#E0506A]" />
         <span>jsgSmile · EMS · FSM · Forest</span>
       </div>

@@ -292,7 +292,7 @@ export function SectorTelemetryGrid() {
             />
             <div
               data-sector-eyebrow
-              className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold text-[#52525B] tracking-[0.2em] uppercase"
+              className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#52525B] tracking-[0.2em] uppercase"
             >
               <span className="w-4 h-px bg-[#52525B]/40" aria-hidden="true" />
               <span>06. Sector Deployments</span>
@@ -365,7 +365,7 @@ export function SectorTelemetryGrid() {
                       >
                         {sector.name}
                       </div>
-                      <div className="font-mono text-[10px] tracking-wider font-medium text-[#71717A]">
+                      <div className="font-mono text-xs tracking-wider font-medium text-[#71717A]">
                         {String(idx + 1).padStart(2, '0')}
                       </div>
                     </div>
@@ -478,7 +478,7 @@ export function SectorTelemetryGrid() {
                           {/* Overlaid Text & Details */}
                           <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between">
                             <div className="flex items-center justify-between gap-2">
-                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] font-mono font-semibold tracking-wider uppercase">
+                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-mono font-semibold tracking-wider uppercase">
                                 <span
                                   className="w-1.5 h-1.5 rounded-full bg-[#D4D4D8]"
                                   aria-hidden="true"
@@ -557,7 +557,7 @@ export function SectorTelemetryGrid() {
                   })}
                 </div>
 
-                <div className="hidden lg:flex items-center gap-3 text-[11px] text-[#71717A] font-mono">
+                <div className="hidden lg:flex items-center gap-3 text-xs text-[#71717A] font-mono">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     {SECTORS.map((s, idx) => (
                       <button

@@ -642,7 +642,7 @@ return (
             </div>
 
             {/* Tablet Hover Hint */}
-            <div className="pointer-events-none absolute bottom-[-30px] left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] sm:text-xs font-mono tracking-wider text-slate-500 opacity-100 xl:opacity-0 xl:group-hover/stage:opacity-100 transition-opacity duration-300">
+            <div className="pointer-events-none absolute bottom-[-30px] left-1/2 -translate-x-1/2 whitespace-nowrap text-xs sm:text-xs font-mono tracking-wider text-slate-500 opacity-100 xl:opacity-0 xl:group-hover/stage:opacity-100 transition-opacity duration-300">
               <span className="[@media(hover:none)]:hidden">HOVER TO EXPLORE CAPABILITIES</span>
               <span className="hidden [@media(hover:none)]:inline">TAP TO EXPLORE CAPABILITIES</span>
             </div>
@@ -668,11 +668,11 @@ return (
 
                   {/* Badge */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D8B48A]/40 text-[9px] font-mono font-semibold uppercase tracking-wider text-[#D8B48A]">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D8B48A]/40 text-xs font-mono font-semibold uppercase tracking-wider text-[#D8B48A]">
                       {activeDemoProduct.badge}
                     </span>
 
-                    <span className="text-[9px] font-mono text-[#D8B48A]/75 uppercase tracking-[0.15em]">
+                    <span className="text-xs font-mono text-[#D8B48A]/75 uppercase tracking-[0.15em]">
                       Capabilities
                     </span>
                   </div>
@@ -683,7 +683,7 @@ return (
                       {activeDetail.title}
                     </h3>
 
-                    <p className="text-[11px] 2xl:text-xs text-[#C8BEB8] leading-relaxed mt-2">
+                    <p className="text-xs 2xl:text-xs text-[#C8BEB8] leading-relaxed mt-2">
                       {activeDetail.subtitle}
                     </p>
                   </div>
@@ -695,9 +695,9 @@ return (
                     {activeDetail.bullets.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-[10px] 2xl:text-[11px] text-[#EDE6E0] leading-snug"
+                        className="flex items-start gap-2 text-xs 2xl:text-xs text-[#EDE6E0] leading-snug"
                       >
-                        <span className="mt-0.5 w-4 h-4 rounded-full bg-[#D8B48A]/20 text-[#D8B48A] flex items-center justify-center text-[10px] font-bold shrink-0">
+                        <span className="mt-0.5 w-4 h-4 rounded-full bg-[#D8B48A]/20 text-[#D8B48A] flex items-center justify-center text-xs font-bold shrink-0">
                           ✓
                         </span>
 
@@ -708,7 +708,7 @@ return (
                 </div>
 
                 {/* Footer */}
-                <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-semibold text-[#D8B48A] shrink-0">
+                <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-[#D8B48A] shrink-0">
                   <span>Click tablet to inspect full demo</span>
                   <span>→</span>
                 </div>

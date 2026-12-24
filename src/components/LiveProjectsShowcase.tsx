@@ -721,7 +721,7 @@ export function LiveProjectsShowcase({
         <StaggerReveal stagger={0.08}>
           <div
             data-reveal
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF]/80 border border-[#B81020]/20 text-[#B81020] text-[11px] font-mono font-semibold tracking-wider uppercase shadow-2xs"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFFFFF]/80 border border-[#B81020]/20 text-[#B81020] text-xs font-mono font-semibold tracking-wider uppercase shadow-2xs"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#B81020]" />
             <span>Live Client Portals &amp; Deployed Applications</span>
@@ -763,7 +763,7 @@ export function LiveProjectsShowcase({
         >
           <div
             data-hero-eyebrow
-            className="text-[10.5px] font-mono font-semibold tracking-[0.22em] uppercase text-[#3F434D] mb-3 will-change-transform"
+            className="text-xs font-mono font-semibold tracking-[0.22em] uppercase text-[#3F434D] mb-3 will-change-transform"
           >
             THE PUGARCH MINDSET
           </div>
@@ -962,7 +962,7 @@ export function LiveProjectsShowcase({
                   />
 
                   <div className="relative z-10 p-5 flex items-center justify-start gap-2">
-                    <span className="inline-flex items-center bg-white/92 text-[11px] font-semibold text-slate-800 border border-white/70 rounded-full px-3 py-1 shadow-2xs">
+                    <span className="inline-flex items-center bg-white/92 text-xs font-semibold text-slate-800 border border-white/70 rounded-full px-3 py-1 shadow-2xs">
                       {project.category}
                     </span>
                   </div>
@@ -973,7 +973,7 @@ export function LiveProjectsShowcase({
                       <h4 className="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-snug line-clamp-2">
                         {project.name}
                       </h4>
-                      <div className="text-[11px] font-mono text-white/80 leading-tight truncate mt-0.5">
+                      <div className="text-xs font-mono text-white/80 leading-tight truncate mt-0.5">
                         {project.domain}
                       </div>
                     </div>
@@ -986,7 +986,7 @@ export function LiveProjectsShowcase({
                           openProjectLightbox(project, e.currentTarget.closest('[role="button"]') as HTMLElement | null);
                         }}
                         aria-label={`Inspect ${project.name} in 3D`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-900/65 hover:bg-slate-900/85 text-white border border-white/30 text-[11px] font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-slate-900/65 hover:bg-slate-900/85 text-white border border-white/30 text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <Maximize2 className="w-3 h-3" aria-hidden="true" />
                         <span>3D</span>
@@ -997,7 +997,7 @@ export function LiveProjectsShowcase({
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Visit ${project.name}`}
-                        className="group/visit inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-[11px] font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.4)] transition-all"
+                        className="group/visit inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#DC2626] to-[#2563EB] hover:opacity-95 text-white text-xs font-semibold shadow-[0_4px_12px_-2px_rgba(37,99,235,0.4)] transition-all"
                       >
                         <span>Visit</span>
                         <ArrowUpRight
@@ -1036,7 +1036,7 @@ export function LiveProjectsShowcase({
                 <span className="text-sm sm:text-base font-display font-semibold text-slate-900 truncate">
                   {selectedProject.name}
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-semibold text-slate-600 uppercase tracking-wider shrink-0">
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-xs font-mono font-semibold text-slate-600 uppercase tracking-wider shrink-0">
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${selectedProject.accent === 'red' ? 'bg-[#DC2626]' : 'bg-[#2563EB]'
                       }`}
@@ -1085,7 +1085,7 @@ export function LiveProjectsShowcase({
                 <div className="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between pointer-events-none">
                   <div
                     data-modal-stagger
-                    className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-white/90 backdrop-blur-md border border-white/60 text-slate-800 shadow-xs"
+                    className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full text-xs font-mono font-semibold bg-white/90 backdrop-blur-md border border-white/60 text-slate-800 shadow-xs"
                   >
                     <span>
                       SYS_{selectedProject.index} // LIVE

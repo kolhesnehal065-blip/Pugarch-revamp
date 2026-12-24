@@ -83,7 +83,7 @@ export function Insights({ scrollContainerRef }: InsightsProps) {
 
               <div className="flex flex-col flex-grow justify-between bg-gray-50 border border-t-0 border-gray-100 p-6">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-widest text-gray-500">
+                  <div className="text-xs font-semibold uppercase tracking-widest text-gray-500">
                     {post.date}
                   </div>
                   <h4 className="mt-2 text-lg font-bold text-gray-900 group-hover:text-[#d4af37] transition-colors leading-snug">

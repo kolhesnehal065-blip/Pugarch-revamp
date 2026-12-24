@@ -148,7 +148,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       {/* Far BG (slow): Binary streams & Wireframe polyhedra */}
       <div
         data-speed="0.35"
-        className="hidden md:block absolute left-[7%] top-8 font-mono text-[10px] leading-tight tracking-[0.35em] text-slate-400/75 will-change-transform"
+        className="hidden md:block absolute left-[7%] top-8 font-mono text-xs leading-tight tracking-[0.35em] text-slate-400/75 will-change-transform"
       >
         <div>1 0 1 1 0</div>
         <div>0 1 1 1 0 1</div>
@@ -159,7 +159,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       {/* Far-left binary block */}
       <div
         data-speed="0.3"
-        className="hidden lg:block absolute left-[2%] top-[52%] font-mono text-[9px] leading-tight tracking-[0.2em] text-slate-400/65 will-change-transform"
+        className="hidden lg:block absolute left-[2%] top-[52%] font-mono text-xs leading-tight tracking-[0.2em] text-slate-400/65 will-change-transform"
       >
         <div>01011</div>
         <div>011010101</div>
@@ -183,7 +183,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.3"
         data-float="6"
         viewBox="0 0 100 100"
-        className="hidden lg:block absolute left-[19%] top-12 w-20 h-20 text-[var(--lav-300)]/45 will-change-transform"
+        className="block absolute left-[4%] top-28 w-12 h-12 opacity-40 lg:left-[19%] lg:top-12 lg:w-20 lg:h-20 lg:opacity-100 text-[var(--lav-300)]/45 will-change-transform"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
@@ -206,7 +206,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.3"
         data-float="6"
         viewBox="0 0 100 100"
-        className="hidden lg:block absolute right-[6%] top-10 w-20 h-20 text-[var(--lav-300)]/45 will-change-transform"
+        className="block absolute right-[4%] top-24 w-12 h-12 opacity-40 lg:right-[6%] lg:top-10 lg:w-20 lg:h-20 lg:opacity-100 text-[var(--lav-300)]/45 will-change-transform"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
@@ -260,7 +260,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
               <span className="w-2 h-2 bg-slate-300/60 rounded-[1px]" />
             </div>
-            <div className="font-mono text-[10px] text-slate-400 space-y-1.5">
+            <div className="font-mono text-xs text-slate-400 space-y-1.5">
               <div className="flex gap-2">
                 <span className="text-slate-400/75">1</span>
                 <span>
@@ -351,7 +351,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
               <span className="w-2 h-2 bg-slate-300/60 rounded-[1px]" />
             </div>
-            <div className="font-mono text-[10px] text-slate-400 space-y-1.5">
+            <div className="font-mono text-xs text-slate-400 space-y-1.5">
               <div>{'{'}</div>
               <div className="h-1.5 w-24 bg-slate-400/40 ml-3 rounded-[1px]" />
               <div className="h-1.5 w-28 bg-slate-500/40 ml-3 rounded-[1px]" />

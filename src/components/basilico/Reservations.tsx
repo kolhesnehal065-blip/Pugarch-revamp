@@ -42,7 +42,7 @@ export function Reservations() {
               <div>
                 <label
                   htmlFor="basilico-date"
-                  className="block text-[10px] font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
+                  className="block text-xs font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
                 >
                   Date
                 </label>
@@ -57,7 +57,7 @@ export function Reservations() {
               <div>
                 <label
                   htmlFor="basilico-time"
-                  className="block text-[10px] font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
+                  className="block text-xs font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
                 >
                   Time
                 </label>
@@ -81,7 +81,7 @@ export function Reservations() {
               <div>
                 <label
                   htmlFor="basilico-guests"
-                  className="block text-[10px] font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
+                  className="block text-xs font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
                 >
                   Guests
                 </label>
@@ -106,7 +106,7 @@ export function Reservations() {
             <div>
               <label
                 htmlFor="basilico-requests"
-                className="block text-[10px] font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
+                className="block text-xs font-light uppercase tracking-[0.2em] text-[#BDBDBD] mb-2"
               >
                 Special Requests
               </label>

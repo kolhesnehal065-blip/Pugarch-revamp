@@ -203,7 +203,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           transition={{ duration: 0.6, ease: EASE_OUT }}
           className="relative z-10 text-center px-6 py-14"
         >
-          <p className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
+          <p className="text-xs sm:text-xs font-mono font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
             Company Product Suite
           </p>
           <h1
@@ -289,7 +289,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 />
 
                 <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-300 mb-1.5">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-[0.22em] text-zinc-300 mb-1.5">
                     {item.eyebrow}
                   </span>
                   <h2
@@ -302,7 +302,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                     {item.tagline}
                   </p>
 
-                  <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-[11px] text-zinc-300 hidden sm:group-hover:block">
+                  <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-xs text-zinc-300 hidden sm:group-hover:block">
                     {item.bullets.map((b) => (
                       <li key={b} className="truncate">
                         • {b}
@@ -320,7 +320,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
         <div className="rounded-3xl bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-8 sm:p-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-zinc-800 shadow-[0_24px_60px_-15px_rgba(9,9,11,0.35)]">
           <div className="space-y-2 max-w-2xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-zinc-400">
+            <p className="text-xs font-mono uppercase tracking-[0.24em] text-zinc-400">
               Enterprise Deployment
             </p>
             <h2 className="font-jakarta text-2xl sm:text-3xl font-bold tracking-tight">
@@ -374,7 +374,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 <X className="w-4 h-4" />
               </button>
               <div className="absolute bottom-4 left-6 right-6">
-                <span className="inline-block text-[10px] font-mono font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-1">
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.22em] text-zinc-400 mb-1">
                   {selectedProduct.eyebrow}
                 </span>
                 <h2
@@ -393,7 +393,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               </p>
 
               <div className="space-y-2.5">
-                <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
+                <div className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-400">
                   Key Capabilities
                 </div>
                 <ul className="space-y-2">

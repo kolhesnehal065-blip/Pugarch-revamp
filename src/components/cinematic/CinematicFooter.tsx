@@ -626,7 +626,7 @@ export function CinematicFooter({
         </div>
 
         {/* Company disclaimer */}
-        <p className="mx-auto mt-4 max-w-3xl text-center text-[11px] leading-relaxed text-[#292d37]/80">
+        <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-relaxed text-[#292d37]/80">
           PugArch Technology is a private technology service provider
           and is not a government authority.
         </p>

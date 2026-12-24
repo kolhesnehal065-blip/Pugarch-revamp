@@ -23,7 +23,7 @@ export function Footer() {
 
           {/* Column 2: Modules */}
           <div>
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4A95F] mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D4A95F] mb-4">
               Core Modules
             </h3>
             <ul className="space-y-2 text-xs text-[#A0A0A0]">
@@ -36,7 +36,7 @@ export function Footer() {
 
           {/* Column 3: Governance */}
           <div>
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4A95F] mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D4A95F] mb-4">
               Governance
             </h3>
             <ul className="space-y-2 text-xs text-[#A0A0A0]">
@@ -49,7 +49,7 @@ export function Footer() {
 
           {/* Column 4: Contact */}
           <div>
-            <h3 className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4A95F] mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D4A95F] mb-4">
               Contact
             </h3>
             <ul className="space-y-2 text-xs text-[#A0A0A0]">
@@ -60,7 +60,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#A0A0A0]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A0A0A0]">
           <p>© {new Date().getFullYear()} PugArch Facility Management Solution. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Privacy</span>

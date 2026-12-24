@@ -225,7 +225,7 @@ function PillarCard({
               </span>
               <span className={pillar.metaColor}>/</span>
               <span
-                className={`text-[10.5px] font-mono font-semibold tracking-wider uppercase ${pillar.accentText}`}
+                className={`text-xs font-mono font-semibold tracking-wider uppercase ${pillar.accentText}`}
               >
                 {pillar.label}
               </span>
@@ -254,7 +254,7 @@ function PillarCard({
 
         {/* Footer Tag */}
         <div className={`pt-4 border-t ${pillar.dividerClass} flex items-center justify-between`}>
-          <span className={`text-[11px] font-mono font-medium ${pillar.metaColor}`}>
+          <span className={`text-xs font-mono font-medium ${pillar.metaColor}`}>
             {pillar.tag}
           </span>
           <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -474,7 +474,7 @@ export function MissionVisionValues() {
         className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
       >
         <div>
-          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#3F434D]">
+          <div className="inline-flex items-center gap-2.5 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#3F434D]">
             <span className="w-6 h-[1.5px] bg-[#B81020]/75" aria-hidden="true" />
             <span>Core Foundation</span>
           </div>

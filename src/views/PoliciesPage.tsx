@@ -137,7 +137,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             />
 
             <div className="relative z-10 text-center px-6 py-14">
-              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
+              <p className="text-xs sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
                 {currentHero.eyebrow}
               </p>
               <h1
@@ -390,7 +390,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               {/* Left Column: Narrative */}
               <div className="lg:col-span-7 space-y-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
                   {page.sec1Eyebrow}
                 </p>
                 <h2
@@ -414,7 +414,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.08)]">
                   <div className="rounded-[20px] bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-7 sm:p-8 text-white space-y-5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-400">
+                      <span className="text-xs font-mono uppercase tracking-[0.22em] text-zinc-400">
                         {page.darkCardLabel}
                       </span>
                       <Building2 className="w-4 h-4 text-zinc-400" />
@@ -436,7 +436,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
                 <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.08)]">
                   <div className="rounded-[20px] bg-white border border-zinc-200 p-6 sm:p-7 space-y-3">
-                    <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-500">
+                    <span className="text-xs font-mono uppercase tracking-[0.22em] text-zinc-500">
                       {page.lightCardLabel}
                     </span>
                     <ul className="space-y-2 text-sm text-zinc-600">
@@ -455,7 +455,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
                     {page.card1Title}
                   </p>
                   <div className="w-12 h-[1px] bg-zinc-300" />
@@ -468,7 +468,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
                     {page.card2Title}
                   </p>
                   <div className="w-12 h-[1px] bg-zinc-300" />
@@ -483,7 +483,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
           {/* Section 3: Centered Editorial Section */}
           <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
               {page.sec3Eyebrow}
             </p>
             <h2
@@ -568,15 +568,15 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
                 {/* Executive Credentials Strip */}
                 <div className="pt-4 border-t border-[#E9DCEB] flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-[11px] font-mono font-semibold text-[#111315]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-xs font-mono font-semibold text-[#111315]">
                     <Scale className="w-3.5 h-3.5 text-[#B81020]" />
                     Companies Act, 2013 Registered
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-[11px] font-mono font-semibold text-[#111315]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-xs font-mono font-semibold text-[#111315]">
                     <Shield className="w-3.5 h-3.5 text-[#B81020]" />
                     ISO 9001 · 20000-1 · 27001
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-[11px] font-mono font-semibold text-[#3F434D]">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-xs font-mono font-semibold text-[#3F434D]">
                     <MapPin className="w-3.5 h-3.5 text-[#B81020]" />
                     Nagpur HQ · Mumbai
                   </span>
@@ -850,7 +850,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                         </div>
                         Registered Office
                       </div>
-                      <span className="text-[11px] font-mono text-slate-500">Nagpur, Maharashtra</span>
+                      <span className="text-xs font-mono text-slate-500">Nagpur, Maharashtra</span>
                     </div>
                     <div className="text-xs font-semibold text-slate-900 pt-1">
                       PugArch Technology Pvt Ltd
@@ -871,7 +871,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                         </div>
                         Branch Office
                       </div>
-                      <span className="text-[11px] font-mono text-slate-500">Mumbai, Maharashtra</span>
+                      <span className="text-xs font-mono text-slate-500">Mumbai, Maharashtra</span>
                     </div>
                     <div className="text-xs font-semibold text-slate-900 pt-1">
                       PugArch Technology Pvt Ltd
@@ -2437,7 +2437,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                         Simply reply with the word <strong>STOP</strong> to any WhatsApp message you receive
                         from us.
                       </p>
-                      <div className="font-mono text-[11px] text-slate-700 bg-white p-2.5 rounded-xl">
+                      <div className="font-mono text-xs text-slate-700 bg-white p-2.5 rounded-xl">
                         <div>You: STOP</div>
                         <div className="text-emerald-700 mt-0.5">
                           System: You have been unsubscribed from WhatsApp notifications.

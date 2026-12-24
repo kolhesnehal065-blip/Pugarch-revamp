@@ -129,7 +129,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
         <div className="max-w-2xl">
           <span
             data-hero-title
-            className="inline-flex items-center gap-2 rounded-full border border-[#D4A95F]/40 bg-black/50 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E7C98B] backdrop-blur-md mb-5"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4A95F]/40 bg-black/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#E7C98B] backdrop-blur-md mb-5"
           >
             Facility Management Solution
           </span>
@@ -180,7 +180,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               data-hero-card
               className="glass rounded-2xl p-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)]"
             >
-              <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#A0A0A0]">
+              <div className="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-[#A0A0A0]">
                 <span>{label}</span>
                 <Icon className="h-3.5 w-3.5 text-[#D4A95F]" aria-hidden="true" />
               </div>

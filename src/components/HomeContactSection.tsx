@@ -153,7 +153,7 @@ export function HomeContactSection() {
                 {selectedInterests.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-1 rounded-full bg-[#EADCB9]/50 border border-[#5F1536]/20 text-[11px] font-semibold text-[#5F1536]"
+                    className="px-2.5 py-1 rounded-full bg-[#EADCB9]/50 border border-[#5F1536]/20 text-xs font-semibold text-[#5F1536]"
                   >
                     {tag}
                   </span>

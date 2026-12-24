@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { smooth } from '../journey/design';
 import { fragmentShader, vertexShader } from '../journey/Ribbons';
 
-const RIBBON_SEGMENTS = 96;
+const RIBBON_SEGMENTS = 48;
 
 /** [nx (-1..1), ny (-1..1), z, relative half-width] */
 type ProductRibbonKey = [number, number, number, number];
@@ -185,6 +185,8 @@ function ProductsMobileRibbons({ scrollProgress }: { scrollProgress: MutableRefO
     [ribbons],
   );
 
+  const lastUpdate = useRef({ scroll: -1, time: -1 });
+
   useFrame(({ clock, viewport }, delta) => {
     smoothScroll.current = THREE.MathUtils.damp(
       smoothScroll.current,
@@ -193,7 +195,18 @@ function ProductsMobileRibbons({ scrollProgress }: { scrollProgress: MutableRefO
       delta,
     );
     const t = clock.elapsedTime;
-    ribbons.forEach((r) => r.update(smoothScroll.current, t, viewport.width, viewport.height));
+    const needsGeometry =
+      Math.abs(smoothScroll.current - lastUpdate.current.scroll) > 0.001 ||
+      t - lastUpdate.current.time > 0.05;
+    if (needsGeometry) {
+      lastUpdate.current.scroll = smoothScroll.current;
+      lastUpdate.current.time = t;
+      ribbons.forEach((r) => r.update(smoothScroll.current, t, viewport.width, viewport.height));
+    } else {
+      ribbons.forEach((r) => {
+        r.material.uniforms.uTime.value = t;
+      });
+    }
   });
 
   return (
@@ -233,11 +246,11 @@ function ProductsMobileRings({ scrollProgress }: { scrollProgress: MutableRefObj
   return (
     <group ref={groupRef} position={[0, 0, -2.8]}>
       <mesh>
-        <torusGeometry args={[1.65, 0.014, 8, 96]} />
+        <torusGeometry args={[1.65, 0.014, 6, 64]} />
         <meshBasicMaterial color="#ffffff" transparent opacity={0.55} toneMapped={false} />
       </mesh>
       <mesh rotation={[0.24, 0.18, 0]}>
-        <torusGeometry args={[2.35, 0.01, 8, 112]} />
+        <torusGeometry args={[2.35, 0.01, 6, 64]} />
         <meshBasicMaterial color="#ffffff" transparent opacity={0.34} toneMapped={false} />
       </mesh>
     </group>

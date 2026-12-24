@@ -12,16 +12,15 @@ import { quadMatrix } from '../journey/homography';
 import type { Quad } from '../journey/design';
 import { PRODUCTS, type Product } from './data';
 import { MobileStage } from '../motion/MobileStage';
-import { PORTRAIT_QUERY } from '../journey/portrait';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
 const MobileProductsCanvas = dynamic(() => import('./MobileProductsCanvas'), { ssr: false });
-
+const PORTRAIT_QUERY = '(orientation: portrait)';
 const HEADER = 73;
-const CARD_W = 300;
-const CARD_H = 170;
+const CARD_W = 328;
+const CARD_H = 188;
 
 const ICONS: Record<Product['icon'], string> = {
   pin: 'M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z',
@@ -39,18 +38,18 @@ function CardBody({ product }: { product: Product }) {
         <path d={ICONS[product.icon]} />
       </svg>
       <span className="block min-w-0">
-        <span className="block text-[18px] font-bold leading-[21px] text-[#0b0b0f]">
+        <span className="block text-[20px] font-bold leading-[24px] text-[#0b0b0f]">
           {product.title[0]}<br />{product.title[1]}
         </span>
-        <span className="mt-2 block text-[12.5px] text-[#22232a]">{product.tagline}</span>
-        <span data-p-desc className="mt-2 block text-[11.5px] leading-[15px] text-[#474953]">{product.description}</span>
+        <span className="mt-2 block text-[14px] font-medium text-[#22232a]">{product.tagline}</span>
+        <span data-p-desc className="mt-2 block text-[13.5px] leading-[18px] text-[#474953]">{product.description}</span>
       </span>
     </>
   );
 }
 
 const glass =
-  'border border-[#A574C8]/80 bg-gradient-to-br from-white/80 via-[#F7F3F5]/72 to-[#E9DCEB]/45 backdrop-blur-md shadow-[0_20px_40px_-20px_rgba(75,46,131,0.28),inset_0_0_20px_rgba(255,255,255,0.75)]';
+  'border border-[#A574C8]/80 bg-gradient-to-br from-white/92 via-[#F7F3F5]/88 to-[#E9DCEB]/78 shadow-[0_20px_40px_-20px_rgba(75,46,131,0.28),inset_0_0_20px_rgba(255,255,255,0.75)]';
 
 interface Props {
   onNavigate: (route: RouteKey) => void;
@@ -95,22 +94,8 @@ export function ProductsJourney({ onNavigate }: Props) {
     if (!cinematic || !el || !root) return;
     const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
     resize.observe(el);
-    // Mount WebGL only when the section is close, and pause it when it is not.
-    // Portrait: each island stands just above its own card.
-    const measure = () => {
-      if (!portrait) return;
-      anchors.current = Array.from(el.querySelectorAll<HTMLElement>('[data-p-slot]')).map((slot) => [
-        slot.offsetLeft + slot.offsetWidth / 2,
-        slot.offsetTop + slot.offsetHeight * 0.74,
-      ]);
-      const first = el.querySelector<HTMLElement>('[data-p-slot]');
-      if (first) anchors.current[4] = [el.clientWidth / 2, first.offsetTop + first.offsetHeight * 0.16];
-    };
-    measure();
-    resize.observe(el);
-    const layout = new ResizeObserver(measure);
-    layout.observe(el);
-    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' });
+    // Mount WebGL early when the section is approaching, and pause it when it is not.
+    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '1000px' });
     near.observe(root);
 
     const ctx = gsap.context(() => {
@@ -139,7 +124,6 @@ export function ProductsJourney({ onNavigate }: Props) {
 
     return () => {
       resize.disconnect();
-      layout.disconnect();
       near.disconnect();
       ctx.revert();
       progress.current = 0;
@@ -257,6 +241,22 @@ export function ProductsJourney({ onNavigate }: Props) {
         </div>
       ) : (
         <div data-mobile-stage-host className="relative px-5 py-16 sm:py-20 text-center overflow-x-clip">
+          <style>{`
+            @keyframes p-mob-sheen {
+              0% { transform: translateX(-140%) skewX(-18deg); }
+              42%, 100% { transform: translateX(340%) skewX(-18deg); }
+            }
+            @keyframes p-mob-bob {
+              0%, 100% { transform: translate3d(0, 0, 0); }
+              50% { transform: translate3d(0, -5px, 0); }
+            }
+            .p-mob-sheen { animation: p-mob-sheen 7s ease-in-out infinite; }
+            .p-mob-bob { animation: p-mob-bob 6s ease-in-out infinite; }
+            .p-mob-bob-delay { animation: p-mob-bob 6.6s ease-in-out infinite; animation-delay: 1.4s; }
+            @media (prefers-reduced-motion: reduce) {
+              .p-mob-sheen, .p-mob-bob, .p-mob-bob-delay { animation: none; }
+            }
+          `}</style>
           {/* Orbital rings, chrome ribbons and cubes, driven by scroll */}
           <MobileStage Canvas={MobileProductsCanvas} />
           <motion.div
@@ -268,23 +268,24 @@ export function ProductsJourney({ onNavigate }: Props) {
           >
             {heading}
           </motion.div>
-          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2 [perspective:900px]">
             {PRODUCTS.map((product, i) => (
               <motion.button
                 key={product.key}
                 type="button"
                 onClick={() => setSelected(product)}
-                initial={prefersReduced ? undefined : { opacity: 0, y: 24, scale: 0.98 }}
-                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                initial={prefersReduced ? undefined : { opacity: 0, y: 28, rotateX: 10, scale: 0.97 }}
+                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, rotateX: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-                transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`${glass} group relative flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/70`}
+                whileTap={prefersReduced ? undefined : { scale: 0.975 }}
+                transition={{ duration: 0.58, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                className={`${glass} ${i % 2 === 0 ? 'p-mob-bob' : 'p-mob-bob-delay'} group relative overflow-hidden flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/95`}
               >
+                <span aria-hidden="true" className="p-mob-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
                 <CardBody product={product} />
                 <ChevronRight
                   aria-hidden="true"
-                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-slate-900"
+                  className="ml-auto mt-1 h-4 w-4 shrink-0 text-[#502870]/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#B81020]"
                 />
               </motion.button>
             ))}

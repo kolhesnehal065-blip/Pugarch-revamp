@@ -200,7 +200,7 @@ export function AboutPartnerShowcase() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       {/* Right Editorial Copy */}
       <div ref={copyColRef} className="lg:col-span-6 lg:order-2 space-y-5">
-        <div className="inline-flex items-center gap-3 text-[11px] font-mono font-semibold tracking-[0.2em] uppercase text-[#3F434D]">
+        <div className="inline-flex items-center gap-3 text-xs font-mono font-semibold tracking-[0.2em] uppercase text-[#3F434D]">
           <span
             ref={eyebrowLineRef}
             className="h-[1.5px] w-7 bg-[#B81020]/75"
@@ -352,7 +352,7 @@ export function AboutPartnerShowcase() {
             <span className="font-script font-bold text-xl sm:text-2xl text-[#B81020] leading-none">
               PugArch
             </span>
-            <span className="text-[8.5px] font-mono uppercase tracking-[0.18em] text-[#8C7A6B] mt-1.5">
+            <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#8C7A6B] mt-1.5">
               Core Stack
             </span>
           </div>
@@ -387,11 +387,11 @@ export function AboutPartnerShowcase() {
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-display font-bold text-[10px] sm:text-xs leading-tight sm:truncate">
+                    <div className="font-display font-bold text-xs sm:text-xs leading-tight sm:truncate">
                       {node.label}
                     </div>
                     <div
-                      className={`max-sm:hidden text-[9.5px] leading-tight mt-0.5 truncate ${
+                      className={`max-sm:hidden text-xs leading-tight mt-0.5 truncate ${
                         isActive ? 'text-[#E9DCEB]' : 'text-[#3F434D]'
                       }`}
                     >

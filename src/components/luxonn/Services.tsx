@@ -34,7 +34,7 @@ export function Services() {
     <section id="luxonn-services" className="relative w-full py-24 bg-[#111111]">
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-2xl mb-14">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
+          <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
             Smart Operations
           </span>
           <h2 className="mt-2 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.1em] text-white leading-none">

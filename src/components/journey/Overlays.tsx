@@ -169,6 +169,9 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
           color: '#502870',
         })}
       >
+        <span aria-hidden="true" style={{ color: '#B81020', marginRight: 8 }}>
+        ✦
+        </span>
         {ABOUT_COPY.eyebrow}
       </div>
       <div aria-hidden="true" style={at(280, 228, { width: 178, height: 1, background: 'linear-gradient(90deg, rgba(188,166,255,0.6), transparent)' })} />
@@ -241,8 +244,8 @@ export const WORK_SECTOR_ICONS: Record<IndustryIconKey, ReactNode> = {
 };
 
 /** Each panel is authored flat at this size, then projected onto its reference quad. */
-const PANEL_W = 360;
-const PANEL_H = 200;
+const PANEL_W = 432;
+const PANEL_H = 232;
 
 function FoundationPanel({ quad, index }: { quad: Quad; index: number }) {
   const panel = FOUNDATION_COPY.panels[index];
@@ -252,27 +255,26 @@ function FoundationPanel({ quad, index }: { quad: Quad; index: number }) {
       <article
         style={{
           position: 'absolute', left: 0, top: 0, width: PANEL_W, height: PANEL_H, transformOrigin: '0 0',
-          transform: quadMatrix(PANEL_W, PANEL_H, local), boxSizing: 'border-box', borderRadius: 14,
+          transform: quadMatrix(PANEL_W, PANEL_H, local), boxSizing: 'border-box', borderRadius: 16,
+          overflow: 'hidden',
           border: '1.5px solid #A574C8',
           background: 'linear-gradient(135deg,rgba(245,242,255,.82),rgba(221,208,255,.55) 55%,rgba(255,255,255,.78))',
           backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
           boxShadow: '0 24px 42px -18px rgba(75,46,131,.26), inset 0 0 18px rgba(255,255,255,.78)',
         }}
       >
-        <div style={{ position: 'absolute', left: 48, top: 44, width: 58, height: 58, borderRadius: 12, background: 'linear-gradient(135deg, #502870, #B81020)', display: 'grid', placeItems: 'center', boxShadow: '0 10px 20px -8px rgba(75,46,131,.45)' }}>
-          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="#fff" strokeWidth="2" aria-hidden="true">
+        <div style={{ position: 'absolute', left: 30, top: 42, width: 60, height: 60, borderRadius: 14, background: 'linear-gradient(135deg, #502870, #B81020)', display: 'grid', placeItems: 'center', boxShadow: '0 10px 20px -8px rgba(75,46,131,.45)' }}>
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#fff" strokeWidth="2" aria-hidden="true">
             {ICONS[panel.icon]}
           </svg>
         </div>
-        <h3 style={{ position: 'absolute', left: 128, top: 56, margin: 0, font: `700 25px/30px ${BODY_FONT}`, color: INK, whiteSpace: 'nowrap' }}>
+        <h3 style={{ position: 'absolute', left: 110, right: 26, top: 42, margin: 0, font: `700 29px/33px ${BODY_FONT}`, color: INK }}>
           {panel.title}
         </h3>
-        <p style={{ position: 'absolute', left: 128, top: 96, margin: 0, font: `400 13px/20px ${BODY_FONT}`, letterSpacing: -0.2, color: '#15161b', whiteSpace: 'nowrap' }}>
-          {panel.lines.map((l) => (
-            <span key={l} style={{ display: 'block' }}>{l}</span>
-          ))}
+        <p style={{ position: 'absolute', left: 110, right: 26, top: 86, margin: 0, font: `400 18px/26px ${BODY_FONT}`, letterSpacing: -0.15, color: '#15161b' }}>
+          {panel.lines.join(' ')}
         </p>
-        <div aria-hidden="true" style={{ position: 'absolute', left: 128, top: 172, width: 32, height: 2, background: '#B81020' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', left: 110, bottom: 28, width: 40, height: 3, background: '#B81020' }} />
       </article>
     </div>
   );
@@ -365,8 +367,8 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
       <div className="w-full max-w-[1260px] flex flex-col items-center">
         {/* Header Group */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/80 border border-[var(--lav-100)] px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] font-semibold text-[#111315] whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(75,46,131,0.12)] backdrop-blur-md">
-            <span aria-hidden="true" className="text-[9px] text-[var(--lav-700)]">✦</span>
+          <div className="mb-4 inline-flex items-center justify-center gap-2 rounded-full bg-white/80 border border-[var(--lav-100)] px-4 py-1.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#111315] whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(75,46,131,0.12)] backdrop-blur-md">
+            <span aria-hidden="true" className="text-xs text-[var(--lav-700)]">✦</span>
             <span>Industries</span>
           </div>
 
@@ -460,10 +462,10 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
 
                 {/* Text */}
                 <span className="relative z-10 flex-1 min-w-0">
-                  <span className="block text-[15.5px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug truncate">
+                  <span className="block text-[18px] font-semibold tracking-[-0.015em] text-slate-900 leading-snug truncate">
                     {industry.name}
                   </span>
-                  <span className="block text-[13px] font-normal leading-[1.4] text-slate-500 group-hover:text-slate-600 transition-colors mt-0.5 truncate">
+                  <span className="block text-[14.5px] font-normal leading-[1.4] text-slate-500 group-hover:text-slate-600 transition-colors mt-0.5 truncate">
                     {industry.subtitle}
                   </span>
                 </span>
@@ -508,7 +510,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
               <span>Featured: {leadPortal.name}</span>
-              <span className="font-mono text-[11px] text-slate-400">({leadPortal.domain})</span>
+              <span className="font-mono text-xs text-slate-400">({leadPortal.domain})</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}

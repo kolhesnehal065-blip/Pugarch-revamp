@@ -172,7 +172,7 @@ export function Hero({ viewportHeightPx, onNavigateSection }: HeroProps) {
               aria-hidden="true"
             />
             <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/10 bg-[#070707]/60 px-4 py-3 backdrop-blur-md shadow-[0_0_30px_rgba(217,163,95,0.1)]">
-              <div className="text-[10px] uppercase tracking-[0.22em] text-[#D9A35F]">
+              <div className="text-xs uppercase tracking-[0.22em] text-[#D9A35F]">
                 Live Workforce Sync
               </div>
               <div className="mt-1 font-serif text-sm text-white">
