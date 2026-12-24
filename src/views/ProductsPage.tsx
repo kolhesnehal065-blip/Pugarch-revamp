@@ -211,7 +211,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             className="text-5xl sm:text-6xl md:text-7xl font-light tracking-[-0.02em] leading-none"
           >
             <span className="text-white">Our </span>
-            <span className="text-[#E0506A]">Products</span>
+            <span className="text-[#E0506A]">Work</span>
           </h1>
         </motion.div>
       </section>

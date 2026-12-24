@@ -25,13 +25,6 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
   const productsRef = useRef<HTMLElement>(null);
   const clientsRef = useRef<HTMLElement>(null);
 
-  const scrollToSection = (sectionId: string) => {
-    document.getElementById(sectionId)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    });
-  };
-
   return (
     <main className="relative z-10 overflow-x-clip">
       {/* Hero -> About Us -> Core Foundation -> Our Work as one seamless scroll-driven Three.js 3D journey */}
@@ -41,8 +34,8 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       />
       <CinematicJourney
         onLoadStage={onJourneyStage}
-        onWork={() => onNavigate('work')}
-        onAbout={() => scrollToSection('home-about')}
+        onWork={() => onNavigate('products')}
+        onAbout={() => onNavigate('legal-about')}
         onOpenSandbox={(proto) => {
           onSelectPrototype(proto);
           onNavigate('work');

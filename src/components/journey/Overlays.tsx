@@ -17,6 +17,9 @@ export const BODY_FONT = 'var(--font-inter), "Inter", system-ui, sans-serif';
 const INK = '#08080a';
 
 export interface Actions {
+
+
+  
   onWork: () => void;
   onAbout: () => void;
   onOpenSandbox?: (proto: PrototypeKey) => void;

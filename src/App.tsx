@@ -25,7 +25,6 @@ import { HomePage } from './views/HomePage';
 const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
 const ProductsPage = dynamic(() => import('./views/ProductsPage').then((m) => m.ProductsPage));
 const ServicesPage = dynamic(() => import('./views/ServicesPage').then((m) => m.ServicesPage));
-const WorkPage = dynamic(() => import('./views/WorkPage').then((m) => m.WorkPage));
 const BlogsPage = dynamic(() => import('./views/BlogsPage').then((m) => m.BlogsPage));
 const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.ContactPage));
 const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
@@ -540,13 +539,7 @@ export default function App() {
           {route === 'about' && <AboutPage onNavigate={navigate} />}
           {route === 'products' && <ProductsPage onNavigate={navigate} />}
           {route === 'services' && <ServicesPage onNavigate={navigate} />}
-          {route === 'work' && (
-            <WorkPage
-              activeProto={activeProto}
-              onSelectPrototype={(proto) => setActiveProto(proto)}
-              onNavigate={navigate}
-            />
-          )}
+          
           {route === 'blogs' && <BlogsPage onNavigate={navigate} />}
           {route === 'contact' && <ContactPage onNavigate={navigate} />}
           {(route === 'legal-about' ||

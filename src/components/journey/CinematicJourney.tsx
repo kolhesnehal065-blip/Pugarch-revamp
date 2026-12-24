@@ -212,12 +212,9 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
 
   useJourneyTimeline(cinematic === true, header, refs);
 
-  const scrollToAbout = () => {
-    document.getElementById('home-about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
   const handlers: Actions = {
     onWork: actions.onWork,
-    onAbout: scrollToAbout,
+    onAbout: actions.onAbout,
     onOpenSandbox: actions.onOpenSandbox,
   };
 
