@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { Quad, toWorld, ZONES } from './design';
 import { GlassPanel } from './GlassPanel';
 import type { JourneyState } from './journey';
+import { PORTRAIT_SQUEEZE } from './portrait';
 
 /** Dark foreground slabs along the bottom corners of the approved design. */
 const SLABS: { quad: Quad; z: number; color: string; opacity: number }[] = [
@@ -39,7 +40,7 @@ export function FoundationWorld({ journey }: { journey: MutableRefObject<Journey
     if (root.current) root.current.visible = s > 1.4 && s < 2.9;
   });
   return (
-    <group ref={root} position={ZONES[2]}>
+    <group ref={root} position={ZONES[2]} scale={[journey.current.portrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
       {SLABS.map((slab, i) => (
         <GlassPanel key={i} quad={slab.quad} z={slab.z} color={slab.color} opacity={slab.opacity} />
       ))}

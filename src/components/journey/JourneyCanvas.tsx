@@ -42,7 +42,7 @@ export default function JourneyCanvas({
     <Canvas
       frameloop={active ? 'always' : 'never'}
       flat
-      dpr={[1, 1.75]}
+      dpr={[1, journey.current.portrait ? 1.5 : 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, near: 0.1, far: 90, position: [0, 0, CAMERA_D] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}

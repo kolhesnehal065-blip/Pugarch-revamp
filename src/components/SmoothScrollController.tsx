@@ -6,6 +6,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+// Showing/hiding the mobile address bar must not recalculate triggers mid-swipe.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * Global smooth momentum scrolling via Lenis, synced to GSAP's ticker and ScrollTrigger.
@@ -13,6 +15,23 @@ gsap.registerPlugin(ScrollTrigger);
  * native scrolling inside modal dialogs and nested scrollable containers.
  */
 export function SmoothScrollController() {
+  // Trigger positions go stale when the page height changes (layout swaps, late content).
+  useEffect(() => {
+    let timer = 0;
+    let height = document.body.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      if (document.body.offsetHeight === height) return;
+      height = document.body.offsetHeight;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(true), 200);
+    });
+    observer.observe(document.body);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

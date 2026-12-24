@@ -9,7 +9,7 @@ import { Laptop } from './Laptop';
 import { OrbitPanels } from './OrbitPanels';
 
 /** The glowing orbital rings around the laptop. */
-function Rings() {
+function Rings({ scale }: { scale: number }) {
   const ref = useRef<THREE.Group>(null);
   const geometries = useMemo(
     () => [
@@ -26,7 +26,7 @@ function Rings() {
     });
   });
   return (
-    <group ref={ref} position={toWorld(1185, 480, -1)}>
+    <group ref={ref} position={toWorld(1185, 480, -1)} scale={scale}>
       {geometries.map((g, i) => (
         <mesh key={i} geometry={g} rotation={[-1.17 + i * 0.05, 0.08 * i, -0.1]}>
           <meshBasicMaterial color={i === 0 ? '#B81020' : i === 1 ? '#E0506A' : '#A574C8'} transparent opacity={0.7 - i * 0.14} toneMapped={false} />
@@ -44,7 +44,7 @@ export function AboutWorld({ journey }: { journey: MutableRefObject<JourneyState
   });
   return (
     <group ref={root} position={ZONES[1]}>
-      <Rings />
+      <Rings scale={journey.current.portrait ? 0.66 : 1} />
       <Laptop journey={journey} />
       <OrbitPanels journey={journey} />
     </group>

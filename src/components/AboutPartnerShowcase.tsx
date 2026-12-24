@@ -366,16 +366,17 @@ export function AboutPartnerShowcase() {
               <motion.div
                 key={node.id}
                 onMouseEnter={() => setActiveNode(node.id)}
+                onClick={() => setActiveNode(node.id)}
                 onMouseLeave={() => setActiveNode(null)}
                 whileHover={{ y: -2, scale: 1.03 }}
                 transition={{ duration: 0.2 }}
-                className={`absolute z-20 ${node.position} max-w-[144px] sm:max-w-[164px] rounded-2xl px-2.5 py-2 sm:px-3 sm:py-2.5 backdrop-blur-md border transition-all duration-200 cursor-default ${
+                className={`absolute z-20 ${node.position} max-sm:w-[92px] sm:max-w-[164px] rounded-2xl px-1.5 py-2 sm:px-3 sm:py-2.5 backdrop-blur-md border transition-all duration-200 cursor-default ${
                   isActive
                     ? 'bg-[#B81020] border-[#B81020] text-[#FFFFFF] shadow-[0_16px_36px_-10px_rgba(100,27,52,0.40)]'
                     : 'bg-[#FFFFFF]/92 border-[#E9DCEB] text-[#111315] shadow-[0_12px_28px_-12px_rgba(26,17,21,0.12)]'
                 }`}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 max-sm:flex-col max-sm:gap-1 max-sm:text-center">
                   <div
                     className={`w-6 h-6 sm:w-7 sm:h-7 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                       isActive
@@ -386,11 +387,11 @@ export function AboutPartnerShowcase() {
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-display font-bold text-[11px] sm:text-xs leading-tight truncate">
+                    <div className="font-display font-bold text-[10px] sm:text-xs leading-tight sm:truncate">
                       {node.label}
                     </div>
                     <div
-                      className={`text-[9.5px] leading-tight mt-0.5 truncate ${
+                      className={`max-sm:hidden text-[9.5px] leading-tight mt-0.5 truncate ${
                         isActive ? 'text-[#E9DCEB]' : 'text-[#3F434D]'
                       }`}
                     >
@@ -401,6 +402,10 @@ export function AboutPartnerShowcase() {
               </motion.div>
             );
           })}
+          {/* Phones: node subtitles don't fit inside the orbit, so a tap shows them here. */}
+          <p aria-live="polite" className="sm:hidden absolute inset-x-0 top-full pt-2 text-center text-xs text-[#3F434D]">
+            {ORBIT_NODES.find((n) => n.id === activeNode)?.sub ?? 'Tap a capability for details'}
+          </p>
         </div>
       </div>
     </div>

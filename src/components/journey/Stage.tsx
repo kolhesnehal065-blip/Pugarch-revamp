@@ -4,14 +4,19 @@ import { useEffect, useRef, type MutableRefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { CAMERA_D, FRAME_H, FRAME_W, smooth, ZONES } from './design';
+import { CAMERA_D, FRAME_H, FRAME_W, smooth, toWorld, ZONES } from './design';
 import type { JourneyState } from './journey';
+import { PORTRAIT_FOCUS } from './portrait';
 
 /** Scroll-controlled camera. At s = 0, 1, 2, 3 it frames each composition exactly. */
 export function CameraRig({ journey }: { journey: MutableRefObject<JourneyState> }) {
   const parallax = useRef({ x: 0, y: 0 });
   useFrame(({ camera, size }, delta) => {
     const cam = camera as THREE.PerspectiveCamera;
+    if (journey.current.portrait) {
+      framePortrait(cam, size, journey.current);
+      return;
+    }
     const scale = Math.min(size.width / FRAME_W, size.height / FRAME_H);
     const visibleHeight = size.height / scale / 100;
     const fov = THREE.MathUtils.radToDeg(2 * Math.atan(visibleHeight / 2 / CAMERA_D));
@@ -42,6 +47,38 @@ export function CameraRig({ journey }: { journey: MutableRefObject<JourneyState>
     );
   });
   return null;
+}
+
+/** Fits each scene's focus area into the space left under its text. */
+function framePortrait(cam: THREE.PerspectiveCamera, size: { width: number; height: number }, state: JourneyState) {
+  const max = ZONES.length - 1;
+  const s = Math.min(max, Math.max(0, state.s));
+  const from = Math.min(max - 1, Math.floor(s));
+  const t = smooth(0, 1, s - from);
+  const view = (i: number) => {
+    const f = PORTRAIT_FOCUS[i];
+    const top = state.tops?.[i] ?? 0;
+    const scale = Math.min(size.width / f.w, Math.max(160, size.height - top) / f.h);
+    const world = toWorld(f.cx, f.cy);
+    return {
+      x: ZONES[i][0] + world[0],
+      y: ZONES[i][1] + world[1] + top / 2 / scale / 100,
+      z: ZONES[i][2] + CAMERA_D,
+      fov: THREE.MathUtils.radToDeg(2 * Math.atan(size.height / scale / 200 / CAMERA_D)),
+    };
+  };
+  const a = view(from);
+  const b = view(from + 1);
+  const mix = THREE.MathUtils.lerp;
+  const fov = mix(a.fov, b.fov, t);
+  if (Math.abs(cam.fov - fov) > 0.001) {
+    cam.fov = fov;
+    cam.updateProjectionMatrix();
+  }
+  const dip = Math.sin(t * Math.PI) * -0.6;
+  const drift = state.s >= 2.95 ? -state.workScroll * 0.28 : 0;
+  cam.position.set(mix(a.x, b.x, t), mix(a.y, b.y, t) + dip + drift, mix(a.z, b.z, t));
+  cam.lookAt(cam.position.x, cam.position.y + dip * 0.4, cam.position.z - CAMERA_D);
 }
 
 /** White studio lighting plus a generated environment map for chrome and glass reflections. */

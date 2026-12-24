@@ -24,7 +24,6 @@ export function TiltCard({ children, className = '', onClick, cursorPill }: Tilt
     const card = cardRef.current;
     if (!card) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
 
     gsap.set(card, { transformPerspective: 1000, transformStyle: 'preserve-3d' });
     rotXTo.current = gsap.quickTo(card, 'rotationX', { duration: 0.32, ease: 'power3.out' });
@@ -36,7 +35,7 @@ export function TiltCard({ children, className = '', onClick, cursorPill }: Tilt
     };
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const card = cardRef.current;
     if (!card || !rotXTo.current || !rotYTo.current || !yTo.current) return;
 
@@ -65,8 +64,12 @@ export function TiltCard({ children, className = '', onClick, cursorPill }: Tilt
   return (
     <div
       ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      // Mouse follows the cursor; a finger tilts the card while pressed.
+      onPointerDown={handleMouseMove}
+      onPointerMove={handleMouseMove}
+      onPointerUp={(e) => e.pointerType !== 'mouse' && handleMouseLeave()}
+      onPointerCancel={handleMouseLeave}
+      onPointerLeave={handleMouseLeave}
       onClick={onClick}
       data-cursor-pill={cursorPill}
       className={`tilt-3d-card bento-spotlight-card ${className}`}

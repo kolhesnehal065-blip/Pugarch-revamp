@@ -8,6 +8,8 @@ import { clamp01, FOUNDATION_PANELS, FRAME_H, FRAME_W, HEADER_IN_REF, smooth } f
 import type { JourneyState } from './journey';
 import { AboutCopy, FoundationCopy, HeroCopy, WorkCopy, type Actions } from './Overlays';
 import { StackedSections } from './StackedSections';
+import { PORTRAIT_QUERY } from './portrait';
+import { PortraitAbout, PortraitFoundation, PortraitHero, PortraitWork } from './PortraitOverlays';
 import { STOPS, useJourneyTimeline } from './useJourneyTimeline';
 import type { IndustryKey } from '../../data/pugarchData';
 
@@ -39,7 +41,10 @@ export interface CinematicJourneyProps extends Actions {
 }
 
 export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyProps) {
-  const [cinematic, setCinematic] = useState<boolean | null>(null);
+  const [mode, setMode] = useState<'wide' | 'portrait' | 'stacked' | null>(null);
+  const cinematic = mode === null ? null : mode !== 'stacked';
+  const portrait = mode === 'portrait';
+  const [header, setHeader] = useState(HEADER);
   const [active, setActive] = useState(true);
   const [scale, setScale] = useState(1);
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryKey>('government');
@@ -93,13 +98,32 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
 
   // Choose the cinematic or the simplified experience.
   useEffect(() => {
-    const queries = [window.matchMedia(DESKTOP), window.matchMedia(REDUCED)];
+    const queries = [DESKTOP, REDUCED, PORTRAIT_QUERY].map((q) => window.matchMedia(q));
     const webgl = hasWebGL();
-    const decide = () => setCinematic(webgl && queries[0].matches && !queries[1].matches);
+    const decide = () => {
+      const [desktop, reduced, upright] = queries.map((q) => q.matches);
+      const next = !webgl || reduced ? 'stacked' : desktop ? 'wide' : upright ? 'portrait' : 'stacked';
+      journey.current.portrait = next === 'portrait';
+      setHeader(next === 'portrait' ? (document.querySelector('header')?.offsetHeight ?? HEADER) : HEADER);
+      setMode(next);
+    };
     decide();
     queries.forEach((q) => q.addEventListener('change', decide));
     return () => queries.forEach((q) => q.removeEventListener('change', decide));
   }, []);
+
+  // Portrait: tell the camera how much room the text takes above each scene.
+  useEffect(() => {
+    if (!portrait) return;
+    const blocks = [hero, about].map((r) => r.current?.querySelector<HTMLElement>('[data-scene-text]') ?? null);
+    const measure = () => {
+      journey.current.tops = blocks.map((b) => (b ? b.offsetTop + b.offsetHeight : 0));
+    };
+    const observer = new ResizeObserver(measure);
+    blocks.forEach((b) => b && observer.observe(b));
+    measure();
+    return () => observer.disconnect();
+  }, [portrait]);
 
   // Fit the 1672 x 875 reference frame inside the stage, stop rendering off screen.
   useEffect(() => {
@@ -123,7 +147,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
 
   // Gentle independent 3D hover/float for Foundation panels AND Scene 4 (Our Work) floating cards + top->bottom scroll travel.
   useEffect(() => {
-    if (!cinematic || !active) return;
+    if (mode !== 'wide' || !active) return;
     let raf = 0;
     const loop = (now: number) => {
       const t = now / 1000;
@@ -184,9 +208,9 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [cinematic, active, selectedIndustry]);
+  }, [mode, active, selectedIndustry]);
 
-  useJourneyTimeline(cinematic === true, HEADER, refs);
+  useJourneyTimeline(cinematic === true, header, refs);
 
   const scrollToAbout = () => {
     document.getElementById('home-about')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -205,11 +229,14 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
     );
   }
 
+  // svh keeps the scroll length steady while a phone's address bar shows and hides.
+  const unit = portrait ? 'svh' : 'vh';
+
   return (
     <div
       ref={track}
       className={`${archivo.variable} relative`}
-      style={{ height: `calc(920vh - ${HEADER}px)` }}
+      style={{ height: `calc(920${unit} - ${header}px)` }}
     >
       {/* Scroll target for the About navigation link: the point where scene 2 rests. */}
       <div
@@ -217,9 +244,9 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((920vh - ${HEADER}px - (100svh - ${HEADER}px)) * ${STOPS[1]})`,
+          top: `calc((920${unit} - ${header}px - (100svh - ${header}px)) * ${STOPS[1]})`,
           height: 1,
-          scrollMarginTop: HEADER,
+          scrollMarginTop: header,
         }}
       />
       {/* Scroll target for Our Work: the point where scene 4 rests. */}
@@ -228,9 +255,9 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((920vh - ${HEADER}px - (100svh - ${HEADER}px)) * ${STOPS[3]})`,
+          top: `calc((920${unit} - ${header}px - (100svh - ${header}px)) * ${STOPS[3]})`,
           height: 1,
-          scrollMarginTop: HEADER,
+          scrollMarginTop: header,
         }}
       />
       {/* CSS sticky (not ScrollTrigger pinning): App's animated route wrapper is transformed. */}
@@ -238,35 +265,49 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         ref={stage}
         className="sticky overflow-hidden"
         style={{
-          top: HEADER,
-          height: `calc(100svh - ${HEADER}px)`,
+          top: header,
+          height: `calc(100svh - ${header}px)`,
           background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F7F3F5 40%, #E5DAFF 78%, #D4C3FF 100%)',
         }}
       >
-        {cinematic && <JourneyCanvas journey={journey} active={active} onStage={handleCanvasStage} />}
-        <div
-          style={{
-            position: 'absolute', left: '50%', top: '50%', width: FRAME_W, height: FRAME_H,
-            transform: `translate(-50%, -50%) scale(${scale})`, pointerEvents: 'none',
-            visibility: cinematic ? 'visible' : 'hidden',
-          }}
-        >
-          <div className="[&_button]:pointer-events-auto">
-            <HeroCopy ref={hero} {...handlers} />
-          </div>
-          <div className="[&_button]:pointer-events-auto">
-            <AboutCopy ref={about} {...handlers} />
-          </div>
-          <FoundationCopy ref={foundation} />
-          <div className="[&_button]:pointer-events-auto [&_a]:pointer-events-auto">
-            <WorkCopy
+        {cinematic && <JourneyCanvas key={mode} journey={journey} active={active} onStage={handleCanvasStage} />}
+        {portrait ? (
+          <>
+            <PortraitHero ref={hero} {...handlers} />
+            <PortraitAbout ref={about} {...handlers} />
+            <PortraitFoundation ref={foundation} />
+            <PortraitWork
               ref={work}
               selectedIndustry={selectedIndustry}
               onSelectIndustry={setSelectedIndustry}
               {...handlers}
             />
+          </>
+        ) : (
+          <div
+            style={{
+              position: 'absolute', left: '50%', top: '50%', width: FRAME_W, height: FRAME_H,
+              transform: `translate(-50%, -50%) scale(${scale})`, pointerEvents: 'none',
+              visibility: cinematic ? 'visible' : 'hidden',
+            }}
+          >
+            <div className="[&_button]:pointer-events-auto">
+              <HeroCopy ref={hero} {...handlers} />
+            </div>
+            <div className="[&_button]:pointer-events-auto">
+              <AboutCopy ref={about} {...handlers} />
+            </div>
+            <FoundationCopy ref={foundation} />
+            <div className="[&_button]:pointer-events-auto [&_a]:pointer-events-auto">
+              <WorkCopy
+                ref={work}
+                selectedIndustry={selectedIndustry}
+                onSelectIndustry={setSelectedIndustry}
+                {...handlers}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
       {/* Soft bottom seam blend into ProductsJourney */}
       <div

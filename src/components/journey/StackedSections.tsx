@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ABOUT_COPY, FOUNDATION_COPY, HERO_COPY } from './content';
 import { PROJECT_PANELS } from './design';
@@ -10,6 +11,9 @@ import {
   type IndustryKey,
   getPortalsForIndustry,
 } from '../../data/pugarchData';
+import { MobileStage } from '../motion/MobileStage';
+
+const MobileJourneyCanvas = dynamic(() => import('./MobileJourneyCanvas'), { ssr: false });
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -47,6 +51,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
 
   return (
     <div
+      data-mobile-stage-host
       className="relative overflow-x-clip text-[#08080a]"
       style={{
         fontFamily: BODY_FONT,
@@ -73,6 +78,9 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
           .m-float-a, .m-float-b, .m-ring { animation: none; }
         }
       `}</style>
+
+      {/* Chrome ribbons, cubes and arcs, driven by scroll */}
+      <MobileStage Canvas={MobileJourneyCanvas} />
 
       {/* Ambient GPU-only floating studio accents */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -311,7 +319,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedIndustry(industry.id)}
-                className={`relative shrink-0 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer focus:outline-none transition-colors ${
+                className={`relative shrink-0 rounded-full px-4 py-2 pointer-coarse:min-h-11 text-xs font-semibold cursor-pointer focus:outline-none transition-colors ${
                   active
                     ? 'text-white'
                     : 'border border-white/90 bg-white/60 text-[#23252c] backdrop-blur-sm'
@@ -362,7 +370,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
                     href={portal.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#08080a] px-4 py-2 text-xs font-semibold text-white active:scale-[0.97] transition-transform"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#08080a] px-4 py-2 pointer-coarse:min-h-11 text-xs font-semibold text-white active:scale-[0.97] transition-transform"
                   >
                     <span>Visit Portal</span>
                     <span aria-hidden="true">↗</span>
@@ -371,7 +379,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
                     <button
                       type="button"
                       onClick={() => onOpenSandbox(portal.protoKey!)}
-                      className="rounded-full border border-slate-400/50 bg-white/60 px-3.5 py-2 text-xs font-semibold text-[#08080a] cursor-pointer active:scale-[0.97] transition-transform"
+                      className="rounded-full border border-slate-400/50 bg-white/60 px-3.5 py-2 pointer-coarse:min-h-11 text-xs font-semibold text-[#08080a] cursor-pointer active:scale-[0.97] transition-transform"
                     >
                       Sandbox ▶
                     </button>

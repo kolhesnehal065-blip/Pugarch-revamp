@@ -5,6 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CUBES, smooth, toWorld, ZONES } from './design';
 import type { JourneyState } from './journey';
+import { PORTRAIT_FOCUS, PORTRAIT_SQUEEZE } from './portrait';
 
 /** Every floating cube in all three scenes, drawn with a single instanced mesh. */
 export function Cubes({ journey }: { journey: MutableRefObject<JourneyState> }) {
@@ -39,7 +40,9 @@ export function Cubes({ journey }: { journey: MutableRefObject<JourneyState> }) 
       const distance = Math.abs(s - h.zone);
       const push = 1 + Math.min(1, distance) * 0.9;
       dummy.position.set(
-        h.origin[0] + h.x * push,
+        h.origin[0] + (journey.current.portrait
+          ? toWorld(PORTRAIT_FOCUS[h.zone].cx, 0)[0] + (h.x - toWorld(PORTRAIT_FOCUS[h.zone].cx, 0)[0]) * PORTRAIT_SQUEEZE * push
+          : h.x * push),
         h.origin[1] + h.y * push + Math.sin(t * 0.7 + i) * 0.1,
         h.origin[2] + h.z,
       );

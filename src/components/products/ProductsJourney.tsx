@@ -11,10 +11,13 @@ import type { RouteKey } from '../../data/pugarchData';
 import { quadMatrix } from '../journey/homography';
 import type { Quad } from '../journey/design';
 import { PRODUCTS, type Product } from './data';
+import { MobileStage } from '../motion/MobileStage';
+import { PORTRAIT_QUERY } from '../journey/portrait';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
+const MobileProductsCanvas = dynamic(() => import('./MobileProductsCanvas'), { ssr: false });
 
 const HEADER = 73;
 const CARD_W = 300;
@@ -57,6 +60,8 @@ export function ProductsJourney({ onNavigate }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const anchors = useRef<[number, number][]>([]);
+  const [portrait, setPortrait] = useState(false);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
   const [active, setActive] = useState(false);
@@ -67,12 +72,19 @@ export function ProductsJourney({ onNavigate }: Props) {
     const desktop = window.matchMedia('(min-width: 1024px) and (min-aspect-ratio: 6/5)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const webgl = !!document.createElement('canvas').getContext('webgl2');
-    const decide = () => setCinematic(webgl && desktop.matches && !reduced.matches);
+    const upright = window.matchMedia(PORTRAIT_QUERY);
+    const decide = () => {
+      const tall = webgl && !reduced.matches && !desktop.matches && upright.matches;
+      setPortrait(tall);
+      setCinematic(webgl && !reduced.matches && (desktop.matches || tall));
+    };
     decide();
+    upright.addEventListener('change', decide);
     desktop.addEventListener('change', decide);
     reduced.addEventListener('change', decide);
     return () => {
       desktop.removeEventListener('change', decide);
+      upright.removeEventListener('change', decide);
       reduced.removeEventListener('change', decide);
     };
   }, []);
@@ -84,6 +96,20 @@ export function ProductsJourney({ onNavigate }: Props) {
     const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
     resize.observe(el);
     // Mount WebGL only when the section is close, and pause it when it is not.
+    // Portrait: each island stands just above its own card.
+    const measure = () => {
+      if (!portrait) return;
+      anchors.current = Array.from(el.querySelectorAll<HTMLElement>('[data-p-slot]')).map((slot) => [
+        slot.offsetLeft + slot.offsetWidth / 2,
+        slot.offsetTop + slot.offsetHeight * 0.74,
+      ]);
+      const first = el.querySelector<HTMLElement>('[data-p-slot]');
+      if (first) anchors.current[4] = [el.clientWidth / 2, first.offsetTop + first.offsetHeight * 0.16];
+    };
+    measure();
+    resize.observe(el);
+    const layout = new ResizeObserver(measure);
+    layout.observe(el);
     const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' });
     near.observe(root);
 
@@ -113,11 +139,12 @@ export function ProductsJourney({ onNavigate }: Props) {
 
     return () => {
       resize.disconnect();
+      layout.disconnect();
       near.disconnect();
       ctx.revert();
       progress.current = 0;
     };
-  }, [cinematic]);
+  }, [cinematic, portrait]);
 
   useEffect(() => {
     if (!selected) return;
@@ -165,15 +192,42 @@ export function ProductsJourney({ onNavigate }: Props) {
         }}
       />
       {/* Soft bottom seam blend into the Clients section */}
-      <div
+      {!portrait && <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 sm:h-48"
         style={{
           background:
             'linear-gradient(180deg, rgba(241, 233, 239, 0) 0%, rgba(241, 233, 239, 0.55) 52%, rgba(244, 238, 242, 0.96) 88%, #F4EEF2 100%)',
         }}
-      />
-      {cinematic ? (
+      />}
+      {portrait ? (
+        <div ref={track} className="relative" style={{ height: '320svh' }}>
+          <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100svh-73px)]">
+            {active && <ProductsScene progress={progress} active={active} anchors={anchors} />}
+            <div className="relative px-5 pt-[2svh] text-center [&_h2]:!text-[clamp(1.5rem,7vw,2.6rem)] [&_h2+p]:!mt-2 [&_h2+p]:!text-[13px] [&_h2+p]:!leading-5">
+              {heading}
+            </div>
+            <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-3 px-3 pb-16">
+              {PRODUCTS.map((product, i) => (
+                <div key={product.key} className="flex min-h-0 flex-col">
+                  <div data-p-slot className="min-h-0 flex-1" />
+                  <div data-p-card={i}>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(product)}
+                      aria-label={`${product.title.join(' ')}: view features`}
+                      className={`${glass} relative mt-3 block w-full rounded-xl px-2.5 py-2 text-center cursor-pointer`}
+                    >
+                      <span className="block text-[12.5px] font-bold leading-tight text-[#0b0b0f]">{product.title[0]}<br />{product.title[1]}</span>
+                      <span className="mt-1 block text-[10px] leading-tight text-[#3d3f49]">{product.tagline}</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : cinematic ? (
         <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
             {active && <ProductsScene progress={progress} active={active} />}
@@ -202,8 +256,11 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : (
-        <div className="px-5 py-16 sm:py-20 text-center overflow-x-clip">
+        <div data-mobile-stage-host className="relative px-5 py-16 sm:py-20 text-center overflow-x-clip">
+          {/* Orbital rings, chrome ribbons and cubes, driven by scroll */}
+          <MobileStage Canvas={MobileProductsCanvas} />
           <motion.div
+            className="relative"
             initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
             whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -211,7 +268,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           >
             {heading}
           </motion.div>
-          <div className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
             {PRODUCTS.map((product, i) => (
               <motion.button
                 key={product.key}
@@ -246,7 +303,7 @@ export function ProductsJourney({ onNavigate }: Props) {
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-5 sm:p-7 shadow-2xl animate-fade-slide-up"
           >
-            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 hover:bg-black/10 cursor-pointer">
+            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 pointer-coarse:p-3 hover:bg-black/10 cursor-pointer">
               <X className="h-5 w-5" />
             </button>
             <h3 className="pr-10 text-2xl font-bold">{selected.title.join(' ')}</h3>

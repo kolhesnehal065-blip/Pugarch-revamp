@@ -17,6 +17,7 @@ import { PageLoader, type JourneyLoadStage } from './components/PageLoader';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
+import { TouchGlow } from './components/motion/TouchGlow';
 import { HomePage } from './views/HomePage';
 
 const AboutPage = dynamic(() => import('./views/AboutPage').then((m) => m.AboutPage));
@@ -263,6 +264,7 @@ export default function App() {
       />
 
       <ContextCursorPill />
+      <TouchGlow />
 
       <div
         className="hidden md:block fixed inset-0 pointer-events-none z-[5] ambient-cursor-glow transition-opacity duration-500"
@@ -328,7 +330,7 @@ export default function App() {
           <div className="flex items-center gap-3 shrink-0">
             <MagneticButton
               onClick={() => navigate('contact')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full btn-brand-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full pointer-coarse:min-h-11 btn-brand-primary text-xs font-semibold cursor-pointer whitespace-nowrap"
             >
               <span>Get in Touch</span>
               <ArrowUpRight className="w-3.5 h-3.5 magnetic-arrow" aria-hidden="true" />
@@ -339,7 +341,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
+              className="lg:hidden p-2 pointer-coarse:p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -390,7 +392,7 @@ export default function App() {
                       type="button"
                       onClick={() => setMobileMenuOpen(false)}
                       aria-label="Close menu"
-                      className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors cursor-pointer"
+                      className="grid h-9 w-9 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors cursor-pointer"
                     >
                       <X className="h-4.5 w-4.5" />
                     </button>
@@ -449,21 +451,21 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => navigate('terms')}
-                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 pointer-coarse:min-h-11 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
                         Terms
                       </button>
                       <button
                         type="button"
                         onClick={() => navigate('privacy')}
-                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 pointer-coarse:min-h-11 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
                         Privacy
                       </button>
                       <button
                         type="button"
                         onClick={() => navigate('whatsapp-policy')}
-                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                        className="rounded-lg bg-white border border-slate-200/80 px-2 py-2 pointer-coarse:min-h-11 text-center font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
                         WhatsApp
                       </button>

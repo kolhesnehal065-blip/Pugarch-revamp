@@ -10,6 +10,10 @@ import { fragmentShader, vertexShader } from '../journey/Ribbons';
 import { PRODUCTS } from './data';
 
 type Progress = MutableRefObject<number>;
+/** Portrait only: screen point (CSS px in the stage) that each island should stand on. */
+export type Anchors = MutableRefObject<[number, number][]>;
+/** Portrait: reference pixels across the screen width. */
+const PORTRAIT_W = 760;
 /** toWorld() is centred on the journey frame; this reference is centred 33px higher. */
 const world = (px: number, py: number, z = 0) => toWorld(px, py + 33, z);
 
@@ -247,18 +251,23 @@ function ForestModel() {
 }
 
 /** A product island: rises out of depth as its scroll beat arrives, then floats. */
-function Island({ index, width, progress, children }: { index: number; width: number; progress: Progress; children: ReactNode }) {
+function Island({ index, width, progress, anchors, children }: { index: number; width: number; progress: Progress; anchors?: Anchors; children: ReactNode }) {
   const ref = useRef<THREE.Group>(null);
   const [x, y] = PRODUCTS[index].island;
   const home = useMemo(() => world(x, y), [x, y]);
-  useFrame(({ clock }) => {
+  useFrame(({ clock, size }) => {
     const g = ref.current;
     if (!g) return;
+    const anchor = anchors?.current[index];
+    const unit = (size.width / PORTRAIT_W) * 100;
+    const px = anchor ? (anchor[0] - size.width / 2) / unit : home[0];
+    const py = anchor ? (size.height / 2 - anchor[1]) / unit : home[1];
+    g.scale.setScalar(anchor ? 0.88 : 1);
     const enter = smooth(0.08 + index * 0.13, 0.36 + index * 0.13, progress.current);
     const rest = 1 - enter;
     const t = clock.elapsedTime;
-    const side = home[0] < 0 ? -1 : 1;
-    g.position.set(home[0] + side * rest * 5, home[1] - rest * 3 + Math.sin(t * 0.8 + index * 1.7) * 0.06, -rest * 8);
+    const side = px < 0 ? -1 : 1;
+    g.position.set(px + side * rest * 5, py - rest * 3 + Math.sin(t * 0.8 + index * 1.7) * 0.06, -rest * 8);
     g.rotation.set(0.3, rest * side * -1.8 + Math.sin(t * 0.3 + index) * 0.07, 0);
     g.visible = enter > 0.001;
     const pin = g.getObjectByName('pin');
@@ -273,7 +282,7 @@ function Island({ index, width, progress, children }: { index: number; width: nu
 }
 
 /** The extruded PugArch mark in the centre. */
-function Mark({ progress }: { progress: Progress }) {
+function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) {
   const ref = useRef<THREE.Group>(null);
   const geometry = useMemo(() => {
     const shape = new THREE.Shape();
@@ -296,24 +305,37 @@ function Mark({ progress }: { progress: Progress }) {
   }, []);
   useEffect(() => () => geometry.dispose(), [geometry]);
   const home = world(845, 412);
-  useFrame(({ clock }) => {
+  const rings = useRef<THREE.Group>(null);
+  useFrame(({ clock, size }) => {
     if (!ref.current) return;
     const enter = smooth(0, 0.3, progress.current);
-    ref.current.position.set(home[0], home[1] + Math.sin(clock.elapsedTime) * 0.08, 0);
+    // Portrait: the mark floats between the heading and the first row of islands.
+    const spot = anchors?.current[4];
+    const x = spot ? (spot[0] - size.width / 2) / ((size.width / PORTRAIT_W) * 100) : home[0];
+    const y = spot ? (size.height / 2 - spot[1]) / ((size.width / PORTRAIT_W) * 100) : home[1];
+    const shrink = spot ? 0.6 : 1;
+    ref.current.position.set(x, y + Math.sin(clock.elapsedTime) * 0.08, 0);
+    if (rings.current) {
+      const base = world(845, 482, -0.5);
+      rings.current.position.set(x - base[0] * shrink, y - 0.7 * shrink - base[1] * shrink, 0);
+      rings.current.scale.setScalar(shrink);
+    }
     ref.current.rotation.y = 0.35 + (1 - enter) * Math.PI * 2 + Math.sin(clock.elapsedTime * 0.5) * 0.25;
-    ref.current.scale.setScalar(0.4 + enter * 0.6);
+    ref.current.scale.setScalar((0.4 + enter * 0.6) * shrink);
   });
   return (
     <>
       <group ref={ref}>
         <mesh geometry={geometry}><Metal color="#e1e2e8" rough={0.16} /></mesh>
       </group>
+      <group ref={rings}>
       {[1.15, 1.75].map((r, i) => (
         <mesh key={r} position={world(845, 482, -0.5)} rotation={[-1.3, 0, 0]}>
           <torusGeometry args={[r, 0.012, 6, 100]} />
           <meshBasicMaterial color={i === 0 ? '#E0506A' : '#E9DCEB'} transparent opacity={i === 0 ? 0.55 : 0.7} />
         </mesh>
       ))}
+      </group>
     </>
   );
 }
@@ -425,7 +447,7 @@ function Scenery({ progress }: { progress: Progress }) {
   );
 }
 
-function World({ progress }: { progress: Progress }) {
+function World({ progress, anchors }: { progress: Progress; anchors?: Anchors }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   useEffect(() => {
@@ -442,7 +464,7 @@ function World({ progress }: { progress: Progress }) {
   }, [gl, scene]);
   useFrame(({ camera, size }) => {
     const cam = camera as THREE.PerspectiveCamera;
-    const scale = Math.min(size.width / 1672, size.height / 875);
+    const scale = anchors ? size.width / PORTRAIT_W : Math.min(size.width / 1672, size.height / 875);
     const fov = THREE.MathUtils.radToDeg(2 * Math.atan(size.height / scale / 200 / CAMERA_D));
     if (Math.abs(cam.fov - fov) > 0.001) {
       cam.fov = fov;
@@ -453,18 +475,23 @@ function World({ progress }: { progress: Progress }) {
     <>
       <hemisphereLight args={['#ffffff', '#8e909c', 0.8]} />
       <directionalLight position={[4, 8, 7]} intensity={1.3} />
-      <Scenery progress={progress} />
-      <Ribbons progress={progress} />
-      <Mark progress={progress} />
-      <Island index={0} width={3.3} progress={progress}><FieldModel /></Island>
-      <Island index={1} width={3.1} progress={progress}><FacilityModel /></Island>
-      <Island index={2} width={3.0} progress={progress}><EmployeeModel /></Island>
-      <Island index={3} width={3.8} progress={progress}><ForestModel /></Island>
+      {/* Portrait: the floor sits low and small, the ribbons stretch to the tall screen. */}
+      <group scale={anchors ? 0.46 : 1} position={[0, anchors ? -5 : 0, 0]}>
+        <Scenery progress={progress} />
+      </group>
+      <group scale={anchors ? [0.46, 1.3, 1] : 1}>
+        <Ribbons progress={progress} />
+      </group>
+      <Mark progress={progress} anchors={anchors} />
+      <Island anchors={anchors} index={0} width={3.3} progress={progress}><FieldModel /></Island>
+      <Island anchors={anchors} index={1} width={3.1} progress={progress}><FacilityModel /></Island>
+      <Island anchors={anchors} index={2} width={3.0} progress={progress}><EmployeeModel /></Island>
+      <Island anchors={anchors} index={3} width={3.8} progress={progress}><ForestModel /></Island>
     </>
   );
 }
 
-export default function ProductsScene({ progress, active }: { progress: Progress; active: boolean }) {
+export default function ProductsScene({ progress, active, anchors }: { progress: Progress; active: boolean; anchors?: Anchors }) {
   return (
     <Canvas
       flat
@@ -475,7 +502,7 @@ export default function ProductsScene({ progress, active }: { progress: Progress
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
       aria-hidden="true"
     >
-      <World progress={progress} />
+      <World progress={progress} anchors={anchors} />
     </Canvas>
   );
 }

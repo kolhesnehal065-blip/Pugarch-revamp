@@ -6,7 +6,17 @@ import * as THREE from 'three';
 import { HERO_PANELS, toWorld, ZONES } from './design';
 import { GlassPanel } from './GlassPanel';
 import type { JourneyState } from './journey';
+import { PORTRAIT_SQUEEZE } from './portrait';
 import { heroTexture, markTexture, softShadowTexture } from './textures';
+
+/** Portrait placement of the floating panels: [centre x, centre y, scale]. */
+const PORTRAIT_PANELS: Record<string, [number, number, number]> = {
+  code: [640, 390, 0.72],
+  globe: [1045, 375, 0.72],
+  tag: [585, 600, 0.82],
+  chart: [1085, 600, 0.95],
+  blank: [850, 310, 0.85],
+};
 
 function makeTube(points: [number, number, number][], radius: number) {
   const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(...toWorld(x, y, z))));
@@ -14,7 +24,7 @@ function makeTube(points: [number, number, number][], radius: number) {
 }
 
 /** Dotted rotating globe inside the right-hand panel. */
-function Globe() {
+function Globe({ portrait }: { portrait: boolean }) {
   const ref = useRef<THREE.Points>(null);
   const geometry = useMemo(() => {
     const count = 1400;
@@ -32,7 +42,12 @@ function Globe() {
     if (ref.current) ref.current.rotation.y += delta * 0.18;
   });
   return (
-    <points ref={ref} geometry={geometry} position={toWorld(1492, 328, -0.2)}>
+    <points
+      ref={ref}
+      geometry={geometry}
+      position={portrait ? toWorld(PORTRAIT_PANELS.globe[0], PORTRAIT_PANELS.globe[1], -0.2) : toWorld(1492, 328, -0.2)}
+      scale={portrait ? PORTRAIT_PANELS.globe[2] : 1}
+    >
       <pointsMaterial color="#ffffff" size={0.035} transparent opacity={0.95} />
     </points>
   );
@@ -161,7 +176,15 @@ export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState>
     panels.current.forEach((g, i) => {
       if (!g) return;
       let home = homes.get(g);
-      if (!home) homes.set(g, (home = g.position.clone()));
+      if (!home) {
+        home = g.position.clone();
+        const place = journey.current.portrait ? PORTRAIT_PANELS[HERO_PANELS[i].id] : undefined;
+        if (place) {
+          home.fromArray(toWorld(place[0], place[1], HERO_PANELS[i].z));
+          g.scale.setScalar(place[2]);
+        }
+        homes.set(g, home);
+      }
       // Float, then clear the camera's path sideways as it flies through.
       const push = 1 + away * away * 1.6;
       g.position.set(
@@ -179,9 +202,11 @@ export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState>
       {HERO_PANELS.map((p, i) => (
         <GlassPanel key={p.id} ref={(g) => void (panels.current[i] = g)} quad={p.quad} z={p.z} map={textures[i]} />
       ))}
-      <Globe />
+      <Globe portrait={!!journey.current.portrait} />
       <Platform />
-      <Architecture />
+      <group scale={[journey.current.portrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
+        <Architecture />
+      </group>
     </group>
   );
 }

@@ -4,6 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { isCompactScreen, playOnEnter } from './motion/revealOnEnter';
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface ClientsParallaxBgProps {
@@ -21,11 +23,14 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const compact = isCompactScreen();
+      let stopWatching: (() => void) | undefined;
+
       const ctx = gsap.context(() => {
         // 0. Dedicated landing entrance animation (decoupled from parallax y so both run cleanly)
         const landEls = bg.querySelectorAll<HTMLElement>('[data-land]');
         if (landEls.length > 0) {
-          gsap.fromTo(
+          const landing = gsap.fromTo(
             landEls,
             { opacity: 0, y: -42, scale: 0.92 },
             {
@@ -36,13 +41,15 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               stagger: 0.08,
               ease: 'power4.out',
               clearProps: 'transform,opacity',
-              scrollTrigger: {
+              paused: compact,
+              scrollTrigger: compact ? undefined : {
                 trigger: section,
                 start: 'top 84%',
                 once: true,
               },
             },
           );
+          if (compact) stopWatching = playOnEnter(landing, section);
         }
 
         // 1. Scrubbed Parallax by data-speed (GPU-only transform)
@@ -106,7 +113,10 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         });
       }, bg);
 
-      return () => ctx.revert();
+      return () => {
+        stopWatching?.();
+        ctx.revert();
+      };
     });
 
     return () => mm.revert();
@@ -240,8 +250,9 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.65"
         data-tilt="4"
         data-float="4"
-        className="hidden md:block absolute left-[3%] lg:left-[5%] top-20 w-56 lg:w-64 will-change-transform"
+        className="absolute left-[3%] lg:left-[5%] top-14 lg:top-20 w-56 lg:w-64 will-change-transform"
       >
+        <div className="max-lg:scale-[0.7] max-md:scale-[0.55] max-lg:origin-top-left">
         <div data-land className="will-change-transform">
           <div className="[transform:perspective(900px)_rotateY(16deg)] border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(75,46,131,0.08)] p-3.5 rounded-sm">
             <div className="flex items-center gap-1.5 mb-2.5">
@@ -286,6 +297,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
             </div>
           </div>
         </div>
+        </div>
       </div>
 
       {/* Mid BG (medium + subtle tilt): Light Frosted Server Stack & Code Panels (Right) */}
@@ -293,8 +305,9 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.65"
         data-tilt="-4"
         data-float="4"
-        className="hidden md:flex flex-col items-end absolute right-[3%] lg:right-[4%] top-10 will-change-transform"
+        className="flex flex-col items-end absolute right-[3%] lg:right-[4%] top-14 lg:top-10 will-change-transform"
       >
+        <div className="flex flex-col items-end max-lg:scale-[0.7] max-md:scale-[0.55] max-lg:origin-top-right">
         {/* Top-right small glass window */}
         <div
           data-land
@@ -347,6 +360,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
             </div>
           </div>
         </div>
+        </div>
       </div>
 
       {/* Foreground (fast + gentle rotate): Soft Silver Micro-Cubes with faint #E0506A rim */}
@@ -354,25 +368,25 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="1.15"
         data-rot="18"
         data-float="10"
-        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/95 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(150,113,246,0.22)] opacity-85 will-change-transform"
+        className="absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/95 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(150,113,246,0.22)] opacity-85 will-change-transform"
       />
       <div
         data-speed="1.2"
         data-rot="-22"
         data-float="12"
-        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-[var(--lav-50)] to-[var(--lav-300)]/40 border border-[var(--lav-300)]/40 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(150,113,246,0.18)] opacity-80 will-change-transform"
+        className="absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-[var(--lav-50)] to-[var(--lav-300)]/40 border border-[var(--lav-300)]/40 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(150,113,246,0.18)] opacity-80 will-change-transform"
       />
       <div
         data-speed="1.1"
         data-rot="-16"
         data-float="9"
-        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/90 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_10px_22px_-8px_rgba(150,113,246,0.2)] opacity-85 will-change-transform"
+        className="absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/90 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_10px_22px_-8px_rgba(150,113,246,0.2)] opacity-85 will-change-transform"
       />
       <div
         data-speed="1.25"
         data-rot="20"
         data-float="11"
-        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-[var(--lav-50)] border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(150,113,246,0.18)] opacity-90 will-change-transform"
+        className="absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-[var(--lav-50)] border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(150,113,246,0.18)] opacity-90 will-change-transform"
       />
     </div>
   );

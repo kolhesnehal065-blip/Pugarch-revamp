@@ -50,16 +50,19 @@ export function OrbitPanels({ journey }: { journey: MutableRefObject<JourneyStat
     const t = clock.elapsedTime;
     const leave = smooth(1.05, 1.8, s);
 
+    const portrait = journey.current.portrait;
+    const tilt = portrait ? 1.08 : TILT;
+
     orbits.forEach((o, i) => {
       const g = refs.current[i];
       if (!g) return;
       const enter = smooth(0.35 + i * 0.03, 1, s);
       const theta = o.start + angle.current - (1 - enter) * 2.2;
-      const radius = o.radius * (1 + (1 - enter) * 0.9 + leave * 1.4);
+      const radius = (portrait ? 262 : o.radius) * (1 + (1 - enter) * 0.9 + leave * 1.4);
       const depth = o.z + (Math.sin(theta) - Math.sin(o.start)) * 1.3;
       const p = toWorld(
         ORBIT_CENTRE[0] + Math.cos(theta) * radius,
-        ORBIT_CENTRE[1] + Math.sin(theta) * radius * TILT,
+        ORBIT_CENTRE[1] + Math.sin(theta) * radius * tilt,
         Math.min(depth, CAMERA_D / 3),
       );
       g.position.set(p[0], p[1] + Math.sin(t * 0.9 + i * 1.9) * 0.05, p[2] - (1 - enter) * 6 - leave * 7);
@@ -67,6 +70,7 @@ export function OrbitPanels({ journey }: { journey: MutableRefObject<JourneyStat
       g.rotation.y = (Math.cos(theta) - Math.cos(o.start)) * -0.22 + Math.sin(t * 0.5 + i) * 0.05;
       g.rotation.z = Math.sin(t * 0.4 + i * 2.3) * 0.018;
       g.visible = enter > 0.001;
+      g.scale.setScalar(portrait ? 1.2 : 1);
     });
   });
 

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { Quad, toWorld, ZONES } from './design';
 import { GlassPanel } from './GlassPanel';
 import type { JourneyState } from './journey';
+import { PORTRAIT_SQUEEZE } from './portrait';
 
 /** Dark-chrome architectural foreground slabs framing the Our Work stage. */
 const WORK_SLABS: { quad: Quad; z: number; color: string; opacity: number }[] = [
@@ -57,7 +58,7 @@ export function WorkWorld({ journey }: { journey: MutableRefObject<JourneyState>
   });
 
   return (
-    <group ref={root} position={ZONES[3]}>
+    <group ref={root} position={ZONES[3]} scale={[journey.current.portrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
       {WORK_SLABS.map((slab, i) => (
         <GlassPanel
           key={i}

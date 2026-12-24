@@ -406,7 +406,7 @@ export default function MobileJourneyCanvas({
     <Canvas
       frameloop={active ? 'always' : 'never'}
       flat
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 42, near: 0.1, far: 45, position: [0, 0, 12] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
