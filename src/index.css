@@ -203,22 +203,23 @@ button:not(:disabled):active,
 }
 
 .btn-brand-primary {
-  background: #0A0A0C;
+  background: linear-gradient(135deg, #502870 0%, #B81020 100%);
   color: #FFFFFF;
-  border: 1px solid #0A0A0C;
-  box-shadow: 0 10px 24px -10px rgba(10, 10, 12, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 24px -10px rgba(80, 40, 112, 0.42);
   transition:
     transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.26s ease,
-    background-color 0.26s ease;
+    background-color 0.26s ease,
+    filter 0.26s ease;
 }
 
 .btn-brand-primary:hover {
   transform: translateY(-2px);
-  background: var(--lav-900);
-  border-color: var(--lav-700);
-  box-shadow: 0 16px 30px -12px rgba(80, 40, 112, 0.36);
+  filter: brightness(1.06);
+  border-color: var(--lav-300);
+  box-shadow: 0 16px 30px -12px rgba(184, 16, 32, 0.42);
 }
 
 .btn-brand-secondary {
@@ -265,19 +266,20 @@ button:not(:disabled):active,
   background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
 }
 
-/* Glassmorphic Light Header */
+/* Glassmorphic Light Header matched to PugArch crimson & plum logo */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.92);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 243, 245, 0.94) 55%, rgba(255, 255, 255, 0.96) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(233, 220, 235, 0.4);
+  border-bottom: 1px solid rgba(80, 40, 112, 0.14);
+  box-shadow: 0 2px 16px -8px rgba(80, 40, 112, 0.12);
   transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Solid black header kept intact, white logo & crisp nav with subtle lavender active underline */
+/* Deep PugArch plum-obsidian header kept sleek, white logo & crisp nav with rose/crimson accents */
 .glass-nav.nav-dark {
-  background: #040405;
-  border-bottom-color: rgba(165, 116, 200, 0.16);
+  background: linear-gradient(90deg, #160a22 0%, #26103b 52%, #1a0b26 100%);
+  border-bottom-color: rgba(224, 80, 106, 0.24);
 }
 
 .nav-dark nav .nav-link,
@@ -360,7 +362,7 @@ button:not(:disabled):active,
 }
 
 .animate-fade-slide-up {
-  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 @keyframes drawerSlideDown {

@@ -3,12 +3,12 @@
 import { forwardRef, type ReactNode } from 'react';
 import { ABOUT_COPY, FOUNDATION_COPY, HERO_COPY } from './content';
 import { BODY_FONT, DISPLAY_FONT, WORK_SECTOR_ICONS, type Actions, type WorkCopyProps } from './Overlays';
-import { INDUSTRIES, getPortalsForIndustry } from '../../data/pugarchData';
+import { INDUSTRIES } from '../../data/pugarchData';
 
 /** Text layers for the upright 3D journey. The scroll timeline fades and lifts each root. */
 const Layer = forwardRef<HTMLDivElement, { children: ReactNode }>(function Layer({ children }, ref) {
   return (
-    <div ref={ref} className="pointer-events-none absolute inset-0 text-[#08080a] [&_a]:pointer-events-auto [&_button]:pointer-events-auto" style={{ fontFamily: BODY_FONT }}>
+    <div ref={ref} className="pointer-events-none absolute inset-0 z-10 text-[#08080a] [&_a]:pointer-events-auto [&_button]:pointer-events-auto" style={{ fontFamily: BODY_FONT }}>
       {children}
     </div>
   );
@@ -101,24 +101,23 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
 });
 
 export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function PortraitWork(
-  { selectedIndustry, onSelectIndustry, onWork, onOpenSandbox },
+  { selectedIndustry, onSelectIndustry, onWork },
   ref,
 ) {
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
-  const portals = getPortalsForIndustry(selectedIndustry);
   return (
     <Layer ref={ref}>
-      <div className="flex h-full flex-col justify-center px-4">
+      <div className="flex h-full flex-col justify-center px-5 py-6">
         <div className="text-center">
           <p className={eyebrow}>✦ Industries</p>
-          <h2 className="mt-2 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4.2svh), 3rem)' }}>
+          <h2 className="mt-2.5 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.75rem, min(7.8vw, 4.4svh), 3rem)' }}>
             Industries <span className="text-[#B81020]">We Serve</span>
           </h2>
-          <p key={selectedIndustry} className="mx-auto mt-1 line-clamp-2 min-h-[2.8em] max-w-md text-[12.5px] leading-[1.4] text-slate-600">
+          <p key={selectedIndustry} className="mx-auto mt-2 line-clamp-2 min-h-[2.8em] max-w-md text-[13px] leading-[1.45] text-slate-600 transition-opacity duration-200">
             <span className="font-semibold text-slate-900">{activeIndustry.name}</span> · {activeIndustry.capability}
           </p>
         </div>
-        <div role="tablist" aria-label="Industries we serve" className="mx-auto mt-[1.5svh] grid w-full max-w-xl grid-cols-3 gap-2">
+        <div role="tablist" aria-label="Industries we serve" className="mx-auto mt-5 grid w-full max-w-md grid-cols-3 gap-2.5">
           {INDUSTRIES.map((industry) => {
             const on = industry.id === selectedIndustry;
             return (
@@ -128,33 +127,21 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
                 role="tab"
                 aria-selected={on}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`flex min-h-[clamp(52px,8svh,80px)] flex-col items-center justify-center gap-1 rounded-2xl border px-1.5 text-center text-[11.5px] font-semibold leading-tight backdrop-blur-md transition-all cursor-pointer ${
-                  on ? '-translate-y-0.5 border-[#502870] bg-[#502870] text-white shadow-[0_14px_26px_-12px_rgba(75,46,131,0.6)]' : 'border-white bg-white/75 text-slate-900'
+                className={`flex min-h-[clamp(64px,9.2svh,86px)] flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-2.5 text-center text-[11.5px] font-semibold leading-tight transition-all duration-200 active:scale-[0.96] cursor-pointer ${
+                  on
+                    ? '-translate-y-0.5 border-[#502870] bg-[#502870] text-white shadow-[0_14px_26px_-12px_rgba(75,46,131,0.55)]'
+                    : 'border-white/95 bg-white/92 text-slate-900 shadow-[0_8px_20px_-14px_rgba(24,26,34,0.22)] hover:bg-white'
                 }`}
               >
                 <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                   {WORK_SECTOR_ICONS[industry.icon]}
                 </svg>
-                {industry.name}
+                <span>{industry.name}</span>
               </button>
             );
           })}
         </div>
-        <div key={selectedIndustry} className="no-scrollbar pointer-events-auto mx-auto mt-[2svh] flex w-full max-w-xl snap-x gap-2.5 overflow-x-auto pb-2">
-          {portals.map((portal) => (
-            <article key={portal.id} className={`shrink-0 snap-start rounded-2xl border border-white bg-white/85 p-3.5 shadow-[0_16px_32px_-20px_rgba(24,26,34,0.35)] ${portals.length > 1 ? 'w-[78%]' : 'w-full'}`}>
-              <div className="truncate font-mono text-[10.5px] text-[#5b5e68]">{portal.domain}</div>
-              <h3 className="truncate text-[15px] font-bold">{portal.name}</h3>
-              <div className="mt-2 flex gap-2">
-                <a href={portal.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center rounded-full bg-[#08080a] px-3.5 text-[11.5px] font-semibold text-white">Visit Portal ↗</a>
-                {portal.protoKey && onOpenSandbox && (
-                  <button type="button" onClick={() => onOpenSandbox(portal.protoKey!)} className="min-h-9 rounded-full border border-slate-400/50 bg-white px-3.5 text-[11.5px] font-semibold cursor-pointer">Sandbox ▶</button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-        <button type="button" onClick={onWork} className={`${primary} mx-auto mt-[1.5svh]`}>Explore All Work <span aria-hidden="true">→</span></button>
+        <button type="button" onClick={onWork} className={`${primary} mx-auto mt-6`}>Explore All Work <span aria-hidden="true">→</span></button>
       </div>
     </Layer>
   );

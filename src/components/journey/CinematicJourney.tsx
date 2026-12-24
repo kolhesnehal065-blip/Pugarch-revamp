@@ -267,7 +267,9 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         style={{
           top: header,
           height: `calc(100svh - ${header}px)`,
-          background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F7F3F5 40%, #E5DAFF 78%, #D4C3FF 100%)',
+          background: portrait
+            ? 'radial-gradient(150% 90% at 50% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 253, 0.65) 38%, rgba(240, 232, 252, 0.28) 68%, rgba(226, 214, 250, 0) 100%), linear-gradient(180deg, #FBF8FE 0%, #F6F0FC 26%, #EEE5FA 58%, #E4D8F8 84%, #DDD0F6 100%)'
+            : 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F7F3F5 40%, #E5DAFF 78%, #D4C3FF 100%)',
         }}
       >
         {cinematic && <JourneyCanvas key={mode} journey={journey} active={active} onStage={handleCanvasStage} />}

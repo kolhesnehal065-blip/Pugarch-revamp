@@ -77,7 +77,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   };
 
   return (
-      <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#f4f5f8] via-[#eaedf2] to-[#d9dde6]">
+      <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45">
       {(() => {
         const heroMeta: Record<
           PoliciesPageProps['policyType'],
@@ -118,26 +118,26 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         return (
           <section
             aria-label={`${currentHero.lead} ${currentHero.accent} Hero`}
-            className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#111315] mb-10 sm:mb-12"
+            className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1b0e28] mb-10 sm:mb-12"
           >
             <div
-              className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-55"
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-45"
               style={{
                 backgroundImage: `url('${currentHero.image}')`,
               }}
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-900/70 to-zinc-950/90"
+              className="absolute inset-0 bg-gradient-to-br from-[#1f0d30]/90 via-[#502870]/75 to-[#B81020]/55"
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_65%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(224,80,106,0.22)_0%,transparent_65%)]"
               aria-hidden="true"
             />
 
             <div className="relative z-10 text-center px-6 py-14">
-              <p className="text-xs sm:text-xs font-semibold uppercase tracking-[0.3em] text-zinc-400 mb-3">
+              <p className="text-xs sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E9DCEB] mb-3">
                 {currentHero.eyebrow}
               </p>
               <h1
@@ -145,7 +145,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 className="text-5xl sm:text-6xl md:text-7xl font-light tracking-[-0.02em] leading-none"
               >
                 <span className="text-white">{currentHero.lead} </span>
-                <span className="text-zinc-400">{currentHero.accent}</span>
+                <span className="text-[#E0506A]">{currentHero.accent}</span>
               </h1>
             </div>
           </section>
@@ -390,19 +390,19 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               {/* Left Column: Narrative */}
               <div className="lg:col-span-7 space-y-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#B81020]">
                   {page.sec1Eyebrow}
                 </p>
                 <h2
                   style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                  className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.02em] leading-[1.15] text-zinc-950"
+                  className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-[-0.02em] leading-[1.15] text-[#1b0e28]"
                 >
                   {page.sec1Lead}{' '}
-                  <span className="text-zinc-500">{page.sec1Accent}</span>
+                  <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent font-normal">{page.sec1Accent}</span>
                 </h2>
-                <div className="w-16 h-[1px] bg-zinc-300" />
+                <div className="w-16 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
 
-                <div className="space-y-5 text-zinc-600 text-base leading-relaxed pt-2">
+                <div className="space-y-5 text-[#3F434D] text-base leading-relaxed pt-2">
                   {page.sec1Paragraphs.map((para) => (
                     <p key={para}>{para}</p>
                   ))}
@@ -411,22 +411,22 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Right Column: Framed Cards */}
               <div className="lg:col-span-5 space-y-8">
-                <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.08)]">
-                  <div className="rounded-[20px] bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-7 sm:p-8 text-white space-y-5">
+                <div className="p-3 rounded-[28px] border border-[#E9DCEB] bg-[#F7F3F5]/90 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.18)]">
+                  <div className="rounded-[20px] bg-gradient-to-br from-[#2b1340] via-[#502870] to-[#8f1430] p-7 sm:p-8 text-white space-y-5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono uppercase tracking-[0.22em] text-zinc-400">
+                      <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#E9DCEB]">
                         {page.darkCardLabel}
                       </span>
-                      <Building2 className="w-4 h-4 text-zinc-400" />
+                      <Building2 className="w-4 h-4 text-[#E0506A]" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold tracking-tight">{page.darkCardTitle}</h3>
-                      <p className="text-xs text-zinc-400 mt-1">{page.darkCardSubtitle}</p>
+                      <p className="text-xs text-[#E9DCEB]/85 mt-1">{page.darkCardSubtitle}</p>
                     </div>
-                    <div className="pt-3 border-t border-white/10 space-y-2.5 text-xs text-zinc-300">
+                    <div className="pt-3 border-t border-white/15 space-y-2.5 text-xs text-white/90">
                       {page.darkCardRows.map((row) => (
                         <div key={row.label} className="flex justify-between gap-4">
-                          <span className="text-zinc-400 shrink-0">{row.label}</span>
+                          <span className="text-[#E9DCEB]/80 shrink-0">{row.label}</span>
                           <span className="font-medium text-right">{row.value}</span>
                         </div>
                       ))}
@@ -434,12 +434,12 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.08)]">
-                  <div className="rounded-[20px] bg-white border border-zinc-200 p-6 sm:p-7 space-y-3">
-                    <span className="text-xs font-mono uppercase tracking-[0.22em] text-zinc-500">
+                <div className="p-3 rounded-[28px] border border-[#E9DCEB] bg-[#F7F3F5]/90 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.12)]">
+                  <div className="rounded-[20px] bg-white border border-[#E9DCEB] p-6 sm:p-7 space-y-3">
+                    <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#B81020]">
                       {page.lightCardLabel}
                     </span>
-                    <ul className="space-y-2 text-sm text-zinc-600">
+                    <ul className="space-y-2 text-sm text-[#3F434D]">
                       {page.lightCardBullets.map((b) => (
                         <li key={b}>{b}</li>
                       ))}
@@ -450,54 +450,54 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             </div>
           </section>
 
-          {/* Section 2: Monochrome Dark Band with 2 Side-by-Side Cards */}
-          <section className="w-full bg-zinc-950 py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+          {/* Section 2: PugArch Brand Dark Band with 2 Side-by-Side Cards */}
+          <section className="w-full bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
             <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
+              <div className="rounded-xl bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870]">
                     {page.card1Title}
                   </p>
-                  <div className="w-12 h-[1px] bg-zinc-300" />
-                  <p className="text-zinc-600 text-base leading-relaxed pt-1">
+                  <div className="w-12 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+                  <p className="text-[#3F434D] text-base leading-relaxed pt-1">
                     {page.card1Body}
                   </p>
                 </div>
-                <div className="h-3 w-full bg-gradient-to-r from-zinc-900 via-zinc-600 to-zinc-800" />
+                <div className="h-3 w-full bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
               </div>
 
-              <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
+              <div className="rounded-xl bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870]">
                     {page.card2Title}
                   </p>
-                  <div className="w-12 h-[1px] bg-zinc-300" />
-                  <p className="text-zinc-600 text-base leading-relaxed pt-1">
+                  <div className="w-12 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+                  <p className="text-[#3F434D] text-base leading-relaxed pt-1">
                     {page.card2Body}
                   </p>
                 </div>
-                <div className="h-3 w-full bg-gradient-to-r from-zinc-900 via-zinc-600 to-zinc-800" />
+                <div className="h-3 w-full bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
               </div>
             </div>
           </section>
 
           {/* Section 3: Centered Editorial Section */}
           <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-zinc-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#B81020]">
               {page.sec3Eyebrow}
             </p>
             <h2
               style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-              className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-zinc-950"
+              className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-[#1b0e28]"
             >
-              {page.sec3Lead} <span className="text-zinc-500">{page.sec3Accent}</span>
+              {page.sec3Lead} <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent font-normal">{page.sec3Accent}</span>
             </h2>
-            <div className="space-y-4 text-zinc-600 text-sm sm:text-base leading-relaxed pt-2">
+            <div className="space-y-4 text-[#3F434D] text-sm sm:text-base leading-relaxed pt-2">
               {page.sec3Paragraphs.map((para) => (
                 <p key={para}>{para}</p>
               ))}
             </div>
-            <blockquote className="pt-4 inline-flex items-center gap-3 text-left border-l-2 border-zinc-900 pl-4 text-sm italic text-zinc-600">
+            <blockquote className="pt-4 inline-flex items-center gap-3 text-left border-l-2 border-[#B81020] pl-4 text-sm italic text-[#3F434D]">
               {page.sec3Quote}
             </blockquote>
           </section>

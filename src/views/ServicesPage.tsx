@@ -106,21 +106,17 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   }, [reduced]);
 
   return (
-    <main className="relative z-10 bg-gradient-to-b from-[#f4f5f8] via-[#eef0f5] to-[#d9dde6] text-zinc-950 overflow-x-clip">
+    <main className="relative z-10 bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45 text-[#1b0e28] overflow-x-clip">
       {/* 1. Hero Banner */}
-      <section className="relative bg-[#08080a] text-white py-14 sm:py-20 overflow-hidden border-b border-white/10">
+      <section className="relative bg-[#1b0e28] text-white py-14 sm:py-20 overflow-hidden border-b border-[#E0506A]/25">
         <img
           src="/images/services-hero-bg.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-35 grayscale"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
         />
         <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(8, 8, 10, 0.78) 0%, rgba(8, 8, 10, 0.68) 50%, rgba(8, 8, 10, 0.92) 100%)',
-          }}
+          className="absolute inset-0 pointer-events-none bg-gradient-to-br from-[#1f0d30]/90 via-[#502870]/75 to-[#B81020]/55"
         />
         <motion.div
           initial={reduced ? undefined : { opacity: 0, y: 18 }}
@@ -128,13 +124,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3"
         >
-          <div className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-zinc-400">
+          <div className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-[#E9DCEB]">
             Our Offerings
           </div>
           <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white">
             Services
           </h1>
-          <p className="text-sm sm:text-base text-zinc-300 max-w-2xl mx-auto pt-1">
+          <p className="text-sm sm:text-base text-[#E9DCEB]/90 max-w-2xl mx-auto pt-1">
             End-to-end digital product engineering, cloud operations, and enterprise technology consultancy.
           </p>
         </motion.div>
@@ -143,14 +139,14 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* 2. What We Offer — 2x2 Core Services Grid */}
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
-          <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500">
+          <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B81020]">
             What We Offer
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-zinc-950 tracking-tight">
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1b0e28] tracking-tight">
             Comprehensive Technology{' '}
-            <span className="text-zinc-500">Solutions</span>
+            <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent">Solutions</span>
           </h2>
-          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#3F434D] leading-relaxed">
             From concept to deployment, we deliver a full spectrum of software engineering and cloud services tailored to your mission.
           </p>
         </div>
@@ -170,24 +166,24 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     setSelectedService(svc);
                   }
                 }}
-                className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] snap-start group relative bg-white border border-zinc-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(9,9,11,0.08)] hover:shadow-[0_18px_40px_-14px_rgba(9,9,11,0.16)] hover:border-zinc-400 transition-all cursor-pointer overflow-hidden"
+                className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] snap-start group relative bg-white border border-[#E9DCEB] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(80,40,112,0.1)] hover:shadow-[0_18px_40px_-14px_rgba(80,40,112,0.2)] hover:border-[#A574C8] transition-all cursor-pointer overflow-hidden"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#A1A1AA]/50 border border-[#E4E4E7] text-[#18181B] flex items-center justify-center mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#502870]/10 to-[#B81020]/10 border border-[#E9DCEB] text-[#502870] flex items-center justify-center mb-5">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
 
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#09090B] group-hover:text-[#18181B] transition-colors mb-2.5">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#1b0e28] group-hover:text-[#502870] transition-colors mb-2.5">
                     {svc.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#3F434D] leading-relaxed mb-4">
                     {svc.description}
                   </p>
 
                   <ul className="space-y-1.5 text-xs text-[#3B2A30] mb-5">
                     {svc.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1.5 w-1 h-1 rounded-full bg-[#18181B] shrink-0" />
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#B81020] shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -196,11 +192,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
                 <div className="pt-3 flex items-center justify-between text-xs font-mono text-[#7A686E]">
                   <span className="truncate">{svc.tags.join(' · ')}</span>
-                  <span className="text-[#18181B] font-semibold shrink-0">Details →</span>
+                  <span className="text-[#B81020] font-semibold shrink-0">Details →</span>
                 </div>
 
-                {/* Bottom accent bar matching reference */}
-                <div className="absolute bottom-0 inset-x-0 h-1.5 bg-[#18181B]/85 group-hover:bg-[#18181B] transition-colors" />
+                {/* Bottom accent bar matching PugArch logo gradient */}
+                <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
               </div>
             );
           })}
@@ -208,10 +204,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 3. Project Journey Band */}
-      <section className="bg-zinc-950 text-white py-12 sm:py-16 border-y border-zinc-800">
+      <section className="bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] text-white py-12 sm:py-16 border-y border-[#E0506A]/25">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-1.5 mb-10">
-            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
               Our Process
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
@@ -226,7 +222,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               className="hidden sm:block absolute top-6 left-[10%] right-[10%] h-[2px] rounded-full bg-white/15 overflow-hidden"
             >
               <motion.div
-                className="h-full w-full origin-left bg-gradient-to-r from-zinc-400 via-white to-white shadow-[0_0_12px_rgba(255,255,255,0.65)]"
+                className="h-full w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020] shadow-[0_0_12px_rgba(224,80,106,0.55)]"
                 initial={false}
                 animate={{
                   scaleX: activeStep / (PROCESS_STEPS.length - 1),
@@ -263,10 +259,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                       className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm transition-colors duration-300 ${
                         isActive
-                          ? 'bg-white text-zinc-950 border-white shadow-[0_0_24px_rgba(255,255,255,0.35)]'
+                          ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_24px_rgba(224,80,106,0.45)]'
                           : isDone
-                            ? 'bg-zinc-200 text-zinc-950 border-zinc-200'
-                            : 'border-zinc-700 bg-zinc-900 text-zinc-400 group-hover:border-zinc-400 group-hover:text-white'
+                            ? 'bg-[#E9DCEB] text-[#502870] border-[#E9DCEB]'
+                            : 'border-white/20 bg-[#2b1340] text-[#E9DCEB]/70 group-hover:border-[#E0506A]/60 group-hover:text-white'
                       }`}
                     >
                       {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
@@ -275,18 +271,18 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
                   <div
                     className={`font-semibold text-sm transition-colors duration-300 ${
-                      isActive ? 'text-white' : isDone ? 'text-zinc-200' : 'text-zinc-400 group-hover:text-white'
+                      isActive ? 'text-white' : isDone ? 'text-[#E9DCEB]' : 'text-[#E9DCEB]/65 group-hover:text-white'
                     }`}
                   >
                     {step.title}
                   </div>
-                  <div className="text-xs text-[#A1A1AA]/80 mt-0.5">{step.desc}</div>
+                  <div className="text-xs text-[#E9DCEB]/70 mt-0.5">{step.desc}</div>
                 </button>
               );
             })}
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#09090B]/70 border border-white/15">
+          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#160a22]/80 border border-[#E0506A]/25">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeStep}
@@ -297,10 +293,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5 max-w-2xl">
-                  <div className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#E0506A]">
                     Step {PROCESS_STEPS[activeStep].num} / 0{PROCESS_STEPS.length} · {PROCESS_STEPS[activeStep].title}
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-100 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#E9DCEB] leading-relaxed">
                     {PROCESS_STEPS[activeStep].detail}
                   </p>
                 </div>
@@ -311,7 +307,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       initial={reduced ? undefined : { opacity: 0, y: 6 }}
                       animate={reduced ? undefined : { opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
-                      className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs text-zinc-300"
+                      className="px-3 py-1 rounded-full bg-[#2b1340] border border-[#E0506A]/35 text-xs text-[#E9DCEB]"
                     >
                       {d}
                     </motion.span>
@@ -328,7 +324,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 3.2, ease: 'linear' }}
-                className="h-[2px] w-full origin-left bg-gradient-to-r from-zinc-500 via-white to-white/90"
+                className="h-[2px] w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
               />
             )}
           </div>
@@ -338,8 +334,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* 4. Our Expertise — 2-Column Capability Rows */}
       <section className="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-7 sm:mb-8">
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#09090B]">
-            Our <span className="text-[#18181B]">Expertise</span>
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1b0e28]">
+            Our <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent">Expertise</span>
           </h2>
         </div>
 
@@ -347,34 +343,34 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           {EXPERTISE_ITEMS.map((item) => (
             <div
               key={item}
-              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7]/80 shadow-2xs"
+              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E9DCEB] shadow-2xs"
             >
-              <span className="w-6 h-6 rounded-full bg-[#A1A1AA]/60 text-[#18181B] flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#502870] to-[#B81020] text-white flex items-center justify-center shrink-0">
                 <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
-              <span className="text-xs sm:text-sm font-medium text-[#09090B]">{item}</span>
+              <span className="text-xs sm:text-sm font-medium text-[#1b0e28]">{item}</span>
             </div>
           ))}
         </div>
       </section>
 
       {/* 5. Process Detail Split Section */}
-      <section className="py-10 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E4E4E7]/50">
+      <section className="py-10 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E9DCEB]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#18181B]">
+            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B81020]">
               Our Process
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#09090B] leading-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#1b0e28] leading-tight">
               Project Journey: From First Idea to Final Handover
             </h2>
-            <p className="text-sm text-[#52525B] leading-relaxed">
+            <p className="text-sm text-[#3F434D] leading-relaxed">
               Every successful platform begins with a clear architecture and ends with reliable production operations. Our structured delivery ensures your vision is built with precision, security, and maintainability.
             </p>
             <ul className="space-y-2 pt-2">
               {HANDOVER_POINTS.map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#3B2A30]">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#18181B] shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#B81020] shrink-0" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -382,26 +378,26 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-[#09090B] text-[#FFFFFF] p-7 sm:p-9 border border-[#E4E4E7]/40 shadow-[0_20px_50px_-14px_rgba(9,9,11,0.28)] space-y-5">
-              <div className="flex items-center justify-between border-b border-[#A1A1AA]/20 pb-4">
+            <div className="rounded-2xl bg-gradient-to-br from-[#2b1340] via-[#502870] to-[#8f1430] text-[#FFFFFF] p-7 sm:p-9 border border-[#E0506A]/30 shadow-[0_20px_50px_-14px_rgba(80,40,112,0.35)] space-y-5">
+              <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <Layers className="w-5 h-5 text-[#A1A1AA]" aria-hidden="true" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#A1A1AA]">
+                  <Layers className="w-5 h-5 text-[#E0506A]" aria-hidden="true" />
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#E9DCEB]">
                     Delivery Blueprint
                   </span>
                 </div>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#18181B] text-[#A1A1AA]">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/15 text-white">
                   ISO-Certified
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-4 text-xs">
-                <div className="p-3.5 rounded-xl bg-white/5 border border-[#A1A1AA]/15">
-                  <div className="text-[#A1A1AA] font-semibold mb-1">Sprint Cadence</div>
-                  <div className="text-[#D4D4D8]">2-week iterative releases with live staging previews</div>
+                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                  <div className="text-white font-semibold mb-1">Sprint Cadence</div>
+                  <div className="text-[#E9DCEB]/90">2-week iterative releases with live staging previews</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-white/5 border border-[#A1A1AA]/15">
-                  <div className="text-[#A1A1AA] font-semibold mb-1">Quality Gates</div>
-                  <div className="text-[#D4D4D8]">Automated testing, code review & security scans</div>
+                <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                  <div className="text-white font-semibold mb-1">Quality Gates</div>
+                  <div className="text-[#E9DCEB]/90">Automated testing, code review & security scans</div>
                 </div>
               </div>
             </div>
@@ -410,24 +406,24 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 6. Engineering Excellence Split Band */}
-      <section className="bg-[#0B0C0E] text-[#FFFFFF] py-12 sm:py-16 border-t border-white/10">
+      <section className="bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] text-[#FFFFFF] py-12 sm:py-16 border-t border-[#E0506A]/25">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#09090B]/60 border border-[#A1A1AA]/30 p-8 text-center space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-2xl bg-[#A1A1AA]/15 border border-[#A1A1AA]/40 flex items-center justify-center text-[#A1A1AA]">
+              <div className="rounded-2xl bg-[#160a22]/75 border border-[#E0506A]/30 p-8 text-center space-y-4">
+                <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#502870] to-[#B81020] flex items-center justify-center text-white shadow-lg">
                   <ShieldCheck className="w-7 h-7" aria-hidden="true" />
                 </div>
                 <div className="font-display font-bold text-xl text-white">
                   Built for Mission-Critical Scale
                 </div>
-                <p className="text-xs text-[#D4D4D8] leading-relaxed">
+                <p className="text-xs text-[#E9DCEB]/90 leading-relaxed">
                   Offline-first field systems, GIS intelligence, and high-availability cloud backends trusted by public and private sector leaders.
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('talk-to-us')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#A1A1AA] text-[#09090B] text-xs font-semibold hover:bg-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] text-white text-xs font-semibold hover:brightness-110 transition-all cursor-pointer shadow-lg"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -436,14 +432,14 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Engineering Excellence</span>
               </div>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
                 Where Creativity Meets Precision
               </h2>
-              <p className="text-sm text-[#A1A1AA]/90 leading-relaxed max-w-xl">
+              <p className="text-sm text-[#E9DCEB]/90 leading-relaxed max-w-xl">
                 Our engineering philosophy blends thoughtful product design with deep technical rigor—building software that looks refined, performs reliably, and scales effortlessly.
               </p>
 
@@ -456,12 +452,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-[#A1A1AA]/35 bg-[#09090B]/35 px-5 py-4 text-center"
+                    className="rounded-xl border border-[#E0506A]/30 bg-[#160a22]/55 px-5 py-4 text-center"
                   >
                     <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">
                       {stat.value}
                     </div>
-                    <div className="text-xs text-[#A1A1AA]/85 mt-1">{stat.label}</div>
+                    <div className="text-xs text-[#E9DCEB]/85 mt-1">{stat.label}</div>
                   </div>
                 ))}
               </div>

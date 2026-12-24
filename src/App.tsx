@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp, ArrowUpRight, Building2, Mail, MapPin, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -30,6 +32,8 @@ const ContactPage = dynamic(() => import('./views/ContactPage').then((m) => m.Co
 const TalkToUsPage = dynamic(() => import('./views/TalkToUsPage').then((m) => m.TalkToUsPage));
 const PoliciesPage = dynamic(() => import('./views/PoliciesPage').then((m) => m.PoliciesPage));
 import { CinematicFooter } from './components/cinematic/CinematicFooter';
+
+gsap.registerPlugin(ScrollTrigger);
 
 function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
@@ -64,9 +68,33 @@ export default function App() {
   const [loadStage, setLoadStage] = useState<JourneyLoadStage>('init');
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
+  const shouldScrollTopRef = useRef(false);
+
+  const resetScrollToTop = useCallback(() => {
+    window.dispatchEvent(new Event('pugarch:scroll-top'));
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    } catch {
+      window.scrollTo(0, 0);
+    }
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, []);
+
+  // Prevent browser from restoring mid-page or bottom scroll offsets on reload or navigation
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('scrollRestoration' in window.history)) return;
+    const prev = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    resetScrollToTop();
+    return () => {
+      window.history.scrollRestoration = prev;
+    };
+  }, [resetScrollToTop]);
 
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
     const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
+    shouldScrollTopRef.current = scrollTop;
     setRoute(validRoute);
     setMobileMenuOpen(false);
     document.title = ROUTE_META[validRoute].title;
@@ -76,9 +104,9 @@ export default function App() {
     }
 
     if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetScrollToTop();
     }
-  }, []);
+  }, [resetScrollToTop]);
 
   useEffect(() => {
     const initialRoute = parseHashRoute();
@@ -117,6 +145,30 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);
+
+  // Ensure new routes open at the very top after body scroll lock is released and layout paints,
+  // and refresh GSAP ScrollTrigger positions for the newly rendered page across all screen sizes.
+  useEffect(() => {
+    if (mobileMenuOpen) return;
+    if (shouldScrollTopRef.current) {
+      shouldScrollTopRef.current = false;
+      resetScrollToTop();
+      const rafId = requestAnimationFrame(() => {
+        resetScrollToTop();
+      });
+      const refreshTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh(true);
+      }, 320);
+      return () => {
+        cancelAnimationFrame(rafId);
+        window.clearTimeout(refreshTimer);
+      };
+    }
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh(true);
+    }, 320);
+    return () => window.clearTimeout(refreshTimer);
+  }, [route, mobileMenuOpen, resetScrollToTop]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -283,8 +335,8 @@ export default function App() {
       />
 
       <header
-        className={`sticky top-0 z-40 glass-nav nav-dark ${
-          isScrolled ? 'shadow-[0_8px_30px_rgba(24,26,32,0.06)]' : ''
+        className={`sticky top-0 z-40 glass-nav ${
+          isScrolled ? 'shadow-[0_10px_30px_-10px_rgba(80,40,112,0.14)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
@@ -297,7 +349,7 @@ export default function App() {
             <PugArchLogo variant="header" />
           </button>
 
-          <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-slate-600" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium text-[#3A2352]" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const active = !item.sectionId && route === item.key;
               return (
@@ -318,7 +370,7 @@ export default function App() {
                     }
                   }}
                   aria-current={active ? 'page' : undefined}
-                  className={`nav-link py-1 hover:text-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${active ? 'nav-active' : ''
+                  className={`nav-link py-1 hover:text-[#B81020] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${active ? 'nav-active' : ''
                     }`}
                 >
                   {item.label}
@@ -341,7 +393,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden p-2 pointer-coarse:p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
+              className="lg:hidden p-2 pointer-coarse:p-3 rounded-xl bg-[#F7F3F5] border border-[#502870]/15 hover:bg-[#E9DCEB]/80 text-[#502870] hover:text-[#B81020] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -423,14 +475,14 @@ export default function App() {
                             }
                           }}
                           aria-current={active ? 'page' : undefined}
-                          className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-colors cursor-pointer ${
+                          className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-[15px] font-medium transition-all cursor-pointer ${
                             active
-                              ? 'bg-[#08080a] text-white font-semibold shadow-sm'
-                              : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+                              ? 'bg-gradient-to-r from-[#502870] to-[#B81020] text-white font-semibold shadow-[0_10px_22px_-8px_rgba(80,40,112,0.45)]'
+                              : 'text-[#502870] hover:bg-[#502870]/10 hover:text-[#B81020]'
                           }`}
                         >
                           <span>{item.label}</span>
-                          {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                          {active && <span className="h-1.5 w-1.5 rounded-full bg-white/90" />}
                         </motion.button>
                       );
                     })}
@@ -441,7 +493,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigate('contact')}
-                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#08080a] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(8,8,10,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] px-5 py-3 text-xs font-semibold text-white shadow-[0_10px_22px_-8px_rgba(80,40,112,0.45)] transition-transform active:scale-[0.98] cursor-pointer"
                     >
                       <span>Get in Touch</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

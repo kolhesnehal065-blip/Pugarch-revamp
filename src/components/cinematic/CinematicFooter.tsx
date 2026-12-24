@@ -50,7 +50,7 @@ export interface CinematicFooterProps {
 }
 
 const socialBtn =
-  'grid h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
+  'grid h-8 w-8 md:h-10 md:w-10 md:pointer-coarse:h-11 md:pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[var(--lav-700)] hover:bg-[var(--lav-900)] hover:text-white';
 
 function SocialLinks({
   email,
@@ -60,7 +60,7 @@ function SocialLinks({
   youtubeUrl?: string;
 }) {
   return (
-    <div data-ft="col" className="mt-7 flex flex-wrap gap-3">
+    <div data-ft="col" className="flex flex-nowrap gap-2 md:mt-7 md:flex-wrap md:gap-3">
       <a
         href="https://www.linkedin.com/company/pugarch-technology-pvt-ltd/"
         target="_blank"
@@ -68,7 +68,7 @@ function SocialLinks({
         aria-label="LinkedIn"
         className={socialBtn}
       >
-        <span className="text-sm font-bold">in</span>
+        <span className="text-xs font-bold md:text-sm">in</span>
       </a>
 
       <a
@@ -78,7 +78,7 @@ function SocialLinks({
         aria-label="Facebook"
         className={socialBtn}
       >
-        <span className="text-lg font-bold">f</span>
+        <span className="text-sm font-bold md:text-lg">f</span>
       </a>
 
       <a
@@ -88,7 +88,7 @@ function SocialLinks({
         aria-label="Instagram"
         className={socialBtn}
       >
-        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 md:h-4 md:w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <rect x="2" y="2" width="20" height="20" rx="5" />
           <circle cx="12" cy="12" r="4" />
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
@@ -96,7 +96,7 @@ function SocialLinks({
       </a>
 
       <a href={`mailto:${email}`} aria-label="Email" className={socialBtn}>
-        <Mail size={17} />
+        <Mail className="h-3.5 w-3.5 md:h-[17px] md:w-[17px]" />
       </a>
 
       {youtubeUrl && (
@@ -107,7 +107,7 @@ function SocialLinks({
           aria-label="YouTube"
           className={socialBtn}
         >
-          <span className="text-xs font-bold">▶</span>
+          <span className="text-[10px] font-bold md:text-xs">▶</span>
         </a>
       )}
     </div>
@@ -128,17 +128,17 @@ function LinkColumn({
       data-ft="col"
       className="relative lg:border-l lg:border-[var(--lav-100)]/65 lg:pl-8"
     >
-      <h4 className="text-[13px] font-bold uppercase tracking-[.16em] text-[var(--lav-900)]">
+      <h4 className="mb-2 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--lav-900)] md:mb-0 md:text-[13px]">
         {title}
       </h4>
 
-      <ul className="mt-5 space-y-2.5 pointer-coarse:mt-3 pointer-coarse:space-y-0">
+      <ul className="space-y-1.5 md:mt-5 md:space-y-2.5 md:pointer-coarse:mt-3 md:pointer-coarse:space-y-0">
         {items.map((item) => (
           <li key={item.label}>
             <button
               type="button"
               onClick={() => onNavigate(item.routeKey)}
-              className="group relative text-left pointer-coarse:min-h-11 text-[14px] text-[#292d37] transition-transform duration-300 hover:translate-x-1 hover:text-[var(--lav-700)]"
+              className="group relative text-left text-xs leading-snug text-[#292d37] transition-transform duration-300 hover:translate-x-1 hover:text-[var(--lav-700)] md:text-[14px] md:pointer-coarse:min-h-11"
             >
               {item.label}
               <span className="absolute -bottom-1 left-0 h-px w-0 bg-[var(--lav-700)] transition-all duration-300 group-hover:w-full" />
@@ -393,7 +393,7 @@ export function CinematicFooter({
         }}
       />
 
-      <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-8 pt-14 md:pt-20">
+      <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-4 pt-6 md:pb-8 md:pt-20">
 
         {/* Enterprise and careers */}
         <div data-ft="pill" className="will-change-transform">
@@ -403,35 +403,35 @@ export function CinematicFooter({
             maxTilt={2}
             className="block"
           >
-            <div className="relative flex flex-col gap-4 overflow-hidden rounded-[2rem] border border-[var(--lav-100)]/60 bg-white/62 px-6 py-4 shadow-[0_24px_60px_-30px_rgba(75,46,131,0.2)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:rounded-full md:px-10">
-              <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-5">
-                <span className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wide text-[#111315]">
-                  <span className="h-2 w-2 rounded-full bg-[var(--lav-700)]" />
+            <div className="relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-black/[0.06] bg-white/75 px-4 py-3.5 shadow-[0_24px_60px_-30px_rgba(75,46,131,0.2)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-full md:border-[var(--lav-100)]/60 md:bg-white/62 md:px-10 md:py-4">
+              <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-5">
+                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#111315] md:gap-2 md:text-[13px] md:tracking-wide">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)] md:h-2 md:w-2" />
                   Enterprise &amp; Careers
                 </span>
 
                 <span className="hidden h-5 w-px bg-[var(--lav-100)] md:block" />
 
-                <p className="text-[14px] font-medium">
+                <p className="text-[12.5px] font-medium leading-snug text-[#292d37] md:text-[14px] md:text-[#12141a]">
                   Build mission-critical mobility, GIS, and AI platforms with us.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5">
+              <div className="flex flex-wrap items-center gap-3 md:gap-5">
                 <button
                   type="button"
                   onClick={onJoinTeam}
-                  className="inline-flex items-center gap-2 rounded-full pointer-coarse:min-h-11 bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 transition-all hover:-translate-y-0.5 hover:shadow-xl md:gap-2 md:px-6 md:py-2.5 md:text-sm md:pointer-coarse:min-h-11"
                 >
-                  Join Our Team <ArrowUpRight size={16} />
+                  Join Our Team <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 </button>
 
                 <button
                   type="button"
                   onClick={onRequestDemo}
-                  className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-sm font-medium transition-opacity hover:opacity-60"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#12141a] transition-opacity hover:opacity-60 md:gap-2 md:text-sm md:font-medium md:pointer-coarse:min-h-11"
                 >
-                  Request a Demo <ArrowUpRight size={16} />
+                  Request a Demo <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 </button>
               </div>
             </div>
@@ -439,14 +439,14 @@ export function CinematicFooter({
         </div>
 
         {/* Main footer glass panel */}
-        <div data-ft="panel" className="mt-4 will-change-transform">
+        <div data-ft="panel" className="mt-2.5 md:mt-4 will-change-transform">
           <FloatingFooterPanel
             floatAmplitude={4}
             floatDelay={0.9}
             maxTilt={1.6}
             className="block"
           >
-            <div className="relative overflow-hidden rounded-[2rem] border border-[var(--lav-100)]/60 bg-gradient-to-br from-white/75 via-white/55 to-[var(--lav-50)]/60 px-5 pb-5 pt-7 shadow-[0_50px_100px_-45px_rgba(75,46,131,0.22)] backdrop-blur-2xl sm:rounded-[2.25rem] sm:px-10 sm:pb-6 sm:pt-8 lg:px-12">
+            <div className="relative overflow-hidden rounded-2xl border border-black/[0.06] bg-gradient-to-br from-white/85 via-white/70 to-[var(--lav-50)]/70 px-4 pb-3.5 pt-4 shadow-[0_50px_100px_-45px_rgba(75,46,131,0.22)] backdrop-blur-2xl sm:rounded-[2.25rem] md:border-[var(--lav-100)]/60 md:from-white/75 md:via-white/55 md:to-[var(--lav-50)]/60 md:px-10 md:pb-6 md:pt-8 lg:px-12">
 
               {/* Moving light reflection */}
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
@@ -460,10 +460,10 @@ export function CinematicFooter({
                 />
               </div>
 
-              <div className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_.65fr_.75fr_1.45fr] lg:gap-6">
+              <div className="relative grid gap-0 md:grid-cols-2 md:gap-8 lg:grid-cols-[1fr_.65fr_.75fr_1.45fr] lg:gap-6">
 
                 {/* PugArch logo and social links */}
-                <div>
+                <div className="mb-3.5 flex items-center justify-between gap-3 border-b border-black/[0.06] pb-3.5 md:mb-0 md:block md:border-b-0 md:pb-0">
                   <button
                     data-ft="col"
                     type="button"
@@ -473,11 +473,7 @@ export function CinematicFooter({
                     <img
                       src="/assets/aistudio/image_1b6b2826.png"
                       alt="PugArch"
-                      className="h-18 w-auto object-contain"
-                      style={{
-                        filter:
-                          'brightness(0) invert(1) drop-shadow(0 2px 2px rgba(60,65,80,.7)) drop-shadow(0 8px 14px rgba(40,44,58,.4))',
-                      }}
+                      className="h-7 w-auto object-contain md:h-18 [filter:brightness(0)_opacity(0.92)] md:[filter:brightness(0)_invert(1)_drop-shadow(0_2px_2px_rgba(60,65,80,.7))_drop-shadow(0_8px_14px_rgba(40,44,58,.4))]"
                     />
                   </button>
 
@@ -487,34 +483,36 @@ export function CinematicFooter({
                   />
                 </div>
 
-                <LinkColumn
-                  title="Platform"
-                  items={PLATFORM}
-                  onNavigate={onNavigate}
-                />
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 md:contents">
+                  <LinkColumn
+                    title="Platform"
+                    items={PLATFORM}
+                    onNavigate={onNavigate}
+                  />
 
-                <LinkColumn
-                  title="Governance"
-                  items={GOVERNANCE}
-                  onNavigate={onNavigate}
-                />
+                  <LinkColumn
+                    title="Governance"
+                    items={GOVERNANCE}
+                    onNavigate={onNavigate}
+                  />
+                </div>
 
                 {/* Office information */}
                 <div
                   data-ft="col"
-                  className="relative sm:col-span-2 lg:col-span-1 lg:border-l lg:border-[var(--lav-100)]/65 lg:pl-8"
+                  className="relative mt-3.5 border-t border-black/[0.06] pt-3.5 md:col-span-2 md:mt-0 md:border-t-0 md:pt-0 lg:col-span-1 lg:border-l lg:border-[var(--lav-100)]/65 lg:pl-8"
                 >
-                  <h4 className="text-[13px] font-bold uppercase tracking-[.16em] text-[var(--lav-900)]">
+                  <h4 className="mb-2 text-[10.5px] font-bold uppercase tracking-[.16em] text-[var(--lav-900)] md:mb-0 md:text-[13px]">
                     Offices &amp; Direct Desk
                   </h4>
 
-                  <div className="mt-4 space-y-4 text-[13px] leading-relaxed text-[#292d37]">
+                  <div className="space-y-2 text-[11.5px] leading-snug text-[#292d37] md:mt-4 md:space-y-4 md:text-[13px] md:leading-relaxed">
 
-                    <div className="flex items-start gap-3">
-                      <Building2 size={20} className="mt-0.5 shrink-0" />
+                    <div className="flex items-start gap-2 md:gap-3">
+                      <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--lav-900)]/75 md:h-5 md:w-5 md:text-current" />
 
                       <p>
-                        <strong className="text-[#12141a]">
+                        <strong className="font-semibold text-[#12141a]">
                           Nagpur (HQ):
                         </strong>{' '}
                         L-18 LIG Mahada Colony, Laxman Nagar, Manewada,
@@ -522,11 +520,11 @@ export function CinematicFooter({
                       </p>
                     </div>
 
-                    <div className="flex items-start gap-3">
-                      <MapPin size={20} className="mt-0.5 shrink-0" />
+                    <div className="flex items-start gap-2 md:gap-3">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--lav-900)]/75 md:h-5 md:w-5 md:text-current" />
 
                       <p>
-                        <strong className="text-[#12141a]">
+                        <strong className="font-semibold text-[#12141a]">
                           Mumbai:
                         </strong>{' '}
                         W-31/2403, Lodha Amara, Thane-400607 &amp;
@@ -535,20 +533,20 @@ export function CinematicFooter({
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-1">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-medium text-[#12141a] md:mt-0 md:gap-x-6 md:gap-y-2.5 md:pt-1 md:text-[13px] md:font-normal md:text-current">
                       <a
                         href={`mailto:${email}`}
-                        className="inline-flex items-center gap-2.5 pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
+                        className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-60 md:gap-2.5 md:pointer-coarse:min-h-11"
                       >
-                        <Mail size={18} />
+                        <Mail className="h-3.5 w-3.5 text-[var(--lav-900)]/75 md:h-[18px] md:w-[18px] md:text-current" />
                         {email}
                       </a>
 
                       <a
                         href={telHref}
-                        className="inline-flex items-center gap-2.5 pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
+                        className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-60 md:gap-2.5 md:pointer-coarse:min-h-11"
                       >
-                        <Phone size={18} />
+                        <Phone className="h-3.5 w-3.5 text-[var(--lav-900)]/75 md:h-[18px] md:w-[18px] md:text-current" />
                         {phone}
                       </a>
                     </div>
@@ -559,44 +557,44 @@ export function CinematicFooter({
               {/* Bottom divider */}
               <div
                 data-ft="rule"
-                className="relative mt-7 h-px origin-left bg-[var(--lav-100)]/75"
+                className="relative my-3 h-px origin-left bg-black/[0.06] md:my-0 md:mt-7 md:bg-[var(--lav-100)]/75"
               />
 
               {/* Copyright, legal links, and back-to-top */}
               <div
                 data-ft="bar"
-                className="relative flex flex-col items-center justify-between gap-4 pt-5 text-[13px] sm:flex-row"
+                className="relative flex flex-col items-center justify-between space-y-1 text-center text-[11px] md:flex-row md:gap-4 md:space-y-0 md:pt-5 md:text-left md:text-[13px]"
               >
-                <div className="flex flex-col items-center gap-2.5 sm:flex-row sm:gap-5">
+                <div className="flex flex-col items-center gap-1 md:flex-row md:gap-5">
                   <p className="text-[#292d37]">© 2026 PugArch. All rights reserved.</p>
 
-                  <span className="hidden h-3.5 w-px bg-black/25 sm:block" aria-hidden="true" />
+                  <span className="hidden h-3.5 w-px bg-black/25 md:block" aria-hidden="true" />
 
                   <nav
                     aria-label="Legal links"
-                    className="flex flex-wrap items-center justify-center gap-3 text-[#292d37]"
+                    className="flex flex-wrap items-center justify-center gap-2.5 text-[#292d37] md:gap-3"
                   >
                     <button
                       type="button"
                       onClick={() => onNavigate('privacy')}
-                      className="pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
+                      className="transition-opacity hover:opacity-60 md:pointer-coarse:min-h-11"
                     >
                       Privacy Policy
                     </button>
 
-                    <span className="h-3.5 w-px bg-black/25" aria-hidden="true" />
+                    <span className="h-3 w-px bg-black/25 md:h-3.5" aria-hidden="true" />
 
                     <button
                       type="button"
                       onClick={() => onNavigate('terms')}
-                      className="pointer-coarse:min-h-11 transition-opacity hover:opacity-60"
+                      className="transition-opacity hover:opacity-60 md:pointer-coarse:min-h-11"
                     >
                       Terms of Service
                     </button>
 
                     {sitemapHref && (
                       <>
-                        <span className="h-3.5 w-px bg-black/25" aria-hidden="true" />
+                        <span className="h-3 w-px bg-black/25 md:h-3.5" aria-hidden="true" />
                         <a href={sitemapHref} className="transition-opacity hover:opacity-60">
                           Sitemap
                         </a>
@@ -616,7 +614,7 @@ export function CinematicFooter({
                     })
                   }
                   aria-label="Scroll back to top"
-                  className="grid h-10 w-10 pointer-coarse:h-11 pointer-coarse:w-11 shrink-0 place-items-center rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-lg shadow-[var(--lav-900)]/25 transition-transform hover:-translate-y-0.5 cursor-pointer"
+                  className="hidden h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-lg shadow-[var(--lav-900)]/25 transition-transform hover:-translate-y-0.5 md:flex md:pointer-coarse:h-11 md:pointer-coarse:w-11"
                 >
                   <ArrowUp size={18} />
                 </button>
@@ -626,7 +624,7 @@ export function CinematicFooter({
         </div>
 
         {/* Company disclaimer */}
-        <p className="mx-auto mt-4 max-w-3xl text-center text-xs leading-relaxed text-[#292d37]/80">
+        <p className="mx-auto mt-2.5 max-w-3xl px-10 text-center text-[10px] leading-snug text-[#292d37]/70 md:mt-4 md:px-0 md:text-xs md:leading-relaxed md:text-[#292d37]/80">
           PugArch Technology is a private technology service provider
           and is not a government authority.
         </p>

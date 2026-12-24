@@ -176,14 +176,14 @@ export function ProductsJourney({ onNavigate }: Props) {
         }}
       />
       {/* Soft bottom seam blend into the Clients section */}
-      {!portrait && <div
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 sm:h-48"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 sm:h-48"
         style={{
           background:
-            'linear-gradient(180deg, rgba(241, 233, 239, 0) 0%, rgba(241, 233, 239, 0.55) 52%, rgba(244, 238, 242, 0.96) 88%, #F4EEF2 100%)',
+            'linear-gradient(180deg, rgba(244, 238, 242, 0) 0%, rgba(244, 238, 242, 0.38) 38%, rgba(244, 238, 242, 0.78) 68%, rgba(244, 238, 242, 0.96) 88%, #F4EEF2 100%)',
         }}
-      />}
+      />
       {portrait ? (
         <div ref={track} className="relative" style={{ height: '320svh' }}>
           <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100svh-73px)]">

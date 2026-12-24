@@ -10,7 +10,6 @@ import {
   INDUSTRIES,
   type IndustryIconKey,
   type IndustryKey,
-  getPortalsForIndustry,
 } from '../../data/pugarchData';
 import { MobileStage } from '../motion/MobileStage';
 
@@ -37,7 +36,7 @@ const WORK_SECTOR_ICONS: Record<IndustryIconKey, ReactNode> = {
 };
 
 /** Minimalist, GPU-animated mobile & tablet journey (used when WebGL desktop stage is inactive). */
-export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
+export function StackedSections({ onWork, onAbout }: Actions) {
   const [selectedIndustry, setSelectedIndustry] = useState<IndustryKey>('government');
   const reduced = useReducedMotion();
 
@@ -66,7 +65,6 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
   const display = { fontFamily: DISPLAY_FONT, fontStretch: '115%' };
 
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
-  const portals = getPortalsForIndustry(selectedIndustry);
 
   return (
     <div
@@ -74,7 +72,8 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
       className="relative overflow-x-clip text-[#08080a]"
       style={{
         fontFamily: BODY_FONT,
-        background: 'linear-gradient(180deg, #FFFFFF 0%, #EDE5FF 36%, #DFD3FF 72%, #F7F3F5 100%)',
+        background:
+          'linear-gradient(180deg, #FCF9FE 0%, #F6F0FC 18%, #EEE5FA 40%, #E5DAF7 68%, #EEE6F4 88%, #F7F3F5 100%)',
       }}
     >
       <style>{`
@@ -374,7 +373,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
               animate={reduced ? undefined : { opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: EASE_OUT }}
-              className="text-sm sm:text-base text-[#3a3d47]"
+              className="min-h-[2.8em] text-sm sm:text-base text-[#3a3d47]"
             >
               <span className="font-semibold text-[#08080a]">{activeIndustry.name}</span>
               <span className="mx-1.5 text-slate-400">·</span>
@@ -383,9 +382,9 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
           </AnimatePresence>
         </div>
 
-        {/* Scrollable Pill Selector with shared-element animated pill */}
+        {/* Clean 3-column Industry Selector with shared-element active highlight */}
         <div
-          className="relative z-10 mx-auto mt-7 flex max-w-2xl gap-2 overflow-x-auto no-scrollbar pb-2 px-0.5"
+          className="relative z-10 mx-auto mt-6 grid max-w-md grid-cols-3 gap-2.5"
           role="tablist"
           aria-label="Industries we serve"
         >
@@ -398,26 +397,26 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedIndustry(industry.id)}
-                className={`relative shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 pointer-coarse:min-h-11 text-xs font-semibold cursor-pointer focus:outline-none transition-colors ${
+                className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center text-[11.5px] font-semibold leading-tight cursor-pointer focus:outline-none transition-transform duration-200 active:scale-[0.96] ${
                   active
                     ? 'text-white'
-                    : 'border border-white/90 bg-white/75 text-[#23252c]'
+                    : 'border border-white/95 bg-white/90 text-[#23252c] shadow-[0_8px_20px_-14px_rgba(24,26,34,0.2)]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="mobile-industry-active-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] shadow-[0_8px_18px_-8px_rgba(80,40,112,0.55)]"
+                    className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#502870] to-[#B81020] shadow-[0_10px_22px_-10px_rgba(80,40,112,0.5)]"
                   />
                 )}
                 <svg
-                  width="15"
-                  height="15"
+                  width="18"
+                  height="18"
                   viewBox="0 0 32 32"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.1"
+                  strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
@@ -430,60 +429,6 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
             );
           })}
         </div>
-
-        {/* Animated Portal Cards */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedIndustry}
-            initial={reduced ? undefined : { opacity: 0, y: 16, rotateX: 6 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
-            exit={reduced ? undefined : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.32, ease: EASE_OUT }}
-            className="relative z-10 mx-auto mt-5 flex max-w-2xl flex-col gap-3.5 [perspective:900px]"
-          >
-            {portals.map((portal) => (
-              <motion.article
-                key={`${selectedIndustry}-${portal.id}`}
-                whileTap={reduced ? undefined : { scale: 0.985 }}
-                className="relative overflow-hidden rounded-2xl border border-[#A574C8]/45 bg-gradient-to-br from-white/92 via-[#F7F3F5]/86 to-[#E9DCEB]/65 p-5 shadow-[0_18px_34px_-20px_rgba(75,46,131,0.3),inset_0_1px_0_rgba(255,255,255,0.95)] space-y-3"
-              >
-                <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-                <div className="relative flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="truncate font-mono text-xs font-medium tracking-wide text-[#5b5e68]">
-                      {portal.domain}
-                    </div>
-                    <h3 className="mt-0.5 text-[17px] font-bold text-[#08080a]">{portal.name}</h3>
-                  </div>
-                  <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#08080a] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white">
-                    <span aria-hidden="true" className="m-live-dot h-1.5 w-1.5 rounded-full bg-[#E0506A]" />
-                    {portal.status === 'platform' ? 'Platform' : 'Live'}
-                  </span>
-                </div>
-                <div className="relative flex flex-wrap items-center gap-3 pt-0.5">
-                  <a
-                    href={portal.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#08080a] px-4 py-2 pointer-coarse:min-h-11 text-xs font-semibold text-white active:scale-[0.97] transition-transform"
-                  >
-                    <span>Visit Portal</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                  {portal.protoKey && onOpenSandbox && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenSandbox(portal.protoKey!)}
-                      className="rounded-full border border-slate-400/50 bg-white/60 px-3.5 py-2 pointer-coarse:min-h-11 text-xs font-semibold text-[#08080a] cursor-pointer active:scale-[0.97] transition-transform"
-                    >
-                      Sandbox ▶
-                    </button>
-                  )}
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
-        </AnimatePresence>
 
         <motion.div {...reveal(0.15)} className="relative z-10 mt-8 text-center">
           <motion.button

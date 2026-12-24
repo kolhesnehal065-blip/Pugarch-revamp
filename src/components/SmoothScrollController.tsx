@@ -60,6 +60,13 @@ export function SmoothScrollController() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const onScrollTop = () => {
+      lenis.stop();
+      lenis.scrollTo(0, { immediate: true, force: true });
+      lenis.start();
+    };
+    window.addEventListener('pugarch:scroll-top', onScrollTop);
+
     const onReducedChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         lenis.destroy();
@@ -68,6 +75,7 @@ export function SmoothScrollController() {
     reducedMotion.addEventListener('change', onReducedChange);
 
     return () => {
+      window.removeEventListener('pugarch:scroll-top', onScrollTop);
       reducedMotion.removeEventListener('change', onReducedChange);
       gsap.ticker.remove(tick);
       lenis.destroy();

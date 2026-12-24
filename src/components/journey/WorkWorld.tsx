@@ -57,8 +57,10 @@ export function WorkWorld({ journey }: { journey: MutableRefObject<JourneyState>
     });
   });
 
+  const isPortrait = !!journey.current.portrait;
+
   return (
-    <group ref={root} position={ZONES[3]} scale={[journey.current.portrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
+    <group ref={root} position={ZONES[3]} scale={[isPortrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
       {WORK_SLABS.map((slab, i) => (
         <GlassPanel
           key={i}
@@ -66,7 +68,7 @@ export function WorkWorld({ journey }: { journey: MutableRefObject<JourneyState>
           quad={slab.quad}
           z={slab.z}
           color={slab.color}
-          opacity={slab.opacity}
+          opacity={isPortrait ? slab.opacity * 0.25 : slab.opacity}
         />
       ))}
       {lines.map((geometry, i) => (

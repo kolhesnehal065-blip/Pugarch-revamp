@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Archivo, Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
-import { SmoothScrollController } from '../components/SmoothScrollController';
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -97,14 +96,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`scroll-smooth ${archivo.variable} ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
+      className={`${archivo.variable} ${inter.variable} ${poppins.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${dancingScript.variable} ${outfit.variable} ${bebasNeue.variable} ${playfairDisplay.variable}`}
     >
       <body
         suppressHydrationWarning
         className="bg-[#FFFFFF] text-[#111315] antialiased selection:bg-[#B81020] selection:text-white"
       >
         {children}
-        <SmoothScrollController />
       </body>
     </html>
   );
