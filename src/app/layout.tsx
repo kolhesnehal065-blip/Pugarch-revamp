@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Archivo, Bebas_Neue, Dancing_Script, Inter, JetBrains_Mono, Outfit, Playfair_Display, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import '../index.css';
@@ -66,6 +66,12 @@ const dancingScript = Dancing_Script({
   variable: '--font-script',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   title: 'PugArch Technology Pvt. Ltd. — Intelligent Enterprise & GovTech Solutions',

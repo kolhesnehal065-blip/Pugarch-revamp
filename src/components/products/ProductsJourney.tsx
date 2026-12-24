@@ -34,15 +34,15 @@ const focusWithoutScroll = (el: HTMLButtonElement | null) => el?.focus({ prevent
 function CardBody({ product }: { product: Product }) {
   return (
     <>
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="#502870" aria-hidden="true" className="shrink-0">
+      <svg viewBox="0 0 24 24" fill="#502870" aria-hidden="true" className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 mt-0.5 sm:mt-0">
         <path d={ICONS[product.icon]} />
       </svg>
       <span className="block min-w-0">
-        <span className="block text-[20px] font-bold leading-[24px] text-[#0b0b0f]">
+        <span className="block text-[17px] sm:text-[20px] font-bold leading-[22px] sm:leading-[24px] text-[#0b0b0f]">
           {product.title[0]}<br />{product.title[1]}
         </span>
-        <span className="mt-2 block text-[14px] font-medium text-[#22232a]">{product.tagline}</span>
-        <span data-p-desc className="mt-2 block text-[13.5px] leading-[18px] text-[#474953]">{product.description}</span>
+        <span className="mt-1.5 sm:mt-2 block text-[13px] sm:text-[14px] font-medium text-[#22232a]">{product.tagline}</span>
+        <span data-p-desc className="mt-1.5 sm:mt-2 block text-[12.5px] sm:text-[13.5px] leading-[17px] sm:leading-[18px] text-[#474953]">{product.description}</span>
       </span>
     </>
   );
@@ -230,7 +230,7 @@ export function ProductsJourney({ onNavigate }: Props) {
             <div className="relative px-5 pt-[2svh] text-center [&_h2]:!text-[clamp(1.5rem,7vw,2.6rem)] [&_h2+p]:!mt-2 [&_h2+p]:!text-[13px] [&_h2+p]:!leading-5">
               {heading}
             </div>
-            <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-3 px-3 pb-16">
+            <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-2.5 gap-y-2 px-3 pb-8 sm:gap-x-3 sm:pb-12">
               {PRODUCTS.map((product, i) => (
                 <div key={product.key} className="flex min-h-0 flex-col">
                   <div data-p-slot className="min-h-0 flex-1" />
@@ -239,9 +239,9 @@ export function ProductsJourney({ onNavigate }: Props) {
                       type="button"
                       onClick={() => setSelected(product)}
                       aria-label={`${product.title.join(' ')}: view features`}
-                      className={`${glass} relative mt-3 block w-full rounded-xl px-2.5 py-2 text-center cursor-pointer`}
+                      className={`${glass} relative mt-2 sm:mt-3 flex min-h-[56px] w-full flex-col items-center justify-center rounded-xl px-2.5 py-2 text-center cursor-pointer active:scale-[0.97]`}
                     >
-                      <span className="block text-[12.5px] font-bold leading-tight text-[#0b0b0f]">{product.title[0]}<br />{product.title[1]}</span>
+                      <span className="block text-[12px] sm:text-[12.5px] font-bold leading-tight text-[#0b0b0f]">{product.title[0]}<br />{product.title[1]}</span>
                       <span className="mt-1 block text-[10px] leading-tight text-[#3d3f49]">{product.tagline}</span>
                     </button>
                   </div>
@@ -318,7 +318,7 @@ export function ProductsJourney({ onNavigate }: Props) {
                 viewport={{ once: true, amount: 0.12 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.975 }}
                 transition={{ duration: 0.58, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                className={`${glass} ${i % 2 === 0 ? 'p-mob-bob' : 'p-mob-bob-delay'} group relative overflow-hidden flex items-start gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors hover:bg-white/95`}
+                className={`${glass} ${i % 2 === 0 ? 'p-mob-bob' : 'p-mob-bob-delay'} group relative overflow-hidden flex items-start gap-3 sm:gap-4 rounded-2xl p-4 sm:p-5 text-left cursor-pointer transition-colors hover:bg-white/95`}
               >
                 <span aria-hidden="true" className="p-mob-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
                 <CardBody product={product} />
@@ -341,9 +341,9 @@ export function ProductsJourney({ onNavigate }: Props) {
             aria-modal="true"
             aria-label={selected.title.join(' ')}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-5 sm:p-7 shadow-2xl animate-fade-slide-up"
+            className="relative max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#f3f4f7] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-7 shadow-2xl animate-fade-slide-up"
           >
-            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-4 top-4 rounded-full p-2 pointer-coarse:p-3 hover:bg-black/10 cursor-pointer">
+            <button type="button" ref={focusWithoutScroll} onClick={() => setSelected(null)} aria-label="Close" className="absolute right-3.5 top-3.5 grid h-11 w-11 place-items-center rounded-full bg-white/80 hover:bg-black/10 cursor-pointer">
               <X className="h-5 w-5" />
             </button>
             <h3 className="pr-10 text-2xl font-bold">{selected.title.join(' ')}</h3>

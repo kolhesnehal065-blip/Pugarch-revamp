@@ -486,7 +486,7 @@ export default function App() {
                   </nav>
 
                   {/* Drawer Footer CTA & Legal Links */}
-                  <div className="border-t border-slate-200/80 px-4 py-4 space-y-3 shrink-0 bg-slate-50/70">
+                  <div className="border-t border-slate-200/80 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3 shrink-0 bg-slate-50/70">
                     <button
                       type="button"
                       onClick={() => navigate('contact')}
@@ -568,7 +568,7 @@ export default function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[var(--lav-100)] text-[#111315] hover:text-white hover:bg-[var(--lav-900)] hover:border-[var(--lav-700)] shadow-[0_10px_28px_-6px_rgba(17,19,21,0.18)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-6 sm:right-6 z-40 w-11 h-11 rounded-full bg-white/95 backdrop-blur-md border border-[var(--lav-100)] text-[#111315] hover:text-white hover:bg-[var(--lav-900)] hover:border-[var(--lav-700)] shadow-[0_10px_28px_-6px_rgba(17,19,21,0.18)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

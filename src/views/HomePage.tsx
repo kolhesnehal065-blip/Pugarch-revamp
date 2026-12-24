@@ -55,7 +55,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 pt-44 pb-20 sm:pb-24 md:pt-52 lg:pt-24 overflow-hidden"
+        className="relative scroll-mt-20 pt-20 pb-16 sm:pt-28 sm:pb-24 lg:pt-24 overflow-hidden"
         style={{
           background:
             'linear-gradient(180deg, #F4EEF2 0%, #F8F5F6 48%, #E9DFFF 100%)',
@@ -101,7 +101,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             <SplitHeadline
               as="h2"
               mode="words"
-              className="font-bold text-4xl sm:text-5xl text-[#09090B] mt-5 tracking-tight leading-[1.08]"
+              className="font-bold text-3xl sm:text-5xl text-[#09090B] mt-5 tracking-tight leading-[1.08]"
               style={{ textWrap: 'balance', fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
             >
               Trusted{' '}

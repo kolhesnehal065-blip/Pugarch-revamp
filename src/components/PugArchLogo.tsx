@@ -15,7 +15,7 @@ export function PugArchLogo({ variant = 'header', showSubtitle = false }: PugArc
     <span className="inline-flex items-center gap-3 group shrink-0">
       <span
         className={`relative overflow-hidden flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.03] ${
-          isFooter ? 'h-11 w-32' : 'h-12 w-36'
+          isFooter ? 'h-10 w-28 sm:h-11 sm:w-32' : 'h-10 w-32 sm:h-12 sm:w-36'
         }`}
       >
         {!imgError ? (

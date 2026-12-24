@@ -59,9 +59,9 @@ export function StackedSections({ onWork, onAbout }: Actions) {
           transition: { duration: 0.65, delay, ease: EASE_OUT },
         };
 
-  const section = 'relative overflow-x-clip px-5 py-16 sm:px-10 sm:py-24';
+  const section = 'relative overflow-x-clip px-4 sm:px-10 py-12 sm:py-20';
   const button =
-    'inline-flex items-center justify-center gap-2 rounded-full border border-[#B81020]/80 bg-gradient-to-r from-[#502870] to-[#B81020] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(80,40,112,0.45)] cursor-pointer transition-transform active:scale-[0.97]';
+    'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#B81020]/80 bg-gradient-to-r from-[#502870] to-[#B81020] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(80,40,112,0.45)] cursor-pointer transition-transform active:scale-[0.97]';
   const display = { fontFamily: DISPLAY_FONT, fontStretch: '115%' };
 
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
@@ -158,7 +158,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
       </div>
 
       {/* Hero Section */}
-      <section className={`${section} pt-20 pb-14 sm:py-24 text-center`}>
+      <section className={`${section} pt-14 pb-12 sm:py-24 text-center`}>
         <div className="relative z-10 mx-auto max-w-xl space-y-5">
           <motion.p
             {...mountReveal(0.05)}
@@ -201,7 +201,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
             <motion.button
               type="button"
               whileTap={reduced ? undefined : { scale: 0.97 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#E0506A]/70 bg-white/75 px-5 py-3 text-sm font-semibold text-[#502870] shadow-[0_8px_20px_-10px_rgba(80,40,112,0.2)] cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#E0506A]/70 bg-white/75 px-5 py-3 text-sm font-semibold text-[#502870] shadow-[0_8px_20px_-10px_rgba(80,40,112,0.2)] cursor-pointer"
               onClick={onAbout}
             >
               <span>About Us</span>
@@ -253,7 +253,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
           >
             <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
             {ABOUT_COPY.certifications.map(([code, label]) => (
-              <li key={code} className="relative flex flex-col items-center px-2">
+              <li key={code} className="relative flex flex-col items-center px-1.5 sm:px-2">
                 <svg width="24" height="27" viewBox="0 0 34 38" fill="none" stroke="#502870" strokeWidth="2.4" aria-hidden="true" className="mb-1">
                   <path d="M17 2l14 5v11c0 9-6 15-14 18C9 33 3 27 3 18V7z" />
                   <path d="M11 19l4 4 8-8" stroke="#B81020" />
@@ -382,9 +382,9 @@ export function StackedSections({ onWork, onAbout }: Actions) {
           </AnimatePresence>
         </div>
 
-        {/* Clean 3-column Industry Selector with shared-element active highlight */}
+        {/* Responsive Industry Selector with shared-element active highlight */}
         <div
-          className="relative z-10 mx-auto mt-6 grid max-w-md grid-cols-3 gap-2.5"
+          className="relative z-10 mx-auto mt-6 grid max-w-md grid-cols-2 min-[380px]:grid-cols-3 gap-2 sm:gap-2.5"
           role="tablist"
           aria-label="Industries we serve"
         >
@@ -397,7 +397,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedIndustry(industry.id)}
-                className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 py-2.5 text-center text-[11.5px] font-semibold leading-tight cursor-pointer focus:outline-none transition-transform duration-200 active:scale-[0.96] ${
+                className={`relative flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-2xl px-1.5 py-2 sm:px-2 sm:py-2.5 text-center text-[11px] sm:text-[11.5px] font-semibold leading-tight break-words cursor-pointer focus:outline-none transition-transform duration-200 active:scale-[0.96] ${
                   active
                     ? 'text-white'
                     : 'border border-white/95 bg-white/90 text-[#23252c] shadow-[0_8px_20px_-14px_rgba(24,26,34,0.2)]'

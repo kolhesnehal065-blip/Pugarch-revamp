@@ -35,13 +35,13 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 shadow-2xl grid grid-cols-1 md:grid-cols-12"
+        className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-white border border-slate-200 shadow-2xl grid grid-cols-1 md:grid-cols-12"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close service details"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-slate-100 border border-slate-200 shadow-sm text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" aria-hidden="true" />
         </button>

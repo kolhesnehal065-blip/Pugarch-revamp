@@ -50,7 +50,7 @@ export interface CinematicFooterProps {
 }
 
 const socialBtn =
-  'grid h-8 w-8 md:h-10 md:w-10 md:pointer-coarse:h-11 md:pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md';
+  'grid h-9 w-9 md:h-10 md:w-10 md:pointer-coarse:h-11 md:pointer-coarse:w-11 place-items-center rounded-full border border-[var(--lav-100)]/70 bg-white/55 text-[#12141a] backdrop-blur-md';
 
 function SocialLinks({
   email,
@@ -138,7 +138,7 @@ function LinkColumn({
             <button
               type="button"
               onClick={() => onNavigate(item.routeKey)}
-              className="relative text-left text-xs leading-snug text-[#292d37] md:text-[14px] md:pointer-coarse:min-h-11"
+              className="relative inline-flex items-center py-1 text-left text-xs leading-snug text-[#292d37] md:py-0 md:text-[14px] md:pointer-coarse:min-h-11"
             >
               {item.label}
             </button>
@@ -417,7 +417,7 @@ export function CinematicFooter({
                 <button
                   type="button"
                   onClick={onRequestDemo}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#12141a] md:gap-2 md:text-sm md:font-medium md:pointer-coarse:min-h-11"
+                  className="inline-flex min-h-[40px] items-center gap-1 text-xs font-semibold text-[#12141a] md:min-h-0 md:gap-2 md:text-sm md:font-medium md:pointer-coarse:min-h-11"
                 >
                   Request a Demo <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
                 </button>
@@ -611,7 +611,7 @@ export function CinematicFooter({
         </div>
 
         {/* Company disclaimer */}
-        <p className="mx-auto mt-2.5 max-w-3xl px-10 text-center text-[10px] leading-snug text-[#292d37]/70 md:mt-4 md:px-0 md:text-xs md:leading-relaxed md:text-[#292d37]/80">
+        <p className="mx-auto mt-2.5 max-w-3xl px-4 text-center text-[10.5px] leading-snug text-[#292d37]/70 md:mt-4 md:px-0 md:text-xs md:leading-relaxed md:text-[#292d37]/80">
           PugArch Technology is a private technology service provider
           and is not a government authority.
         </p>
