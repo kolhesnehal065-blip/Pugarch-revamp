@@ -10,72 +10,148 @@ gsap.registerPlugin(ScrollTrigger);
 let activeLenis: Lenis | null = null;
 
 /**
- * Jumps scroll position immediately without smooth-scroll lag, keeping Lenis's
- * internal target synced so it does not pull the viewport back on the next frame.
+ * Immediately moves the page while synchronizing Lenis's scroll position.
+ * Used for navigation and direct section jumps.
  */
 export function scrollImmediate(top: number) {
   if (typeof window === 'undefined') return;
+
   const clamped = Math.max(0, Math.round(top));
+
   if (activeLenis) {
-    activeLenis.scrollTo(clamped, { immediate: true, force: true });
+    activeLenis.scrollTo(clamped, {
+      immediate: true,
+      force: true,
+    });
   }
+
   const html = document.documentElement;
-  const prevBehavior = html.style.scrollBehavior;
+  const previousBehavior = html.style.scrollBehavior;
+
   html.style.scrollBehavior = 'auto';
-  window.scrollTo({ top: clamped, left: 0, behavior: 'instant' as ScrollBehavior });
+
+  window.scrollTo({
+    top: clamped,
+    left: 0,
+    behavior: 'instant' as ScrollBehavior,
+  });
+
   html.scrollTop = clamped;
   document.body.scrollTop = clamped;
-  html.style.scrollBehavior = prevBehavior;
+
+  html.style.scrollBehavior = previousBehavior;
 }
 
 /**
- * Global smooth momentum scrolling via Lenis, synced to GSAP's ticker and ScrollTrigger.
- * Automatically disables when `prefers-reduced-motion: reduce` is active and preserves
- * native scrolling inside modal dialogs and nested scrollable containers.
+ * Global smooth scrolling.
+ * Uses Lenis with GSAP ticker synchronization.
+ * Native scrolling is preserved for touch devices and reduced-motion users.
  */
 export function SmoothScrollController() {
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const coarsePointer = window.matchMedia('(pointer: coarse)');
-    // Preserve native hardware-accelerated touch momentum scrolling on mobile/tablet
-    if (reducedMotion.matches || coarsePointer.matches) return;
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    );
 
-    const lenis = new Lenis({
-      duration: 0.9,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1.5,
-      prevent: (node) => {
-        if (!(node instanceof HTMLElement)) return false;
-        return Boolean(node.closest('[role="dialog"], [data-lenis-prevent]'));
-      },
-    });
-    activeLenis = lenis;
+    const coarsePointer = window.matchMedia(
+      '(pointer: coarse)',
+    );
 
-    lenis.on('scroll', ScrollTrigger.update);
+    let lenis: Lenis | null = null;
+    let tickerCallback: ((time: number) => void) | null = null;
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+    const stopLenis = () => {
+      if (!lenis) return;
+
+      if (tickerCallback) {
+        gsap.ticker.remove(tickerCallback);
+        tickerCallback = null;
+      }
+
+      if (activeLenis === lenis) {
+        activeLenis = null;
+      }
+
+      lenis.destroy();
+      lenis = null;
     };
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    const startLenis = () => {
+      if (
+        lenis ||
+        reducedMotion.matches ||
+        coarsePointer.matches
+      ) {
+        return;
+      }
 
-    const onReducedChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        if (activeLenis === lenis) activeLenis = null;
-        lenis.destroy();
+      lenis = new Lenis({
+        lerp: 0.085,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1,
+        syncTouch: false,
+        prevent: (node) => {
+          if (!(node instanceof HTMLElement)) return false;
+
+          return Boolean(
+            node.closest(
+              '[role="dialog"], [data-lenis-prevent]',
+            ),
+          );
+        },
+      });
+
+      activeLenis = lenis;
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      tickerCallback = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+
+      gsap.ticker.add(tickerCallback);
+      gsap.ticker.lagSmoothing(0);
+    };
+
+    const updateScrollMode = () => {
+      if (
+        reducedMotion.matches ||
+        coarsePointer.matches
+      ) {
+        stopLenis();
+      } else {
+        startLenis();
       }
     };
-    reducedMotion.addEventListener('change', onReducedChange);
+
+    updateScrollMode();
+
+    reducedMotion.addEventListener(
+      'change',
+      updateScrollMode,
+    );
+
+    coarsePointer.addEventListener(
+      'change',
+      updateScrollMode,
+    );
 
     return () => {
-      reducedMotion.removeEventListener('change', onReducedChange);
-      gsap.ticker.remove(tick);
-      if (activeLenis === lenis) activeLenis = null;
-      lenis.destroy();
+      reducedMotion.removeEventListener(
+        'change',
+        updateScrollMode,
+      );
+
+      coarsePointer.removeEventListener(
+        'change',
+        updateScrollMode,
+      );
+
+      stopLenis();
+
+      // Restore GSAP's default lag-smoothing settings.
+      gsap.ticker.lagSmoothing(500, 33);
     };
   }, []);
 
