@@ -47,13 +47,13 @@ export function HomeContactSection() {
         </div>
 
         <h2
-          className="font-display font-extrabold text-3xl sm:text-5xl text-[#1A1115] tracking-tight leading-[1.1]"
+          className="font-display font-extrabold text-3xl sm:text-5xl text-[#111315] tracking-tight leading-[1.1]"
           style={{ textWrap: 'balance' }}
         >
           Got a Project?
           <br />
           Let{' '}
-          <span className="bg-gradient-to-r from-[#5F1536] to-[#BC1823] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-[#5F1536] to-[#6C44D9] bg-clip-text text-transparent">
             PugArch
           </span>{' '}
           Bring It To Life!
@@ -84,7 +84,7 @@ export function HomeContactSection() {
         <div className="bg-[#FFFDF9]/95 border border-[#D8C79F]/70 rounded-3xl p-6 sm:p-8 max-w-lg lg:ml-auto shadow-[0_20px_50px_-14px_rgba(95,21,54,0.14)]">
           {step === 'select' && (
             <div className="space-y-5 animate-fade-slide-up">
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#1A1115]">
+              <h3 className="font-display font-bold text-lg sm:text-xl text-[#111315]">
                 You are interested in...
               </h3>
 
@@ -97,7 +97,7 @@ export function HomeContactSection() {
                       className={`flex items-center gap-3.5 px-4 py-3.5 rounded-xl border cursor-pointer transition-all ${
                         checked
                           ? 'bg-[#EADCB9]/40 border-[#5F1536] shadow-2xs'
-                          : 'bg-[#FAF7F2]/80 border-[#D8C79F]/70 hover:border-[#5F1536]/50'
+                          : 'bg-[#FFFFFF]/80 border-[#D8C79F]/70 hover:border-[#5F1536]/50'
                       }`}
                     >
                       <input
@@ -116,7 +116,7 @@ export function HomeContactSection() {
                       >
                         <Check className="w-3.5 h-3.5" />
                       </span>
-                      <span className="text-sm font-medium text-[#1A1115]">{option}</span>
+                      <span className="text-sm font-medium text-[#111315]">{option}</span>
                     </label>
                   );
                 })}
@@ -136,7 +136,7 @@ export function HomeContactSection() {
           {step === 'details' && (
             <form onSubmit={handleSubmit} className="space-y-4 animate-fade-slide-up">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display font-bold text-lg text-[#1A1115]">
+                <h3 className="font-display font-bold text-lg text-[#111315]">
                   Tell us about your inquiry
                 </h3>
                 <button
@@ -167,7 +167,7 @@ export function HomeContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Name *"
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#D8C79F]/80 text-sm text-[#1A1115] placeholder:text-[#7A686E] focus:bg-white focus:outline-none focus:border-[#5F1536] focus:ring-2 focus:ring-[#5F1536]/15"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8C79F]/80 text-sm text-[#111315] placeholder:text-[#7A686E] focus:bg-white focus:outline-none focus:border-[#5F1536] focus:ring-2 focus:ring-[#5F1536]/15"
                 />
                 <input
                   type="email"
@@ -175,7 +175,7 @@ export function HomeContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Work Email *"
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#D8C79F]/80 text-sm text-[#1A1115] placeholder:text-[#7A686E] focus:bg-white focus:outline-none focus:border-[#5F1536] focus:ring-2 focus:ring-[#5F1536]/15"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8C79F]/80 text-sm text-[#111315] placeholder:text-[#7A686E] focus:bg-white focus:outline-none focus:border-[#5F1536] focus:ring-2 focus:ring-[#5F1536]/15"
                 />
                 <textarea
                   rows={3}
@@ -183,7 +183,7 @@ export function HomeContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Brief project or partnership details..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF7F2] border border-[#D8C79F]/80 text-sm text-[#1A1115] placeholder:text-[#7A686E] focus:bg-white focus:outline-none focus:border-[#5F1536] focus:ring-2 focus:ring-[#5F1536]/15 resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#D8C79F]/80 text-sm text-[#111315] placeholder:text-[#7A686E] focus:bg-white focus:outline-none focus:border-[#5F1536] focus:ring-2 focus:ring-[#5F1536]/15 resize-none"
                 />
               </div>
 
@@ -202,12 +202,12 @@ export function HomeContactSection() {
               <div className="w-12 h-12 mx-auto rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 className="font-display font-bold text-xl text-[#1A1115]">
+              <h3 className="font-display font-bold text-xl text-[#111315]">
                 Thank you, {name || 'Partner'}!
               </h3>
               <p className="text-sm text-[#5C4B51] leading-relaxed">
                 We&apos;ve received your inquiry for{' '}
-                <strong className="text-[#1A1115]">{selectedInterests.join(', ')}</strong>. Our team
+                <strong className="text-[#111315]">{selectedInterests.join(', ')}</strong>. Our team
                 will reach out within 24-48 business hours.
               </p>
               <button

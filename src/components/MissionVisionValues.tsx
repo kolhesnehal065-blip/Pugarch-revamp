@@ -37,19 +37,19 @@ const PILLARS: PillarItem[] = [
     description:
       'Our mission is to make life of the people around us better and safer through technology and innovation. We strive to create solutions that not only solve problems but also enhance the quality of life for our community and beyond.',
     tag: 'Community & Safety First',
-    cardSurface: 'bg-[#FFFDFA]',
-    borderClass: 'border-[#E8DFD5] hover:border-[#C49B76]',
-    dividerClass: 'border-[#E8DFD5]',
-    titleColor: 'text-[#1A1115]',
-    bodyColor: 'text-[#5B4E53]',
+    cardSurface: 'bg-[#FFFFFF]',
+    borderClass: 'border-[#DDD0FF] hover:border-[#BCA6FF]',
+    dividerClass: 'border-[#DDD0FF]',
+    titleColor: 'text-[#111315]',
+    bodyColor: 'text-[#3F434D]',
     metaColor: 'text-[#8C7A6B]',
-    ringColor: 'text-[#C49B76]/25',
-    accentBar: 'bg-[#641B34]',
-    accentText: 'text-[#641B34]',
-    iconBg: 'bg-[#FAF6F0] text-[#641B34] border-[#E8DFD5]',
+    ringColor: 'text-[#BCA6FF]/25',
+    accentBar: 'bg-[#6C44D9]',
+    accentText: 'text-[#6C44D9]',
+    iconBg: 'bg-[#F5F2FF] text-[#6C44D9] border-[#DDD0FF]',
     glowRgb: '100, 27, 52',
     hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(100,27,52,0.16)]',
-    watermarkColor: 'text-[#641B34]/[0.04]',
+    watermarkColor: 'text-[#6C44D9]/[0.04]',
     icon: 'mission',
   },
   {
@@ -59,11 +59,11 @@ const PILLARS: PillarItem[] = [
     description:
       'Our vision is to be a world leader in technology solution provider to influence growth and development of the people. We envision a future where technology seamlessly integrates with human needs to create unprecedented opportunities for growth.',
     tag: 'Human-Centric Future',
-    cardSurface: 'bg-gradient-to-br from-[#4E1428] via-[#641B34] to-[#3B0D1D]',
-    borderClass: 'border-[#7A2744] hover:border-[#C49B76]/60',
+    cardSurface: 'bg-gradient-to-br from-[#4B2E83] via-[#6C44D9] to-[#3B0D1D]',
+    borderClass: 'border-[#7A2744] hover:border-[#BCA6FF]/60',
     dividerClass: 'border-white/15',
-    titleColor: 'text-[#FFFDFA]',
-    bodyColor: 'text-[#F4EFE8]/85',
+    titleColor: 'text-[#FFFFFF]',
+    bodyColor: 'text-[#F5F2FF]/85',
     metaColor: 'text-[#E6D3B3]',
     ringColor: 'text-[#E6D3B3]/20',
     accentBar: 'bg-[#E6D3B3]',
@@ -81,16 +81,16 @@ const PILLARS: PillarItem[] = [
     description:
       'At the heart of everything we do is a commitment to purposeful innovation, human-centric design, and meaningful impact. We believe in solving real problems through collaboration, empathy, and forward-thinking approach.',
     tag: 'Purposeful Innovation',
-    cardSurface: 'bg-gradient-to-br from-[#FAF6F0] via-[#F4ECE1] to-[#ECE0D0]',
-    borderClass: 'border-[#E2D4C3] hover:border-[#C49B76]',
+    cardSurface: 'bg-gradient-to-br from-[#F5F2FF] via-[#F4ECE1] to-[#ECE0D0]',
+    borderClass: 'border-[#E2D4C3] hover:border-[#BCA6FF]',
     dividerClass: 'border-[#DFD1C0]',
-    titleColor: 'text-[#1A1115]',
-    bodyColor: 'text-[#5B4E53]',
+    titleColor: 'text-[#111315]',
+    bodyColor: 'text-[#3F434D]',
     metaColor: 'text-[#7C5C3E]',
-    ringColor: 'text-[#641B34]/12',
-    accentBar: 'bg-[#C49B76]',
+    ringColor: 'text-[#6C44D9]/12',
+    accentBar: 'bg-[#BCA6FF]',
     accentText: 'text-[#7C5C3E]',
-    iconBg: 'bg-[#FFFDFA]/90 text-[#641B34] border-[#E2D4C3]',
+    iconBg: 'bg-[#FFFFFF]/90 text-[#6C44D9] border-[#E2D4C3]',
     glowRgb: '196, 155, 118',
     hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(196,155,118,0.28)]',
     watermarkColor: 'text-[#7C5C3E]/[0.06]',
@@ -182,7 +182,7 @@ function PillarCard({
       onPointerLeave={handlePointerLeave}
       onClick={onActivate}
       className={`group relative ${pillar.cardSurface} border ${pillar.borderClass} rounded-3xl overflow-hidden flex flex-col justify-between shadow-[0_14px_38px_-14px_rgba(26,17,21,0.10)] transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform cursor-pointer ${
-        isActive ? 'ring-1 ring-[#641B34]/20' : ''
+        isActive ? 'ring-1 ring-[#6C44D9]/20' : ''
       } ${pillar.hoverShadow}`}
     >
       {/* Interactive Cursor Spotlight */}
@@ -466,7 +466,7 @@ export function MissionVisionValues() {
   return (
     <div
       ref={containerRef}
-      className="pt-10 sm:pt-14 border-t border-[#E8DFD5] overflow-x-hidden [perspective:1000px]"
+      className="pt-10 sm:pt-14 border-t border-[#DDD0FF] overflow-x-hidden [perspective:1000px]"
     >
       {/* Section Header */}
       <div
@@ -474,21 +474,21 @@ export function MissionVisionValues() {
         className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
       >
         <div>
-          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#5B4E53]">
-            <span className="w-6 h-[1.5px] bg-[#641B34]/75" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#3F434D]">
+            <span className="w-6 h-[1.5px] bg-[#6C44D9]/75" aria-hidden="true" />
             <span>Core Foundation</span>
           </div>
           <h2
             style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif' }}
-            className="font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#1A1115] tracking-[-0.03em] leading-[1.08] mt-2.5"
+            className="font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#111315] tracking-[-0.03em] leading-[1.08] mt-2.5"
           >
             Mission, Vision &amp;{' '}
-            <span className="font-script font-bold text-[#641B34] text-[1.18em] leading-[0.85] tracking-normal inline-block pr-1">
+            <span className="font-script font-bold text-[#6C44D9] text-[1.18em] leading-[0.85] tracking-normal inline-block pr-1">
               Values.
             </span>
           </h2>
         </div>
-        <p className="text-sm text-[#5B4E53] max-w-md leading-relaxed">
+        <p className="text-sm text-[#3F434D] max-w-md leading-relaxed">
           The engineering principles guiding every enterprise platform, public-sector deployment,
           and human-centric product we build.
         </p>

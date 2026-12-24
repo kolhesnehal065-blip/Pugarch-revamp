@@ -13,14 +13,19 @@ function canvasTexture(w: number, h: number, draw: (c: CanvasRenderingContext2D)
 
 function frame(c: CanvasRenderingContext2D, w: number, h: number, dark: boolean) {
   const g = c.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, dark ? 'rgba(34,36,42,0.96)' : 'rgba(96,100,112,0.62)');
-  g.addColorStop(1, dark ? 'rgba(62,65,74,0.94)' : 'rgba(170,173,184,0.45)');
+  if (dark) {
+    g.addColorStop(0, 'rgba(46, 26, 86, 0.96)');
+    g.addColorStop(1, 'rgba(75, 46, 131, 0.92)');
+  } else {
+    g.addColorStop(0, 'rgba(108, 68, 217, 0.68)');
+    g.addColorStop(1, 'rgba(150, 113, 246, 0.44)');
+  }
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
-  c.strokeStyle = 'rgba(255,255,255,0.95)';
+  c.strokeStyle = 'rgba(245, 242, 255, 0.95)';
   c.lineWidth = 8;
   c.strokeRect(4, 4, w - 8, h - 8);
-  c.fillStyle = 'rgba(255,255,255,0.5)';
+  c.fillStyle = 'rgba(221, 208, 255, 0.72)';
   c.fillRect(24, 26, 34, 6);
 }
 

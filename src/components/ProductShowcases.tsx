@@ -488,7 +488,7 @@ return (
         <StaggerReveal className="max-w-2xl" stagger={0.12}>
           <div
             data-reveal
-            className="text-xs font-mono font-semibold text-[#641B34] tracking-wider uppercase"
+            className="text-xs font-mono font-semibold text-[#6C44D9] tracking-wider uppercase"
           >
             {sectionLabel}
           </div>
@@ -496,13 +496,13 @@ return (
           <SplitHeadline
             as="h2"
             mode="words"
-            className="font-display font-extrabold text-3xl sm:text-5xl text-[#1A1115] mt-2 tracking-tight"
+            className="font-display font-extrabold text-3xl sm:text-5xl text-[#111315] mt-2 tracking-tight"
             style={{ textWrap: 'balance' }}
           >
             Our{' '}
             <span
               ref={headlineLineRef}
-              className="font-script font-bold text-[#641B34] text-[1.16em] leading-[0.88] inline-block pr-1"
+              className="font-script font-bold text-[#6C44D9] text-[1.16em] leading-[0.88] inline-block pr-1"
             >
               Products.
             </span>
@@ -510,7 +510,7 @@ return (
 
           <p
             data-reveal
-            className="text-sm sm:text-base text-[#5B4E53] mt-3 leading-relaxed"
+            className="text-sm sm:text-base text-[#3F434D] mt-3 leading-relaxed"
           >
             Explore our 4 core solutions. Select a product to preview its
             interactive website, or hover over the tablet to discover its
@@ -518,9 +518,9 @@ return (
           </p>
         </StaggerReveal>
 
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#641B34]/8 border border-[#641B34]/20 text-[#641B34] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#6C44D9]/8 border border-[#6C44D9]/20 text-[#6C44D9] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
           <Sparkles
-            className="w-3.5 h-3.5 text-[#641B34]"
+            className="w-3.5 h-3.5 text-[#6C44D9]"
             aria-hidden="true"
           />
           <span>4 Interactive Product Demos</span>
@@ -540,15 +540,15 @@ return (
               aria-pressed={isActive}
               className={`group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
                 isActive
-                  ? 'bg-[#641B34] border-[#641B34] text-white shadow-[0_8px_22px_-8px_rgba(100,27,52,0.5)]'
-                  : 'bg-white border-slate-200 text-slate-600 hover:border-[#641B34]/50 hover:text-[#641B34]'
+                  ? 'bg-[#6C44D9] border-[#6C44D9] text-white shadow-[0_8px_22px_-8px_rgba(100,27,52,0.5)]'
+                  : 'bg-white border-slate-200 text-slate-600 hover:border-[#6C44D9]/50 hover:text-[#6C44D9]'
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full transition-colors ${
                   isActive
                     ? 'bg-white'
-                    : 'bg-slate-300 group-hover:bg-[#641B34]'
+                    : 'bg-slate-300 group-hover:bg-[#6C44D9]'
                 }`}
               />
 
@@ -656,10 +656,10 @@ return (
             }`}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="w-full h-full rounded-2xl bg-[#141115]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(10,12,18,0.65)] flex flex-col overflow-hidden text-[#FFFDFA]">
+            <div className="w-full h-full rounded-2xl bg-[#141115]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(10,12,18,0.65)] flex flex-col overflow-hidden text-[#FFFFFF]">
 
               {/* Top Accent Bar */}
-              <div className="h-1 w-full bg-gradient-to-r from-[#D8B48A] via-[#9E7D56] to-[#641B34] shrink-0" />
+              <div className="h-1 w-full bg-gradient-to-r from-[#D8B48A] via-[#9E7D56] to-[#6C44D9] shrink-0" />
 
               <div className="p-4 2xl:p-5 flex-1 flex flex-col justify-between min-h-0 overflow-y-auto">
 
@@ -678,7 +678,7 @@ return (
 
                   {/* Title and Description */}
                   <div>
-                    <h3 className="font-jakarta text-lg 2xl:text-xl font-bold text-[#FFFDFA] leading-snug tracking-tight">
+                    <h3 className="font-jakarta text-lg 2xl:text-xl font-bold text-[#FFFFFF] leading-snug tracking-tight">
                       {activeDetail.title}
                     </h3>
 
@@ -776,7 +776,7 @@ return (
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                   >
                     <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#5D297D] mt-1.5 shrink-0"
+                      className="w-1.5 h-1.5 rounded-full bg-[#6C44D9] mt-1.5 shrink-0"
                       aria-hidden="true"
                     />
 

@@ -49,7 +49,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
         {/* Left Visual Dashboard Preview */}
         <div className="md:col-span-5 bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
           <div
-            className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"
+            className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#6C44D9]/40 blur-2xl pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative z-10 flex items-center justify-between gap-2 text-xs text-zinc-300">
@@ -69,7 +69,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
                 key={item}
                 className={`p-3 rounded-xl border ${
                   idx === 0
-                    ? 'bg-white/12 border-white/25'
+                    ? 'bg-gradient-to-br from-[#6C44D9]/70 to-indigo-600/50 border-purple-400/40'
                     : 'bg-white/5 border-white/10'
                 }`}
               >
@@ -98,8 +98,14 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
         {/* Right Text Data Panel */}
         <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700 text-[11px] font-mono uppercase tracking-[0.14em]">
-              <Globe className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
+            <div
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold ${
+                service.accent === 'red'
+                  ? 'bg-[#FDF2F3] text-[#6C44D9]'
+                  : 'bg-[#F5F0F9] text-[#6C44D9]'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
                 {service.index} · {service.category}
               </span>
@@ -124,7 +130,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
                   className="flex items-start gap-2.5 text-sm text-zinc-700"
                 >
                   <CheckCircle2
-                    className="w-4 h-4 text-zinc-900 mt-0.5 shrink-0"
+                    className="w-4 h-4 text-[#6C44D9] mt-0.5 shrink-0"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -140,7 +146,7 @@ export function ServiceDetailModal({ service, onClose, onNavigate }: ServiceDeta
                 onClose();
                 onNavigate('contact');
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6C44D9] to-[#6C44D9] hover:opacity-95 text-white text-xs font-semibold transition-all cursor-pointer"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

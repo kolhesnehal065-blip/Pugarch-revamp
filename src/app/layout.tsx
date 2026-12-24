@@ -101,7 +101,7 @@ export default function RootLayout({
     >
       <body
         suppressHydrationWarning
-        className="bg-[#FAF7F2] text-[#1A1115] antialiased selection:bg-[#641B34] selection:text-white"
+        className="bg-[#FFFFFF] text-[#111315] antialiased selection:bg-[#6C44D9] selection:text-white"
       >
         {children}
         <SmoothScrollController />

@@ -21,7 +21,7 @@ export const vertexShader = /* glsl */ `
   }
 `;
 
-/** Silver chrome with banded studio reflections, bright edges and a travelling light. */
+/** Lavender chrome with banded studio reflections, bright edges and a travelling light. */
 export const fragmentShader = /* glsl */ `
   uniform float uTime;
   uniform float uOpacity;
@@ -34,12 +34,12 @@ export const fragmentShader = /* glsl */ `
     vec3 r = reflect(-normalize(vView), n);
     float bands = smoothstep(-0.2, 0.9, sin(r.y * 5.0 + r.x * 3.0 + vUv.x * 9.0));
     float fresnel = pow(1.0 - abs(dot(n, normalize(vView))), 2.0);
-    vec3 col = mix(vec3(0.40, 0.42, 0.48), vec3(0.93, 0.94, 0.97), bands);
-    col = mix(col, vec3(1.0), fresnel * 0.6);
+    vec3 col = mix(vec3(0.42, 0.27, 0.85), vec3(0.92, 0.89, 1.0), bands);
+    col = mix(col, vec3(0.97, 0.95, 1.0), fresnel * 0.65);
     float edge = smoothstep(0.90, 0.99, abs(vUv.y * 2.0 - 1.0));
     float travel = pow(max(0.0, 1.0 - abs(fract(vUv.x - uTime * 0.07) - 0.5) * 9.0), 3.0);
     col = mix(col, vec3(1.0), max(edge, travel * 0.85));
-    float alpha = uOpacity * (0.72 + 0.28 * max(edge, fresnel));
+    float alpha = uOpacity * (0.76 + 0.24 * max(edge, fresnel));
     gl_FragColor = vec4(col, alpha);
     #include <colorspace_fragment>
   }

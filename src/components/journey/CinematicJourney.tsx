@@ -237,7 +237,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         style={{
           top: HEADER,
           height: `calc(100svh - ${HEADER}px)`,
-          background: 'radial-gradient(ellipse 70% 60% at 50% 35%, #f1f1f4, #dcdde3 60%, #c6c8d0)',
+          background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F5F2FF 40%, #E5DAFF 78%, #D4C3FF 100%)',
           contain: 'layout style paint',
         }}
       >
@@ -272,7 +272,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 sm:h-44"
         style={{
           background:
-            'linear-gradient(180deg, rgba(217, 219, 225, 0) 0%, rgba(217, 219, 225, 0.6) 55%, rgba(217, 219, 225, 0.96) 88%, #d9dbe1 100%)',
+            'linear-gradient(180deg, rgba(229, 218, 255, 0) 0%, rgba(229, 218, 255, 0.58) 55%, rgba(235, 226, 255, 0.94) 88%, #EBE2FF 100%)',
         }}
       />
     </div>

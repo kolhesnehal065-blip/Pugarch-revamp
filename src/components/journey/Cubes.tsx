@@ -53,7 +53,7 @@ export function Cubes({ journey }: { journey: MutableRefObject<JourneyState> }) 
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, CUBES.length]} frustumCulled={false}>
       <boxGeometry />
-      <meshStandardMaterial color="#4b4e59" metalness={0.9} roughness={0.12} transparent opacity={0.88} />
+      <meshStandardMaterial color="#593B9E" emissive="#9671F6" emissiveIntensity={0.2} metalness={0.82} roughness={0.18} transparent opacity={0.92} />
     </instancedMesh>
   );
 }

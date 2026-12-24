@@ -13,9 +13,9 @@ type Progress = MutableRefObject<number>;
 /** toWorld() is centred on the journey frame; this reference is centred 33px higher. */
 const world = (px: number, py: number, z = 0) => toWorld(px, py + 33, z);
 
-const SILVER = '#c4c6cf';
-const STEEL = '#8b8e99';
-const DARK = '#3b3d46';
+const SILVER = '#CFC2F5';
+const STEEL = '#8B70CC';
+const DARK = '#3B236E';
 
 function Metal({ color = SILVER, rough = 0.25 }: { color?: string; rough?: number }) {
   return <meshStandardMaterial color={color} metalness={0.8} roughness={rough} />;
@@ -308,10 +308,10 @@ function Mark({ progress }: { progress: Progress }) {
       <group ref={ref}>
         <mesh geometry={geometry}><Metal color="#e1e2e8" rough={0.16} /></mesh>
       </group>
-      {[1.15, 1.75].map((r) => (
+      {[1.15, 1.75].map((r, i) => (
         <mesh key={r} position={world(845, 482, -0.5)} rotation={[-1.3, 0, 0]}>
           <torusGeometry args={[r, 0.012, 6, 100]} />
-          <meshBasicMaterial color="#ffffff" />
+          <meshBasicMaterial color={i === 0 ? '#9671F6' : '#DDD0FF'} transparent opacity={i === 0 ? 0.55 : 0.7} />
         </mesh>
       ))}
     </>
@@ -408,18 +408,18 @@ function Scenery({ progress }: { progress: Progress }) {
   });
   return (
     <>
-      <lineSegments geometry={grid}><lineBasicMaterial color="#ffffff" transparent opacity={0.8} /></lineSegments>
+      <lineSegments geometry={grid}><lineBasicMaterial color="#9671F6" transparent opacity={0.34} /></lineSegments>
       <mesh position={world(838, 825, -1)} rotation={[0.13, 0, 0]}>
         <cylinderGeometry args={[4.1, 4.15, 0.12, 80]} />
         <Metal />
       </mesh>
       <mesh position={world(836, 790, -0.5)} rotation={[-1.45, 0, 0]} scale={[1, 0.55, 1]}>
-        <torusGeometry args={[7.7, 0.012, 6, 180]} />
-        <meshBasicMaterial color="#ffffff" />
+        <torusGeometry args={[7.7, 0.014, 6, 180]} />
+        <meshBasicMaterial color="#6C44D9" transparent opacity={0.55} />
       </mesh>
       <instancedMesh ref={cubes} args={[undefined, undefined, CUBES.length]} frustumCulled={false}>
         <boxGeometry />
-        <Metal color="#9a9da8" rough={0.14} />
+        <Metal color="#6C44D9" rough={0.18} />
       </instancedMesh>
     </>
   );

@@ -101,10 +101,10 @@ export function ThreeBackground() {
     const waveColors = new Float32Array(waveCount * 3);
     const waveBaseXZ = new Float32Array(waveCount * 2);
 
-    const cBlue = new THREE.Color('#5D297D');
+    const cBlue = new THREE.Color('#6C44D9');
     const cSky = new THREE.Color('#3B82F6');
     const cIndigo = new THREE.Color('#6366F1');
-    const cRed = new THREE.Color('#BC1823');
+    const cRed = new THREE.Color('#6C44D9');
     const tempColor = new THREE.Color();
 
     const widthSpan = 36;

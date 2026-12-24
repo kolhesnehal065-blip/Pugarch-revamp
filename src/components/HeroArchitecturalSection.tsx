@@ -541,7 +541,7 @@ export function HeroArchitecturalSection({
     <section
       ref={sectionRef}
       aria-label="PugArch Technology Overview"
-      className="relative min-h-[auto] sm:min-h-[86vh] lg:min-h-[90vh] hero-mesh-bg border-b border-[#E8DFD5] overflow-hidden flex flex-col justify-between"
+      className="relative min-h-[auto] sm:min-h-[86vh] lg:min-h-[90vh] hero-mesh-bg border-b border-[#DDD0FF] overflow-hidden flex flex-col justify-between"
     >
       {/* Organization + SoftwareApplication JSON-LD Structured Data */}
       <script
@@ -566,12 +566,12 @@ export function HeroArchitecturalSection({
             <div className="inline-flex items-center gap-3 max-w-full">
               <span
                 data-hero-rule
-                className="w-7 h-[1.5px] bg-[#641B34]/75 shrink-0 will-change-transform"
+                className="w-7 h-[1.5px] bg-[#6C44D9]/75 shrink-0 will-change-transform"
                 aria-hidden="true"
               />
               <span
                 data-hero-eyebrow
-                className="text-[10.5px] sm:text-[11px] font-mono font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#5B4E53] will-change-transform"
+                className="text-[10.5px] sm:text-[11px] font-mono font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#3F434D] will-change-transform"
               >
                 TECHNOLOGY WITH INTENTION
               </span>
@@ -583,7 +583,7 @@ export function HeroArchitecturalSection({
                 fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
                 perspective: '600px',
               }}
-              className="mt-5 sm:mt-6 font-extrabold text-4xl sm:text-6xl lg:text-[68px] text-[#1A1115] tracking-[-0.038em] leading-[1.02]"
+              className="mt-5 sm:mt-6 font-extrabold text-4xl sm:text-6xl lg:text-[68px] text-[#111315] tracking-[-0.038em] leading-[1.02]"
             >
               <span className="block">
                 <span data-hero-split className="block">
@@ -597,7 +597,7 @@ export function HeroArchitecturalSection({
                   </span>{' '}
                   <span
                     data-hero-script
-                    className="font-script font-bold text-[#641B34] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1 will-change-transform"
+                    className="font-script font-bold text-[#6C44D9] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1 will-change-transform"
                   >
                     beyond
                   </span>
@@ -608,7 +608,7 @@ export function HeroArchitecturalSection({
                   <span data-hero-split className="inline-block">
                     boundaries
                   </span>
-                  <span data-hero-dot className="text-[#641B34] inline-block will-change-transform">
+                  <span data-hero-dot className="text-[#6C44D9] inline-block will-change-transform">
                     .
                   </span>
                 </span>
@@ -618,7 +618,7 @@ export function HeroArchitecturalSection({
             {/* Answer-First Subheadline */}
             <p
               data-hero-sub
-              className="mt-5 max-w-xl text-base sm:text-lg text-[#5B4E53] leading-relaxed will-change-transform"
+              className="mt-5 max-w-xl text-base sm:text-lg text-[#3F434D] leading-relaxed will-change-transform"
             >
               We turn ambitious ideas into meaningful digital experiences — enterprise software,
               AI-driven platforms, and scalable infrastructure built with precision.
@@ -630,7 +630,7 @@ export function HeroArchitecturalSection({
                 type="button"
                 data-hero-cta
                 onClick={() => onNavigate('talk-to-us')}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1A1115] hover:bg-[#641B34] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(26,17,21,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(100,27,52,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111315] hover:bg-[#6C44D9] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(26,17,21,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(100,27,52,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
               >
                 <span>Request a Demo</span>
                 <ArrowUpRight
@@ -643,11 +643,11 @@ export function HeroArchitecturalSection({
                 type="button"
                 data-hero-cta
                 onClick={onExploreSolutions}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFDFA]/95 backdrop-blur-xs border border-[#D9CFC5] hover:border-[#641B34] hover:bg-white text-[#1A1115] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF]/95 backdrop-blur-xs border border-[#D9CFC5] hover:border-[#6C44D9] hover:bg-white text-[#111315] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
               >
                 <span>Explore Platforms</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#5B4E53] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="w-4 h-4 text-[#3F434D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </button>
@@ -682,7 +682,7 @@ export function HeroArchitecturalSection({
                       cy="210"
                       r="178"
                       fill="none"
-                      stroke="#C49B76"
+                      stroke="#BCA6FF"
                       strokeWidth="0.75"
                       strokeDasharray="3 6"
                       opacity="0.4"
@@ -721,7 +721,7 @@ export function HeroArchitecturalSection({
                       >
                         <span
                           style={{ animationDelay: `${idx * 0.25}s` }}
-                          className="inline-block font-mono text-[11px] sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#641B34]/85 hover:text-[#641B34] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
+                          className="inline-block font-mono text-[11px] sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#6C44D9]/85 hover:text-[#6C44D9] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
                         >
                           {word}
                         </span>

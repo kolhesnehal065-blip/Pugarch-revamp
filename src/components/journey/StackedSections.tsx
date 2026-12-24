@@ -92,7 +92,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
 
   const section = 'relative overflow-x-clip px-5 py-16 sm:px-10 sm:py-24';
   const button =
-    'inline-flex items-center justify-center gap-2 rounded-full bg-[#08080a] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(8,8,10,0.45)] cursor-pointer transition-transform active:scale-[0.97]';
+    'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(75,46,131,0.45)] cursor-pointer transition-transform active:scale-[0.97]';
   const display = { fontFamily: DISPLAY_FONT, fontStretch: '115%' };
 
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
@@ -104,7 +104,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
       className="relative overflow-x-clip text-[#08080a]"
       style={{
         fontFamily: BODY_FONT,
-        background: 'linear-gradient(180deg, #e7e8ee 0%, #f1f2f6 36%, #dcdee6 72%, #eceef3 100%)',
+        background: 'linear-gradient(180deg, #FFFFFF 0%, #EDE5FF 36%, #DFD3FF 72%, #F5F2FF 100%)',
       }}
     >
       <style>{`
@@ -182,9 +182,9 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
         <div className="relative z-10 mx-auto max-w-xl space-y-5">
           <motion.p
             {...mountReveal(0.05)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/65 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#2a2c35] shadow-[0_6px_18px_-8px_rgba(15,23,42,0.16)] backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/80 px-4 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(75,46,131,0.1)] backdrop-blur-md"
           >
-            <span aria-hidden="true">✦</span>
+            <span aria-hidden="true" className="text-[var(--lav-700)]">✦</span>
             <span>{HERO_COPY.eyebrow.join(' • ')}</span>
           </motion.p>
 
@@ -194,7 +194,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
             style={{ ...display, fontSize: 'clamp(2.15rem, 9vw, 4rem)' }}
           >
             {HERO_COPY.headline[0]} {HERO_COPY.headline[1]}{' '}
-            <span className="text-[#5b5e68]">{HERO_COPY.headline[2]}</span>
+            <span className="text-[var(--lav-700)]">{HERO_COPY.headline[2]}</span>
           </motion.h1>
 
           <motion.p
@@ -235,7 +235,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
         <div className="relative z-10 mx-auto max-w-2xl space-y-6">
           <motion.p
             {...reveal(0)}
-            className="inline-block rounded-full border border-white/90 bg-white/60 px-4 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#3a3d47] backdrop-blur-sm"
+            className="inline-block rounded-full border border-[var(--lav-100)] bg-[var(--lav-50)]/80 px-4 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--lav-900)] backdrop-blur-sm"
           >
             {ABOUT_COPY.eyebrow}
           </motion.p>
@@ -297,9 +297,9 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
         <div className="relative z-10 mx-auto max-w-2xl space-y-4">
           <motion.p
             {...reveal(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/60 px-4 py-1 text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1 text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur-sm"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#08080a]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
             {FOUNDATION_COPY.eyebrow}
           </motion.p>
           <motion.h2
@@ -324,7 +324,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-[10px] font-semibold text-slate-500">0{i + 1}</span>
+                <span className="font-mono text-[10px] font-semibold text-[var(--lav-700)]">0{i + 1}</span>
                 <h3 className="text-lg sm:text-xl font-bold text-[#08080a]">{panel.title}</h3>
               </div>
               <p className="mt-2 text-[14px] leading-relaxed text-[#3d404a]">
@@ -340,9 +340,9 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
         <div className="relative z-10 mx-auto max-w-2xl text-center space-y-3.5">
           <motion.p
             {...reveal(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/70 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-700 backdrop-blur-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/80 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111315] backdrop-blur-sm"
           >
-            <span aria-hidden="true">✦</span>
+            <span aria-hidden="true" className="text-[var(--lav-700)]">✦</span>
             <span>Industries</span>
           </motion.p>
 

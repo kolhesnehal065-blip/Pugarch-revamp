@@ -529,7 +529,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1A1115] relative overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111315] relative overflow-x-clip">
       <div
         className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
         style={{
@@ -550,7 +550,7 @@ export default function App() {
       {/* Top Scroll Progress Bar */}
       <div
         ref={scrollBarRef}
-        className="fixed top-0 left-0 w-full origin-left h-[2.5px] bg-gradient-to-r from-[#641B34] via-[#882546] to-[#3B0D1D] z-50 will-change-transform"
+        className="fixed top-0 left-0 w-full origin-left h-[2px] bg-gradient-to-r from-[var(--lav-900)] via-[var(--lav-700)] to-[var(--lav-500)] z-50 will-change-transform"
         style={{ transform: 'scaleX(0)' }}
         aria-hidden="true"
       />
@@ -865,7 +865,7 @@ export default function App() {
           type="button"
           onClick={() => scrollImmediate(0)}
           aria-label="Scroll back to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[#D4D4D8] text-[#18181B] hover:text-white hover:bg-[#18181B] hover:border-transparent shadow-[0_10px_28px_-6px_rgba(24,24,27,0.25)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 backdrop-blur-md border border-[var(--lav-100)] text-[#111315] hover:text-white hover:bg-[var(--lav-900)] hover:border-[var(--lav-700)] shadow-[0_10px_28px_-6px_rgba(17,19,21,0.18)] flex items-center justify-center transition-all cursor-pointer animate-fade-slide-up"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

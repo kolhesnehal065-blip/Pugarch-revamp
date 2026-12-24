@@ -111,7 +111,7 @@ export function PageLoader({ stage }: PageLoaderProps) {
       }`}
       style={{
         background:
-          'radial-gradient(ellipse 72% 62% at 50% 35%, #f4f5f7 0%, #dfe1e7 58%, #c9cbd4 100%)',
+          'radial-gradient(ellipse 72% 62% at 50% 35%, #FFFFFF 0%, #F5F2FF 62%, #ECE7FA 100%)',
       }}
     >
       <style>{`
@@ -150,8 +150,8 @@ export function PageLoader({ stage }: PageLoaderProps) {
           />
         </div>
 
-        {/* Sleek monochrome progress bar */}
-        <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[#08080a]/12">
+        {/* Sleek monochrome progress bar with subtle lavender shimmer */}
+        <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[#08080a]/10">
           <div
             className="relative h-full w-full origin-left overflow-hidden rounded-full bg-[#08080a] will-change-transform"
             style={{
@@ -160,7 +160,7 @@ export function PageLoader({ stage }: PageLoaderProps) {
           >
             <span
               aria-hidden="true"
-              className="loader-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+              className="loader-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[var(--lav-500)]/70 to-transparent"
             />
           </div>
         </div>

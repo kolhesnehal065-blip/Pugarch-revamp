@@ -5,7 +5,7 @@ import gsap from 'gsap';
 
 /**
  * Context-aware cursor indicator using gsap.quickTo() that expands into a
- * branded #5D297D pill reading "Explore →" when hovering interactive solution/portfolio cards
+ * branded #6C44D9 pill reading "Explore →" when hovering interactive solution/portfolio cards
  * marked with [data-cursor-pill="explore"].
  */
 export function ContextCursorPill() {
@@ -52,7 +52,7 @@ export function ContextCursorPill() {
     <div
       ref={pillRef}
       aria-hidden="true"
-      className={`fixed top-0 left-0 z-[70] pointer-events-none select-none hidden md:flex items-center gap-1.5 rounded-full bg-[#5D297D] text-white font-mono text-[11px] font-semibold tracking-wide shadow-[0_10px_28px_-6px_rgba(93,41,125,0.55)] border border-white/20 transition-[opacity,transform,padding] duration-200 ${
+      className={`fixed top-0 left-0 z-[70] pointer-events-none select-none hidden md:flex items-center gap-1.5 rounded-full bg-[#6C44D9] text-white font-mono text-[11px] font-semibold tracking-wide shadow-[0_10px_28px_-6px_rgba(93,41,125,0.55)] border border-white/20 transition-[opacity,transform,padding] duration-200 ${
         activeLabel
           ? 'opacity-100 scale-100 px-3.5 py-1.5'
           : 'opacity-0 scale-75 px-2 py-1'
