@@ -38,18 +38,18 @@ const PILLARS: PillarItem[] = [
       'Our mission is to make life of the people around us better and safer through technology and innovation. We strive to create solutions that not only solve problems but also enhance the quality of life for our community and beyond.',
     tag: 'Community & Safety First',
     cardSurface: 'bg-[#FFFFFF]',
-    borderClass: 'border-[#E9E6E8] hover:border-[#D6CFD2]',
-    dividerClass: 'border-[#E9E6E8]',
+    borderClass: 'border-[#E9DCEB] hover:border-[#A574C8]',
+    dividerClass: 'border-[#E9DCEB]',
     titleColor: 'text-[#111315]',
     bodyColor: 'text-[#3F434D]',
     metaColor: 'text-[#8C7A6B]',
-    ringColor: 'text-[#D6CFD2]/25',
-    accentBar: 'bg-[#A61E2A]',
-    accentText: 'text-[#A61E2A]',
-    iconBg: 'bg-[#F9F8F9] text-[#A61E2A] border-[#E9E6E8]',
+    ringColor: 'text-[#A574C8]/25',
+    accentBar: 'bg-[#B81020]',
+    accentText: 'text-[#B81020]',
+    iconBg: 'bg-[#F7F3F5] text-[#B81020] border-[#E9DCEB]',
     glowRgb: '100, 27, 52',
-    hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(100, 27, 52,0.16)]',
-    watermarkColor: 'text-[#A61E2A]/[0.04]',
+    hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(100,27,52,0.16)]',
+    watermarkColor: 'text-[#B81020]/[0.04]',
     icon: 'mission',
   },
   {
@@ -59,18 +59,18 @@ const PILLARS: PillarItem[] = [
     description:
       'Our vision is to be a world leader in technology solution provider to influence growth and development of the people. We envision a future where technology seamlessly integrates with human needs to create unprecedented opportunities for growth.',
     tag: 'Human-Centric Future',
-    cardSurface: 'bg-gradient-to-br from-[#6A4756] via-[#A61E2A] to-[#3B0D1D]',
-    borderClass: 'border-[#7A2744] hover:border-[#D6CFD2]/60',
+    cardSurface: 'bg-gradient-to-br from-[#502870] via-[#B81020] to-[#3B0D1D]',
+    borderClass: 'border-[#7A2744] hover:border-[#A574C8]/60',
     dividerClass: 'border-white/15',
     titleColor: 'text-[#FFFFFF]',
-    bodyColor: 'text-[#F9F8F9]/85',
+    bodyColor: 'text-[#F7F3F5]/85',
     metaColor: 'text-[#E6D3B3]',
     ringColor: 'text-[#E6D3B3]/20',
     accentBar: 'bg-[#E6D3B3]',
     accentText: 'text-[#E6D3B3]',
     iconBg: 'bg-white/10 text-[#E6D3B3] border-white/15',
     glowRgb: '230, 211, 179',
-    hoverShadow: 'hover:shadow-[0_26px_54px_-16px_rgba(78, 20, 40,0.45)]',
+    hoverShadow: 'hover:shadow-[0_26px_54px_-16px_rgba(78,20,40,0.45)]',
     watermarkColor: 'text-[#E6D3B3]/[0.07]',
     icon: 'vision',
   },
@@ -81,18 +81,18 @@ const PILLARS: PillarItem[] = [
     description:
       'At the heart of everything we do is a commitment to purposeful innovation, human-centric design, and meaningful impact. We believe in solving real problems through collaboration, empathy, and forward-thinking approach.',
     tag: 'Purposeful Innovation',
-    cardSurface: 'bg-gradient-to-br from-[#F9F8F9] via-[#F4ECE1] to-[#ECE0D0]',
-    borderClass: 'border-[#E2D4C3] hover:border-[#D6CFD2]',
+    cardSurface: 'bg-gradient-to-br from-[#F7F3F5] via-[#F4ECE1] to-[#ECE0D0]',
+    borderClass: 'border-[#E2D4C3] hover:border-[#A574C8]',
     dividerClass: 'border-[#DFD1C0]',
     titleColor: 'text-[#111315]',
     bodyColor: 'text-[#3F434D]',
     metaColor: 'text-[#7C5C3E]',
-    ringColor: 'text-[#A61E2A]/12',
-    accentBar: 'bg-[#D6CFD2]',
+    ringColor: 'text-[#B81020]/12',
+    accentBar: 'bg-[#A574C8]',
     accentText: 'text-[#7C5C3E]',
-    iconBg: 'bg-[#FFFFFF]/90 text-[#A61E2A] border-[#E2D4C3]',
+    iconBg: 'bg-[#FFFFFF]/90 text-[#B81020] border-[#E2D4C3]',
     glowRgb: '196, 155, 118',
-    hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(196, 155, 118,0.28)]',
+    hoverShadow: 'hover:shadow-[0_24px_48px_-16px_rgba(196,155,118,0.28)]',
     watermarkColor: 'text-[#7C5C3E]/[0.06]',
     icon: 'values',
   },
@@ -181,8 +181,8 @@ function PillarCard({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={onActivate}
-      className={`group relative ${pillar.cardSurface} border ${pillar.borderClass} rounded-3xl overflow-hidden flex flex-col justify-between shadow-[0_14px_38px_-14px_rgba(26, 17, 21,0.10)] transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform cursor-pointer ${
-        isActive ? 'ring-1 ring-[#A61E2A]/20' : ''
+      className={`group relative ${pillar.cardSurface} border ${pillar.borderClass} rounded-3xl overflow-hidden flex flex-col justify-between shadow-[0_14px_38px_-14px_rgba(26,17,21,0.10)] transition-[transform,border-color,box-shadow] duration-200 ease-out will-change-transform cursor-pointer ${
+        isActive ? 'ring-1 ring-[#B81020]/20' : ''
       } ${pillar.hoverShadow}`}
     >
       {/* Interactive Cursor Spotlight */}
@@ -466,7 +466,7 @@ export function MissionVisionValues() {
   return (
     <div
       ref={containerRef}
-      className="pt-10 sm:pt-14 border-t border-[#E9E6E8] overflow-x-hidden [perspective:1000px]"
+      className="pt-10 sm:pt-14 border-t border-[#E9DCEB] overflow-x-hidden [perspective:1000px]"
     >
       {/* Section Header */}
       <div
@@ -475,7 +475,7 @@ export function MissionVisionValues() {
       >
         <div>
           <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#3F434D]">
-            <span className="w-6 h-[1.5px] bg-[#A61E2A]/75" aria-hidden="true" />
+            <span className="w-6 h-[1.5px] bg-[#B81020]/75" aria-hidden="true" />
             <span>Core Foundation</span>
           </div>
           <h2
@@ -483,7 +483,7 @@ export function MissionVisionValues() {
             className="font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-[#111315] tracking-[-0.03em] leading-[1.08] mt-2.5"
           >
             Mission, Vision &amp;{' '}
-            <span className="font-script font-bold text-[#A61E2A] text-[1.18em] leading-[0.85] tracking-normal inline-block pr-1">
+            <span className="font-script font-bold text-[#B81020] text-[1.18em] leading-[0.85] tracking-normal inline-block pr-1">
               Values.
             </span>
           </h2>

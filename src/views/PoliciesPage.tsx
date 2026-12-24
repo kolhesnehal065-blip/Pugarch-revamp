@@ -77,7 +77,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   };
 
   return (
-      <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#F7F5F6] via-[#eaedf2] to-[#d9dde6]">
+      <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#f4f5f8] via-[#eaedf2] to-[#d9dde6]">
       {(() => {
         const heroMeta: Record<
           PoliciesPageProps['policyType'],
@@ -132,7 +132,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               aria-hidden="true"
             />
             <div
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255, 255, 255,0.08)_0%,transparent_65%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08)_0%,transparent_65%)]"
               aria-hidden="true"
             />
 
@@ -411,7 +411,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
               {/* Right Column: Framed Cards */}
               <div className="lg:col-span-5 space-y-8">
-                <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(12, 8, 10,0.08)]">
+                <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.08)]">
                   <div className="rounded-[20px] bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-800 p-7 sm:p-8 text-white space-y-5">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-400">
@@ -434,7 +434,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(12, 8, 10,0.08)]">
+                <div className="p-3 rounded-[28px] border border-zinc-200 bg-zinc-50/80 shadow-[0_18px_45px_-15px_rgba(9,9,11,0.08)]">
                   <div className="rounded-[20px] bg-white border border-zinc-200 p-6 sm:p-7 space-y-3">
                     <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-zinc-500">
                       {page.lightCardLabel}
@@ -453,7 +453,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           {/* Section 2: Monochrome Dark Band with 2 Side-by-Side Cards */}
           <section className="w-full bg-zinc-950 py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
             <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0, 0, 0,0.35)] overflow-hidden flex flex-col justify-between">
+              <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
                     {page.card1Title}
@@ -466,7 +466,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 <div className="h-3 w-full bg-gradient-to-r from-zinc-900 via-zinc-600 to-zinc-800" />
               </div>
 
-              <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0, 0, 0,0.35)] overflow-hidden flex flex-col justify-between">
+              <div className="rounded-xl bg-white border border-zinc-200 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-zinc-500">
                     {page.card2Title}
@@ -508,7 +508,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Legal & Compliance Quick Switcher */}
         <div
-          className="flex flex-wrap gap-1.5 p-1.5 bg-[#FFFFFF]/90 backdrop-blur-md border border-[#E9E6E8] rounded-2xl mb-8 w-full sm:w-fit shadow-(--shadow-soft)"
+          className="flex flex-wrap gap-1.5 p-1.5 bg-[#FFFFFF]/90 backdrop-blur-md border border-[#E9DCEB] rounded-2xl mb-8 w-full sm:w-fit shadow-(--shadow-soft)"
           role="tablist"
           aria-label="Legal and compliance documents"
         >
@@ -529,8 +529,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               onClick={() => onNavigate(item.id)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 policyType === item.id
-                  ? 'bg-[#A61E2A] text-[#FFFFFF] shadow-sm'
-                  : 'text-[#3F434D] hover:text-[#111315] hover:bg-[#F9F8F9]'
+                  ? 'bg-[#B81020] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#3F434D] hover:text-[#111315] hover:bg-[#F7F3F5]'
               }`}
             >
               {item.label}
@@ -548,7 +548,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8 space-y-5">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F9F8F9] border border-[#E9E6E8] text-xs font-mono font-semibold text-[#A61E2A] tracking-wide">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-xs font-mono font-semibold text-[#B81020] tracking-wide">
                     <Building2 className="w-3.5 h-3.5" />
                     Legal &amp; Compliance · Corporate Profile
                   </span>
@@ -557,7 +557,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     className="font-extrabold text-3xl sm:text-4xl text-[#111315] mt-3.5 tracking-[-0.03em]"
                   >
                     About PugArch{' '}
-                    <span className="font-script font-bold text-[#A61E2A] text-[1.14em] leading-[0.88] inline-block pr-1">
+                    <span className="font-script font-bold text-[#B81020] text-[1.14em] leading-[0.88] inline-block pr-1">
                       Technology.
                     </span>
                   </h1>
@@ -567,17 +567,17 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </div>
 
                 {/* Executive Credentials Strip */}
-                <div className="pt-4 border-t border-[#E9E6E8] flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F9F8F9] border border-[#E9E6E8] text-[11px] font-mono font-semibold text-[#111315]">
-                    <Scale className="w-3.5 h-3.5 text-[#A61E2A]" />
+                <div className="pt-4 border-t border-[#E9DCEB] flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-[11px] font-mono font-semibold text-[#111315]">
+                    <Scale className="w-3.5 h-3.5 text-[#B81020]" />
                     Companies Act, 2013 Registered
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F9F8F9] border border-[#E9E6E8] text-[11px] font-mono font-semibold text-[#111315]">
-                    <Shield className="w-3.5 h-3.5 text-[#A61E2A]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-[11px] font-mono font-semibold text-[#111315]">
+                    <Shield className="w-3.5 h-3.5 text-[#B81020]" />
                     ISO 9001 · 20000-1 · 27001
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F9F8F9] border border-[#E9E6E8] text-[11px] font-mono font-semibold text-[#3F434D]">
-                    <MapPin className="w-3.5 h-3.5 text-[#A61E2A]" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3F5] border border-[#E9DCEB] text-[11px] font-mono font-semibold text-[#3F434D]">
+                    <MapPin className="w-3.5 h-3.5 text-[#B81020]" />
                     Nagpur HQ · Mumbai
                   </span>
                 </div>
@@ -617,7 +617,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="legal-subcard p-5 space-y-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#A61E2A]/10 text-[#A61E2A] border border-[#A61E2A]/15 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#B81020]/10 text-[#B81020] border border-[#B81020]/15 flex items-center justify-center">
                       <MessageSquare className="w-5 h-5" />
                     </div>
                     <h3 className="font-display font-bold text-sm text-[#111315] !mt-1 !mb-0">
@@ -630,7 +630,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
 
                   <div className="legal-subcard p-5 space-y-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#F9F8F9] text-[#7C5C3E] border border-[#E9E6E8] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#F7F3F5] text-[#7C5C3E] border border-[#E9DCEB] flex items-center justify-center">
                       <Code2 className="w-5 h-5" />
                     </div>
                     <h3 className="font-display font-bold text-sm text-[#111315] !mt-1 !mb-0">
@@ -643,7 +643,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
 
                   <div className="legal-subcard p-5 space-y-2.5">
-                    <div className="w-10 h-10 rounded-xl bg-[#A61E2A]/10 text-[#A61E2A] border border-[#A61E2A]/15 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#B81020]/10 text-[#B81020] border border-[#B81020]/15 flex items-center justify-center">
                       <Layers className="w-5 h-5" />
                     </div>
                     <h3 className="font-display font-bold text-sm text-[#111315] !mt-1 !mb-0">
@@ -678,7 +678,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   We do not issue official government decisions, certificates, licenses, or any form of
                   governmental authorization.
                 </p>
-                <div className="rounded-2xl border border-[#DFD1C0] border-l-4 border-l-[#D6CFD2] bg-[#F9F8F9] p-4 text-xs sm:text-sm font-semibold text-[#111315]">
+                <div className="rounded-2xl border border-[#DFD1C0] border-l-4 border-l-[#A574C8] bg-[#F7F3F5] p-4 text-xs sm:text-sm font-semibold text-[#111315]">
                   Disclaimer: We are a technology service provider and do not represent any government
                   authority unless explicitly authorized through documented legal agreements.
                 </div>
@@ -692,7 +692,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                   <div className="legal-subcard p-5 space-y-2.5">
                     <div className="flex items-center gap-2 font-display font-bold text-[#111315]">
-                      <Building2 className="w-4 h-4 text-[#A61E2A]" />
+                      <Building2 className="w-4 h-4 text-[#B81020]" />
                       Legal Entity
                     </div>
                     <div className="space-y-1.5 text-[#3F434D] text-xs">
@@ -705,7 +705,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
                   <div className="legal-subcard p-5 space-y-2.5">
                     <div className="flex items-center gap-2 font-display font-bold text-[#111315]">
-                      <MapPin className="w-4 h-4 text-[#A61E2A]" />
+                      <MapPin className="w-4 h-4 text-[#B81020]" />
                       Registered Office
                     </div>
                     <p className="text-xs text-[#3F434D] leading-relaxed">
@@ -732,25 +732,25 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
 
                   <div className="legal-subcard p-5 space-y-2.5">
                     <div className="flex items-center gap-2 font-display font-bold text-[#111315]">
-                      <Mail className="w-4 h-4 text-[#A61E2A]" />
+                      <Mail className="w-4 h-4 text-[#B81020]" />
                       Contact Information
                     </div>
                     <div className="space-y-1.5 text-xs text-[#3F434D]">
                       <div>
                         <strong className="text-[#111315]">Email:</strong>{' '}
-                        <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold hover:underline">
+                        <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold hover:underline">
                           info@pugarch.in
                         </a>
                       </div>
                       <div>
                         <strong className="text-[#111315]">Phone:</strong>{' '}
-                        <a href="tel:+918180006916" className="font-mono font-semibold text-[#111315] hover:text-[#A61E2A]">
+                        <a href="tel:+918180006916" className="font-mono font-semibold text-[#111315] hover:text-[#B81020]">
                           +91 8180006916
                         </a>
                       </div>
                       <div>
                         <strong className="text-[#111315]">Website:</strong>{' '}
-                        <a href="https://www.pugarch.in" target="_blank" rel="noreferrer" className="text-[#A61E2A] font-semibold hover:underline">
+                        <a href="https://www.pugarch.in" target="_blank" rel="noreferrer" className="text-[#B81020] font-semibold hover:underline">
                           www.pugarch.in
                         </a>
                       </div>
@@ -766,7 +766,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="legal-callout-purple p-5 space-y-2">
-                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#A61E2A]">
+                    <div className="flex items-center gap-2 font-display font-bold text-base text-[#B81020]">
                       <Target className="w-4 h-4" />
                       Our Mission
                     </div>
@@ -777,7 +777,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     </p>
                   </div>
 
-                  <div className="legal-subcard p-5 space-y-2 border-l-4 border-l-[#D6CFD2]">
+                  <div className="legal-subcard p-5 space-y-2 border-l-4 border-l-[#A574C8]">
                     <div className="flex items-center gap-2 font-display font-bold text-base text-[#7C5C3E]">
                       <Eye className="w-4 h-4" />
                       Our Vision
@@ -807,7 +807,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <li>Data Protection and Privacy Regulations</li>
                   <li>Industry best practices for software development and API integration</li>
                 </ul>
-                <p className="pt-3 border-t border-[#E9E6E8] text-[#3F434D] text-sm">
+                <p className="pt-3 border-t border-[#E9DCEB] text-[#3F434D] text-sm">
                   We maintain transparent operations, clear communication with our clients, and strict
                   adherence to platform policies to ensure sustainable and compliant service delivery.
                 </p>
@@ -821,7 +821,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F3] border border-[#A61E2A]/15 text-xs font-semibold text-[#A61E2A] tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F3] border border-[#B81020]/15 text-xs font-semibold text-[#B81020] tracking-wide">
                   <Mail className="w-3.5 h-3.5" />
                   Legal &amp; Compliance · Support &amp; Offices
                 </span>
@@ -845,7 +845,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <div className="legal-subcard p-5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 font-display font-bold text-base text-slate-900">
-                        <div className="w-8 h-8 rounded-lg bg-[#F5F4F5] text-[#A61E2A] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-[#F5F0F9] text-[#B81020] flex items-center justify-center">
                           <MapPin className="w-4 h-4" />
                         </div>
                         Registered Office
@@ -866,7 +866,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <div className="legal-subcard p-5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 font-display font-bold text-base text-slate-900">
-                        <div className="w-8 h-8 rounded-lg bg-[#FDF2F3] text-[#A61E2A] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-[#FDF2F3] text-[#B81020] flex items-center justify-center">
                           <MapPin className="w-4 h-4" />
                         </div>
                         Branch Office
@@ -894,13 +894,13 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="legal-subcard p-5 space-y-1.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#F5F4F5] text-[#A61E2A] flex items-center justify-center mb-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#F5F0F9] text-[#B81020] flex items-center justify-center mb-2">
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="font-display font-bold text-sm text-slate-900">Email Us</div>
                     <a
                       href="mailto:info@pugarch.in"
-                      className="font-mono font-semibold text-xs text-[#A61E2A] hover:underline block"
+                      className="font-mono font-semibold text-xs text-[#B81020] hover:underline block"
                     >
                       info@pugarch.in
                     </a>
@@ -908,13 +908,13 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
 
                   <div className="legal-subcard p-5 space-y-1.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#FDF2F3] text-[#A61E2A] flex items-center justify-center mb-2">
+                    <div className="w-9 h-9 rounded-xl bg-[#FDF2F3] text-[#B81020] flex items-center justify-center mb-2">
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="font-display font-bold text-sm text-slate-900">Call Us</div>
                     <a
                       href="tel:+918180006916"
-                      className="font-mono font-semibold text-xs text-slate-900 hover:text-[#A61E2A] block tabular-nums"
+                      className="font-mono font-semibold text-xs text-slate-900 hover:text-[#B81020] block tabular-nums"
                     >
                       +91 8180006916
                     </a>
@@ -950,7 +950,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     </p>
                     <a
                       href="mailto:info@pugarch.in"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#A61E2A] hover:underline pt-1"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#B81020] hover:underline pt-1"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       info@pugarch.in
@@ -967,7 +967,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     </p>
                     <a
                       href="tel:+918180006916"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-900 hover:text-[#A61E2A] pt-1 tabular-nums"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-900 hover:text-[#B81020] pt-1 tabular-nums"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       +91 8180006916
@@ -998,7 +998,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('whatsapp-policy')}
-                    className="text-[#A61E2A] font-semibold underline cursor-pointer hover:text-[#A61E2A]"
+                    className="text-[#B81020] font-semibold underline cursor-pointer hover:text-[#B81020]"
                   >
                     WhatsApp Usage Policy
                   </button>{' '}
@@ -1007,9 +1007,9 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               </section>
 
               {/* We Value Your Time */}
-              <section className="text-center space-y-2.5 bg-gradient-to-br from-[#F5F4F5]/70 via-white to-[#FDF2F3]/70">
+              <section className="text-center space-y-2.5 bg-gradient-to-br from-[#F5F0F9]/70 via-white to-[#FDF2F3]/70">
                 <h2 className="font-display font-bold text-lg text-slate-900 flex items-center justify-center gap-2 !border-b-0 !pb-0 !mb-1">
-                  <Send className="w-4 h-4 text-[#A61E2A]" />
+                  <Send className="w-4 h-4 text-[#B81020]" />
                   We Value Your Time
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mx-auto leading-relaxed">
@@ -1027,7 +1027,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F4F5] border border-[#A61E2A]/15 text-xs font-semibold text-[#A61E2A] tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F0F9] border border-[#B81020]/15 text-xs font-semibold text-[#B81020] tracking-wide">
                   <Scale className="w-3.5 h-3.5" />
                   Legal Governance · Last Updated: February 5, 2026
                 </span>
@@ -1064,7 +1064,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
                   <div className="text-slate-600">
                     Email:{' '}
-                    <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                    <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                       info@pugarch.in
                     </a>{' '}
                     | Phone:{' '}
@@ -1136,7 +1136,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   4. Third-Party Platform Disclaimer
                 </h2>
                 <div className="legal-callout-purple p-4 space-y-1">
-                  <div className="font-display font-bold text-sm text-[#A61E2A]">
+                  <div className="font-display font-bold text-sm text-[#B81020]">
                     Mandatory Third-Party Platform Clause
                   </div>
                   <p className="text-xs sm:text-sm text-slate-700">
@@ -1324,7 +1324,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               {/* 9. Limitation of Liability */}
               <section className="space-y-3">
                 <h2 className="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-[#A61E2A] shrink-0" />
+                  <Shield className="w-5 h-5 text-[#B81020] shrink-0" />
                   9. Limitation of Liability
                 </h2>
                 <p className="font-semibold text-xs tracking-wide uppercase text-slate-900">
@@ -1390,7 +1390,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <h3 className="font-display font-semibold text-sm text-slate-900">12.1 By User</h3>
                   <p>
                     You may terminate your account at any time by contacting us at{' '}
-                    <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                    <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                       info@pugarch.in
                     </a>
                     . Paid subscriptions may be subject to refund policies specified in your service
@@ -1523,7 +1523,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <div className="pt-1 flex flex-wrap gap-x-5 gap-y-1">
                     <span>
                       Email:{' '}
-                      <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                      <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                         info@pugarch.in
                       </a>
                     </span>
@@ -1539,7 +1539,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                         href="https://www.pugarch.in"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#A61E2A] font-semibold underline"
+                        className="text-[#B81020] font-semibold underline"
                       >
                         www.pugarch.in
                       </a>
@@ -1568,7 +1568,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />
               <div className="p-6 sm:p-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F3] border border-[#A61E2A]/15 text-xs font-semibold text-[#A61E2A] tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F3] border border-[#B81020]/15 text-xs font-semibold text-[#B81020] tracking-wide">
                   <Shield className="w-3.5 h-3.5" />
                   ISO/IEC 27001:2022 &amp; India IT Act · Last Updated: February 5, 2026
                 </span>
@@ -1607,7 +1607,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   </div>
                   <div>
                     Email:{' '}
-                    <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                    <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                       info@pugarch.in
                     </a>
                   </div>
@@ -1930,7 +1930,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </ul>
                 <p>
                   <strong className="text-slate-800">To exercise your rights:</strong> Email us at{' '}
-                  <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                  <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                     info@pugarch.in
                   </a>{' '}
                   with your request. We will respond within 30 days.
@@ -2076,7 +2076,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <div className="pt-1 flex flex-wrap gap-x-5 gap-y-1">
                     <span>
                       Email:{' '}
-                      <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                      <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                         info@pugarch.in
                       </a>
                     </span>
@@ -2121,7 +2121,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   1. Service Operator Identity
                 </h2>
                 <div className="p-5 rounded-2xl bg-slate-50/90 space-y-2 text-xs">
-                  <div className="font-mono font-semibold text-[#A61E2A]">
+                  <div className="font-mono font-semibold text-[#B81020]">
                     WhatsApp Service Operated By
                   </div>
                   <p className="text-sm text-slate-700">
@@ -2144,7 +2144,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                     </div>
                     <div>
                       <span className="text-slate-500">Email:</span>{' '}
-                      <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                      <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                         info@pugarch.in
                       </a>
                     </div>
@@ -2286,7 +2286,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <p>We do NOT use WhatsApp for:</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs items-stretch">
                     <div className="p-4 rounded-2xl bg-red-50/60 space-y-1 h-full">
-                      <div className="font-mono font-bold text-[#A61E2A]">
+                      <div className="font-mono font-bold text-[#B81020]">
                         Prohibited · Promotional or Marketing Messages
                       </div>
                       <p className="text-slate-700">
@@ -2294,7 +2294,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                       </p>
                     </div>
                     <div className="p-4 rounded-2xl bg-red-50/60 space-y-1 h-full">
-                      <div className="font-mono font-bold text-[#A61E2A]">
+                      <div className="font-mono font-bold text-[#B81020]">
                         Prohibited · Spam or Unsolicited Messages
                       </div>
                       <p className="text-slate-700">
@@ -2302,7 +2302,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                       </p>
                     </div>
                     <div className="p-4 rounded-2xl bg-red-50/60 space-y-1 h-full">
-                      <div className="font-mono font-bold text-[#A61E2A]">
+                      <div className="font-mono font-bold text-[#B81020]">
                         Prohibited · Third-Party Marketing
                       </div>
                       <p className="text-slate-700">
@@ -2310,7 +2310,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                       </p>
                     </div>
                     <div className="p-4 rounded-2xl bg-red-50/60 space-y-1 h-full">
-                      <div className="font-mono font-bold text-[#A61E2A]">
+                      <div className="font-mono font-bold text-[#B81020]">
                         Prohibited · Prohibited Content
                       </div>
                       <p className="text-slate-700">
@@ -2328,7 +2328,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </h2>
 
                 <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 space-y-1">
-                  <div className="text-xs font-mono font-semibold text-[#A61E2A]">
+                  <div className="text-xs font-mono font-semibold text-[#B81020]">
                     Consent-Based Communication Only
                   </div>
                   <p className="text-sm text-slate-800">
@@ -2457,7 +2457,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                       <div className="font-mono font-bold text-slate-900">Method 3: Email Request</div>
                       <p className="text-slate-600">
                         Send an email to{' '}
-                        <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                        <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                           info@pugarch.in
                         </a>{' '}
                         with your phone number and opt-out request.
@@ -2751,7 +2751,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </ul>
                 <p>
                   To exercise your rights, contact us at{' '}
-                  <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                  <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                     info@pugarch.in
                   </a>{' '}
                   or call{' '}
@@ -2800,7 +2800,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                   <div className="pt-1 flex flex-wrap gap-x-5 gap-y-1">
                     <span>
                       Email:{' '}
-                      <a href="mailto:info@pugarch.in" className="text-[#A61E2A] font-semibold underline">
+                      <a href="mailto:info@pugarch.in" className="text-[#B81020] font-semibold underline">
                         info@pugarch.in
                       </a>
                     </span>
@@ -2816,7 +2816,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                         href="https://www.pugarch.in"
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#A61E2A] font-semibold underline"
+                        className="text-[#B81020] font-semibold underline"
                       >
                         www.pugarch.in
                       </a>

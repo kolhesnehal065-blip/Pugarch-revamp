@@ -266,7 +266,7 @@ export default function ClientsSection({
       className="relative w-full py-24 md:py-32 overflow-x-clip select-none"
       style={{
         background:
-          'radial-gradient(ellipse 75% 55% at 50% 0%, #F5F3F4 0%, #E2E4E9 55%, #CFD3DA 100%)',
+          'radial-gradient(ellipse 75% 55% at 50% 0%, #F2F3F6 0%, #E2E4E9 55%, #CFD3DA 100%)',
       }}
     >
       {/* Perspective Horizon Grid anchored near lower floor */}
@@ -275,7 +275,7 @@ export default function ClientsSection({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] opacity-20"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255,0.65) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255,255,255,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.65) 1px, transparent 1px)',
           backgroundSize: '56px 36px',
           transform: 'perspective(520px) rotateX(58deg)',
           transformOrigin: 'bottom center',

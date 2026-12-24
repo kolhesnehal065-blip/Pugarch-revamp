@@ -541,7 +541,7 @@ export function HeroArchitecturalSection({
     <section
       ref={sectionRef}
       aria-label="PugArch Technology Overview"
-      className="relative min-h-[auto] sm:min-h-[86vh] lg:min-h-[90vh] hero-mesh-bg border-b border-[#E9E6E8] overflow-hidden flex flex-col justify-between"
+      className="relative min-h-[auto] sm:min-h-[86vh] lg:min-h-[90vh] hero-mesh-bg border-b border-[#E9DCEB] overflow-hidden flex flex-col justify-between"
     >
       {/* Organization + SoftwareApplication JSON-LD Structured Data */}
       <script
@@ -566,7 +566,7 @@ export function HeroArchitecturalSection({
             <div className="inline-flex items-center gap-3 max-w-full">
               <span
                 data-hero-rule
-                className="w-7 h-[1.5px] bg-[#A61E2A]/75 shrink-0 will-change-transform"
+                className="w-7 h-[1.5px] bg-[#B81020]/75 shrink-0 will-change-transform"
                 aria-hidden="true"
               />
               <span
@@ -597,7 +597,7 @@ export function HeroArchitecturalSection({
                   </span>{' '}
                   <span
                     data-hero-script
-                    className="font-script font-bold text-[#A61E2A] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1 will-change-transform"
+                    className="font-script font-bold text-[#B81020] text-[1.22em] leading-[0.85] tracking-normal inline-block pr-1 will-change-transform"
                   >
                     beyond
                   </span>
@@ -608,7 +608,7 @@ export function HeroArchitecturalSection({
                   <span data-hero-split className="inline-block">
                     boundaries
                   </span>
-                  <span data-hero-dot className="text-[#A61E2A] inline-block will-change-transform">
+                  <span data-hero-dot className="text-[#B81020] inline-block will-change-transform">
                     .
                   </span>
                 </span>
@@ -630,7 +630,7 @@ export function HeroArchitecturalSection({
                 type="button"
                 data-hero-cta
                 onClick={() => onNavigate('talk-to-us')}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111315] hover:bg-[#A61E2A] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(26, 17, 21,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(100, 27, 52,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#111315] hover:bg-[#B81020] text-white text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(26,17,21,0.28)] hover:shadow-[0_14px_30px_-6px_rgba(100,27,52,0.38)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
               >
                 <span>Request a Demo</span>
                 <ArrowUpRight
@@ -643,7 +643,7 @@ export function HeroArchitecturalSection({
                 type="button"
                 data-hero-cta
                 onClick={onExploreSolutions}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF]/95 backdrop-blur-xs border border-[#D9CFC5] hover:border-[#A61E2A] hover:bg-white text-[#111315] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#FFFFFF]/95 backdrop-blur-xs border border-[#D9CFC5] hover:border-[#B81020] hover:bg-white text-[#111315] text-sm font-semibold shadow-xs hover:-translate-y-0.5 transition-all duration-200 cursor-pointer will-change-transform"
               >
                 <span>Explore Platforms</span>
                 <ArrowUpRight
@@ -682,7 +682,7 @@ export function HeroArchitecturalSection({
                       cy="210"
                       r="178"
                       fill="none"
-                      stroke="#D6CFD2"
+                      stroke="#A574C8"
                       strokeWidth="0.75"
                       strokeDasharray="3 6"
                       opacity="0.4"
@@ -721,7 +721,7 @@ export function HeroArchitecturalSection({
                       >
                         <span
                           style={{ animationDelay: `${idx * 0.25}s` }}
-                          className="inline-block font-mono text-[11px] sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#A61E2A]/85 hover:text-[#A61E2A] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
+                          className="inline-block font-mono text-[11px] sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#B81020]/85 hover:text-[#B81020] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
                         >
                           {word}
                         </span>

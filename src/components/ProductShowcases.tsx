@@ -488,7 +488,7 @@ return (
         <StaggerReveal className="max-w-2xl" stagger={0.12}>
           <div
             data-reveal
-            className="text-xs font-mono font-semibold text-[#A61E2A] tracking-wider uppercase"
+            className="text-xs font-mono font-semibold text-[#B81020] tracking-wider uppercase"
           >
             {sectionLabel}
           </div>
@@ -502,7 +502,7 @@ return (
             Our{' '}
             <span
               ref={headlineLineRef}
-              className="font-script font-bold text-[#A61E2A] text-[1.16em] leading-[0.88] inline-block pr-1"
+              className="font-script font-bold text-[#B81020] text-[1.16em] leading-[0.88] inline-block pr-1"
             >
               Products.
             </span>
@@ -518,9 +518,9 @@ return (
           </p>
         </StaggerReveal>
 
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#A61E2A]/8 border border-[#A61E2A]/20 text-[#A61E2A] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B81020]/8 border border-[#B81020]/20 text-[#B81020] text-xs font-mono font-semibold self-start md:self-auto whitespace-nowrap shrink-0">
           <Sparkles
-            className="w-3.5 h-3.5 text-[#A61E2A]"
+            className="w-3.5 h-3.5 text-[#B81020]"
             aria-hidden="true"
           />
           <span>4 Interactive Product Demos</span>
@@ -540,15 +540,15 @@ return (
               aria-pressed={isActive}
               className={`group inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
                 isActive
-                  ? 'bg-[#A61E2A] border-[#A61E2A] text-white shadow-[0_8px_22px_-8px_rgba(100, 27, 52,0.5)]'
-                  : 'bg-white border-slate-200 text-slate-600 hover:border-[#A61E2A]/50 hover:text-[#A61E2A]'
+                  ? 'bg-[#B81020] border-[#B81020] text-white shadow-[0_8px_22px_-8px_rgba(100,27,52,0.5)]'
+                  : 'bg-white border-slate-200 text-slate-600 hover:border-[#B81020]/50 hover:text-[#B81020]'
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full transition-colors ${
                   isActive
                     ? 'bg-white'
-                    : 'bg-slate-300 group-hover:bg-[#A61E2A]'
+                    : 'bg-slate-300 group-hover:bg-[#B81020]'
                 }`}
               />
 
@@ -573,14 +573,14 @@ return (
             className="pointer-events-none absolute bottom-[5%] left-1/2 -translate-x-1/2 w-[65%] h-8 sm:h-12 rounded-full blur-2xl"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(17, 11, 14,0.48) 0%, rgba(17, 11, 14,0.16) 52%, transparent 78%)',
+                'radial-gradient(ellipse at center, rgba(10,12,18,0.48) 0%, rgba(10,12,18,0.16) 52%, transparent 78%)',
             }}
             aria-hidden="true"
           />
 
           {/* Tablet Frame */}
           <div
-            className="product-tablet-card group/tablet relative z-10 w-full max-w-[980px] aspect-[16/10] max-h-[620px] rounded-[22px] sm:rounded-[30px] p-[3px] sm:p-1 bg-gradient-to-b from-[#8A909D] via-[#353B47] to-[#171A21] shadow-[0_35px_85px_-18px_rgba(17, 11, 14,0.65),0_12px_28px_-10px_rgba(100, 27, 52,0.2)] transition-shadow duration-500 cursor-pointer"
+            className="product-tablet-card group/tablet relative z-10 w-full max-w-[980px] aspect-[16/10] max-h-[620px] rounded-[22px] sm:rounded-[30px] p-[3px] sm:p-1 bg-gradient-to-b from-[#8A909D] via-[#353B47] to-[#171A21] shadow-[0_35px_85px_-18px_rgba(10,12,18,0.65),0_12px_28px_-10px_rgba(100,27,52,0.2)] transition-shadow duration-500 cursor-pointer"
             role="button"
             tabIndex={0}
             aria-label={`Open ${activeDemoProduct.title} details`}
@@ -593,7 +593,7 @@ return (
             }}
           >
             {/* Outer Metallic Rim */}
-            <div className="relative w-full h-full rounded-[19px] sm:rounded-[27px] p-[7px] sm:p-[10px] bg-[#100B0D] flex flex-col ring-1 ring-white/15">
+            <div className="relative w-full h-full rounded-[19px] sm:rounded-[27px] p-[7px] sm:p-[10px] bg-[#0B0C10] flex flex-col ring-1 ring-white/15">
 
               {/* Front Camera */}
               <div
@@ -613,7 +613,7 @@ return (
                   className="relative w-full h-full overflow-hidden"
                 >
                   {hasEnteredView ? renderActiveProduct() : (
-                    <div className="w-full h-full bg-[#0F0A0C]" />
+                    <div className="w-full h-full bg-[#070912]" />
                   )}
                 </div>
 
@@ -622,7 +622,7 @@ return (
                   className="pointer-events-none absolute inset-0 z-20"
                   style={{
                     background:
-                      'linear-gradient(125deg, rgba(255, 255, 255,0.09) 0%, transparent 38%, rgba(255, 255, 255,0.015) 100%)',
+                      'linear-gradient(125deg, rgba(255,255,255,0.09) 0%, transparent 38%, rgba(255,255,255,0.015) 100%)',
                   }}
                   aria-hidden="true"
                 />
@@ -656,10 +656,10 @@ return (
             }`}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="w-full h-full rounded-2xl bg-[#170F12]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(17, 11, 14,0.65)] flex flex-col overflow-hidden text-[#FFFFFF]">
+            <div className="w-full h-full rounded-2xl bg-[#141115]/96 backdrop-blur-xl border border-[#D8B48A]/35 shadow-[0_32px_80px_-16px_rgba(10,12,18,0.65)] flex flex-col overflow-hidden text-[#FFFFFF]">
 
               {/* Top Accent Bar */}
-              <div className="h-1 w-full bg-gradient-to-r from-[#D8B48A] via-[#9E7D56] to-[#A61E2A] shrink-0" />
+              <div className="h-1 w-full bg-gradient-to-r from-[#D8B48A] via-[#9E7D56] to-[#B81020] shrink-0" />
 
               <div className="p-4 2xl:p-5 flex-1 flex flex-col justify-between min-h-0 overflow-y-auto">
 
@@ -776,7 +776,7 @@ return (
                     className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"
                   >
                     <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#A61E2A] mt-1.5 shrink-0"
+                      className="w-1.5 h-1.5 rounded-full bg-[#B81020] mt-1.5 shrink-0"
                       aria-hidden="true"
                     />
 

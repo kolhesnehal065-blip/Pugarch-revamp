@@ -210,9 +210,9 @@ export function createLiveScreenTexture(
         ['import type { Metadata } from "next";', '#94A3B8'],
         ['import { HeroSection } from "@/components";', BLUE],
         ['', TEXT_MAIN],
-        ['export async function generateMetadata() {', '#C4535E'],
+        ['export async function generateMetadata() {', '#C084FC'],
         ['  return { title: "PugArch Studio" };', EMERALD],
-        ['}', '#C4535E'],
+        ['}', '#C084FC'],
         ['', TEXT_MAIN],
         ['export default function Page() {', BLUE],
         ['  return (', TEXT_MAIN],
@@ -257,7 +257,7 @@ export function createLiveScreenTexture(
       ctx.fillStyle = EMERALD;
       ctx.font = 'bold 20px monospace';
       ctx.fillText('+148% YoY', 865, 260);
-      drawSparkline(ctx, 514, 275, 452, 140, t * 0.9, BLUE, 'rgba(59, 130, 246,0.18)');
+      drawSparkline(ctx, 514, 275, 452, 140, t * 0.9, BLUE, 'rgba(59,130,246,0.18)');
 
       drawCard(ctx, 496, 448, 488, 70, '#0F172A');
       ctx.fillStyle = TEXT_MAIN;
@@ -405,7 +405,7 @@ export function createLiveScreenTexture(
       ctx.fillStyle = '#0F172A';
       ctx.font = 'bold 22px sans-serif';
       ctx.fillText('Revenue Trend (Live)', 52, 444);
-      drawSparkline(ctx, 52, 480, w - 104, 340, t * 0.8, '#2563EB', 'rgba(37, 99, 235,0.14)');
+      drawSparkline(ctx, 52, 480, w - 104, 340, t * 0.8, '#2563EB', 'rgba(37,99,235,0.14)');
     } else if (screenType === 'st2-phone-2') {
       ctx.fillStyle = DARK_BG;
       ctx.fillRect(0, 0, w, h);
@@ -533,7 +533,7 @@ export function createLiveScreenTexture(
       ctx.fillStyle = TEXT_MAIN;
       ctx.font = 'bold 20px sans-serif';
       ctx.fillText('API Gateway & Microservices Telemetry', 40, 56);
-      drawPill(ctx, 800, 36, `${1415 + (tick % 12)} req/s`, '#654351', '#93C5FD');
+      drawPill(ctx, 800, 36, `${1415 + (tick % 12)} req/s`, '#1E3A8A', '#93C5FD');
 
       const nodes = ['Auth Service', 'ERP Core', 'Payment Webhook', 'GIS Engine'];
       nodes.forEach((node, idx) => {
@@ -551,7 +551,7 @@ export function createLiveScreenTexture(
       ctx.fillStyle = TEXT_MAIN;
       ctx.font = 'bold 18px monospace';
       ctx.fillText(`p95 Latency: ${40 + (tick % 4)}ms`, 40, 292);
-      drawSparkline(ctx, 40, 314, w - 80, 215, t * 1.1, EMERALD, 'rgba(16, 185, 129,0.16)');
+      drawSparkline(ctx, 40, 314, w - 80, 215, t * 1.1, EMERALD, 'rgba(16,185,129,0.16)');
     } else if (screenType === 'st3-right') {
       ctx.fillStyle = DARK_BG;
       ctx.fillRect(0, 0, w, h);
@@ -618,8 +618,8 @@ export function createLiveScreenTexture(
       ctx.fillStyle = TEXT_MAIN;
       ctx.font = 'bold 20px sans-serif';
       ctx.fillText('System Architecture & Sprint 14 Velocity', 44, 62);
-      drawPill(ctx, 720, 40, '94% Sprint Commitment', '#654351', '#93C5FD');
-      drawSparkline(ctx, 44, 140, w - 88, 360, t * 0.6, BLUE, 'rgba(59, 130, 246,0.18)');
+      drawPill(ctx, 720, 40, '94% Sprint Commitment', '#1E3A8A', '#93C5FD');
+      drawSparkline(ctx, 44, 140, w - 88, 360, t * 0.6, BLUE, 'rgba(59,130,246,0.18)');
     } else if (screenType === 'st4-laptop-qa') {
       ctx.fillStyle = DARK_BG;
       ctx.fillRect(0, 0, w, h);
@@ -639,7 +639,7 @@ export function createLiveScreenTexture(
       ctx.fillStyle = EMERALD;
       ctx.font = 'bold 28px monospace';
       ctx.fillText('Frame-Rate Profiler: 60 FPS Locked', 44, 72);
-      drawSparkline(ctx, 44, 140, w - 88, 340, t * 1.2, EMERALD, 'rgba(16, 185, 129,0.2)');
+      drawSparkline(ctx, 44, 140, w - 88, 340, t * 1.2, EMERALD, 'rgba(16,185,129,0.2)');
     } else if (screenType === 'st4-wall') {
       ctx.fillStyle = DARK_BG;
       ctx.fillRect(0, 0, w, h);

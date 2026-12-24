@@ -116,7 +116,7 @@ export function StickyFeatureWalkthrough() {
   return (
     <div ref={sectionRef} className="space-y-10">
       <div className="max-w-2xl">
-        <div className="text-xs font-mono font-semibold text-[#A61E2A]">
+        <div className="text-xs font-mono font-semibold text-[#B81020]">
           04. Operational Architecture
         </div>
         <SplitHeadline
@@ -144,7 +144,7 @@ export function StickyFeatureWalkthrough() {
                 onClick={() => setActiveIndex(idx)}
                 className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? 'bg-white border-[#A61E2A]/45 shadow-[0_18px_40px_-14px_rgba(100, 66, 80,0.18)]'
+                    ? 'bg-white border-[#B81020]/45 shadow-[0_18px_40px_-14px_rgba(93,41,125,0.18)]'
                     : 'bg-white/65 border-slate-200/80 opacity-75 hover:opacity-100'
                 }`}
               >
@@ -152,7 +152,7 @@ export function StickyFeatureWalkthrough() {
                   <span
                     className={`text-xs font-mono font-bold px-2.5 py-0.5 rounded-full ${
                       isActive
-                        ? 'bg-[#A61E2A] text-white'
+                        ? 'bg-[#B81020] text-white'
                         : 'bg-slate-100 text-slate-500'
                     }`}
                   >
@@ -172,9 +172,9 @@ export function StickyFeatureWalkthrough() {
                   {step.bullets.map((b) => (
                     <span
                       key={b}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-slate-200/80 text-slate-700"
+                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#F8F9FC] border border-slate-200/80 text-slate-700"
                     >
-                      <CheckCircle2 className="w-3 h-3 text-[#A61E2A]" aria-hidden="true" />
+                      <CheckCircle2 className="w-3 h-3 text-[#B81020]" aria-hidden="true" />
                       {b}
                     </span>
                   ))}
@@ -194,18 +194,18 @@ export function StickyFeatureWalkthrough() {
             <div key={activeStep.id} className="space-y-5 animate-fade-slide-up">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#A61E2A] font-semibold">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#B81020] font-semibold">
                     Step {activeStep.number} · Live Module
                   </div>
                   <h4 className="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-0.5">
                     {activeStep.title}
                   </h4>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-[#F5F4F5] text-[#A61E2A] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#F5F0F9] text-[#B81020] flex items-center justify-center">
                   {activeIndex === 0 ? (
                     <MapPin className="w-5 h-5" />
                   ) : activeIndex === 1 ? (
-                    <ShieldCheck className="w-5 h-5 text-[#A61E2A]" />
+                    <ShieldCheck className="w-5 h-5 text-[#B81020]" />
                   ) : (
                     <BarChart3 className="w-5 h-5" />
                   )}
@@ -216,7 +216,7 @@ export function StickyFeatureWalkthrough() {
                 {activeStep.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="p-3.5 rounded-xl bg-[#FAFAFA] border border-slate-200/70"
+                    className="p-3.5 rounded-xl bg-[#F8F9FC] border border-slate-200/70"
                   >
                     <div className="text-[10px] font-mono text-slate-500 uppercase">
                       {m.label}
@@ -229,13 +229,13 @@ export function StickyFeatureWalkthrough() {
               </div>
 
               {/* Architectural Telemetry Preview Bars */}
-              <div className="p-4 rounded-xl bg-[#FAFAFA] border border-slate-200/70 space-y-3">
+              <div className="p-4 rounded-xl bg-[#F8F9FC] border border-slate-200/70 space-y-3">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
-                    <Activity className="w-3.5 h-3.5 text-[#A61E2A]" />
+                    <Activity className="w-3.5 h-3.5 text-[#B81020]" />
                     System Telemetry Stream
                   </span>
-                  <span className="text-[#A61E2A] font-semibold">NOMINAL</span>
+                  <span className="text-[#B81020] font-semibold">NOMINAL</span>
                 </div>
                 <div className="space-y-2">
                   {[86, 94, 78].map((pct, i) => (
@@ -246,8 +246,8 @@ export function StickyFeatureWalkthrough() {
                           width: `${pct}%`,
                           background:
                             i === 1
-                              ? 'linear-gradient(90deg, #A61E2A, #C4535E)'
-                              : 'linear-gradient(90deg, #A61E2A, #A61E2A)',
+                              ? 'linear-gradient(90deg, #B81020, #E0506A)'
+                              : 'linear-gradient(90deg, #B81020, #7E3AF2)',
                         }}
                       />
                     </div>

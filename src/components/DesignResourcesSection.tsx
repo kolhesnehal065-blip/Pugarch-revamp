@@ -69,15 +69,15 @@ const ACCENT_STYLES: Record<
 > = {
   blue: {
     badge: 'bg-blue-50 text-[#2563EB] border-blue-200/80',
-    link: 'text-[#2563EB] group-hover:text-[#A61E2A]',
+    link: 'text-[#2563EB] group-hover:text-[#1D4ED8]',
   },
   purple: {
-    badge: 'bg-purple-50 text-[#A61E2A] border-purple-200/80',
-    link: 'text-[#A61E2A] group-hover:text-[#442D37]',
+    badge: 'bg-purple-50 text-[#B81020] border-purple-200/80',
+    link: 'text-[#B81020] group-hover:text-[#3F1A57]',
   },
   crimson: {
-    badge: 'bg-rose-50 text-[#A61E2A] border-rose-200/80',
-    link: 'text-[#A61E2A] group-hover:text-[#9F1239]',
+    badge: 'bg-rose-50 text-[#B81020] border-rose-200/80',
+    link: 'text-[#B81020] group-hover:text-[#9F1239]',
   },
 };
 
@@ -89,7 +89,7 @@ export function DesignResourcesSection() {
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#A61E2A]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#B81020]">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Curated Inspiration &amp; Tooling</span>
           </div>

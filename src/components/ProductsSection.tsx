@@ -297,7 +297,7 @@ function TabletDashboardPreview({
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255,0.5) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }}
       />
@@ -456,10 +456,10 @@ function CapabilitiesCard({
 }) {
   return (
     <div
-      className="w-full rounded-2xl border border-white/[0.14] p-5 sm:p-6 text-white shadow-[0_28px_60px_-15px_rgba(0, 0, 0,0.55)] backdrop-blur-[18px]"
+      className="w-full rounded-2xl border border-white/[0.14] p-5 sm:p-6 text-white shadow-[0_28px_60px_-15px_rgba(0,0,0,0.55)] backdrop-blur-[18px]"
       style={{
         background:
-          'linear-gradient(155deg, rgba(28, 31, 37,0.94), rgba(12, 14, 17,0.96))',
+          'linear-gradient(155deg, rgba(28,31,37,0.94), rgba(12,14,17,0.96))',
       }}
     >
       {/* Top Meta Row */}
@@ -562,7 +562,7 @@ export default function ProductsSection({ onInspectDemo }: ProductsSectionProps)
       className="relative overflow-x-clip py-24 md:py-32"
       style={{
         background:
-          'radial-gradient(circle at 50% 30%, #F5F3F4 0%, #DFE2E7 58%, #CFD3DA 100%)',
+          'radial-gradient(circle at 50% 30%, #F2F3F6 0%, #DFE2E7 58%, #CFD3DA 100%)',
       }}
     >
       {/* Sweeping translucent frosted-white S-curve ribbon */}
@@ -578,7 +578,7 @@ export default function ProductsSection({ onInspectDemo }: ProductsSectionProps)
         >
           <path
             d="M-80 280 C 260 60, 560 390, 920 190 C 1180 45, 1340 160, 1520 90"
-            stroke="rgba(255, 255, 255,0.75)"
+            stroke="rgba(255,255,255,0.75)"
             strokeWidth="72"
             strokeLinecap="round"
           />
@@ -594,7 +594,7 @@ export default function ProductsSection({ onInspectDemo }: ProductsSectionProps)
         {FLOATING_CUBES.map((cube) => (
           <div
             key={cube.id}
-            className="absolute rounded-[5px] border border-white/15 bg-gradient-to-br from-[#2B303A] to-[#111315] shadow-[0_14px_28px_rgba(17, 19, 21,0.22)]"
+            className="absolute rounded-[5px] border border-white/15 bg-gradient-to-br from-[#2B303A] to-[#111315] shadow-[0_14px_28px_rgba(17,19,21,0.22)]"
             style={{
               top: cube.top,
               left: cube.left,
@@ -750,7 +750,7 @@ export default function ProductsSection({ onInspectDemo }: ProductsSectionProps)
               }}
               onPointerMove={handleTabletPointerMove}
               style={disableMotion ? undefined : { rotateX, rotateY }}
-              className="relative rounded-[28px] p-[3px] shadow-[0_32px_70px_-16px_rgba(14, 16, 19,0.38)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315]"
+              className="relative rounded-[28px] p-[3px] shadow-[0_32px_70px_-16px_rgba(14,16,19,0.38)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315]"
             >
               {/* Brushed silver-aluminum outer chamfered rim */}
               <div

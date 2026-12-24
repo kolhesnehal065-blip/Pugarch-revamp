@@ -318,13 +318,13 @@ function createStudioTextures(maxAnisotropy: number): StudioTextures {
   frCtx.fillRect(0, 0, 512, 512);
 
   for (let y = 0; y < 512; y += 4) {
-    fbCtx.fillStyle = y % 8 === 0 ? 'rgba(220, 220, 220,0.35)' : 'rgba(60, 60, 60,0.35)';
+    fbCtx.fillStyle = y % 8 === 0 ? 'rgba(220,220,220,0.35)' : 'rgba(60,60,60,0.35)';
     fbCtx.fillRect(0, y, 512, 2);
   }
   for (let x = 0; x < 512; x += 4) {
-    fbCtx.fillStyle = x % 8 === 0 ? 'rgba(210, 210, 210,0.3)' : 'rgba(70, 70, 70,0.3)';
+    fbCtx.fillStyle = x % 8 === 0 ? 'rgba(210,210,210,0.3)' : 'rgba(70,70,70,0.3)';
     fbCtx.fillRect(x, 0, 2, 512);
-    frCtx.fillStyle = x % 8 === 0 ? 'rgba(205, 205, 205,0.25)' : 'rgba(240, 240, 240,0.25)';
+    frCtx.fillStyle = x % 8 === 0 ? 'rgba(205,205,205,0.25)' : 'rgba(240,240,240,0.25)';
     frCtx.fillRect(x, 0, 2, 512);
   }
 
@@ -2064,7 +2064,7 @@ export function ServiceOfficeCanvas({
     createErgonomicChair(st1, [0.05, 0, 0.56], Math.PI);
     const fb1 = createSeatedStudioPerson(
       {
-        shirtColor: 0xA61E2A,
+        shirtColor: 0x1d4ed8,
         trouserColor: 0x1e293b,
         attire: 'sweater',
         skinColor: 0xdfb89a,
@@ -2458,7 +2458,7 @@ export function ServiceOfficeCanvas({
 
     const gdFallbackProfiles: Omit<StudioPersonConfig, 'isConference' | 'offset'>[] = [
       {
-        shirtColor: 0xA61E2A,
+        shirtColor: 0x1d4ed8,
         trouserColor: 0x1e293b,
         attire: 'sweater',
         skinColor: 0xdfb89a,

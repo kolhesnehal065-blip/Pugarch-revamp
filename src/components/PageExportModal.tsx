@@ -48,7 +48,7 @@ export function PageExportModal({ isOpen, onClose, onDownloadPage }: PageExportM
       <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100">
           <div>
-            <div className="text-xs font-mono font-semibold text-[#A61E2A]">
+            <div className="text-xs font-mono font-semibold text-[#B81020]">
               Multi-File Architecture Export
             </div>
             <h3 id="export-modal-title" className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-1">
@@ -56,7 +56,7 @@ export function PageExportModal({ isOpen, onClose, onDownloadPage }: PageExportM
             </h3>
             <p className="text-xs text-slate-500 mt-1.5">
               Export any portal view below as its own standalone{' '}
-              <code className="text-[#A61E2A] font-mono">.html</code> document with official PugArch
+              <code className="text-[#B81020] font-mono">.html</code> document with official PugArch
               branding.
             </p>
           </div>
@@ -81,7 +81,7 @@ export function PageExportModal({ isOpen, onClose, onDownloadPage }: PageExportM
                 key={key}
                 type="button"
                 onClick={() => onDownloadPage(key)}
-                className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#A61E2A] hover:bg-slate-50 text-left transition-colors cursor-pointer group"
+                className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-[#B81020] hover:bg-slate-50 text-left transition-colors cursor-pointer group"
               >
                 <div className="min-w-0 pr-2">
                   <div className="font-semibold text-xs text-slate-900 truncate">{meta.label}</div>
@@ -92,8 +92,8 @@ export function PageExportModal({ isOpen, onClose, onDownloadPage }: PageExportM
                     isWhatsapp
                       ? 'text-emerald-700'
                       : isLegal
-                        ? 'text-[#A61E2A]'
-                        : 'text-[#A61E2A]'
+                        ? 'text-[#B81020]'
+                        : 'text-[#B81020]'
                   }`}
                 >
                   Download ↓

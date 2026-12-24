@@ -65,7 +65,7 @@ export function ArchitecturalButton({
       type={type}
       className={`group inline-flex items-center gap-3 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 cursor-pointer whitespace-nowrap ${
         isPrimary
-          ? 'bg-[#111315] text-white shadow-[0_14px_30px_-10px_rgba(11, 12, 14,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-10px_rgba(11, 12, 14,0.55)]'
+          ? 'bg-[#111315] text-white shadow-[0_14px_30px_-10px_rgba(11,12,14,0.45)] hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-10px_rgba(11,12,14,0.55)]'
           : 'bg-white/65 backdrop-blur-md border border-[#111315]/18 text-[#111315] hover:bg-white/85 hover:-translate-y-0.5'
       } ${className}`}
       {...props}

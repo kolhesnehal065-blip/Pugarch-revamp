@@ -83,9 +83,9 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // Light Vision PugArch Palette: Pure White, Lavender Mist, Royal Purple, Crimson
     vec3 cWhite = vec3(1.0, 1.0, 1.0);
-    vec3 cLavender = vec3(0.949, 0.945, 0.949);   // #F2F1F2
-    vec3 cPurple = vec3(0.392, 0.259, 0.314);     // #A61E2A
-    vec3 cCrimson = vec3(0.737, 0.094, 0.137);    // #A61E2A
+    vec3 cLavender = vec3(0.945, 0.918, 0.976);   // #F1EAF9
+    vec3 cPurple = vec3(0.365, 0.161, 0.490);     // #B81020
+    vec3 cCrimson = vec3(0.737, 0.094, 0.137);    // #B81020
     vec3 cRose = vec3(0.992, 0.935, 0.942);       // #FDEEF0
 
     vec3 col = mix(cWhite, cLavender, smoothstep(0.15, 0.7, f));

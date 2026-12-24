@@ -29,7 +29,7 @@ export function AboutPage(_props: AboutPageProps) {
                     Mission
                   </h2>
                   <div
-                    className="w-12 h-12 rounded-2xl bg-[#F5F4F5] border border-[#A61E2A]/20 text-[#A61E2A] flex items-center justify-center shadow-[0_0_24px_rgba(100, 66, 80,0.22)]"
+                    className="w-12 h-12 rounded-2xl bg-[#F5F0F9] border border-[#B81020]/20 text-[#B81020] flex items-center justify-center shadow-[0_0_24px_rgba(93,41,125,0.22)]"
                     aria-hidden="true"
                   >
                     <Atom className="w-5 h-5" />
@@ -46,7 +46,7 @@ export function AboutPage(_props: AboutPageProps) {
               <div className="text-center space-y-4">
                 <div className="inline-flex items-center justify-center gap-4">
                   <div
-                    className="w-12 h-12 rounded-2xl bg-[#F5F4F5] border border-[#A61E2A]/20 text-[#A61E2A] flex items-center justify-center shadow-[0_0_24px_rgba(100, 66, 80,0.22)]"
+                    className="w-12 h-12 rounded-2xl bg-[#F5F0F9] border border-[#B81020]/20 text-[#B81020] flex items-center justify-center shadow-[0_0_24px_rgba(93,41,125,0.22)]"
                     aria-hidden="true"
                   >
                     <Lightbulb className="w-5 h-5" />
@@ -70,7 +70,7 @@ export function AboutPage(_props: AboutPageProps) {
                     Values
                   </h2>
                   <div
-                    className="w-12 h-12 rounded-2xl bg-[#F5F4F5] border border-[#A61E2A]/20 text-[#A61E2A] flex items-center justify-center shadow-[0_0_24px_rgba(100, 66, 80,0.22)]"
+                    className="w-12 h-12 rounded-2xl bg-[#F5F0F9] border border-[#B81020]/20 text-[#B81020] flex items-center justify-center shadow-[0_0_24px_rgba(93,41,125,0.22)]"
                     aria-hidden="true"
                   >
                     <Atom className="w-5 h-5" />

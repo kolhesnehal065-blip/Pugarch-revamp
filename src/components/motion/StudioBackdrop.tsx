@@ -125,7 +125,7 @@ export function StudioBackdrop({
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] opacity-25"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255,0.65) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(255,255,255,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.65) 1px, transparent 1px)',
           backgroundSize: '56px 36px',
           transform: 'perspective(520px) rotateX(58deg)',
           transformOrigin: 'bottom center',
@@ -146,7 +146,7 @@ export function StudioBackdrop({
         <svg viewBox="0 0 1440 220" fill="none" className="w-[1440px] max-w-none h-[200px] opacity-65">
           <path
             d="M-80 155 C 260 20, 560 220, 920 95 C 1180 5, 1340 130, 1520 70"
-            stroke="rgba(255, 255, 255,0.65)"
+            stroke="rgba(255,255,255,0.65)"
             strokeWidth="44"
             strokeLinecap="round"
           />

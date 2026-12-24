@@ -343,7 +343,7 @@ export function SectorTelemetryGrid() {
                     onClick={() => handleSelectSector(idx)}
                     className={`group relative w-full text-left px-3.5 py-2.5 rounded-xl transition-all duration-300 cursor-pointer flex items-center gap-3 ${
                       isSelected
-                        ? 'bg-white shadow-[0_14px_30px_-10px_rgba(24, 24, 27,0.14)] border border-[#52525B]/35'
+                        ? 'bg-white shadow-[0_14px_30px_-10px_rgba(24,24,27,0.14)] border border-[#52525B]/35'
                         : 'bg-white/65 hover:bg-white hover:-translate-y-0.5 border border-[#D4D4D8]/85 hover:border-[#A1A1AA]/80 hover:shadow-xs'
                     }`}
                   >
@@ -451,8 +451,8 @@ export function SectorTelemetryGrid() {
                           }}
                           className={`absolute inset-x-0 top-0 h-[420px] sm:h-[320px] rounded-3xl bg-[#18181B] border overflow-hidden transition-shadow duration-300 ${
                             isFront
-                              ? 'border-[#D4D4D8] ring-1 ring-white/15 shadow-[0_24px_56px_-16px_rgba(24, 24, 27,0.22),0_8px_24px_-8px_rgba(82, 82, 91,0.14)]'
-                              : 'border-[#D4D4D8]/80 shadow-[0_12px_26px_-12px_rgba(24, 24, 27,0.08)] cursor-pointer'
+                              ? 'border-[#D4D4D8] ring-1 ring-white/15 shadow-[0_24px_56px_-16px_rgba(24,24,27,0.22),0_8px_24px_-8px_rgba(82,82,91,0.14)]'
+                              : 'border-[#D4D4D8]/80 shadow-[0_12px_26px_-12px_rgba(24,24,27,0.08)] cursor-pointer'
                           }`}
                         >
                           {/* Full-Bleed Background Image */}
@@ -467,11 +467,11 @@ export function SectorTelemetryGrid() {
 
                           {/* Dark Gradient for Text Contrast */}
                           <div
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C080A]/95 via-[#0C080A]/55 to-[#0C080A]/15"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/55 to-[#09090B]/15"
                             aria-hidden="true"
                           />
                           <div
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0C080A]/70 via-[#0C080A]/25 to-transparent"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/70 via-[#09090B]/25 to-transparent"
                             aria-hidden="true"
                           />
 

@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
           backgroundImage:
             'radial-gradient(circle at 85% 20%, rgba(100, 27, 52, 0.55) 0%, transparent 55%), radial-gradient(circle at 15% 85%, rgba(212, 163, 115, 0.2) 0%, transparent 50%)',
           padding: '64px 72px',
-          color: '#F9F8F9',
+          color: '#F7F3F5',
           fontFamily: 'sans-serif',
         }}
       >
@@ -32,13 +32,13 @@ export default function OpenGraphImage() {
               width: '52px',
               height: '52px',
               borderRadius: '14px',
-              backgroundColor: '#A61E2A',
+              backgroundColor: '#B81020',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '28px',
               fontWeight: 800,
-              color: '#F9F8F9',
+              color: '#F7F3F5',
             }}
           >
             P

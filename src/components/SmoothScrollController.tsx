@@ -7,151 +7,51 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-let activeLenis: Lenis | null = null;
-
 /**
- * Immediately moves the page while synchronizing Lenis's scroll position.
- * Used for navigation and direct section jumps.
- */
-export function scrollImmediate(top: number) {
-  if (typeof window === 'undefined') return;
-
-  const clamped = Math.max(0, Math.round(top));
-
-  if (activeLenis) {
-    activeLenis.scrollTo(clamped, {
-      immediate: true,
-      force: true,
-    });
-  }
-
-  const html = document.documentElement;
-  const previousBehavior = html.style.scrollBehavior;
-
-  html.style.scrollBehavior = 'auto';
-
-  window.scrollTo({
-    top: clamped,
-    left: 0,
-    behavior: 'instant' as ScrollBehavior,
-  });
-
-  html.scrollTop = clamped;
-  document.body.scrollTop = clamped;
-
-  html.style.scrollBehavior = previousBehavior;
-}
-
-/**
- * Global smooth scrolling.
- * Uses Lenis with GSAP ticker synchronization.
- * Native scrolling is preserved for touch devices and reduced-motion users.
+ * Global smooth momentum scrolling via Lenis, synced to GSAP's ticker and ScrollTrigger.
+ * Automatically disables when `prefers-reduced-motion: reduce` is active and preserves
+ * native scrolling inside modal dialogs and nested scrollable containers.
  */
 export function SmoothScrollController() {
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    );
+    if (typeof window === 'undefined') return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+    // Preserve native hardware-accelerated touch momentum scrolling on mobile/tablet
+    if (reducedMotion.matches || coarsePointer.matches) return;
 
-    const coarsePointer = window.matchMedia(
-      '(pointer: coarse)',
-    );
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.5,
+      prevent: (node) => {
+        if (!(node instanceof HTMLElement)) return false;
+        return Boolean(node.closest('[role="dialog"], [data-lenis-prevent]'));
+      },
+    });
 
-    let lenis: Lenis | null = null;
-    let tickerCallback: ((time: number) => void) | null = null;
+    lenis.on('scroll', ScrollTrigger.update);
 
-    const stopLenis = () => {
-      if (!lenis) return;
-
-      if (tickerCallback) {
-        gsap.ticker.remove(tickerCallback);
-        tickerCallback = null;
-      }
-
-      if (activeLenis === lenis) {
-        activeLenis = null;
-      }
-
-      lenis.destroy();
-      lenis = null;
+    const tick = (time: number) => {
+      lenis.raf(time * 1000);
     };
 
-    const startLenis = () => {
-      if (
-        lenis ||
-        reducedMotion.matches ||
-        coarsePointer.matches
-      ) {
-        return;
-      }
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
-      lenis = new Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1,
-        syncTouch: false,
-        prevent: (node) => {
-          if (!(node instanceof HTMLElement)) return false;
-
-          return Boolean(
-            node.closest(
-              '[role="dialog"], [data-lenis-prevent]',
-            ),
-          );
-        },
-      });
-
-      activeLenis = lenis;
-
-      lenis.on('scroll', ScrollTrigger.update);
-
-      tickerCallback = (time: number) => {
-        lenis?.raf(time * 1000);
-      };
-
-      gsap.ticker.add(tickerCallback);
-      gsap.ticker.lagSmoothing(0);
-    };
-
-    const updateScrollMode = () => {
-      if (
-        reducedMotion.matches ||
-        coarsePointer.matches
-      ) {
-        stopLenis();
-      } else {
-        startLenis();
+    const onReducedChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        lenis.destroy();
       }
     };
-
-    updateScrollMode();
-
-    reducedMotion.addEventListener(
-      'change',
-      updateScrollMode,
-    );
-
-    coarsePointer.addEventListener(
-      'change',
-      updateScrollMode,
-    );
+    reducedMotion.addEventListener('change', onReducedChange);
 
     return () => {
-      reducedMotion.removeEventListener(
-        'change',
-        updateScrollMode,
-      );
-
-      coarsePointer.removeEventListener(
-        'change',
-        updateScrollMode,
-      );
-
-      stopLenis();
-
-      // Restore GSAP's default lag-smoothing settings.
-      gsap.ticker.lagSmoothing(500, 33);
+      reducedMotion.removeEventListener('change', onReducedChange);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
     };
   }, []);
 

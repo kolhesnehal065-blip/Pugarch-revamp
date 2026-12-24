@@ -8,8 +8,8 @@ import { ResponsiveTier, ThreeSectionCanvas } from './ThreeSectionCanvas';
 
 const PALETTE = [
   new THREE.Color('#3B82F6'), // soft blue
-  new THREE.Color('#C4535E'), // indigo
-  new THREE.Color('#C4535E'), // subtle violet
+  new THREE.Color('#6366F1'), // indigo
+  new THREE.Color('#8B5CF6'), // subtle violet
   new THREE.Color('#60A5FA'), // sky blue
 ];
 
