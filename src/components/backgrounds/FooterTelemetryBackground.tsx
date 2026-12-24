@@ -6,8 +6,8 @@ import * as THREE from 'three';
 import { createSoftGlowTexture } from './particleTexture';
 import { ResponsiveTier, ThreeSectionCanvas } from './ThreeSectionCanvas';
 
-const BRAND_PURPLE = new THREE.Color('#6C44D9');
-const BRAND_RED = new THREE.Color('#6C44D9');
+const BRAND_PURPLE = new THREE.Color('#A61E2A');
+const BRAND_RED = new THREE.Color('#A61E2A');
 const SLATE_ACCENT = new THREE.Color('#64748B');
 
 function FooterTelemetryScene({ tier }: { tier: ResponsiveTier }) {

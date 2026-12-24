@@ -106,12 +106,12 @@ export function PageLoader({ stage }: PageLoaderProps) {
       role="status"
       aria-live="polite"
       aria-label="Loading PugArch"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-[#08080a] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden px-6 text-[#0B0709] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
         isFadingOut ? 'opacity-0 scale-[1.02] pointer-events-none' : 'opacity-100 scale-100'
       }`}
       style={{
         background:
-          'radial-gradient(ellipse 72% 62% at 50% 35%, #FFFFFF 0%, #F5F2FF 62%, #ECE7FA 100%)',
+          'radial-gradient(ellipse 72% 62% at 50% 35%, #FFFFFF 0%, #F9F8F9 62%, #F2EFF1 100%)',
       }}
     >
       <style>{`
@@ -136,7 +136,7 @@ export function PageLoader({ stage }: PageLoaderProps) {
         className="pointer-events-none absolute h-[320px] w-[320px] rounded-full opacity-70 blur-3xl"
         style={{
           background:
-            'radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(205,208,218,0.12) 65%, transparent 100%)',
+            'radial-gradient(circle, rgba(255, 255, 255,0.95) 0%, rgba(215, 208, 211,0.12) 65%, transparent 100%)',
         }}
       />
 
@@ -146,14 +146,14 @@ export function PageLoader({ stage }: PageLoaderProps) {
           <img
             src="/assets/aistudio/image_1b6b2826.png"
             alt="PugArch Technology"
-            className="h-auto w-[142px] sm:w-[156px] object-contain select-none drop-shadow-[0_10px_22px_rgba(18,20,28,0.12)]"
+            className="h-auto w-[142px] sm:w-[156px] object-contain select-none drop-shadow-[0_10px_22px_rgba(28, 18, 22,0.12)]"
           />
         </div>
 
         {/* Sleek monochrome progress bar with subtle lavender shimmer */}
-        <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[#08080a]/10">
+        <div className="relative h-[2.5px] w-full overflow-hidden rounded-full bg-[#0B0709]/10">
           <div
-            className="relative h-full w-full origin-left overflow-hidden rounded-full bg-[#08080a] will-change-transform"
+            className="relative h-full w-full origin-left overflow-hidden rounded-full bg-[#0B0709] will-change-transform"
             style={{
               transform: `scaleX(${Math.max(0.04, displayProgress / 100)})`,
             }}
@@ -166,9 +166,9 @@ export function PageLoader({ stage }: PageLoaderProps) {
         </div>
 
         {/* Minimal status row */}
-        <div className="mt-3 flex w-full items-center justify-between text-[12px] tracking-[0.02em] text-[#4a4d57]">
+        <div className="mt-3 flex w-full items-center justify-between text-[12px] tracking-[0.02em] text-[#61404E]">
           <span className="font-medium">{statusLabel}</span>
-          <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#08080a]">
+          <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#0B0709]">
             {pct}%
           </span>
         </div>
@@ -177,7 +177,7 @@ export function PageLoader({ stage }: PageLoaderProps) {
           <button
             type="button"
             onClick={dismiss}
-            className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#08080a] px-5 py-2 text-[12px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(8,8,10,0.4)] transition-transform duration-200 hover:scale-[1.02] hover:opacity-95"
+            className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0B0709] px-5 py-2 text-[12px] font-medium text-white shadow-[0_8px_20px_-8px_rgba(11, 7, 9,0.4)] transition-transform duration-200 hover:scale-[1.02] hover:opacity-95"
           >
             <span>Enter Site</span>
             <span aria-hidden="true">→</span>

@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { createSoftGlowTexture } from './particleTexture';
 import { ResponsiveTier, ThreeSectionCanvas } from './ThreeSectionCanvas';
 
-const PATH_COLORS = ['#3B82F6', '#6366F1', '#8B5CF6', '#60A5FA', '#818CF8', '#A78BFA'];
+const PATH_COLORS = ['#3B82F6', '#C4535E', '#C4535E', '#60A5FA', '#C4535E', '#C7BEC2'];
 
 function ServicesPathwaysScene({ tier }: { tier: ResponsiveTier }) {
   const { viewport } = useThree();

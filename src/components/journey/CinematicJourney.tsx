@@ -129,20 +129,23 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
       const t = now / 1000;
       const { s, workScroll } = journey.current;
 
-      // Scene 3: Core Foundation panels float (only while Scene 3 is actually on screen)
-      if (s > 1.35 && s < 2.65) {
-        foundation.current?.querySelectorAll<HTMLElement>('[data-float-panel]').forEach((el, i) => {
-          const quad = FOUNDATION_PANELS[i];
-          const cx = quad.reduce((sum, c) => sum + c[0], 0) / 4;
-          const cy = quad.reduce((sum, c) => sum + c[1], 0) / 4 - HEADER_IN_REF;
-          el.style.transformOrigin = `${cx}px ${cy}px`;
-          el.style.transform = `translate3d(0, ${Math.sin(t * 0.7 + i * 2.1) * 7}px, 0) rotate(${Math.sin(t * 0.45 + i * 1.4) * 0.6}deg)`;
-        });
-      }
+      // Scene 3: Core Foundation panels float
+      foundation.current?.querySelectorAll<HTMLElement>('[data-float-panel]').forEach((el, i) => {
+        const quad = FOUNDATION_PANELS[i];
+        const cx = quad.reduce((sum, c) => sum + c[0], 0) / 4;
+        const cy = quad.reduce((sum, c) => sum + c[1], 0) / 4 - HEADER_IN_REF;
+        el.style.transformOrigin = `${cx}px ${cy}px`;
+        el.style.transform = `translate3d(0, ${Math.sin(t * 0.7 + i * 2.1) * 7}px, 0) rotate(${Math.sin(t * 0.45 + i * 1.4) * 0.6}deg)`;
+      });
 
-      // Scene 4: Skip per-frame transform thrashing on the 9 backdrop-blur industry cards so the
-      // GPU compositor stays locked at 60fps across the Industries -> Products transition.
+      // Scene 4: Our Work floating industry pills & vertical top-to-bottom floating portal cards
       if (s > 2.4 && work.current) {
+        work.current.querySelectorAll<HTMLElement>('[data-work-industry-btn]').forEach((el, i) => {
+          const driftX = Math.sin(t * 0.55 + i * 0.9) * 2.5;
+          const driftY = Math.cos(t * 0.65 + i * 1.1) * 1.8;
+          el.style.transform = `translate3d(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px, 0)`;
+        });
+
         const cards = work.current.querySelectorAll<HTMLElement>('[data-work-portal-card]');
         const count = cards.length;
         if (count > 0) {
@@ -233,12 +236,11 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
       {/* CSS sticky (not ScrollTrigger pinning): App's animated route wrapper is transformed. */}
       <div
         ref={stage}
-        className="sticky overflow-hidden will-change-transform"
+        className="sticky overflow-hidden"
         style={{
           top: HEADER,
           height: `calc(100svh - ${HEADER}px)`,
-          background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F5F2FF 40%, #E5DAFF 78%, #D4C3FF 100%)',
-          contain: 'layout style paint',
+          background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F9F8F9 40%, #EEEBED 78%, #E3DFE1 100%)',
         }}
       >
         {cinematic && <JourneyCanvas journey={journey} active={active} onStage={handleCanvasStage} />}
@@ -272,7 +274,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 sm:h-44"
         style={{
           background:
-            'linear-gradient(180deg, rgba(229, 218, 255, 0) 0%, rgba(229, 218, 255, 0.58) 55%, rgba(235, 226, 255, 0.94) 88%, #EBE2FF 100%)',
+            'linear-gradient(180deg, rgba(238, 235, 237, 0) 0%, rgba(238, 235, 237, 0.58) 55%, rgba(242, 239, 241, 0.94) 88%, #F2EFF1 100%)',
         }}
       />
     </div>

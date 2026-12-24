@@ -9,10 +9,10 @@ import type { JourneyState } from './journey';
 
 /** Dark foreground slabs along the bottom corners of the approved design. */
 const SLABS: { quad: Quad; z: number; color: string; opacity: number }[] = [
-  { quad: [[-60, 660], [110, 726], [110, 900], [-60, 830]], z: 1.5, color: '#2B1854', opacity: 0.92 },
-  { quad: [[118, 730], [455, 872], [455, 975], [118, 860]], z: 1.2, color: '#4B2E83', opacity: 0.85 },
-  { quad: [[1320, 885], [1570, 800], [1570, 975], [1320, 975]], z: 1.0, color: '#7D60C8', opacity: 0.65 },
-  { quad: [[1585, 800], [1730, 745], [1730, 975], [1585, 975]], z: 1.6, color: '#4B2E83', opacity: 0.85 },
+  { quad: [[-60, 660], [110, 726], [110, 900], [-60, 830]], z: 1.5, color: '#412B34', opacity: 0.92 },
+  { quad: [[118, 730], [455, 872], [455, 975], [118, 860]], z: 1.2, color: '#6A4756', opacity: 0.85 },
+  { quad: [[1320, 885], [1570, 800], [1570, 975], [1320, 975]], z: 1.0, color: '#A61E2A', opacity: 0.65 },
+  { quad: [[1585, 800], [1730, 745], [1730, 975], [1585, 975]], z: 1.6, color: '#6A4756', opacity: 0.85 },
 ];
 
 /** Fine hanging lines and arcs behind the content. */
@@ -45,7 +45,7 @@ export function FoundationWorld({ journey }: { journey: MutableRefObject<Journey
       ))}
       {lines.map((geometry, i) => (
         <mesh key={i} geometry={geometry}>
-          <meshBasicMaterial color="#DDD0FF" transparent opacity={0.55} toneMapped={false} />
+          <meshBasicMaterial color="#E9E6E8" transparent opacity={0.55} toneMapped={false} />
         </mesh>
       ))}
     </group>

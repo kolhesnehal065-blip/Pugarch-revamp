@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { RibbonKey, RIBBONS, smooth, toWorld, ZONES } from './design';
 import type { JourneyState } from './journey';
 
-const SEGMENTS = 120;
+const SEGMENTS = 180;
 
 export const vertexShader = /* glsl */ `
   varying vec2 vUv;
@@ -34,8 +34,8 @@ export const fragmentShader = /* glsl */ `
     vec3 r = reflect(-normalize(vView), n);
     float bands = smoothstep(-0.2, 0.9, sin(r.y * 5.0 + r.x * 3.0 + vUv.x * 9.0));
     float fresnel = pow(1.0 - abs(dot(n, normalize(vView))), 2.0);
-    vec3 col = mix(vec3(0.42, 0.27, 0.85), vec3(0.92, 0.89, 1.0), bands);
-    col = mix(col, vec3(0.97, 0.95, 1.0), fresnel * 0.65);
+    vec3 col = mix(vec3(0.651, 0.118, 0.165), vec3(0.949, 0.941, 0.945), bands);
+    col = mix(col, vec3(0.976, 0.973, 0.976), fresnel * 0.65);
     float edge = smoothstep(0.90, 0.99, abs(vUv.y * 2.0 - 1.0));
     float travel = pow(max(0.0, 1.0 - abs(fract(vUv.x - uTime * 0.07) - 0.5) * 9.0), 3.0);
     col = mix(col, vec3(1.0), max(edge, travel * 0.85));

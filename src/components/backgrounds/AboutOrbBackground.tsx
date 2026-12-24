@@ -21,7 +21,7 @@ const RING_CONFIGS: MorphRingConfig[] = [
   {
     radius: 3.15,
     tube: 0.022,
-    color: '#6366F1',
+    color: '#C4535E',
     opacity: 0.28,
     tilt: [0.65, 0.25, 0.1],
     speed: [0.06, 0.12, 0.03],
@@ -43,7 +43,7 @@ const RING_CONFIGS: MorphRingConfig[] = [
   {
     radius: 4.1,
     tube: 0.015,
-    color: '#8B5CF6',
+    color: '#C4535E',
     opacity: 0.2,
     tilt: [0.25, -0.7, 0.4],
     speed: [0.04, -0.07, 0.05],
@@ -169,10 +169,10 @@ function AboutOrbScene({ tier }: { tier: ResponsiveTier }) {
   return (
     <>
       <ambientLight intensity={0.95} color="#f8fafc" />
-      <hemisphereLight args={['#ffffff', '#e0e7ff', 0.9]} />
+      <hemisphereLight args={['#ffffff', '#F1EEF0', 0.9]} />
       <directionalLight position={[6, 8, 6]} intensity={1.15} color="#60a5fa" />
-      <directionalLight position={[-6, -4, 5]} intensity={0.85} color="#a78bfa" />
-      <pointLight position={[0, 2, 4]} intensity={0.7} color="#818cf8" />
+      <directionalLight position={[-6, -4, 5]} intensity={0.85} color="#C7BEC2" />
+      <pointLight position={[0, 2, 4]} intensity={0.7} color="#C4535E" />
 
       <group ref={rootRef} position={[offsetX, 0, -1]} scale={scale}>
         {/* Outer Floating Glass Orb */}
@@ -180,7 +180,7 @@ function AboutOrbScene({ tier }: { tier: ResponsiveTier }) {
           <sphereGeometry args={[2.05, tier.isMobile ? 28 : 48, tier.isMobile ? 28 : 48]} />
           {tier.isMobile ? (
             <meshStandardMaterial
-              color="#e0e7ff"
+              color="#F1EEF0"
               roughness={0.18}
               metalness={0.12}
               transparent
@@ -189,13 +189,13 @@ function AboutOrbScene({ tier }: { tier: ResponsiveTier }) {
             />
           ) : (
             <meshPhysicalMaterial
-              color="#eef2ff"
+              color="#F7F6F7"
               roughness={0.12}
               metalness={0.04}
               transmission={0.62}
               ior={1.32}
               thickness={0.9}
-              attenuationColor="#818cf8"
+              attenuationColor="#C4535E"
               attenuationDistance={3.2}
               transparent
               opacity={0.78}
@@ -208,7 +208,7 @@ function AboutOrbScene({ tier }: { tier: ResponsiveTier }) {
         <mesh ref={coreRef}>
           <icosahedronGeometry args={[1.38, 1]} />
           <meshBasicMaterial
-            color="#6366f1"
+            color="#C4535E"
             wireframe
             transparent
             opacity={0.14}

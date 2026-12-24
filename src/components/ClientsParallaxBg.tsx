@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useEffect, useRef } from 'react';
@@ -11,26 +10,20 @@ interface ClientsParallaxBgProps {
   sectionRef: React.RefObject<HTMLElement | null>;
 }
 
-export default function ClientsParallaxBg({
-  sectionRef,
-}: ClientsParallaxBgProps) {
+export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps) {
   const bgRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const bg = bgRef.current;
-
     if (!section || !bg) return;
 
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      let floatObserver: IntersectionObserver | null = null;
-
       const ctx = gsap.context(() => {
-        // 0. Dedicated landing entrance animation
+        // 0. Dedicated landing entrance animation (decoupled from parallax y so both run cleanly)
         const landEls = bg.querySelectorAll<HTMLElement>('[data-land]');
-
         if (landEls.length > 0) {
           gsap.fromTo(
             landEls,
@@ -52,9 +45,8 @@ export default function ClientsParallaxBg({
           );
         }
 
-        // 1. Scrubbed parallax by data-speed
+        // 1. Scrubbed Parallax by data-speed (GPU-only transform)
         const parallaxEls = bg.querySelectorAll<HTMLElement>('[data-speed]');
-
         parallaxEls.forEach((el) => {
           const speed = parseFloat(el.dataset.speed || '0');
           const tilt = parseFloat(el.dataset.tilt || '0');
@@ -83,19 +75,11 @@ export default function ClientsParallaxBg({
           );
         });
 
-        // 2. Orbital Arc SVG animations
-        const arcs = bg.querySelectorAll<SVGPathElement>(
-          '[data-orbital-arc]',
-        );
-
-        arcs.forEach((arc) => {
+        // 2. Orbital Arc SVG stroke-dashoffset tied to scroll progress
+        const arc = bg.querySelector<SVGPathElement>('[data-orbital-arc]');
+        if (arc) {
           const length = arc.getTotalLength();
-
-          gsap.set(arc, {
-            strokeDasharray: length,
-            strokeDashoffset: length * 0.35,
-          });
-
+          gsap.set(arc, { strokeDasharray: length, strokeDashoffset: length * 0.35 });
           gsap.to(arc, {
             strokeDashoffset: 0,
             ease: 'none',
@@ -106,65 +90,26 @@ export default function ClientsParallaxBg({
               scrub: 1,
             },
           });
-        });
+        }
 
-        // 3. Ambient floating animations
-        // Create them paused so they do not run outside the Clients section.
+        // 3. Idle ambient continuous float on cubes/panels/nodes
         const floatEls = bg.querySelectorAll<HTMLElement>('[data-float]');
-        const floatTweens: gsap.core.Tween[] = [];
-
         floatEls.forEach((el, idx) => {
           const amp = parseFloat(el.dataset.float || '8');
-
-          const tween = gsap.to(el, {
+          gsap.to(el, {
             yPercent: idx % 2 === 0 ? -amp : amp,
             duration: 3.6 + (idx % 3) * 0.9,
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
-            paused: true,
           });
-
-          floatTweens.push(tween);
         });
-
-        // Observe the actual Clients section.
-        if (typeof IntersectionObserver !== 'undefined') {
-          floatObserver = new IntersectionObserver(
-            (entries) => {
-              const isVisible = entries[0]?.isIntersecting ?? false;
-
-              floatTweens.forEach((tween) => {
-                if (isVisible) {
-                  tween.play();
-                } else {
-                  tween.pause();
-                }
-              });
-            },
-            {
-              threshold: 0,
-              rootMargin: '120px 0px',
-            },
-          );
-
-          floatObserver.observe(section);
-        } else {
-          // Fallback for browsers without IntersectionObserver.
-          floatTweens.forEach((tween) => tween.play());
-        }
       }, bg);
 
-      return () => {
-        floatObserver?.disconnect();
-        floatObserver = null;
-        ctx.revert();
-      };
+      return () => ctx.revert();
     });
 
-    return () => {
-      mm.revert();
-    };
+    return () => mm.revert();
   }, [sectionRef]);
 
   return (
@@ -173,7 +118,7 @@ export default function ClientsParallaxBg({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
     >
-      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #9671F6 glow */}
+      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #C4535E glow */}
       <svg
         viewBox="0 0 1440 520"
         fill="none"
@@ -183,14 +128,14 @@ export default function ClientsParallaxBg({
         <path
           data-orbital-arc
           d="M -60 360 C 260 110, 1180 110, 1500 340"
-          stroke="rgba(150,113,246,0.34)"
+          stroke="rgba(196, 83, 94,0.34)"
           strokeWidth="2"
-          style={{ filter: 'drop-shadow(0 0 8px rgba(150,113,246,0.28))' }}
+          style={{ filter: 'drop-shadow(0 0 8px rgba(196, 83, 94,0.28))' }}
           className="animate-pulse"
         />
       </svg>
 
-      {/* Far BG: Binary streams */}
+      {/* Far BG (slow): Binary streams & Wireframe polyhedra */}
       <div
         data-speed="0.35"
         className="hidden md:block absolute left-[7%] top-8 font-mono text-[10px] leading-tight tracking-[0.35em] text-slate-400/75 will-change-transform"
@@ -213,7 +158,7 @@ export default function ClientsParallaxBg({
         <div>1100</div>
       </div>
 
-      {/* Telemetry bars */}
+      {/* Telemetry bars next to left wireframe sphere */}
       <div
         data-speed="0.4"
         className="hidden lg:flex flex-col gap-1 absolute left-[26%] top-16 will-change-transform"
@@ -224,7 +169,6 @@ export default function ClientsParallaxBg({
         <span className="h-1 w-6 bg-slate-400/35" />
       </div>
 
-      {/* Left wireframe sphere */}
       <svg
         data-speed="0.3"
         data-float="6"
@@ -248,7 +192,6 @@ export default function ClientsParallaxBg({
         <circle cx="50" cy="50" r="2.5" fill="currentColor" />
       </svg>
 
-      {/* Right wireframe sphere */}
       <svg
         data-speed="0.3"
         data-float="6"
@@ -270,7 +213,7 @@ export default function ClientsParallaxBg({
         <circle cx="50" cy="50" r="2.2" fill="currentColor" />
       </svg>
 
-      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #9671F6 highlight */}
+      {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #C4535E highlight */}
       <svg
         viewBox="0 0 1440 520"
         fill="none"
@@ -280,19 +223,19 @@ export default function ClientsParallaxBg({
         <path
           data-orbital-arc
           d="M -60 360 C 260 110, 1180 110, 1500 340"
-          stroke="rgba(221,208,255,0.72)"
+          stroke="rgba(233, 230, 232,0.72)"
           strokeWidth="1.75"
-          style={{ filter: 'drop-shadow(0 0 6px rgba(150,113,246,0.2))' }}
+          style={{ filter: 'drop-shadow(0 0 6px rgba(196, 83, 94,0.2))' }}
           className="animate-pulse"
         />
         <path
           d="M 0 430 Q 720 470 1440 430"
-          stroke="rgba(221,208,255,0.4)"
+          stroke="rgba(233, 230, 232,0.4)"
           strokeWidth="1"
         />
       </svg>
 
-      {/* Left frosted glass code panels */}
+      {/* Mid BG (medium + subtle tilt): Light Frosted Glass Code Panels (Left) */}
       <div
         data-speed="0.65"
         data-tilt="4"
@@ -300,7 +243,7 @@ export default function ClientsParallaxBg({
         className="hidden md:block absolute left-[3%] lg:left-[5%] top-20 w-56 lg:w-64 will-change-transform"
       >
         <div data-land className="will-change-transform">
-          <div className="[transform:perspective(900px)_rotateY(16deg)] border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(75,46,131,0.08)] p-3.5 rounded-sm">
+          <div className="[transform:perspective(900px)_rotateY(16deg)] border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(106, 71, 86,0.08)] p-3.5 rounded-sm">
             <div className="flex items-center gap-1.5 mb-2.5">
               <span className="w-2 h-2 bg-slate-300/90 rounded-[1px]" />
               <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
@@ -334,7 +277,7 @@ export default function ClientsParallaxBg({
 
           <div
             data-land
-            className="-mt-4 ml-24 w-28 border border-[var(--lav-100)]/40 bg-[var(--lav-50)]/80 backdrop-blur-md shadow-[0_14px_28px_-10px_rgba(75,46,131,0.1)] p-2.5 rounded-sm will-change-transform"
+            className="-mt-4 ml-24 w-28 border border-[var(--lav-100)]/40 bg-[var(--lav-50)]/80 backdrop-blur-md shadow-[0_14px_28px_-10px_rgba(106, 71, 86,0.1)] p-2.5 rounded-sm will-change-transform"
           >
             <div className="space-y-1.5">
               <div className="h-1.5 w-14 bg-slate-400/55 rounded-[1px]" />
@@ -345,17 +288,17 @@ export default function ClientsParallaxBg({
         </div>
       </div>
 
-      {/* Right frosted glass server stack and code panels */}
+      {/* Mid BG (medium + subtle tilt): Light Frosted Server Stack & Code Panels (Right) */}
       <div
         data-speed="0.65"
         data-tilt="-4"
         data-float="4"
         className="hidden md:flex flex-col items-end absolute right-[3%] lg:right-[4%] top-10 will-change-transform"
       >
-        {/* Top-right glass window */}
+        {/* Top-right small glass window */}
         <div
           data-land
-          className="mr-36 mb-3 w-32 border border-white/85 bg-white/55 backdrop-blur-md shadow-[0_12px_26px_-10px_rgba(30,41,59,0.1)] p-2.5 rounded-sm will-change-transform"
+          className="mr-36 mb-3 w-32 border border-white/85 bg-white/55 backdrop-blur-md shadow-[0_12px_26px_-10px_rgba(30, 41, 59,0.1)] p-2.5 rounded-sm will-change-transform"
         >
           <div className="flex gap-1 mb-1.5">
             <span className="w-1.5 h-1.5 bg-slate-300/90 rounded-[1px]" />
@@ -375,10 +318,10 @@ export default function ClientsParallaxBg({
             {[0, 1, 2, 3].map((unit) => (
               <div
                 key={unit}
-                className="w-20 h-6 border border-[var(--lav-100)]/40 bg-gradient-to-r from-white/80 via-[var(--lav-50)]/75 to-white/70 backdrop-blur-md shadow-[0_8px_18px_-8px_rgba(75,46,131,0.1)] flex items-center justify-between px-2.5 rounded-[2px]"
+                className="w-20 h-6 border border-[var(--lav-100)]/40 bg-gradient-to-r from-white/80 via-[var(--lav-50)]/75 to-white/70 backdrop-blur-md shadow-[0_8px_18px_-8px_rgba(106, 71, 86,0.1)] flex items-center justify-between px-2.5 rounded-[2px]"
               >
                 <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--lav-500)] shadow-[0_0_6px_rgba(150,113,246,0.75)] animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--lav-500)] shadow-[0_0_6px_rgba(196, 83, 94,0.75)] animate-pulse" />
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--lav-300)]/65" />
                 </div>
                 <span className="h-1 w-6 bg-slate-400/50 rounded-[1px]" />
@@ -388,7 +331,7 @@ export default function ClientsParallaxBg({
 
           <div
             data-land
-            className="[transform:perspective(900px)_rotateY(-16deg)] w-44 lg:w-48 border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(75,46,131,0.08)] p-3.5 rounded-sm will-change-transform"
+            className="[transform:perspective(900px)_rotateY(-16deg)] w-44 lg:w-48 border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(106, 71, 86,0.08)] p-3.5 rounded-sm will-change-transform"
           >
             <div className="flex items-center gap-1.5 mb-2.5">
               <span className="w-2 h-2 bg-slate-300/90 rounded-[1px]" />
@@ -406,33 +349,30 @@ export default function ClientsParallaxBg({
         </div>
       </div>
 
-      {/* Foreground (fast + gentle rotate): Soft Silver Micro-Cubes with faint #9671F6 rim */}
+      {/* Foreground (fast + gentle rotate): Soft Silver Micro-Cubes with faint #C4535E rim */}
       <div
         data-speed="1.15"
         data-rot="18"
         data-float="10"
-        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/95 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(150,113,246,0.22)] opacity-85 will-change-transform"
+        className="hidden sm:block absolute left-[5%] top-12 w-5 h-5 bg-gradient-to-br from-white/95 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(196, 83, 94,0.22)] opacity-85 will-change-transform"
       />
-
       <div
         data-speed="1.2"
         data-rot="-22"
         data-float="12"
-        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-[var(--lav-50)] to-[var(--lav-300)]/40 border border-[var(--lav-300)]/40 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(150,113,246,0.18)] opacity-80 will-change-transform"
+        className="hidden sm:block absolute left-[6%] bottom-24 w-4 h-4 bg-gradient-to-br from-[var(--lav-50)] to-[var(--lav-300)]/40 border border-[var(--lav-300)]/40 rounded-[2px] shadow-[0_8px_16px_-6px_rgba(196, 83, 94,0.18)] opacity-80 will-change-transform"
       />
-
       <div
         data-speed="1.1"
         data-rot="-16"
         data-float="9"
-        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/90 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_10px_22px_-8px_rgba(150,113,246,0.2)] opacity-85 will-change-transform"
+        className="hidden sm:block absolute right-[18%] bottom-24 w-7 h-7 bg-gradient-to-br from-white/90 to-[var(--lav-100)]/55 border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_10px_22px_-8px_rgba(196, 83, 94,0.2)] opacity-85 will-change-transform"
       />
-
       <div
         data-speed="1.25"
         data-rot="20"
         data-float="11"
-        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-[var(--lav-50)] border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(150,113,246,0.18)] opacity-90 will-change-transform"
+        className="hidden sm:block absolute right-[8%] bottom-24 w-6 h-6 bg-gradient-to-br from-white to-[var(--lav-50)] border border-[var(--lav-300)]/45 rounded-[2px] shadow-[0_8px_18px_-6px_rgba(196, 83, 94,0.18)] opacity-90 will-change-transform"
       />
     </div>
   );

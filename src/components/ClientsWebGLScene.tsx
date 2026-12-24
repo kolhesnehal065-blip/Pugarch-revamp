@@ -7,7 +7,7 @@ interface ClientsWebGLSceneProps {
   sectionRef: React.RefObject<HTMLElement | null>;
 }
 
-function createCodePanelTexture(lines: string[], accent = '#6366f1'): THREE.CanvasTexture {
+function createCodePanelTexture(lines: string[], accent = '#C4535E'): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 340;
@@ -37,7 +37,7 @@ function createCodePanelTexture(lines: string[], accent = '#6366f1'): THREE.Canv
       ctx.fillStyle = accent;
       ctx.fillText(line, 56, y);
     } else {
-      ctx.fillStyle = idx % 2 === 0 ? 'rgba(148,163,184,0.45)' : 'rgba(203,213,225,0.65)';
+      ctx.fillStyle = idx % 2 === 0 ? 'rgba(148, 163, 184,0.45)' : 'rgba(203, 213, 225,0.65)';
       const barW = 120 + ((idx * 67) % 240);
       ctx.fillRect(56, y - 12, barW, 10);
     }

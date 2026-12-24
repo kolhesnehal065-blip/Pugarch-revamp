@@ -44,10 +44,10 @@ function GlassCube({
             style={{
               transform,
               backfaceVisibility: 'hidden',
-              border: '1px solid rgba(188,166,255,0.48)',
+              border: '1px solid rgba(214, 207, 210,0.48)',
               background:
-                'linear-gradient(135deg,rgba(255,255,255,.78),rgba(75,46,131,.42),rgba(245,242,255,.82))',
-              boxShadow: 'inset 0 0 14px rgba(150,113,246,.18)',
+                'linear-gradient(135deg,rgba(255, 255, 255,.78),rgba(106, 71, 86,.42),rgba(249, 248, 249,.82))',
+              boxShadow: 'inset 0 0 14px rgba(196, 83, 94,.18)',
             }}
           />
         ))}
@@ -67,7 +67,7 @@ export function FooterBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, #E9DFFF 0%, #F5F2FF 48%, #E4D8FF 100%)',
+            'linear-gradient(180deg, #F0EEEF 0%, #F9F8F9 48%, #EDEAEC 100%)',
         }}
       />
 
@@ -75,7 +75,7 @@ export function FooterBackdrop() {
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 65% 50% at 50% 25%,rgba(255,255,255,.9),transparent 75%)',
+            'radial-gradient(ellipse 65% 50% at 50% 25%,rgba(255, 255, 255,.9),transparent 75%)',
         }}
       />
 
@@ -87,25 +87,25 @@ export function FooterBackdrop() {
       >
         <defs>
           <linearGradient id="ftChromeA" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#6C44D9" />
-            <stop offset=".22" stopColor="#DDD0FF" />
+            <stop offset="0" stopColor="#A61E2A" />
+            <stop offset=".22" stopColor="#E9E6E8" />
             <stop offset=".42" stopColor="#FFFFFF" />
-            <stop offset=".65" stopColor="#9671F6" />
-            <stop offset=".85" stopColor="#EDE7FF" />
-            <stop offset="1" stopColor="#6C44D9" />
+            <stop offset=".65" stopColor="#C4535E" />
+            <stop offset=".85" stopColor="#F4F2F3" />
+            <stop offset="1" stopColor="#A61E2A" />
           </linearGradient>
 
           <linearGradient id="ftChromeB" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#7C56E0" />
-            <stop offset=".4" stopColor="#F5F2FF" />
-            <stop offset=".65" stopColor="#BCA6FF" />
-            <stop offset="1" stopColor="#E6DCFF" />
+            <stop offset="0" stopColor="#A61E2A" />
+            <stop offset=".4" stopColor="#F9F8F9" />
+            <stop offset=".65" stopColor="#D6CFD2" />
+            <stop offset="1" stopColor="#EFECEE" />
           </linearGradient>
 
           <linearGradient id="ftDark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2E1A58" />
-            <stop offset=".6" stopColor="#4B2E83" />
-            <stop offset="1" stopColor="#9671F6" />
+            <stop offset="0" stopColor="#442E37" />
+            <stop offset=".6" stopColor="#6A4756" />
+            <stop offset="1" stopColor="#C4535E" />
           </linearGradient>
         </defs>
 
@@ -113,7 +113,7 @@ export function FooterBackdrop() {
           <path
             d="M-20 30 C120 5 300 50 470 -20 L620 -20 C430 70 230 120 -20 175 Z"
             fill="url(#ftChromeA)"
-            stroke="rgba(255,255,255,.8)"
+            stroke="rgba(255, 255, 255,.8)"
             strokeWidth="2"
           />
 
@@ -128,7 +128,7 @@ export function FooterBackdrop() {
           <path
             d="M1480 100 C1450 270 1340 430 1110 640 C1050 695 970 700 880 688 C1130 690 1330 590 1480 390 Z"
             fill="url(#ftChromeB)"
-            stroke="rgba(255,255,255,.8)"
+            stroke="rgba(255, 255, 255,.8)"
             strokeWidth="2"
           />
         </g>
@@ -143,7 +143,7 @@ export function FooterBackdrop() {
         <g
           data-ft="lines"
           fill="none"
-          stroke="rgba(188,166,255,0.42)"
+          stroke="rgba(214, 207, 210,0.42)"
           strokeWidth="1.2"
         >
           <path d="M330 140 C520 215 820 205 1190 40" />
@@ -176,7 +176,7 @@ export function FooterBackdrop() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg,transparent,rgba(255,255,255,.55) 45%,rgba(214,218,228,.95))',
+              'linear-gradient(180deg,transparent,rgba(255, 255, 255,.55) 45%,rgba(214, 218, 228,.95))',
           }}
         />
 
@@ -184,7 +184,7 @@ export function FooterBackdrop() {
           className="absolute inset-0 opacity-80"
           style={{
             backgroundImage:
-              'repeating-linear-gradient(90deg,transparent 0 74px,rgba(255,255,255,.85) 74px 78px,transparent 78px 150px)',
+              'repeating-linear-gradient(90deg,transparent 0 74px,rgba(255, 255, 255,.85) 74px 78px,transparent 78px 150px)',
             maskImage:
               'linear-gradient(180deg,transparent,#000 35%,transparent)',
           }}

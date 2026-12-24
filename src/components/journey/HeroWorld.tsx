@@ -51,9 +51,9 @@ function Platform() {
   );
   const layers: [number, number, number, string][] = [
     // width, height, y offset, colour
-    [4.6, 0.12, -0.42, '#C8B8F4'],
-    [4.2, 0.2, -0.22, '#5B3BA6'],
-    [2.9, 0.2, 0.08, '#3B236E'],
+    [4.6, 0.12, -0.42, '#DCD6DA'],
+    [4.2, 0.2, -0.22, '#5E4453'],
+    [2.9, 0.2, 0.08, '#8E1822'],
   ];
   const [x, y] = toWorld(838, 735, 0);
   return (
@@ -70,7 +70,7 @@ function Platform() {
           </mesh>
           <mesh position={[0, -h / 2 - 0.015, 0]}>
             <boxGeometry args={[w * 1.01, 0.028, w * 0.505]} />
-            <meshBasicMaterial color="#9671F6" toneMapped={false} />
+            <meshBasicMaterial color="#FF5A66" toneMapped={false} />
           </mesh>
         </group>
       ))}
@@ -122,22 +122,22 @@ function Architecture() {
   return (
     <group>
       <lineSegments geometry={floor}>
-        <lineBasicMaterial color="#9671F6" transparent opacity={0.34} />
+        <lineBasicMaterial color="#B89AA8" transparent opacity={0.34} />
       </lineSegments>
       {towers.map(([px, py, w, h, z]) => (
         <mesh key={`${px}-${py}`} position={toWorld(px, py, z)}>
           <boxGeometry args={[(w / 100) * 1.2, (h / 100) * 1.2, 0.8]} />
-          <meshStandardMaterial color="#8F78C8" emissive="#4B2E83" emissiveIntensity={0.08} metalness={0.55} roughness={0.22} transparent opacity={0.58} />
+          <meshStandardMaterial color="#A7999F" emissive="#6A4756" emissiveIntensity={0.08} metalness={0.55} roughness={0.22} transparent opacity={0.58} />
         </mesh>
       ))}
       {paths.map((p, i) => (
         <group key={i}>
           <mesh geometry={p.geometry}>
-            <meshBasicMaterial color="#9671F6" transparent opacity={0.62} toneMapped={false} />
+            <meshBasicMaterial color="#E9A0AA" transparent opacity={0.62} toneMapped={false} />
           </mesh>
           <mesh ref={(m) => void (lights.current[i] = m)}>
             <sphereGeometry args={[0.08, 12, 12]} />
-            <meshBasicMaterial color="#6C44D9" toneMapped={false} />
+            <meshBasicMaterial color="#FF5A66" toneMapped={false} />
           </mesh>
         </group>
       ))}
