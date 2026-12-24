@@ -307,7 +307,7 @@ function Island({ index, width, progress, anchors, children }: { index: number; 
   useFrame(({ clock, size }) => {
     const g = ref.current;
     if (!g) return;
-    const enter = smooth(0.08 + index * 0.13, 0.36 + index * 0.13, progress.current);
+    const enter = smooth(index * 0.05, 0.24 + index * 0.05, progress.current);
     g.visible = enter > 0.001;
     if (!g.visible) return;
     const anchor = anchors?.current[index];
@@ -357,7 +357,7 @@ function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) 
   const rings = useRef<THREE.Group>(null);
   useFrame(({ clock, size }) => {
     if (!ref.current) return;
-    const enter = smooth(0, 0.3, progress.current);
+    const enter = smooth(0, 0.18, progress.current);
     // Portrait: the mark floats between the heading and the first row of islands.
     const spot = anchors?.current[4];
     const x = spot ? (spot[0] - size.width / 2) / ((size.width / PORTRAIT_W) * 100) : home[0];
@@ -425,7 +425,7 @@ function Ribbons({ progress }: { progress: Progress }) {
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), t: new THREE.Vector3(), side: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0) }), []);
   const lastUpdate = useRef({ drawn: -1, time: -1 });
   useFrame(({ clock }) => {
-    const drawn = Math.max(0.001, smooth(0.02, 0.72, progress.current));
+    const drawn = Math.max(0.001, smooth(0, 0.42, progress.current));
     const time = clock.elapsedTime;
     const needsGeometry = Math.abs(drawn - lastUpdate.current.drawn) > 0.0015 || time - lastUpdate.current.time > 0.066;
     if (needsGeometry) {
@@ -473,7 +473,7 @@ function Scenery({ progress }: { progress: Progress }) {
   useFrame(({ clock }) => {
     const mesh = cubes.current;
     if (!mesh) return;
-    const rest = 1 - smooth(0, 0.6, progress.current);
+    const rest = 1 - smooth(0, 0.32, progress.current);
     const t = clock.elapsedTime;
     CUBES.forEach(([px, py, z, size], i) => {
       const home = world(px, py, z);

@@ -132,24 +132,36 @@ export function ProductsJourney({ onNavigate }: Props) {
           trigger: root,
           start: `top top+=${HEADER}`,
           end: 'bottom bottom',
-          scrub: 0.6,
+          scrub: 0.35,
+          invalidateOnRefresh: true,
         },
         onUpdate: () => void (progress.current = tl.progress()),
       });
       tl.to({}, { duration: 1 }, 0);
-      // The heading arrives as the section scrolls into view, before the stage sticks.
+      // The heading arrives smoothly as the section enters view, before the stage sticks.
       gsap.fromTo(
         '[data-p-head]',
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: root, start: 'top 80%', end: `top top+=${HEADER}`, scrub: 0.6 } },
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.06,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: root, start: 'top 90%', end: `top top+=${HEADER}`, scrub: 0.35, invalidateOnRefresh: true },
+        },
       );
+      // Front-load all 4 cards with a crisp stagger so everything settles in reliably right away.
       PRODUCTS.forEach((_, i) => {
-        const at = 0.18 + i * 0.13;
-        tl.fromTo(`[data-p-card="${i}"]`, { y: 70, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.14 }, at);
+        const at = 0.04 + i * 0.06;
+        tl.fromTo(`[data-p-card="${i}"]`, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.18 }, at);
       });
+      progress.current = tl.progress();
     }, root);
 
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+
     return () => {
+      window.clearTimeout(refreshTimer);
       resize.disconnect();
       near.disconnect();
       ctx.revert();
@@ -212,7 +224,7 @@ export function ProductsJourney({ onNavigate }: Props) {
         }}
       />
       {portrait ? (
-        <div ref={track} className="relative" style={{ height: '320svh' }}>
+        <div ref={track} className="relative" style={{ height: '220svh' }}>
           <div ref={stage} className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
             {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
             <div className="relative px-5 pt-[2svh] text-center [&_h2]:!text-[clamp(1.5rem,7vw,2.6rem)] [&_h2+p]:!mt-2 [&_h2+p]:!text-[13px] [&_h2+p]:!leading-5">
@@ -239,7 +251,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : cinematic ? (
-        <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
+        <div ref={track} className="relative" style={{ height: `calc(210vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100dvh - ${HEADER}px)` }}>
             {sceneMounted && <ProductsScene progress={progress} active={active} />}
             <div
