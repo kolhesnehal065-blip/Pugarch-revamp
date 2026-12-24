@@ -213,7 +213,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       />
       {portrait ? (
         <div ref={track} className="relative" style={{ height: '320svh' }}>
-          <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100svh-73px)]">
+          <div ref={stage} className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
             {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
             <div className="relative px-5 pt-[2svh] text-center [&_h2]:!text-[clamp(1.5rem,7vw,2.6rem)] [&_h2+p]:!mt-2 [&_h2+p]:!text-[13px] [&_h2+p]:!leading-5">
               {heading}
@@ -240,7 +240,7 @@ export function ProductsJourney({ onNavigate }: Props) {
         </div>
       ) : cinematic ? (
         <div ref={track} className="relative" style={{ height: `calc(350vh - ${HEADER}px)` }}>
-          <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100svh - ${HEADER}px)` }}>
+          <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100dvh - ${HEADER}px)` }}>
             {sceneMounted && <ProductsScene progress={progress} active={active} />}
             <div
               className="absolute left-1/2 top-1/2 pointer-events-none"
