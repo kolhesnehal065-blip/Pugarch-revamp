@@ -158,7 +158,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
               onClick={onAbout}
             >
               <span>About Us</span>
-              <span aria-hidden="true" className="text-[11px]">▶</span>
+              <span aria-hidden="true" className="text-xs">▶</span>
             </motion.button>
           </motion.div>
         </div>
@@ -193,8 +193,8 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
           >
             {ABOUT_COPY.certifications.map(([code, label]) => (
               <li key={code} className="px-2">
-                <strong className="block text-[11px] sm:text-sm font-bold text-[#08080a]">{code}</strong>
-                <span className="mt-0.5 block text-[10px] sm:text-xs text-[#4a4d57] leading-tight">{label}</span>
+                <strong className="block text-xs sm:text-sm font-bold text-[#08080a]">{code}</strong>
+                <span className="mt-0.5 block text-xs sm:text-xs text-[#4a4d57] leading-tight">{label}</span>
               </li>
             ))}
           </motion.ul>
@@ -205,7 +205,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
                 key={p.id}
                 {...reveal(0.12 + i * 0.05)}
                 whileTap={reduced ? undefined : { scale: 0.96 }}
-                className="rounded-lg border border-white/80 bg-[#23252c] px-3 py-2 text-[11.5px] font-medium text-white shadow-[0_10px_20px_-10px_rgba(8,8,10,0.45)]"
+                className="rounded-lg border border-white/80 bg-[#23252c] px-3 py-2 text-xs font-medium text-white shadow-[0_10px_20px_-10px_rgba(8,8,10,0.45)]"
               >
                 {p.lines.join(' ')}
               </motion.li>
@@ -258,7 +258,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <span className="font-mono text-[10px] font-semibold text-[var(--lav-700)]">0{i + 1}</span>
+                <span className="font-mono text-xs font-semibold text-[var(--lav-700)]">0{i + 1}</span>
                 <h3 className="text-lg sm:text-xl font-bold text-[#08080a]">{panel.title}</h3>
               </div>
               <p className="mt-2 text-[14px] leading-relaxed text-[#3d404a]">
@@ -274,7 +274,7 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
         <div className="relative z-10 mx-auto max-w-2xl text-center space-y-3.5">
           <motion.p
             {...reveal(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/80 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#111315] backdrop-blur-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111315] backdrop-blur-sm"
           >
             <span aria-hidden="true" className="text-[var(--lav-700)]">✦</span>
             <span>Industries</span>
@@ -356,12 +356,12 @@ export function StackedSections({ onWork, onAbout, onOpenSandbox }: Actions) {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="truncate font-mono text-[11px] font-medium tracking-wide text-[#5b5e68]">
+                    <div className="truncate font-mono text-xs font-medium tracking-wide text-[#5b5e68]">
                       {portal.domain}
                     </div>
                     <h3 className="mt-0.5 text-[17px] font-bold text-[#08080a]">{portal.name}</h3>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#08080a] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+                  <span className="shrink-0 rounded-full bg-[#08080a] px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                     {portal.status === 'platform' ? 'Platform' : 'Live'}
                   </span>
                 </div>

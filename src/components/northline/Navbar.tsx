@@ -56,7 +56,7 @@ export function Navbar({ onNavigateSection }: NavbarProps) {
             <span className="text-xl font-bold tracking-tight text-white">
               VANRAKSHAK
             </span>
-            <span className="text-[9px] font-semibold tracking-[0.34em] text-[#d4af37] mt-1">
+            <span className="text-xs font-semibold tracking-[0.34em] text-[#d4af37] mt-1">
               FOREST SUITE
             </span>
           </div>

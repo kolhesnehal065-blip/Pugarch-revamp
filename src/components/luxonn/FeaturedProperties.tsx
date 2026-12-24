@@ -82,7 +82,7 @@ export function FeaturedProperties({ scrollContainerRef }: FeaturedPropertiesPro
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
+            <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
               Facility Suite
             </span>
             <h2 className="mt-2 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.1em] text-white leading-none">
@@ -116,7 +116,7 @@ export function FeaturedProperties({ scrollContainerRef }: FeaturedPropertiesPro
               />
 
               {/* Top Location Pill */}
-              <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E7C98B] backdrop-blur-md border border-white/15">
+              <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#E7C98B] backdrop-blur-md border border-white/15">
                 <MapPin className="h-3 w-3 text-[#D4A95F]" aria-hidden="true" />
                 <span>{prop.city}</span>
               </div>
@@ -131,7 +131,7 @@ export function FeaturedProperties({ scrollContainerRef }: FeaturedPropertiesPro
                 </h3>
                 <p className="mt-1.5 text-xs text-[#A0A0A0]">{prop.specs}</p>
 
-                <div className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7C98B] opacity-85 group-hover:opacity-100">
+                <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E7C98B] opacity-85 group-hover:opacity-100">
                   <span>Inspect Module</span>
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </div>

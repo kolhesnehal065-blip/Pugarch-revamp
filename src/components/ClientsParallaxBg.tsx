@@ -148,7 +148,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       {/* Far BG (slow): Binary streams & Wireframe polyhedra */}
       <div
         data-speed="0.35"
-        className="hidden md:block absolute left-[7%] top-8 font-mono text-[10px] leading-tight tracking-[0.35em] text-slate-400/75 will-change-transform"
+        className="hidden md:block absolute left-[7%] top-8 font-mono text-xs leading-tight tracking-[0.35em] text-slate-400/75 will-change-transform"
       >
         <div>1 0 1 1 0</div>
         <div>0 1 1 1 0 1</div>
@@ -159,7 +159,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       {/* Far-left binary block */}
       <div
         data-speed="0.3"
-        className="hidden lg:block absolute left-[2%] top-[52%] font-mono text-[9px] leading-tight tracking-[0.2em] text-slate-400/65 will-change-transform"
+        className="hidden lg:block absolute left-[2%] top-[52%] font-mono text-xs leading-tight tracking-[0.2em] text-slate-400/65 will-change-transform"
       >
         <div>01011</div>
         <div>011010101</div>
@@ -260,7 +260,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
               <span className="w-2 h-2 bg-slate-300/60 rounded-[1px]" />
             </div>
-            <div className="font-mono text-[10px] text-slate-400 space-y-1.5">
+            <div className="font-mono text-xs text-slate-400 space-y-1.5">
               <div className="flex gap-2">
                 <span className="text-slate-400/75">1</span>
                 <span>
@@ -351,7 +351,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               <span className="w-2 h-2 bg-slate-300/75 rounded-[1px]" />
               <span className="w-2 h-2 bg-slate-300/60 rounded-[1px]" />
             </div>
-            <div className="font-mono text-[10px] text-slate-400 space-y-1.5">
+            <div className="font-mono text-xs text-slate-400 space-y-1.5">
               <div>{'{'}</div>
               <div className="h-1.5 w-24 bg-slate-400/40 ml-3 rounded-[1px]" />
               <div className="h-1.5 w-28 bg-slate-500/40 ml-3 rounded-[1px]" />

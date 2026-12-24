@@ -168,7 +168,7 @@ export function PageLoader({ stage }: PageLoaderProps) {
         {/* Minimal status row */}
         <div className="mt-3 flex w-full items-center justify-between text-[12px] tracking-[0.02em] text-[#4a4d57]">
           <span className="font-medium">{statusLabel}</span>
-          <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#08080a]">
+          <span className="font-mono text-xs font-semibold tabular-nums text-[#08080a]">
             {pct}%
           </span>
         </div>

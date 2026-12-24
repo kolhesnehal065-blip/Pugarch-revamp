@@ -74,11 +74,11 @@ export function DeviceMockup3D({
             <span className="w-2.5 h-2.5 rounded-full bg-[#B81020]/60" />
             <span className="w-2.5 h-2.5 rounded-full bg-slate-300" />
           </div>
-          <div className="px-3 py-0.5 rounded-md bg-white border border-slate-200/80 text-[10px] font-mono text-slate-500 truncate max-w-[200px]">
+          <div className="px-3 py-0.5 rounded-md bg-white border border-slate-200/80 text-xs font-mono text-slate-500 truncate max-w-[200px]">
             {url}
           </div>
           <span
-            className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${
+            className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full ${
               accent === 'crimson'
                 ? 'bg-[#FDF2F3] text-[#B81020]'
                 : 'bg-[#F5F0F9] text-[#B81020]'

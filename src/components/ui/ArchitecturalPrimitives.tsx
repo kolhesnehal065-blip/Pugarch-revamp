@@ -20,7 +20,7 @@ export function EyebrowBadge({
   if (variant === 'editorial') {
     return (
       <div className={`inline-flex flex-col gap-2 ${className}`}>
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4B5563]">
+        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4B5563]">
           {children}
         </span>
         <span className="w-10 h-px bg-[#111315]/25" aria-hidden="true" />
@@ -30,7 +30,7 @@ export function EyebrowBadge({
 
   return (
     <div
-      className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-[#111315]/12 shadow-sm text-[11px] font-semibold uppercase tracking-[0.16em] text-[#111315] whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-[#111315]/12 shadow-sm text-xs font-semibold uppercase tracking-[0.16em] text-[#111315] whitespace-nowrap ${className}`}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-[#111315]" aria-hidden="true" />
       <span>{children}</span>
@@ -123,7 +123,7 @@ export function ScrollCue({ label = 'Scroll to explore' }: { label?: string }) {
       <div className="w-5 h-8 rounded-full border border-[#525866]/55 flex justify-center pt-1.5">
         <span className="w-1 h-2 rounded-full bg-[#525866]/80 animate-bounce" />
       </div>
-      <span className="text-[11px] font-medium tracking-wide text-[#525866]">
+      <span className="text-xs font-medium tracking-wide text-[#525866]">
         {label}
       </span>
     </div>

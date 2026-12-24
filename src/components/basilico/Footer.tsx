@@ -16,7 +16,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-2 text-xs font-light text-[#BDBDBD]">
-            <div className="text-[10px] uppercase tracking-[0.24em] text-[#D9A35F] mb-3">
+            <div className="text-xs uppercase tracking-[0.24em] text-[#D9A35F] mb-3">
               Platform Contact
             </div>
             <p>PugArch Technology · Workforce Suite</p>
@@ -25,7 +25,7 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="text-[10px] uppercase tracking-[0.24em] text-[#D9A35F] mb-3">
+            <div className="text-xs uppercase tracking-[0.24em] text-[#D9A35F] mb-3">
               Private Dispatch
             </div>
             <form
@@ -40,7 +40,7 @@ export function Footer() {
               />
               <button
                 type="submit"
-                className="rounded-full border border-[#D9A35F] px-4 py-2 text-[10px] uppercase tracking-[0.18em] text-[#D9A35F] hover:bg-[#D9A35F] hover:text-[#070707] transition-colors cursor-pointer"
+                className="rounded-full border border-[#D9A35F] px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#D9A35F] hover:bg-[#D9A35F] hover:text-[#070707] transition-colors cursor-pointer"
               >
                 Join
               </button>
@@ -48,7 +48,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-light text-[#BDBDBD]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-light text-[#BDBDBD]">
           <p>© {new Date().getFullYear()} PugArch Employee Management Solution. All rights reserved.</p>
           <span>Unified HR &amp; Payroll</span>
         </div>

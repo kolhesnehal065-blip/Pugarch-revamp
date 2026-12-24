@@ -123,7 +123,7 @@ export function DesignResourcesSection() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold border ${styles.badge}`}
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-mono font-semibold border ${styles.badge}`}
                     >
                       {item.category}
                     </span>
@@ -140,7 +140,7 @@ export function DesignResourcesSection() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
                   <span>{item.url.replace('https://', '')}</span>
                   <span className={`font-semibold ${styles.link}`}>Visit Site →</span>
                 </div>

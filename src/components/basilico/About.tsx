@@ -71,7 +71,7 @@ export function About({ scrollContainerRef }: AboutProps) {
             <div className="font-serif italic text-4xl text-[#BDBDBD] opacity-80">
               PugArch EMS
             </div>
-            <div className="mt-1 text-[10px] uppercase tracking-[0.24em] text-[#D9A35F]">
+            <div className="mt-1 text-xs uppercase tracking-[0.24em] text-[#D9A35F]">
               Unified HR &amp; Payroll Platform
             </div>
           </div>

@@ -85,7 +85,7 @@ export function PageExportModal({ isOpen, onClose, onDownloadPage }: PageExportM
               >
                 <div className="min-w-0 pr-2">
                   <div className="font-semibold text-xs text-slate-900 truncate">{meta.label}</div>
-                  <div className="font-mono text-[11px] text-slate-500 truncate">{meta.filename}</div>
+                  <div className="font-mono text-xs text-slate-500 truncate">{meta.filename}</div>
                 </div>
                 <span
                   className={`text-xs font-mono font-semibold whitespace-nowrap shrink-0 transition-transform group-hover:translate-y-0.5 ${

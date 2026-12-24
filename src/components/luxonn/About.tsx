@@ -73,7 +73,7 @@ export function About({ scrollContainerRef }: AboutProps) {
 
         {/* Right: Editorial Copy + Stats */}
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
+          <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
             Facility Management Solution
           </span>
           <h2 className="mt-3 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.08em] leading-[0.94] text-white">
@@ -97,7 +97,7 @@ export function About({ scrollContainerRef }: AboutProps) {
                 <div className="font-bebas text-4xl sm:text-5xl tracking-[0.06em] text-[#E7C98B]">
                   {stat.value}
                 </div>
-                <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">
+                <div className="mt-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#A0A0A0]">
                   {stat.label}
                 </div>
               </div>

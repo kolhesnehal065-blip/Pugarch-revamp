@@ -447,7 +447,7 @@ export default function App() {
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
 
-                    <div className="grid grid-cols-3 gap-1.5 text-[11.5px]">
+                    <div className="grid grid-cols-3 gap-1.5 text-xs">
                       <button
                         type="button"
                         onClick={() => navigate('terms')}

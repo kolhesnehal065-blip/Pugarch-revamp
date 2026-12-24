@@ -119,7 +119,7 @@ export function Hero({ scrollContainerRef, viewportHeightPx }: HeroProps) {
           style={{ opacity: indicatorOpacity }}
           className="pointer-events-none absolute bottom-8 left-1/2 z-30 -translate-x-1/2 flex flex-col items-center gap-1.5"
         >
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#9ca3af]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#9ca3af]">
             Scroll to Reveal
           </span>
           <ChevronDown

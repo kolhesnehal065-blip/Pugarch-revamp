@@ -101,7 +101,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/10 backdrop-blur-md border border-white/15 rounded-full mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
-            <span className="text-[11px] uppercase tracking-[0.14em] font-semibold text-white/80">
+            <span className="text-xs uppercase tracking-[0.14em] font-semibold text-white/80">
               INSIGHTS &amp; ARTICLES
             </span>
           </div>
@@ -224,7 +224,7 @@ export function BlogsPage({ onNavigate: _onNavigate }: BlogsPageProps) {
                 <div className="p-6 sm:p-7 flex flex-col flex-1 text-left">
                   {/* Subtle top meta row */}
                   <div className="flex items-center justify-between gap-3">
-                    <span className="bg-[#111315]/[0.05] text-[#4B5563] text-[11px] font-medium px-2.5 py-1 rounded-full">
+                    <span className="bg-[#111315]/[0.05] text-[#4B5563] text-xs font-medium px-2.5 py-1 rounded-full">
                       {post.category}
                     </span>
                     <span className="tabular-nums text-xs font-medium text-[#6B7280]">

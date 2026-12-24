@@ -159,7 +159,7 @@ export function Work({ scrollContainerRef, autoCycle = false }: WorkProps) {
                       transition={{ duration: 0.35 }}
                       className="max-w-md"
                     >
-                      <span className="inline-block mb-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#00f0ff] backdrop-blur-md">
+                      <span className="inline-block mb-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#00f0ff] backdrop-blur-md">
                         {project.category}
                       </span>
                       <h3 className="text-2xl sm:text-3xl font-black tracking-tighter text-white">

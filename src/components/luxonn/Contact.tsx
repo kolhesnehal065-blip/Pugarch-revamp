@@ -24,7 +24,7 @@ export function Contact() {
         {/* Left: Info + Grayscale Map Placeholder */}
         <div className="flex flex-col justify-between gap-8">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
+            <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
               Facility Deployment
             </span>
             <h2 className="mt-2 font-bebas text-5xl sm:text-6xl uppercase tracking-[0.1em] text-white leading-none">
@@ -60,7 +60,7 @@ export function Contact() {
               className="absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent"
               aria-hidden="true"
             />
-            <div className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E7C98B] border border-white/15">
+            <div className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#E7C98B] border border-white/15">
               Workforce · Assets · Maintenance
             </div>
           </div>
@@ -95,7 +95,7 @@ export function Contact() {
                     htmlFor={`luxonn-${field.id}`}
                     className={`pointer-events-none absolute left-0 transition-all duration-200 uppercase tracking-[0.18em] ${
                       active
-                        ? 'top-0 text-[10px] font-semibold text-[#D4A95F]'
+                        ? 'top-0 text-xs font-semibold text-[#D4A95F]'
                         : 'top-5 text-xs text-[#A0A0A0]'
                     }`}
                   >

@@ -134,7 +134,7 @@ export function Navbar({ scrollContainerRef, onNavigateSection }: NavbarProps) {
             style={{
               transform: `translate3d(${magnetOffset.x}px, ${magnetOffset.y}px, 0)`,
             }}
-            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#D4A95F] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#050505] shadow-[0_0_24px_rgba(212,169,95,0.35)] hover:bg-[#E7C98B] transition-[background-color,box-shadow] duration-200 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#D4A95F] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#050505] shadow-[0_0_24px_rgba(212,169,95,0.35)] hover:bg-[#E7C98B] transition-[background-color,box-shadow] duration-200 cursor-pointer"
           >
             Book Viewing
           </button>

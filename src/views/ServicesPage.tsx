@@ -128,7 +128,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3"
         >
-          <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.24em] text-zinc-400">
+          <div className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-zinc-400">
             Our Offerings
           </div>
           <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white">
@@ -143,7 +143,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* 2. What We Offer — 2x2 Core Services Grid */}
       <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
-          <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500">
+          <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-zinc-500">
             What We Offer
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-zinc-950 tracking-tight">
@@ -194,7 +194,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   </ul>
                 </div>
 
-                <div className="pt-3 flex items-center justify-between text-[11px] font-mono text-[#7A686E]">
+                <div className="pt-3 flex items-center justify-between text-xs font-mono text-[#7A686E]">
                   <span className="truncate">{svc.tags.join(' · ')}</span>
                   <span className="text-[#18181B] font-semibold shrink-0">Details →</span>
                 </div>
@@ -211,7 +211,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section className="bg-zinc-950 text-white py-12 sm:py-16 border-y border-zinc-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-1.5 mb-10">
-            <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
               Our Process
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
@@ -297,7 +297,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5 max-w-2xl">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                  <div className="text-xs font-mono uppercase tracking-wider text-zinc-400">
                     Step {PROCESS_STEPS[activeStep].num} / 0{PROCESS_STEPS.length} · {PROCESS_STEPS[activeStep].title}
                   </div>
                   <p className="text-xs sm:text-sm text-zinc-100 leading-relaxed">
@@ -311,7 +311,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       initial={reduced ? undefined : { opacity: 0, y: 6 }}
                       animate={reduced ? undefined : { opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
-                      className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-300"
+                      className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-xs text-zinc-300"
                     >
                       {d}
                     </motion.span>
@@ -362,7 +362,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section className="py-10 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E4E4E7]/50">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <div className="text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#18181B]">
+            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#18181B]">
               Our Process
             </div>
             <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#09090B] leading-tight">
@@ -390,7 +390,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     Delivery Blueprint
                   </span>
                 </div>
-                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#18181B] text-[#A1A1AA]">
+                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#18181B] text-[#A1A1AA]">
                   ISO-Certified
                 </span>
               </div>
@@ -436,7 +436,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Engineering Excellence</span>
               </div>

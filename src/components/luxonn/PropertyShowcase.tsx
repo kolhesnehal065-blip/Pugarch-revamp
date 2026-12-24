@@ -72,14 +72,14 @@ export function PropertyShowcase({ scrollContainerRef }: PropertyShowcaseProps) 
     >
       <div className="mx-auto max-w-7xl px-6 mb-8 flex items-end justify-between">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
+          <span className="text-xs font-semibold uppercase tracking-[0.26em] text-[#D4A95F]">
             Unified Control
           </span>
           <h2 className="mt-1 font-bebas text-4xl sm:text-5xl uppercase tracking-[0.1em] text-white">
             Site Command Views
           </h2>
         </div>
-        <span className="text-[10px] uppercase tracking-[0.22em] text-[#A0A0A0]">
+        <span className="text-xs uppercase tracking-[0.22em] text-[#A0A0A0]">
           Horizontal Exhibition
         </span>
       </div>

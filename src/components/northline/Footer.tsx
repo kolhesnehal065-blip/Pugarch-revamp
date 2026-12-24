@@ -19,7 +19,7 @@ export function Footer() {
                 <span className="text-lg font-bold tracking-tight text-white">
                   VANRAKSHAK
                 </span>
-                <span className="text-[8px] font-semibold tracking-[0.34em] text-[#d4af37] mt-1">
+                <span className="text-xs font-semibold tracking-[0.34em] text-[#d4af37] mt-1">
                   FOREST SUITE
                 </span>
               </div>

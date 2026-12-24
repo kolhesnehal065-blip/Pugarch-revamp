@@ -206,7 +206,7 @@ function ClientMedallion({
       {/* Dark-charcoal tooltip pill */}
       <div
         role="tooltip"
-        className={`pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-[#111315] text-white text-[11px] font-medium whitespace-nowrap shadow-lg transition-all duration-200 ${
+        className={`pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-[#111315] text-white text-xs font-medium whitespace-nowrap shadow-lg transition-all duration-200 ${
           isHovered
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 translate-y-1.5'
@@ -367,7 +367,7 @@ export default function ClientsSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/90 shadow-sm text-[11px] font-semibold uppercase tracking-[0.16em] text-[#111315]"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-white/90 shadow-sm text-xs font-semibold uppercase tracking-[0.16em] text-[#111315]"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#111315]" aria-hidden="true" />
           <span>{sectionNumber} TRUSTED COLLABORATIONS</span>

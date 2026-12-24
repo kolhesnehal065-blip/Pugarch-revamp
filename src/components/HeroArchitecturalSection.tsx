@@ -554,7 +554,7 @@ export function HeroArchitecturalSection({
         aria-hidden="true"
         className="hidden xl:flex items-center gap-2.5 absolute right-7 top-1/2 -translate-y-1/2 z-20 pointer-events-none select-none"
       >
-        <span className="text-[11px] font-mono tracking-[0.22em] text-[#8C7A6B]">01</span>
+        <span className="text-xs font-mono tracking-[0.22em] text-[#8C7A6B]">01</span>
         <span className="w-5 h-[1px] bg-[#C4B2A0]" />
       </div>
 
@@ -571,7 +571,7 @@ export function HeroArchitecturalSection({
               />
               <span
                 data-hero-eyebrow
-                className="text-[10.5px] sm:text-[11px] font-mono font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#3F434D] will-change-transform"
+                className="text-xs sm:text-xs font-mono font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase text-[#3F434D] will-change-transform"
               >
                 TECHNOLOGY WITH INTENTION
               </span>
@@ -721,7 +721,7 @@ export function HeroArchitecturalSection({
                       >
                         <span
                           style={{ animationDelay: `${idx * 0.25}s` }}
-                          className="inline-block font-mono text-[11px] sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#B81020]/85 hover:text-[#B81020] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
+                          className="inline-block font-mono text-xs sm:text-[13px] lg:text-[14px] font-semibold tracking-[0.2em] uppercase text-[#B81020]/85 hover:text-[#B81020] transition-transform duration-300 ease-out hover:scale-75 animate-[pulse_3.2s_ease-in-out_infinite]"
                         >
                           {word}
                         </span>

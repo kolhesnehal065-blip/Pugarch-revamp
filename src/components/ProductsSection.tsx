@@ -306,11 +306,11 @@ function TabletDashboardPreview({
       <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-white/80" />
-          <span className="text-[10px] font-semibold tracking-[0.2em] text-white/70 uppercase">
+          <span className="text-xs font-semibold tracking-[0.2em] text-white/70 uppercase">
             PugArch · {product.id}
           </span>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] text-white/70">
+        <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-xs text-white/70">
           <Users className="h-3 w-3 text-white/75" />
           <span>Enterprise v4.2</span>
         </div>
@@ -320,7 +320,7 @@ function TabletDashboardPreview({
       <div className="relative z-10 mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-stretch">
         <div className="sm:col-span-7 flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-white/85 uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-medium tracking-wider text-white/85 uppercase">
               {product.suiteBadge}
             </span>
             <h3 className="mt-2.5 text-lg sm:text-xl font-semibold tracking-[-0.02em] text-white">
@@ -340,7 +340,7 @@ function TabletDashboardPreview({
                 e.stopPropagation();
                 onInspectDemo?.(product.id);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#111315] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111315] transition-transform duration-200 hover:scale-[1.02] cursor-pointer"
             >
               Explore Modules
             </button>
@@ -350,7 +350,7 @@ function TabletDashboardPreview({
                 e.stopPropagation();
                 onInspectDemo?.(product.id);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-transparent px-3.5 py-1.5 text-[11px] font-medium text-white transition-colors duration-200 hover:bg-white/10 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-transparent px-3.5 py-1.5 text-xs font-medium text-white transition-colors duration-200 hover:bg-white/10 cursor-pointer"
             >
               Request Demo
             </button>
@@ -360,7 +360,7 @@ function TabletDashboardPreview({
         {/* Live Status Tile (right upper) */}
         <div className="sm:col-span-5 flex flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-4">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold tracking-[0.16em] text-white/60 uppercase">
+            <span className="text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">
               {product.liveLabel}
             </span>
             <span className="relative flex h-2 w-2">
@@ -384,7 +384,7 @@ function TabletDashboardPreview({
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-white/10 pt-2 text-[10px] text-white/60">
+          <div className="flex items-center justify-between border-t border-white/10 pt-2 text-xs text-white/60">
             <span>Latency: 18ms</span>
             <span className="text-white/85 font-medium">99.98% Uptime</span>
           </div>
@@ -395,14 +395,14 @@ function TabletDashboardPreview({
       <div className="relative z-10 mt-4">
         <div className="mb-2.5 flex items-center justify-between">
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.18em] text-white/50 uppercase">
+            <p className="text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">
               {product.modulesEyebrow}
             </p>
             <p className="text-xs sm:text-sm font-semibold text-white/95">
               {product.modulesTitle}
             </p>
           </div>
-          <span className="text-[10px] text-white/50">4 Active Modules</span>
+          <span className="text-xs text-white/50">4 Active Modules</span>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -417,16 +417,16 @@ function TabletDashboardPreview({
                   <div className="flex h-6 w-6 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-white/90">
                     <Icon className="h-3.5 w-3.5" />
                   </div>
-                  <span className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[9px] text-white/75">
+                  <span className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-xs text-white/75">
                     {mod.status}
                   </span>
                 </div>
 
                 <div className="mt-2.5">
-                  <p className="text-[11px] font-medium leading-snug text-white/90 line-clamp-1">
+                  <p className="text-xs font-medium leading-snug text-white/90 line-clamp-1">
                     {mod.title}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-[#9CA3AF]">{mod.metric}</p>
+                  <p className="mt-0.5 text-xs text-[#9CA3AF]">{mod.metric}</p>
                 </div>
 
                 <div className="mt-2 flex items-end gap-1 h-4">
@@ -464,10 +464,10 @@ function CapabilitiesCard({
     >
       {/* Top Meta Row */}
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-white/90 uppercase">
+        <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-xs font-semibold tracking-[0.14em] text-white/90 uppercase">
           {product.suiteBadge}
         </span>
-        <span className="text-[10px] font-medium tracking-[0.18em] text-white/50 uppercase">
+        <span className="text-xs font-medium tracking-[0.18em] text-white/50 uppercase">
           CAPABILITIES
         </span>
       </div>

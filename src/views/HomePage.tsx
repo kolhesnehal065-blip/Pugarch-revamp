@@ -96,8 +96,8 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
                 aria-hidden="true"
                 className="h-px w-12 sm:w-28 bg-gradient-to-l from-[var(--lav-300)]/60 to-transparent"
               />
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(75,46,131,0.1)] backdrop-blur-md">
-                <span aria-hidden="true" className="text-[9px] text-[var(--lav-700)]">✦</span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(75,46,131,0.1)] backdrop-blur-md">
+                <span aria-hidden="true" className="text-xs text-[var(--lav-700)]">✦</span>
                 Our Clients
               </span>
               <span

@@ -158,7 +158,7 @@ export function StickyFeatureWalkthrough() {
                   >
                     {step.number}
                   </span>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                  <span className="text-xs font-mono uppercase tracking-wider text-slate-500">
                     {step.subtitle}
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export function StickyFeatureWalkthrough() {
                   {step.bullets.map((b) => (
                     <span
                       key={b}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#F8F9FC] border border-slate-200/80 text-slate-700"
+                      className="inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-lg bg-[#F8F9FC] border border-slate-200/80 text-slate-700"
                     >
                       <CheckCircle2 className="w-3 h-3 text-[#B81020]" aria-hidden="true" />
                       {b}
@@ -194,7 +194,7 @@ export function StickyFeatureWalkthrough() {
             <div key={activeStep.id} className="space-y-5 animate-fade-slide-up">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#B81020] font-semibold">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#B81020] font-semibold">
                     Step {activeStep.number} · Live Module
                   </div>
                   <h4 className="font-display font-extrabold text-lg sm:text-xl text-slate-900 mt-0.5">
@@ -218,7 +218,7 @@ export function StickyFeatureWalkthrough() {
                     key={m.label}
                     className="p-3.5 rounded-xl bg-[#F8F9FC] border border-slate-200/70"
                   >
-                    <div className="text-[10px] font-mono text-slate-500 uppercase">
+                    <div className="text-xs font-mono text-slate-500 uppercase">
                       {m.label}
                     </div>
                     <div className="font-display font-extrabold text-base sm:text-lg text-slate-900 mt-1">

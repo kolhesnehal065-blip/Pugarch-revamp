@@ -17,12 +17,24 @@ const SILVER = '#D9D8DA';
 const STEEL = '#85818A';
 const DARK = '#3C1F50';
 
+const materialCache = new Map<string, THREE.MeshStandardMaterial>();
+function getMetalMaterial(color: string, rough: number) {
+  const key = `${color}:${rough}`;
+  let mat = materialCache.get(key);
+  if (!mat) {
+    mat = new THREE.MeshStandardMaterial({ color, metalness: 0.8, roughness: rough });
+    materialCache.set(key, mat);
+  }
+  return mat;
+}
+
 function Metal({ color = SILVER, rough = 0.25 }: { color?: string; rough?: number }) {
-  return <meshStandardMaterial color={color} metalness={0.8} roughness={rough} />;
+  const material = useMemo(() => getMetalMaterial(color, rough), [color, rough]);
+  return <primitive object={material} attach="material" />;
 }
 
 function useRounded(w: number, h: number, d: number) {
-  const g = useMemo(() => new RoundedBoxGeometry(w, h, d, 4, Math.min(0.09, h / 2.2)), [w, h, d]);
+  const g = useMemo(() => new RoundedBoxGeometry(w, h, d, 2, Math.min(0.09, h / 2.2)), [w, h, d]);
   useEffect(() => () => g.dispose(), [g]);
   return g;
 }
@@ -230,6 +242,8 @@ function EmployeeModel() {
 }
 
 function ForestModel() {
+  const trunkRef = useRef<THREE.InstancedMesh>(null);
+  const coneRef = useRef<THREE.InstancedMesh>(null);
   const trees = useMemo(
     () =>
       Array.from({ length: 24 }, (_, i) => {
@@ -239,9 +253,40 @@ function ForestModel() {
       }),
     [],
   );
+
+  useEffect(() => {
+    const trunks = trunkRef.current;
+    const cones = coneRef.current;
+    if (!trunks || !cones) return;
+    const dummy = new THREE.Object3D();
+    trees.forEach((t, i) => {
+      dummy.position.set(t.x, 0.1 * t.s, t.z);
+      dummy.scale.setScalar(t.s);
+      dummy.updateMatrix();
+      trunks.setMatrixAt(i, dummy.matrix);
+
+      for (let j = 0; j < 3; j++) {
+        const coneScale = (0.2 - j * 0.045) / 0.2;
+        dummy.position.set(t.x, (0.26 + j * 0.15) * t.s, t.z);
+        dummy.scale.set(t.s * coneScale, t.s, t.s * coneScale);
+        dummy.updateMatrix();
+        cones.setMatrixAt(i * 3 + j, dummy.matrix);
+      }
+    });
+    trunks.instanceMatrix.needsUpdate = true;
+    cones.instanceMatrix.needsUpdate = true;
+  }, [trees]);
+
   return (
     <group>
-      {trees.map((t, i) => <Tree key={i} {...t} />)}
+      <instancedMesh ref={trunkRef} args={[undefined, undefined, trees.length]}>
+        <cylinderGeometry args={[0.025, 0.035, 0.2, 6]} />
+        <meshStandardMaterial color={DARK} />
+      </instancedMesh>
+      <instancedMesh ref={coneRef} args={[undefined, undefined, trees.length * 3]}>
+        <coneGeometry args={[0.2, 0.26, 9]} />
+        <meshStandardMaterial color="#4a4d57" roughness={0.8} flatShading />
+      </instancedMesh>
     </group>
   );
 }
@@ -323,7 +368,7 @@ const PATHS: [number, number, number][][] = [
   [[330, 330, -2], [170, 370, -0.5], [130, 440, 0.6], [240, 495, 1], [500, 490, 0.2], [700, 420, -2]],
   [[560, 610, -1], [300, 660, 0], [260, 720, 1.1], [420, 765, 1.2], [700, 720, 0], [860, 590, -2], [1150, 510, -1], [1440, 420, 0], [1600, 310, 0.3], [1540, 250, -1.5], [1330, 330, -3]],
 ];
-const SEG = 160;
+const SEG = 80;
 
 function Ribbons({ progress }: { progress: Progress }) {
   const ribbons = useMemo(
@@ -352,23 +397,31 @@ function Ribbons({ progress }: { progress: Progress }) {
   );
   useEffect(() => () => ribbons.forEach((r) => { r.geometry.dispose(); r.material.dispose(); }), [ribbons]);
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), t: new THREE.Vector3(), side: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0) }), []);
+  const lastUpdate = useRef({ drawn: -1, time: -1 });
   useFrame(({ clock }) => {
     const drawn = Math.max(0.001, smooth(0.02, 0.72, progress.current));
     const time = clock.elapsedTime;
+    const needsGeometry = Math.abs(drawn - lastUpdate.current.drawn) > 0.0005 || time - lastUpdate.current.time > 0.05;
+    if (needsGeometry) {
+      lastUpdate.current.drawn = drawn;
+      lastUpdate.current.time = time;
+    }
     ribbons.forEach(({ curve, geometry, positions, material }, r) => {
-      for (let i = 0; i <= SEG; i++) {
-        const u = (i / SEG) * drawn;
-        curve.getPoint(u, tmp.p);
-        curve.getTangent(u, tmp.t);
-        // A mostly upright band, like the chrome loops in the approved design.
-        tmp.side.copy(tmp.up).applyAxisAngle(tmp.t, Math.sin(u * 9 + time * 0.3 + r) * 0.3);
-        const half = 0.14 * Math.min(1, Math.min(i, SEG - i) / 12);
-        const y = tmp.p.y + Math.sin(time * 0.6 + u * 8) * 0.04;
-        positions.setXYZ(i * 2, tmp.p.x + tmp.side.x * half, y + tmp.side.y * half, tmp.p.z + tmp.side.z * half);
-        positions.setXYZ(i * 2 + 1, tmp.p.x - tmp.side.x * half, y - tmp.side.y * half, tmp.p.z - tmp.side.z * half);
+      if (needsGeometry) {
+        for (let i = 0; i <= SEG; i++) {
+          const u = (i / SEG) * drawn;
+          curve.getPoint(u, tmp.p);
+          curve.getTangent(u, tmp.t);
+          // A mostly upright band, like the chrome loops in the approved design.
+          tmp.side.copy(tmp.up).applyAxisAngle(tmp.t, Math.sin(u * 9 + time * 0.3 + r) * 0.3);
+          const half = 0.14 * Math.min(1, Math.min(i, SEG - i) / 12);
+          const y = tmp.p.y + Math.sin(time * 0.6 + u * 8) * 0.04;
+          positions.setXYZ(i * 2, tmp.p.x + tmp.side.x * half, y + tmp.side.y * half, tmp.p.z + tmp.side.z * half);
+          positions.setXYZ(i * 2 + 1, tmp.p.x - tmp.side.x * half, y - tmp.side.y * half, tmp.p.z - tmp.side.z * half);
+        }
+        positions.needsUpdate = true;
+        geometry.computeVertexNormals();
       }
-      positions.needsUpdate = true;
-      geometry.computeVertexNormals();
       material.uniforms.uTime.value = time;
     });
   });
@@ -469,7 +522,7 @@ export default function ProductsScene({ progress, active }: { progress: Progress
     <Canvas
       flat
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.6]}
+      dpr={[1, 1.25]}
       gl={{ antialias: true, alpha: true }}
       camera={{ fov: 35, near: 0.1, far: 60, position: [0, 0, CAMERA_D] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}

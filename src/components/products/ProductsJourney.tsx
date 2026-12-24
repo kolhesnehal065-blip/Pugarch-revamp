@@ -19,8 +19,8 @@ const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
 const MobileProductsCanvas = dynamic(() => import('./MobileProductsCanvas'), { ssr: false });
 
 const HEADER = 73;
-const CARD_W = 300;
-const CARD_H = 170;
+const CARD_W = 328;
+const CARD_H = 188;
 
 const ICONS: Record<Product['icon'], string> = {
   pin: 'M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z',
@@ -38,18 +38,18 @@ function CardBody({ product }: { product: Product }) {
         <path d={ICONS[product.icon]} />
       </svg>
       <span className="block min-w-0">
-        <span className="block text-[18px] font-bold leading-[21px] text-[#0b0b0f]">
+        <span className="block text-[20px] font-bold leading-[24px] text-[#0b0b0f]">
           {product.title[0]}<br />{product.title[1]}
         </span>
-        <span className="mt-2 block text-[12.5px] text-[#22232a]">{product.tagline}</span>
-        <span data-p-desc className="mt-2 block text-[11.5px] leading-[15px] text-[#474953]">{product.description}</span>
+        <span className="mt-2 block text-[14px] font-medium text-[#22232a]">{product.tagline}</span>
+        <span data-p-desc className="mt-2 block text-[13.5px] leading-[18px] text-[#474953]">{product.description}</span>
       </span>
     </>
   );
 }
 
 const glass =
-  'border border-[#A574C8]/80 bg-gradient-to-br from-white/80 via-[#F7F3F5]/72 to-[#E9DCEB]/45 backdrop-blur-md shadow-[0_20px_40px_-20px_rgba(75,46,131,0.28),inset_0_0_20px_rgba(255,255,255,0.75)]';
+  'border border-[#A574C8]/80 bg-gradient-to-br from-white/92 via-[#F7F3F5]/88 to-[#E9DCEB]/78 shadow-[0_20px_40px_-20px_rgba(75,46,131,0.28),inset_0_0_20px_rgba(255,255,255,0.75)]';
 
 interface Props {
   onNavigate: (route: RouteKey) => void;
@@ -85,8 +85,8 @@ export function ProductsJourney({ onNavigate }: Props) {
     if (!cinematic || !el || !root) return;
     const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
     resize.observe(el);
-    // Mount WebGL only when the section is close, and pause it when it is not.
-    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '200px' });
+    // Mount WebGL early when the section is approaching, and pause it when it is not.
+    const near = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { rootMargin: '1000px' });
     near.observe(root);
 
     const ctx = gsap.context(() => {
