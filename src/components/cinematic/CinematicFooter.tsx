@@ -126,7 +126,7 @@ function LinkColumn({
   return (
     <div
       data-ft="col"
-      className="relative lg:border-l lg:border-[var(--lav-100)]/65 lg:pl-8"
+      className="relative md:border-l md:border-[var(--lav-100)]/65 md:pl-7 lg:pl-8"
     >
       <h4 className="mb-2 text-[11px] font-bold uppercase tracking-[.16em] text-[var(--lav-900)] md:mb-0 md:text-[13px]">
         {title}
@@ -447,7 +447,7 @@ export function CinematicFooter({
                 />
               </div>
 
-              <div className="relative grid gap-0 md:grid-cols-2 md:gap-8 lg:grid-cols-[1fr_.65fr_.75fr_1.45fr] lg:gap-6">
+              <div className="relative grid gap-0 md:grid-cols-[1.2fr_.9fr_.9fr] md:gap-x-6 md:gap-y-7 lg:grid-cols-[1fr_.65fr_.75fr_1.45fr] lg:gap-6">
 
                 {/* PugArch logo and social links */}
                 <div className="mb-3.5 flex items-center justify-between gap-3 border-b border-black/[0.06] pb-3.5 md:mb-0 md:block md:border-b-0 md:pb-0">
@@ -487,13 +487,13 @@ export function CinematicFooter({
                 {/* Office information */}
                 <div
                   data-ft="col"
-                  className="relative mt-3.5 border-t border-black/[0.06] pt-3.5 md:col-span-2 md:mt-0 md:border-t-0 md:pt-0 lg:col-span-1 lg:border-l lg:border-[var(--lav-100)]/65 lg:pl-8"
+                  className="relative mt-3.5 border-t border-black/[0.06] pt-3.5 md:col-span-3 md:mt-0 md:border-t md:border-[var(--lav-100)]/70 md:pt-6 lg:col-span-1 lg:border-t-0 lg:border-l lg:border-[var(--lav-100)]/65 lg:pt-0 lg:pl-8"
                 >
                   <h4 className="mb-2 text-[10.5px] font-bold uppercase tracking-[.16em] text-[var(--lav-900)] md:mb-0 md:text-[13px]">
                     Offices &amp; Direct Desk
                   </h4>
 
-                  <div className="space-y-2 text-[11.5px] leading-snug text-[#292d37] md:mt-4 md:space-y-4 md:text-[13px] md:leading-relaxed">
+                  <div className="space-y-2 text-[11.5px] leading-snug text-[#292d37] md:mt-4 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-4 md:space-y-0 md:text-[13px] md:leading-relaxed lg:block lg:space-y-4">
 
                     <div className="flex items-start gap-2 md:gap-3">
                       <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--lav-900)]/75 md:h-5 md:w-5 md:text-current" />
@@ -520,7 +520,7 @@ export function CinematicFooter({
                       </p>
                     </div>
 
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-medium text-[#12141a] md:mt-0 md:gap-x-6 md:gap-y-2.5 md:pt-1 md:text-[13px] md:font-normal md:text-current">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-medium text-[#12141a] md:col-span-2 md:mt-0 md:gap-x-6 md:gap-y-2.5 md:pt-1 md:text-[13px] md:font-normal md:text-current">
                       <a
                         href={`mailto:${email}`}
                         className="inline-flex items-center gap-1.5 md:gap-2.5 md:pointer-coarse:min-h-11"

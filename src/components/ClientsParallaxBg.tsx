@@ -159,7 +159,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       {/* Far-left binary block */}
       <div
         data-speed="0.3"
-        className="hidden lg:block absolute left-[2%] top-[52%] font-mono text-xs leading-tight tracking-[0.2em] text-slate-400/65 will-change-transform"
+        className="hidden md:block absolute left-[2%] top-[52%] font-mono text-xs leading-tight tracking-[0.2em] text-slate-400/65 will-change-transform"
       >
         <div>01011</div>
         <div>011010101</div>
@@ -171,7 +171,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       {/* Telemetry bars next to left wireframe sphere */}
       <div
         data-speed="0.4"
-        className="hidden lg:flex flex-col gap-1 absolute left-[26%] top-16 will-change-transform"
+        className="hidden md:flex flex-col gap-1 absolute left-[26%] top-16 will-change-transform"
       >
         <span className="h-1 w-8 bg-slate-400/50" />
         <span className="h-1 w-5 bg-slate-400/40" />
@@ -183,7 +183,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.3"
         data-float="6"
         viewBox="0 0 100 100"
-        className="block absolute left-[4%] top-28 w-12 h-12 opacity-40 lg:left-[19%] lg:top-12 lg:w-20 lg:h-20 lg:opacity-100 text-[var(--lav-300)]/45 will-change-transform"
+        className="block absolute left-[4%] top-28 w-12 h-12 opacity-40 md:w-16 md:h-16 md:opacity-90 lg:left-[19%] lg:top-12 lg:w-20 lg:h-20 lg:opacity-100 text-[var(--lav-300)]/45 will-change-transform"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
@@ -206,7 +206,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-speed="0.3"
         data-float="6"
         viewBox="0 0 100 100"
-        className="block absolute right-[4%] top-24 w-12 h-12 opacity-40 lg:right-[6%] lg:top-10 lg:w-20 lg:h-20 lg:opacity-100 text-[var(--lav-300)]/45 will-change-transform"
+        className="block absolute right-[4%] top-24 w-12 h-12 opacity-40 md:w-16 md:h-16 md:opacity-90 lg:right-[6%] lg:top-10 lg:w-20 lg:h-20 lg:opacity-100 text-[var(--lav-300)]/45 will-change-transform"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
@@ -252,7 +252,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-float="4"
         className="absolute left-[3%] lg:left-[5%] top-14 lg:top-20 w-56 lg:w-64 will-change-transform"
       >
-        <div className="max-lg:scale-[0.7] max-md:scale-[0.55] max-lg:origin-top-left">
+        <div className="max-lg:scale-[0.82] max-md:scale-[0.55] max-lg:origin-top-left">
         <div data-land className="will-change-transform">
           <div className="[transform:perspective(900px)_rotateY(16deg)] border border-[var(--lav-100)]/40 bg-[#FFFFFF]/70 backdrop-blur-md shadow-[0_16px_34px_-12px_rgba(75,46,131,0.08)] p-3.5 rounded-sm">
             <div className="flex items-center gap-1.5 mb-2.5">
@@ -307,7 +307,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         data-float="4"
         className="flex flex-col items-end absolute right-[3%] lg:right-[4%] top-14 lg:top-10 will-change-transform"
       >
-        <div className="flex flex-col items-end max-lg:scale-[0.7] max-md:scale-[0.55] max-lg:origin-top-right">
+        <div className="flex flex-col items-end max-lg:scale-[0.82] max-md:scale-[0.55] max-lg:origin-top-right">
         {/* Top-right small glass window */}
         <div
           data-land

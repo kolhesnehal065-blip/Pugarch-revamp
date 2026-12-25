@@ -11,13 +11,13 @@ import type { RouteKey } from '../../data/pugarchData';
 import { quadMatrix } from '../journey/homography';
 import type { Quad } from '../journey/design';
 import { PRODUCTS, type Product } from './data';
+import { PORTRAIT_QUERY } from '../journey/portrait';
 import { MobileStage } from '../motion/MobileStage';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProductsScene = dynamic(() => import('./ProductsScene'), { ssr: false });
 const MobileProductsCanvas = dynamic(() => import('./MobileProductsCanvas'), { ssr: false });
-const PORTRAIT_QUERY = '(orientation: portrait)';
 const HEADER = 73;
 const CARD_W = 328;
 const CARD_H = 188;
@@ -69,7 +69,7 @@ export function ProductsJourney({ onNavigate }: Props) {
   const [selected, setSelected] = useState<Product | null>(null);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1024px) and (min-aspect-ratio: 6/5)');
+    const desktop = window.matchMedia('(min-width: 768px) and (min-aspect-ratio: 11/8)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const webgl = !!document.createElement('canvas').getContext('webgl2');
     const upright = window.matchMedia(PORTRAIT_QUERY);

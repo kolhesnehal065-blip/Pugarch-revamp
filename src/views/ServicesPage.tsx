@@ -5,11 +5,14 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Cloud,
   Code2,
   Compass,
   Cpu,
   Layers,
+  Pause,
+  Play,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -95,15 +98,19 @@ const HANDOVER_POINTS = [
 export function ServicesPage({ onNavigate }: ServicesPageProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const reduced = useReducedMotion();
 
+  const autoPlaying = !reduced && !isPaused && !isHovering;
+
   useEffect(() => {
-    if (reduced) return;
+    if (!autoPlaying) return;
     const timer = window.setInterval(() => {
       setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
-    }, 3200);
+    }, 3600);
     return () => window.clearInterval(timer);
-  }, [reduced]);
+  }, [autoPlaying]);
 
   return (
     <main className="relative z-10 bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45 text-[#1b0e28] overflow-x-clip">
@@ -204,30 +211,62 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 3. Project Journey Band */}
-      <section className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-white py-12 sm:py-16 border-y border-[#E0506A]/30">
+      <section
+        className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-white py-12 sm:py-16 border-y border-[#E0506A]/30"
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+        onFocus={() => setIsHovering(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            setIsHovering(false);
+          }
+        }}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-1.5 mb-10">
+          <div className="text-center space-y-1.5 mb-7 sm:mb-10">
             <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
               Our Process
             </div>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
               Project Journey
             </h2>
+            {!reduced && (
+              <div className="pt-2 flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((p) => !p)}
+                  aria-pressed={isPaused}
+                  aria-label={isPaused ? 'Resume project journey auto-advance' : 'Pause project journey auto-advance'}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-medium text-[#F2E9F5] hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/45 transition-colors cursor-pointer"
+                >
+                  {isPaused ? (
+                    <>
+                      <Play className="h-3 w-3" aria-hidden="true" />
+                      <span>Resume</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="h-3 w-3" aria-hidden="true" />
+                      <span>Pause</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
 
-          <div className="relative grid grid-cols-2 sm:grid-cols-5 gap-6 sm:gap-4">
-            {/* Continuous progressive horizontal track (desktop/tablet) */}
+          {/* Mobile Vertical Connected Timeline (eliminates 2+2+1 orphan step) */}
+          <div className="sm:hidden relative space-y-2.5">
+            {/* Vertical background & progress track */}
             <div
               aria-hidden="true"
-              className="hidden sm:block absolute top-6 left-[10%] right-[10%] h-[2px] rounded-full bg-white/15 overflow-hidden"
+              className="pointer-events-none absolute top-7 bottom-7 left-[23px] w-[2px] rounded-full bg-white/15 overflow-hidden"
             >
               <motion.div
-                className="h-full w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020] shadow-[0_0_12px_rgba(224,80,106,0.55)]"
+                className="h-full w-full origin-top bg-gradient-to-b from-[#A574C8] via-[#E0506A] to-[#B81020]"
                 initial={false}
-                animate={{
-                  scaleX: activeStep / (PROCESS_STEPS.length - 1),
-                }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ scaleY: activeStep / (PROCESS_STEPS.length - 1) }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
 
@@ -235,120 +274,270 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               const isActive = activeStep === i;
               const isDone = i < activeStep;
               return (
-                <button
-                  key={step.num}
-                  type="button"
-                  onClick={() => setActiveStep(i)}
-                  className="relative flex flex-col items-center text-center cursor-pointer group rounded-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35"
-                >
-                  <div className="relative z-10 mb-3 flex h-12 w-12 items-center justify-center">
-                    {/* Expanding ambient pulse ring on active step */}
-                    {isActive && !reduced && (
+                <div key={step.num} className="relative pl-14">
+                  {/* Step circle aligned to vertical track */}
+                  <div className="absolute left-0 top-2.5 flex h-12 w-12 items-center justify-center">
+                    {isActive && autoPlaying && (
                       <motion.span
-                        key={`pulse-${activeStep}`}
+                        key={`m-pulse-${activeStep}`}
                         aria-hidden="true"
                         initial={{ scale: 0.9, opacity: 0.55 }}
-                        animate={{ scale: 1.55, opacity: 0 }}
+                        animate={{ scale: 1.45, opacity: 0 }}
                         transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
-                        className="absolute inset-0 rounded-full border border-white/60"
+                        className="absolute inset-0 rounded-full border border-white/55"
                       />
                     )}
-
-                    <motion.div
-                      animate={{ scale: isActive ? 1.08 : 1 }}
-                      transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                      className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm transition-colors duration-300 ${
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveStep(i);
+                        setIsPaused(true);
+                      }}
+                      aria-label={`Step ${step.num}: ${step.title}`}
+                      aria-expanded={isActive}
+                      className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border font-display font-bold text-xs transition-colors duration-300 cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_24px_rgba(224,80,106,0.45)]'
+                          ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_20px_rgba(224,80,106,0.45)]'
                           : isDone
                             ? 'bg-[#E9DCEB] text-[#502870] border-[#E9DCEB]'
-                            : 'border-white/25 bg-[#462666] text-[#F2E9F5]/85 group-hover:border-[#E0506A]/65 group-hover:text-white'
+                            : 'border-white/25 bg-[#462666] text-[#F2E9F5]/90'
                       }`}
                     >
                       {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
-                    </motion.div>
+                    </button>
                   </div>
 
+                  {/* Interactive step card with inline expandable details */}
                   <div
-                    className={`font-semibold text-sm transition-colors duration-300 ${
-                      isActive ? 'text-white' : isDone ? 'text-[#E9DCEB]' : 'text-[#E9DCEB]/65 group-hover:text-white'
+                    className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
+                      isActive
+                        ? 'bg-[#2d1845]/75 border-[#E0506A]/55 shadow-[0_12px_30px_-14px_rgba(12,6,20,0.65)]'
+                        : 'bg-white/[0.06] border-white/15'
                     }`}
                   >
-                    {step.title}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveStep(i);
+                        setIsPaused(true);
+                      }}
+                      aria-expanded={isActive}
+                      className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className={`font-display font-bold text-[15px] ${isActive ? 'text-white' : 'text-[#F2E9F5]'}`}>
+                            {step.title}
+                          </span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#E0506A]">
+                            {step.num}
+                          </span>
+                        </div>
+                        <div className="text-xs text-[#E9DCEB]/75 mt-0.5 truncate">{step.desc}</div>
+                      </div>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#E9DCEB]/75 transition-transform duration-300 ${isActive ? 'rotate-180 text-[#E0506A]' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          initial={reduced ? undefined : { height: 0, opacity: 0 }}
+                          animate={reduced ? undefined : { height: 'auto', opacity: 1 }}
+                          exit={reduced ? undefined : { height: 0, opacity: 0 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-4 pb-4 pt-0.5 space-y-3 border-t border-white/10">
+                            <p className="text-[13px] text-[#E9DCEB] leading-relaxed">
+                              {step.detail}
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {step.deliverables.map((d) => (
+                                <span
+                                  key={d}
+                                  className="px-2.5 py-1 rounded-full bg-[#462666]/85 border border-[#E0506A]/40 text-[11px] font-medium text-[#F2E9F5]"
+                                >
+                                  {d}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          {autoPlaying && (
+                            <motion.div
+                              key={`m-bar-${activeStep}`}
+                              aria-hidden="true"
+                              initial={{ scaleX: 0 }}
+                              animate={{ scaleX: 1 }}
+                              transition={{ duration: 3.6, ease: 'linear' }}
+                              className="h-[2px] w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
+                            />
+                          )}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                  <div className="text-xs text-[#E9DCEB]/70 mt-0.5">{step.desc}</div>
-                </button>
+                </div>
               );
             })}
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeStep}
-                initial={reduced ? undefined : { opacity: 0, y: 12 }}
-                animate={reduced ? undefined : { opacity: 1, y: 0 }}
-                exit={reduced ? undefined : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
-              >
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="text-xs font-mono uppercase tracking-wider text-[#E0506A]">
-                    Step {PROCESS_STEPS[activeStep].num} / 0{PROCESS_STEPS.length} · {PROCESS_STEPS[activeStep].title}
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#E9DCEB] leading-relaxed">
-                    {PROCESS_STEPS[activeStep].detail}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  {PROCESS_STEPS[activeStep].deliverables.map((d, di) => (
-                    <motion.span
-                      key={d}
-                      initial={reduced ? undefined : { opacity: 0, y: 6 }}
-                      animate={reduced ? undefined : { opacity: 1, y: 0 }}
-                      transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
-                      className="px-3 py-1 rounded-full bg-[#462666]/80 border border-[#E0506A]/40 text-xs text-[#F2E9F5]"
-                    >
-                      {d}
-                    </motion.span>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Hairline auto-advance progress bar */}
-            {!reduced && (
-              <motion.div
-                key={`bar-${activeStep}`}
+          {/* Tablet/Desktop Horizontal Stepper */}
+          <div className="hidden sm:block">
+            <div className="relative grid grid-cols-5 gap-4">
+              {/* Continuous progressive horizontal track */}
+              <div
                 aria-hidden="true"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 3.2, ease: 'linear' }}
-                className="h-[2px] w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
-              />
-            )}
+                className="absolute top-6 left-[10%] right-[10%] h-[2px] rounded-full bg-white/15 overflow-hidden"
+              >
+                <motion.div
+                  className="h-full w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020] shadow-[0_0_12px_rgba(224,80,106,0.55)]"
+                  initial={false}
+                  animate={{
+                    scaleX: activeStep / (PROCESS_STEPS.length - 1),
+                  }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+
+              {PROCESS_STEPS.map((step, i) => {
+                const isActive = activeStep === i;
+                const isDone = i < activeStep;
+                return (
+                  <button
+                    key={step.num}
+                    type="button"
+                    onClick={() => {
+                      setActiveStep(i);
+                      setIsPaused(true);
+                    }}
+                    aria-current={isActive ? 'step' : undefined}
+                    className="relative flex flex-col items-center text-center cursor-pointer group rounded-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/35"
+                  >
+                    <div className="relative z-10 mb-3 flex h-12 w-12 items-center justify-center">
+                      {isActive && autoPlaying && (
+                        <motion.span
+                          key={`pulse-${activeStep}`}
+                          aria-hidden="true"
+                          initial={{ scale: 0.9, opacity: 0.55 }}
+                          animate={{ scale: 1.55, opacity: 0 }}
+                          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
+                          className="absolute inset-0 rounded-full border border-white/60"
+                        />
+                      )}
+
+                      <motion.div
+                        animate={{ scale: isActive ? 1.08 : 1 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+                        className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm transition-colors duration-300 ${
+                          isActive
+                            ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_24px_rgba(224,80,106,0.45)]'
+                            : isDone
+                              ? 'bg-[#E9DCEB] text-[#502870] border-[#E9DCEB]'
+                              : 'border-white/25 bg-[#462666] text-[#F2E9F5]/85 group-hover:border-[#E0506A]/65 group-hover:text-white'
+                        }`}
+                      >
+                        {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
+                      </motion.div>
+                    </div>
+
+                    <div
+                      className={`font-semibold text-sm transition-colors duration-300 ${
+                        isActive ? 'text-white' : isDone ? 'text-[#E9DCEB]' : 'text-[#E9DCEB]/65 group-hover:text-white'
+                      }`}
+                    >
+                      {step.title}
+                    </div>
+                    <div className="text-xs text-[#E9DCEB]/70 mt-0.5">{step.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStep}
+                  initial={reduced ? undefined : { opacity: 0, y: 12 }}
+                  animate={reduced ? undefined : { opacity: 1, y: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                >
+                  <div className="space-y-1.5 max-w-2xl">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#E0506A]">
+                      Step {PROCESS_STEPS[activeStep].num} / 0{PROCESS_STEPS.length} · {PROCESS_STEPS[activeStep].title}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#E9DCEB] leading-relaxed">
+                      {PROCESS_STEPS[activeStep].detail}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 shrink-0">
+                    {PROCESS_STEPS[activeStep].deliverables.map((d, di) => (
+                      <motion.span
+                        key={d}
+                        initial={reduced ? undefined : { opacity: 0, y: 6 }}
+                        animate={reduced ? undefined : { opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
+                        className="px-3 py-1 rounded-full bg-[#462666]/80 border border-[#E0506A]/40 text-xs text-[#F2E9F5]"
+                      >
+                        {d}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Hairline auto-advance progress bar */}
+              {autoPlaying && (
+                <motion.div
+                  key={`bar-${activeStep}`}
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 3.6, ease: 'linear' }}
+                  className="h-[2px] w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
+                />
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Our Expertise — 2-Column Capability Rows */}
-      <section className="py-10 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-7 sm:mb-8">
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1b0e28]">
+      {/* 4. Our Expertise — Balanced 2-Column Capability Grid */}
+      <section className="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#502870] shadow-xs">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B81020]" />
+            <span>Core Capabilities</span>
+          </div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1b0e28] tracking-tight">
             Our <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent">Expertise</span>
           </h2>
+          <p className="text-xs sm:text-sm text-[#3F434D] leading-relaxed">
+            Specialized engineering domains powering reliable enterprise and public-sector platforms.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          {EXPERTISE_ITEMS.map((item) => (
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+          {EXPERTISE_ITEMS.map((item, idx) => (
             <div
               key={item}
-              className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E9DCEB] shadow-2xs"
+              className="group relative flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 rounded-2xl bg-white border border-[#502870]/18 p-3.5 sm:px-4 sm:py-3.5 shadow-[0_8px_22px_-12px_rgba(80,40,112,0.16)] hover:border-[#B81020]/45 hover:shadow-[0_14px_28px_-12px_rgba(80,40,112,0.22)] transition-all"
             >
-              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#502870] to-[#B81020] text-white flex items-center justify-center shrink-0">
-                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+              <div className="flex items-center justify-between sm:justify-start gap-2 shrink-0">
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-[#502870] to-[#B81020] text-white flex items-center justify-center shrink-0 shadow-[0_6px_14px_-6px_rgba(80,40,112,0.45)]">
+                  <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" aria-hidden="true" />
+                </span>
+                <span className="sm:hidden font-mono text-[10px] font-semibold text-[#502870]/55">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <span className="text-[12.5px] sm:text-sm font-semibold leading-snug text-[#1b0e28]">
+                {item}
               </span>
-              <span className="text-xs sm:text-sm font-medium text-[#1b0e28]">{item}</span>
             </div>
           ))}
         </div>
@@ -378,7 +567,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl bg-gradient-to-br from-[#2b1340] via-[#502870] to-[#8f1430] text-[#FFFFFF] p-7 sm:p-9 border border-[#E0506A]/30 shadow-[0_20px_50px_-14px_rgba(80,40,112,0.35)] space-y-5">
+            <div className="rounded-2xl bg-gradient-to-br from-[#2b1340] via-[#502870] to-[#8f1430] text-[#FFFFFF] p-5 sm:p-9 border border-[#E0506A]/30 shadow-[0_20px_50px_-14px_rgba(80,40,112,0.35)] space-y-5">
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div className="flex items-center gap-2.5">
                   <Layers className="w-5 h-5 text-[#E0506A]" aria-hidden="true" />
@@ -410,7 +599,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm p-8 text-center space-y-4">
+              <div className="rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm p-6 sm:p-8 text-center space-y-4">
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#502870] to-[#B81020] flex items-center justify-center text-white shadow-lg">
                   <ShieldCheck className="w-7 h-7" aria-hidden="true" />
                 </div>
@@ -423,7 +612,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] text-white text-xs font-semibold hover:brightness-110 transition-all cursor-pointer shadow-lg"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] text-white text-xs font-semibold hover:brightness-110 transition-all cursor-pointer shadow-lg"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -443,7 +632,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 Our engineering philosophy blends thoughtful product design with deep technical rigor—building software that looks refined, performs reliably, and scales effortlessly.
               </p>
 
-              <div className="grid grid-cols-2 gap-4 pt-2">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-2">
                 {[
                   { value: '300+', label: 'Projects Delivered' },
                   { value: '15+', label: 'Years Experience' },
@@ -452,7 +641,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-[#E0506A]/35 bg-[#2d1845]/45 backdrop-blur-sm px-5 py-4 text-center"
+                    className="rounded-xl border border-[#E0506A]/35 bg-[#2d1845]/45 backdrop-blur-sm px-3 py-3.5 sm:px-5 sm:py-4 text-center"
                   >
                     <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">
                       {stat.value}

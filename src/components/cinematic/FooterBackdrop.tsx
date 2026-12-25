@@ -85,7 +85,7 @@ export function FooterBackdrop() {
 
       {/* Chrome ribbons (softly masked along the top edge so they never clip harshly) */}
       <svg
-        className="absolute inset-0 hidden h-full w-full lg:block"
+        className="absolute inset-0 hidden h-full w-full md:block"
         viewBox="0 0 1456 819"
         preserveAspectRatio="xMidYMid slice"
         style={{
@@ -161,9 +161,9 @@ export function FooterBackdrop() {
         </g>
       </svg>
 
-      {/* Phones and tablets: the wide artboard above crops its ribbons away, so each one
+      {/* Phones: the wide artboard above crops its ribbons away, so each one
           is re-anchored to an edge of the tall footer. */}
-      <div className="lg:hidden">
+      <div className="md:hidden">
         <svg data-ft="ribbon-a" viewBox="-20 -20 640 200" className="absolute left-0 top-16 w-[88%]">
           <linearGradient id="ftMobileA" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#B81020" />

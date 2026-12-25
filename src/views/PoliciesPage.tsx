@@ -412,12 +412,12 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               {/* Right Column: Framed Cards */}
               <div className="lg:col-span-5 space-y-8">
                 <div className="p-3 rounded-[28px] border border-[#E9DCEB] bg-[#F7F3F5]/90 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.18)]">
-                  <div className="rounded-[20px] bg-gradient-to-br from-[#2b1340] via-[#502870] to-[#8f1430] p-7 sm:p-8 text-white space-y-5">
+                  <div className="rounded-[20px] bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-7 sm:p-8 text-white space-y-5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#E9DCEB]">
+                      <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#F3EAF5]">
                         {page.darkCardLabel}
                       </span>
-                      <Building2 className="w-4 h-4 text-[#E0506A]" />
+                      <Building2 className="w-4 h-4 text-[#F5A3B5]" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold tracking-tight">{page.darkCardTitle}</h3>

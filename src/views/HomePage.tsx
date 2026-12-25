@@ -55,7 +55,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 pt-20 pb-16 sm:pt-28 sm:pb-24 lg:pt-24 overflow-hidden"
+        className="relative scroll-mt-20 pt-14 pb-12 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16 overflow-hidden"
         style={{
           background:
             'linear-gradient(180deg, #F4EEF2 0%, #F8F5F6 48%, #E9DFFF 100%)',
@@ -64,7 +64,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         {/* Top atmospheric fade so the seam from Products dissolves smoothly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-28 sm:h-36"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 sm:h-24"
           style={{
             background:
               'linear-gradient(180deg, #F4EEF2 0%, rgba(244, 238, 242, 0.72) 45%, rgba(244, 238, 242, 0) 100%)',
@@ -179,7 +179,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         {/* Soft bottom seam blend into CinematicFooter */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 sm:h-36"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-16 sm:h-24"
           style={{
             background:
               'linear-gradient(180deg, rgba(233, 223, 255, 0) 0%, rgba(233, 223, 255, 0.58) 55%, rgba(233, 223, 255, 0.96) 90%, #E9DFFF 100%)',

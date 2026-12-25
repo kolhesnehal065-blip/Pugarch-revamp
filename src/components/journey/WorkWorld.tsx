@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Quad, toWorld, ZONES } from './design';
 import { GlassPanel } from './GlassPanel';
 import type { JourneyState } from './journey';
-import { PORTRAIT_SQUEEZE } from './portrait';
+import { portraitSqueeze } from './portrait';
 
 /** Dark-chrome architectural foreground slabs framing the Our Work stage. */
 const WORK_SLABS: { quad: Quad; z: number; color: string; opacity: number }[] = [
@@ -57,10 +57,12 @@ export function WorkWorld({ journey }: { journey: MutableRefObject<JourneyState>
     });
   });
 
+  const size = useThree((st) => st.size);
   const isPortrait = !!journey.current.portrait;
+  const squeeze = isPortrait ? portraitSqueeze(size.width, size.height) : 1;
 
   return (
-    <group ref={root} position={ZONES[3]} scale={[isPortrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
+    <group ref={root} position={ZONES[3]} scale={[squeeze, 1, 1]}>
       {WORK_SLABS.map((slab, i) => (
         <GlassPanel
           key={i}

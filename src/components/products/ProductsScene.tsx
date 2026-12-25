@@ -524,7 +524,9 @@ function World({ progress, anchors }: { progress: Progress; anchors?: Anchors })
   }, [gl, scene, camera]);
   useFrame(({ camera, size }) => {
     const cam = camera as THREE.PerspectiveCamera;
-    const scale = anchors ? size.width / PORTRAIT_W : Math.min(size.width / 1672, size.height / 875);
+    const scale = anchors
+      ? Math.min(size.width / PORTRAIT_W, size.height / 760)
+      : Math.min(size.width / 1672, size.height / 875);
     const fov = THREE.MathUtils.radToDeg(2 * Math.atan(size.height / scale / 200 / CAMERA_D));
     if (Math.abs(cam.fov - fov) > 0.001) {
       cam.fov = fov;

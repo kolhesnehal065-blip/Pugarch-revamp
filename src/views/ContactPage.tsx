@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { Building2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY_INFO, RouteKey } from '../data/pugarchData';
 import { StudioBackdrop } from '../components/motion/StudioBackdrop';
 
@@ -56,46 +57,50 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   };
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
+    'w-full px-3.5 sm:px-4 py-3 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
   const fileInputClass =
-    'w-full px-4 py-2.5 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-sm text-slate-600 transition-colors file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-r file:from-[var(--lav-900)] file:to-[var(--lav-700)] file:text-white hover:file:opacity-90 focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
+    'w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-sm text-slate-600 transition-colors file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-r file:from-[var(--lav-900)] file:to-[var(--lav-700)] file:text-white hover:file:opacity-90 focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
 
   return (
-    <main ref={mainRef} className="relative z-10 pt-12 pb-24 studio-bright overflow-x-clip">
+    <main ref={mainRef} className="relative z-10 pt-8 pb-16 sm:pt-12 sm:pb-24 studio-bright overflow-x-clip">
       <StudioBackdrop variant="ribbon" targetRef={mainRef} />
       <StudioBackdrop variant="grid" />
-      <div className="relative z-10 w-full max-w-[min(92vw,1600px)] mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-14">
         <div>
           {/* Header */}
-          <div className="max-w-3xl mb-10">
-            <div className="text-xs font-mono font-semibold text-[var(--lav-700)] mb-2">
-              Connect With PugArch Technology Pvt Ltd
+          <div className="max-w-3xl mb-6 sm:mb-10">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lav-100)] bg-white/80 px-3 py-1 text-[11px] sm:text-xs font-mono font-semibold text-[var(--lav-700)] mb-3 backdrop-blur-sm">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
+              <span>Connect With PugArch Technology</span>
             </div>
             <h1
-              className="font-display font-extrabold text-3xl sm:text-5xl bg-gradient-to-r from-[var(--lav-900)] via-[#7E1B4A] to-[var(--lav-700)] bg-clip-text text-transparent tracking-tight"
+              className="font-display font-extrabold text-[2rem] sm:text-5xl leading-[1.08] bg-gradient-to-r from-[var(--lav-900)] via-[#7E1B4A] to-[var(--lav-700)] bg-clip-text text-transparent tracking-tight"
               style={{ textWrap: 'balance' }}
             >
               Contact Us
             </h1>
-            <p className="text-base text-slate-600 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 mt-2.5 sm:mt-3 leading-relaxed">
               We&apos;re here to help. Reach out to us for any inquiries about our technology services
               and solutions.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left Office Locations & Direct Contact Channels */}
-            <div className="lg:col-span-5 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-start">
+            {/* Office Locations & Direct Contact Channels (below form on mobile, left on desktop) */}
+            <div className="order-2 lg:order-1 lg:col-span-5 space-y-4 sm:space-y-5">
               {/* Registered Office */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                  <span className="font-bold text-[var(--lav-700)]">Registered Office</span>
-                  <span className="text-[var(--lav-900)]/70">Nagpur, Maharashtra</span>
+              <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-mono">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[var(--lav-700)]">
+                    <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Registered Office
+                  </span>
+                  <span className="text-[11px] sm:text-xs text-[var(--lav-900)]/70">Nagpur, Maharashtra</span>
                 </div>
-                <div className="font-display font-bold text-base text-[var(--lav-900)] pt-1">
+                <div className="font-display font-bold text-[15px] sm:text-base text-[var(--lav-900)]">
                   PugArch Technology Pvt Ltd
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-slate-600 leading-relaxed">
                   L-18 LIG Mahada Colony,
                   <br />
                   Laxman Nagar, Manewada,
@@ -107,15 +112,18 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
 
               {/* Branch Office */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-1.5">
-                <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                  <span className="font-bold text-[var(--lav-700)]">Branch Office</span>
-                  <span className="text-[var(--lav-900)]/70">Mumbai, Maharashtra</span>
+              <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-mono">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-[var(--lav-700)]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Branch Office
+                  </span>
+                  <span className="text-[11px] sm:text-xs text-[var(--lav-900)]/70">Mumbai, Maharashtra</span>
                 </div>
-                <div className="font-display font-bold text-base text-[var(--lav-900)] pt-1">
+                <div className="font-display font-bold text-[15px] sm:text-base text-[var(--lav-900)]">
                   PugArch Technology Pvt Ltd
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-slate-600 leading-relaxed">
                   Off No. 128, 1st Floor,
                   <br />
                   Raghuleela Mega Mall,
@@ -129,12 +137,15 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
 
               {/* Email, Call & Business Hours */}
-              <div className="p-6 rounded-3xl bg-[var(--lav-50)]/90 border border-[var(--lav-100)] divide-y divide-[var(--lav-100)] text-xs space-y-4">
+              <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[var(--lav-50)]/90 border border-[var(--lav-100)] divide-y divide-[var(--lav-100)] text-xs space-y-3.5 sm:space-y-4">
                 <div className="pb-3.5">
-                  <div className="font-mono font-semibold text-[var(--lav-900)]/70">Email Us</div>
+                  <div className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--lav-900)]/70">
+                    <Mail className="h-3.5 w-3.5 text-[var(--lav-700)]" aria-hidden="true" />
+                    Email Us
+                  </div>
                   <a
                     href="mailto:info@pugarch.in"
-                    className="font-mono font-bold text-sm text-[var(--lav-700)] hover:text-[var(--lav-900)] hover:underline mt-1 inline-block"
+                    className="block font-mono font-bold text-sm text-[var(--lav-700)] hover:text-[var(--lav-900)] hover:underline mt-1"
                   >
                     info@pugarch.in
                   </a>
@@ -142,10 +153,13 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div className="pb-3.5">
-                  <div className="font-mono font-semibold text-[var(--lav-900)]/70">Call Us</div>
+                  <div className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--lav-900)]/70">
+                    <Phone className="h-3.5 w-3.5 text-[var(--lav-700)]" aria-hidden="true" />
+                    Call Us
+                  </div>
                   <a
                     href="tel:+918180006916"
-                    className="font-mono font-bold text-sm text-[var(--lav-900)] hover:text-[var(--lav-700)] mt-1 inline-block"
+                    className="block font-mono font-bold text-sm text-[var(--lav-900)] hover:text-[var(--lav-700)] mt-1"
                   >
                     +91 8180006916
                   </a>
@@ -153,7 +167,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </div>
 
                 <div>
-                  <div className="font-mono font-semibold text-[var(--lav-900)]/70">Business Hours</div>
+                  <div className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--lav-900)]/70">
+                    <Clock className="h-3.5 w-3.5 text-[var(--lav-700)]" aria-hidden="true" />
+                    Business Hours
+                  </div>
                   <div className="font-mono font-bold text-sm text-[var(--lav-900)] mt-1">
                     Mon - Sat: 10:00 AM - 6:00 PM
                   </div>
@@ -162,18 +179,18 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </div>
             </div>
 
-            {/* Right Inquiry Forms (Partnership / Join Us / Service) */}
-            <div className="lg:col-span-7">
-              <div className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-elevated)">
+            {/* Inquiry Forms (first on mobile, right on desktop) */}
+            <div className="order-1 lg:order-2 lg:col-span-7">
+              <div className="p-4 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-elevated)">
                 {/* Form Type Selection */}
-                <div className="mb-6">
+                <div className="mb-5 sm:mb-6">
                   <div className="block text-xs font-semibold text-[var(--lav-900)]/90 mb-2">
                     Select Inquiry Type
                   </div>
                   <div
                     role="tablist"
                     aria-label="Select form type"
-                    className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[var(--lav-50)] border border-[var(--lav-100)]"
+                    className="grid grid-cols-3 gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-2xl bg-[var(--lav-50)] border border-[var(--lav-100)]"
                   >
                     {FORM_OPTIONS.map((option) => {
                       const isActive = activeForm === option.id;
@@ -184,7 +201,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => handleFormSwitch(option.id)}
-                          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                          className={`min-h-[44px] py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
                             isActive
                               ? 'bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-sm shadow-[var(--lav-900)]/20'
                               : 'text-[var(--lav-900)]/75 hover:text-[var(--lav-900)] hover:bg-white/80'
@@ -197,11 +214,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-5 sm:mb-6">
                   <div className="text-xs font-mono font-semibold text-[var(--lav-700)] uppercase tracking-wider mb-1">
                     {currentFormMeta.eyebrow}
                   </div>
-                  <h2 className="font-display font-extrabold text-2xl text-[var(--lav-900)]">
+                  <h2 className="font-display font-extrabold text-xl sm:text-2xl leading-snug text-[var(--lav-900)]">
                     {currentFormMeta.title}
                   </h2>
                   <p className="text-xs text-slate-500 mt-1.5">
@@ -474,11 +491,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     )}
                   </div>
 
-                  <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-1">
+                  <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 cursor-pointer pt-1">
                     <input
                       type="checkbox"
                       defaultChecked
-                      className="mt-0.5 rounded border-[var(--lav-300)] accent-[var(--lav-700)]"
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-[var(--lav-300)] accent-[var(--lav-700)]"
                     />
                     <span>
                       I explicitly opt in to receive consultation updates via email or official WhatsApp
@@ -504,7 +521,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white text-sm font-semibold shadow-md shadow-[var(--lav-900)]/20 hover:opacity-95 transition-opacity cursor-pointer"
+                    className="w-full min-h-[48px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white text-sm font-semibold shadow-md shadow-[var(--lav-900)]/20 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer"
                   >
                     {currentFormMeta.buttonLabel} →
                   </button>
@@ -533,8 +550,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       
 
         {/* Important Notice & We Value Your Time */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-7 p-7 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-3 flex flex-col justify-between">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+          <div className="lg:col-span-7 p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) space-y-3 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="text-xs font-mono font-semibold text-[var(--lav-700)]">
                 Private Entity &amp; WhatsApp Governance
@@ -566,7 +583,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-7 rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-5 p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-[var(--lav-100)] shadow-(--shadow-soft) flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="text-xs font-mono font-semibold text-[var(--lav-700)]">
                 Response Commitment
@@ -582,14 +599,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 </code>{' '}
                 in your email subject line.
               </p>
-            </div>
-            <div className="pt-4 border-t border-[var(--lav-100)] flex flex-wrap gap-3">
-              <a
-                href="mailto:info@pugarch.in?subject=URGENT%20-%20Technical%20Support"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] hover:opacity-95 text-white text-xs font-semibold shadow-sm shadow-[var(--lav-900)]/20 transition-opacity whitespace-nowrap shrink-0"
-              >
-                Email Urgent Support →
-              </a>
             </div>
           </div>
         </section>

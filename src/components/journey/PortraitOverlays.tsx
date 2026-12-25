@@ -29,13 +29,15 @@ export const PortraitHero = forwardRef<HTMLDivElement, Actions>(function Portrai
           {HERO_COPY.headline[0]}<br />{HERO_COPY.headline[1]}<br />
           <span className="text-[#B81020]">{HERO_COPY.headline[2]}</span>
         </h1>
-        <p className="mx-auto mt-2.5 sm:mt-3 max-w-sm text-[13px] sm:text-[14px] leading-relaxed text-[#23252c]">{HERO_COPY.description.join(' ')}</p>
+        <p className="mx-auto mt-2.5 sm:mt-3 max-w-sm sm:max-w-lg text-[13px] sm:text-[15px] leading-relaxed text-[#23252c]">{HERO_COPY.description.join(' ')}</p>
         <div className="mt-3.5 sm:mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <button type="button" onClick={onWork} className={primary}>Explore Our Work <span aria-hidden="true">→</span></button>
           <button type="button" onClick={onAbout} className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#E0506A] bg-white/80 px-5 py-2.5 text-[13px] font-semibold text-[#502870] cursor-pointer active:scale-[0.97]">About Us ▶</button>
         </div>
       </div>
-      <p aria-hidden="true" className="absolute inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] text-center text-[12px] font-medium text-[#502870] [@media(max-height:720px)]:hidden">↓ Scroll to explore</p>
+      <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:720px)]:hidden">
+        <span className="rounded-full bg-white/75 px-3.5 py-1 text-[12px] font-medium text-[#502870] shadow-sm backdrop-blur-sm">↓ Scroll to explore</span>
+      </p>
     </Layer>
   );
 });
@@ -72,7 +74,7 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
         @keyframes pj-float-l { 0%,100% { transform: perspective(700px) rotateY(8deg) rotate(-0.8deg) translateY(0); } 50% { transform: perspective(700px) rotateY(5deg) rotate(0.3deg) translateY(-6px); } }
         @keyframes pj-float-r { 0%,100% { transform: perspective(700px) rotateY(-8deg) rotate(0.8deg) translateY(-4px); } 50% { transform: perspective(700px) rotateY(-5deg) rotate(-0.3deg) translateY(2px); } }
       `}</style>
-      <div className="flex h-full flex-col justify-center px-4 sm:px-5 py-3">
+      <div className="flex h-full flex-col justify-start px-4 sm:px-5 pt-[clamp(16px,3.2svh,36px)] pb-[clamp(20px,4svh,44px)]">
         <div className="text-center">
           <p className={eyebrow}>• {FOUNDATION_COPY.eyebrow}</p>
           <h2 className="mt-2 sm:mt-3 font-bold leading-[1.08] tracking-[-0.025em]" style={{ ...display, fontSize: 'clamp(1.45rem, min(7vw, 3.8svh), 2.8rem)' }}>
@@ -80,7 +82,7 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
           </h2>
           <p className="mx-auto mt-1.5 sm:mt-2 max-w-md text-[12px] sm:text-[13px] leading-snug text-[#23252c]">{FOUNDATION_COPY.description.join(' ')}</p>
         </div>
-        <div className="mt-[clamp(10px,2.2svh,24px)] flex flex-col gap-[clamp(8px,1.6svh,16px)]">
+        <div className="mx-auto mt-[clamp(16px,3.2svh,34px)] flex w-full max-w-2xl flex-col gap-[clamp(12px,2.4svh,22px)]">
           {FOUNDATION_COPY.panels.map((panel, i) => (
             <article
               key={panel.title}
@@ -107,7 +109,7 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
   return (
     <Layer ref={ref}>
-      <div className="flex h-full flex-col justify-center px-4 sm:px-5 py-4 sm:py-6">
+      <div className="flex h-full flex-col justify-start px-4 sm:px-5 pt-[clamp(16px,3.2svh,36px)] pb-[clamp(24px,5svh,52px)]">
         <div className="text-center">
           <p className={eyebrow}>✦ Industries</p>
           <h2 className="mt-2 sm:mt-2.5 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4.2svh), 2.9rem)' }}>
@@ -117,7 +119,7 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
             <span className="font-semibold text-slate-900">{activeIndustry.name}</span> · {activeIndustry.capability}
           </p>
         </div>
-        <div role="tablist" aria-label="Industries we serve" className="mx-auto mt-4 sm:mt-5 grid w-full max-w-md grid-cols-3 gap-2 sm:gap-2.5">
+        <div role="tablist" aria-label="Industries we serve" className="mx-auto mt-[clamp(16px,3svh,28px)] grid w-full max-w-md md:max-w-2xl grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
           {INDUSTRIES.map((industry) => {
             const on = industry.id === selectedIndustry;
             return (
@@ -141,7 +143,7 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
             );
           })}
         </div>
-        <button type="button" onClick={onWork} className={`${primary} mx-auto mt-5 sm:mt-6`}>Explore All Work <span aria-hidden="true">→</span></button>
+        <button type="button" onClick={onWork} className={`${primary} mx-auto mt-[clamp(18px,3.2svh,32px)] self-center`}>Explore All Work <span aria-hidden="true">→</span></button>
       </div>
     </Layer>
   );

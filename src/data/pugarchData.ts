@@ -515,14 +515,6 @@ export const INDUSTRIES: IndustryItem[] = [
     capability: 'Geo-Tagged Plot Surveys & Offline Rural Capture',
     icon: 'agriculture',
   },
-  {
-    id: 'other',
-    index: '09',
-    name: 'Other',
-    subtitle: 'Cross-industry & custom web engineering',
-    capability: 'Corporate Web Architecture & Bespoke Digital Portals',
-    icon: 'other',
-  },
 ];
 
 export interface LiveProject {

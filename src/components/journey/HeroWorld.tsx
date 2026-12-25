@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { HERO_PANELS, toWorld, ZONES } from './design';
 import { GlassPanel } from './GlassPanel';
 import type { JourneyState } from './journey';
-import { PORTRAIT_SQUEEZE } from './portrait';
+import { portraitSqueeze } from './portrait';
 import { heroTexture, markTexture, softShadowTexture } from './textures';
 
 /** Portrait placement of the floating panels: [centre x, centre y, scale]. */
@@ -18,13 +18,22 @@ const PORTRAIT_PANELS: Record<string, [number, number, number]> = {
   blank: [850, 310, 0.85],
 };
 
+const HERO_CX = 838;
+
+/** Spreads portrait panels horizontally when the viewport is wider than a phone. */
+function portraitPanelPlace(id: string, squeeze: number): [number, number, number] {
+  const [x, y, s] = PORTRAIT_PANELS[id];
+  const spread = 1 + Math.max(0, (squeeze - 0.5) / 0.5) * 0.65;
+  return [HERO_CX + (x - HERO_CX) * spread, y, s];
+}
+
 function makeTube(points: [number, number, number][], radius: number) {
   const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(...toWorld(x, y, z))));
   return { curve, geometry: new THREE.TubeGeometry(curve, 160, radius, 6, false) };
 }
 
 /** Dotted rotating globe inside the right-hand panel. */
-function Globe({ portrait }: { portrait: boolean }) {
+function Globe({ portrait, squeeze }: { portrait: boolean; squeeze: number }) {
   const ref = useRef<THREE.Points>(null);
   const geometry = useMemo(() => {
     const count = 1400;
@@ -41,12 +50,13 @@ function Globe({ portrait }: { portrait: boolean }) {
   useFrame((_, delta) => {
     if (ref.current) ref.current.rotation.y += delta * 0.18;
   });
+  const globePlace = portraitPanelPlace('globe', squeeze);
   return (
     <points
       ref={ref}
       geometry={geometry}
-      position={portrait ? toWorld(PORTRAIT_PANELS.globe[0], PORTRAIT_PANELS.globe[1], -0.2) : toWorld(1492, 328, -0.2)}
-      scale={portrait ? PORTRAIT_PANELS.globe[2] : 1}
+      position={portrait ? toWorld(globePlace[0], globePlace[1], -0.2) : toWorld(1492, 328, -0.2)}
+      scale={portrait ? globePlace[2] : 1}
     >
       <pointsMaterial color="#ffffff" size={0.035} transparent opacity={0.95} />
     </points>
@@ -161,11 +171,18 @@ function Architecture() {
 }
 
 export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState> }) {
+  const size = useThree((st) => st.size);
+  const squeeze = journey.current.portrait ? portraitSqueeze(size.width, size.height) : 1;
   const root = useRef<THREE.Group>(null);
   const panels = useRef<(THREE.Group | null)[]>([]);
   const textures = useMemo(() => HERO_PANELS.map((p) => heroTexture(p.id)), []);
   useEffect(() => () => textures.forEach((t) => t.dispose()), [textures]);
   const homes = useMemo(() => new Map<THREE.Group, THREE.Vector3>(), []);
+  const squeezeRef = useRef(squeeze);
+  squeezeRef.current = squeeze;
+  useEffect(() => {
+    homes.clear();
+  }, [squeeze, homes]);
 
   useFrame(({ clock }) => {
     const s = journey.current.s;
@@ -178,7 +195,7 @@ export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState>
       let home = homes.get(g);
       if (!home) {
         home = g.position.clone();
-        const place = journey.current.portrait ? PORTRAIT_PANELS[HERO_PANELS[i].id] : undefined;
+        const place = journey.current.portrait ? portraitPanelPlace(HERO_PANELS[i].id, squeezeRef.current) : undefined;
         if (place) {
           home.fromArray(toWorld(place[0], place[1], HERO_PANELS[i].z));
           g.scale.setScalar(place[2]);
@@ -202,9 +219,9 @@ export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState>
       {HERO_PANELS.map((p, i) => (
         <GlassPanel key={p.id} ref={(g) => void (panels.current[i] = g)} quad={p.quad} z={p.z} map={textures[i]} />
       ))}
-      <Globe portrait={!!journey.current.portrait} />
+      <Globe portrait={!!journey.current.portrait} squeeze={squeeze} />
       <Platform />
-      <group scale={[journey.current.portrait ? PORTRAIT_SQUEEZE : 1, 1, 1]}>
+      <group scale={[squeeze, 1, 1]}>
         <Architecture />
       </group>
     </group>

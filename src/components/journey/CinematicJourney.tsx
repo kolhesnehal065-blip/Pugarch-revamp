@@ -19,7 +19,7 @@ const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-
 
 /** Height of the sticky site header on desktop (72px bar + 1px border). */
 const HEADER = 73;
-const DESKTOP = '(min-width: 1024px) and (min-aspect-ratio: 6/5)';
+const DESKTOP = '(min-width: 768px) and (min-aspect-ratio: 11/8)';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 
 /** Layout constants for the right-hand vertical portal aperture in Scene 4 (Our Work). */
