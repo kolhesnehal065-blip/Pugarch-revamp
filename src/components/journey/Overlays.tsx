@@ -156,7 +156,7 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
   return (
     <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
       <div
-        style={at(88, 213, {
+        style={at(40, 213, {
           height: 32,
           padding: '0 18px',
           boxSizing: 'border-box',
@@ -177,9 +177,9 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
         </span>
         {ABOUT_COPY.eyebrow}
       </div>
-      <div aria-hidden="true" style={at(280, 228, { width: 178, height: 1, background: 'linear-gradient(90deg, rgba(188,166,255,0.6), transparent)' })} />
+      <div aria-hidden="true" style={at(232, 228, { width: 178, height: 1, background: 'linear-gradient(90deg, rgba(188,166,255,0.6), transparent)' })} />
       <h2
-        style={at(88, 272, {
+        style={at(40, 272, {
           margin: 0,
           fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
           fontSize: 54,
@@ -194,18 +194,18 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
       </h2>
 
       <Paragraph
-        x={88}
-        y={425}
+        x={40}
+        y={414}
         lines={ABOUT_COPY.description}
-        size={16}
-        line={22}
+        size={18}
+        line={26}
         centre={false}
-        width={650}
+        width={620}
       />
       {ABOUT_COPY.certifications.map(([code, label], i) => (
         <div
           key={code}
-          style={at([163, 360, 561][i], 640, {
+          style={at([115, 312, 513][i], 668, {
             transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap', color: INK,
           })}
         >
@@ -217,13 +217,13 @@ export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(
           <div style={{ font: `400 14px/18px ${BODY_FONT}` }}>{label}</div>
         </div>
       ))}
-      {[261, 459].map((x) => (
-        <div key={x} aria-hidden="true" style={at(x, 642, { width: 1, height: 87, background: 'rgba(165, 116, 200, 0.45)' })} />
+      {[213, 411].map((x) => (
+        <div key={x} aria-hidden="true" style={at(x, 670, { width: 1, height: 87, background: 'rgba(165, 116, 200, 0.45)' })} />
       ))}
-      <button type="button" onClick={onWork} style={at(89, 750, { ...pillButton, width: 182, height: 45 })}>
+      <button type="button" onClick={onWork} style={at(41, 774, { ...pillButton, width: 182, height: 45 })}>
         Explore Our Work <span aria-hidden="true">→</span>
       </button>
-      <ScrollCue x={89} y={848} side />
+      <ScrollCue x={41} y={856} side />
     </div>
   );
 });

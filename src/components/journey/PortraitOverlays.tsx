@@ -50,7 +50,7 @@ export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function Portra
         <h2 className="mt-2 font-bold leading-[1.06] tracking-[-0.03em]" style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif', fontSize: 'clamp(1.6rem, min(7.6vw, 4.3svh), 3.1rem)' }}>
           {ABOUT_COPY.headline[0]} <span className="block text-[#B81020]">{ABOUT_COPY.headline[1]}</span>
         </h2>
-        <p className="mt-2 max-w-xl text-[#23252c]" style={{ fontSize: 'clamp(11.5px, 1.65svh, 14.5px)', lineHeight: 1.48 }}>
+        <p className="mt-2 max-w-xl text-[#23252c]" style={{ fontSize: 'clamp(13.5px, 1.9svh, 16.5px)', lineHeight: 1.55 }}>
           {ABOUT_COPY.description.join(' ')}
         </p>
         <ul className="mt-3 grid max-w-xl grid-cols-3 divide-x divide-[#A574C8]/40 rounded-xl border border-white/80 bg-white/65 py-2 text-center backdrop-blur-sm">
