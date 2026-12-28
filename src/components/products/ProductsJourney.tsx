@@ -51,6 +51,14 @@ function CardBody({ product }: { product: Product }) {
 const glass =
   'border border-[#A574C8]/80 bg-gradient-to-br from-white/92 via-[#F7F3F5]/88 to-[#E9DCEB]/78 shadow-[0_20px_40px_-20px_rgba(75,46,131,0.28),inset_0_0_20px_rgba(255,255,255,0.75)]';
 
+/** Subtle 3D perspective tilts mirroring the 4 desktop quadMatrix card angles (left tilt inward right, right tilt inward left). */
+const CARD_TILTS = [
+  'perspective(760px) rotateY(9deg) rotateX(2deg) rotateZ(1.6deg)',
+  'perspective(760px) rotateY(-9deg) rotateX(2deg) rotateZ(-1.6deg)',
+  'perspective(760px) rotateY(9deg) rotateX(-1.5deg) rotateZ(1.2deg)',
+  'perspective(760px) rotateY(-9deg) rotateX(-1.5deg) rotateZ(-1.2deg)',
+];
+
 interface Props {
   onNavigate: (route: RouteKey) => void;
 }
@@ -59,7 +67,7 @@ export function ProductsJourney({ onNavigate }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
-  const anchors = useRef<[number, number][]>([]);
+  const anchors = useRef<number[][]>([]);
   const [portrait, setPortrait] = useState(false);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
@@ -120,15 +128,19 @@ export function ProductsJourney({ onNavigate }: Props) {
       const stageRect = el.getBoundingClientRect();
       if (!stageRect.width || !stageRect.height) return;
       const slots = Array.from(el.querySelectorAll<HTMLElement>('[data-p-slot]'));
-      const pts: [number, number][] = slots.map((slot) => {
+      const pts: number[][] = slots.map((slot) => {
         const r = slot.getBoundingClientRect();
+        // Lift the platform slightly higher inside compact tablet slots so its tilted base clears the card top edge.
+        const anchorY = r.height < 130 ? 0.46 : 0.68;
         return [
           r.left - stageRect.left + r.width / 2,
-          r.top - stageRect.top + r.height * 0.74,
+          r.top - stageRect.top + r.height * anchorY,
+          r.width,
+          r.height,
         ];
       });
       if (pts.length === 4) {
-        const midY = (pts[0][1] + pts[2][1]) / 2 + 34;
+        const midY = (pts[0][1] + pts[2][1]) / 2 + 26;
         pts.push([stageRect.width / 2, midY]);
       }
       anchors.current = pts;
@@ -267,33 +279,43 @@ export function ProductsJourney({ onNavigate }: Props) {
         <div ref={track} className="relative" style={{ height: '210svh' }}>
           <div ref={stage} className="sticky top-[65px] flex h-[calc(100dvh-65px)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
             {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
-            <div className="relative z-10 px-4 pt-4 sm:pt-5 text-center [&_h2]:!mt-2 [&_h2]:!text-[clamp(1.45rem,6.4vw,2.4rem)] [&_h2+p]:!mt-1.5 [&_h2+p]:!text-[12.5px] [&_h2+p]:!leading-[1.4]">
+            <div className="relative z-10 px-4 pt-3 sm:pt-3 text-center [&_h2]:!mt-1.5 [&_h2]:!text-[clamp(1.4rem,5.2vw,2.35rem)] [&_h2+p]:!mt-1 [&_h2+p]:!text-[12.5px] [&_h2+p]:!leading-[1.35]">
               {heading}
             </div>
-            <div className="relative z-10 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-2.5 gap-y-2 px-3 pb-18 pt-1 sm:gap-x-4 sm:gap-y-3 sm:px-5 sm:pb-20">
+            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[820px] flex-1 grid-cols-2 grid-rows-2 gap-x-3 gap-y-2 px-3 pb-18 pt-1 sm:gap-x-6 sm:gap-y-2 sm:px-6 sm:pb-10">
               {PRODUCTS.map((product, i) => (
-                <div key={product.key} className="flex min-h-0 flex-col">
-                  <div data-p-slot className="min-h-0 flex-1" />
-                  <div data-p-card={i} className="will-change-[transform,opacity]">
+                <div key={product.key} className="flex min-h-0 flex-col items-center">
+                  <div data-p-slot className="min-h-0 w-full flex-1" />
+                  <div
+                    data-p-card={i}
+                    className="w-full max-w-[328px] will-change-[transform,opacity]"
+                    style={{ transformStyle: 'preserve-3d' }}
+                  >
                     <button
                       type="button"
                       onClick={() => setSelected(product)}
                       aria-label={`${product.title.join(' ')}: view features`}
-                      className="relative flex min-h-[104px] w-full flex-col items-center justify-start rounded-2xl border border-[#A574C8]/45 bg-white/94 px-2 py-2.5 text-center shadow-[0_12px_26px_-16px_rgba(80,40,112,0.34)] backdrop-blur-md cursor-pointer transition-transform active:scale-[0.97]"
+                      style={{ transform: CARD_TILTS[i] }}
+                      className={`${glass} group relative flex h-full min-h-[88px] sm:min-h-[116px] w-full items-center gap-2 sm:gap-3.5 rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3 text-left backdrop-blur-md cursor-pointer transition-all duration-300 hover:bg-white/95 active:scale-[0.97]`}
                     >
-                      <span
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="#502870"
                         aria-hidden="true"
-                        className="mb-1.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#F7F2FC] to-[#ECE1F7] text-[#502870]"
+                        className="h-5 w-5 sm:h-8 sm:w-8 shrink-0"
                       >
-                        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
-                          <path d={ICONS[product.icon]} />
-                        </svg>
-                      </span>
-                      <span className="block text-[11px] sm:text-[13px] font-bold leading-[1.18] text-[#111315]">
-                        {product.title[0]}<br />{product.title[1]}
-                      </span>
-                      <span className="mt-1 flex min-h-[2.3em] items-start justify-center text-[9.5px] sm:text-[11px] leading-[1.18] text-[#4a4d57]">
-                        {product.tagline}
+                        <path d={ICONS[product.icon]} />
+                      </svg>
+                      <span className="block min-w-0">
+                        <span className="block text-[10.5px] sm:text-[14.5px] font-bold leading-[1.18] text-[#0b0b0f]">
+                          {product.title[0]}<br />{product.title[1]}
+                        </span>
+                        <span className="mt-0.5 sm:mt-1 block text-[9px] sm:text-[11px] font-medium leading-[1.2] text-[#22232a]">
+                          {product.tagline}
+                        </span>
+                        <span className="hidden sm:block mt-1 text-[10px] leading-[1.3] text-[#474953] line-clamp-3">
+                          {product.description}
+                        </span>
                       </span>
                     </button>
                   </div>
@@ -359,18 +381,29 @@ export function ProductsJourney({ onNavigate }: Props) {
           >
             {heading}
           </motion.div>
-          <div className="relative mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2 [perspective:900px]">
+          <div className="relative mx-auto mt-10 grid max-w-3xl gap-5 sm:grid-cols-2 [perspective:900px]">
             {PRODUCTS.map((product, i) => (
               <motion.button
                 key={product.key}
                 type="button"
                 onClick={() => setSelected(product)}
                 initial={prefersReduced ? undefined : { opacity: 0, y: 28, rotateX: 10, scale: 0.97 }}
-                whileInView={prefersReduced ? undefined : { opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                whileInView={
+                  prefersReduced
+                    ? undefined
+                    : {
+                        opacity: 1,
+                        y: 0,
+                        rotateX: i < 2 ? 1.5 : -1,
+                        rotateY: i % 2 === 0 ? 7 : -7,
+                        rotateZ: i % 2 === 0 ? 1.2 : -1.2,
+                        scale: 1,
+                      }
+                }
                 viewport={{ once: true, amount: 0.12 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.975 }}
                 transition={{ duration: 0.58, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                className={`${glass} ${i % 2 === 0 ? 'p-mob-bob' : 'p-mob-bob-delay'} group relative overflow-hidden flex items-start gap-3 sm:gap-4 rounded-2xl p-4 sm:p-5 text-left cursor-pointer transition-colors hover:bg-white/95`}
+                className={`${glass} ${i % 2 === 0 ? 'p-mob-bob' : 'p-mob-bob-delay'} group relative overflow-hidden flex items-center gap-3.5 sm:gap-4 rounded-xl px-4 py-4 sm:px-5 sm:py-5 text-left cursor-pointer transition-colors hover:bg-white/95`}
               >
                 <span aria-hidden="true" className="p-mob-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
                 <CardBody product={product} />

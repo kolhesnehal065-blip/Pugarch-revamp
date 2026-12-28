@@ -10,8 +10,8 @@ import { fragmentShader, vertexShader } from '../journey/Ribbons';
 import { PRODUCTS } from './data';
 
 type Progress = MutableRefObject<number>;
-/** Portrait only: screen point (CSS px in the stage) that each island should stand on. */
-export type Anchors = MutableRefObject<[number, number][]>;
+/** Portrait only: [screenX, screenY, slotW?, slotH?] (CSS px in the stage) for each island (index 0..3) and the centre Mark (index 4). */
+export type Anchors = MutableRefObject<number[][]>;
 /** Portrait: reference pixels across the screen width. */
 const PORTRAIT_W = 760;
 /** toWorld() is centred on the journey frame; this reference is centred 33px higher. */
@@ -311,16 +311,26 @@ function Island({ index, width, progress, anchors, children }: { index: number; 
     g.visible = enter > 0.001;
     if (!g.visible) return;
     const anchor = anchors?.current[index];
-    const unit = (size.width / PORTRAIT_W) * 100;
+    const fitScale = Math.min(size.width / PORTRAIT_W, size.height / 760);
+    const unit = fitScale * 100;
     const px = anchor ? (anchor[0] - size.width / 2) / unit : home[0];
     const py = anchor ? (size.height / 2 - anchor[1]) / unit : home[1];
-    // Slightly tighter scale on portrait so each island sits cleanly inside its 2x2 slot without clipping.
-    const portraitScale = index === 3 ? 0.68 : 0.78;
+    // Fit every island cleanly inside its measured slot across phones and short/square tablets.
+    let portraitScale = index === 3 ? 0.68 : 0.78;
+    if (anchor && anchor[2] && anchor[3]) {
+      const slotWorldW = anchor[2] / unit;
+      const slotWorldH = anchor[3] / unit;
+      const modelH = index === 1 ? 1.95 : index === 0 ? 1.9 : index === 2 ? 1.65 : 1.3;
+      const byW = (slotWorldW * 0.88) / (width * 1.04);
+      const byH = (slotWorldH * 0.92) / modelH;
+      portraitScale = Math.min(portraitScale, byW, byH);
+      portraitScale = Math.max(0.32, portraitScale);
+    }
     g.scale.setScalar(anchor ? portraitScale : 1);
     const rest = 1 - enter;
     const t = clock.elapsedTime;
     const side = px < 0 ? -1 : 1;
-    g.position.set(px + side * rest * (anchor ? 2.5 : 5), py - rest * (anchor ? 1.8 : 3) + Math.sin(t * 0.8 + index * 1.7) * 0.05, -rest * (anchor ? 4 : 8));
+    g.position.set(px + side * rest * (anchor ? 2.5 : 5), py - rest * (anchor ? 1.8 : 3) + Math.sin(t * 0.8 + index * 1.7) * 0.045, -rest * (anchor ? 4 : 8));
     g.rotation.set(0.3, rest * side * -1.8 + Math.sin(t * 0.3 + index) * 0.07, 0);
     if (pinRef.current) pinRef.current.position.y = 1.05 + Math.sin(t * 2) * 0.08;
   });
@@ -362,9 +372,10 @@ function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) 
     const enter = smooth(0, 0.18, progress.current);
     // Portrait: the mark floats between the heading and the first row of islands.
     const spot = anchors?.current[4];
-    const x = spot ? (spot[0] - size.width / 2) / ((size.width / PORTRAIT_W) * 100) : home[0];
-    const y = spot ? (size.height / 2 - spot[1]) / ((size.width / PORTRAIT_W) * 100) : home[1];
-    const shrink = spot ? 0.46 : 1;
+    const unit = Math.min(size.width / PORTRAIT_W, size.height / 760) * 100;
+    const x = spot ? (spot[0] - size.width / 2) / unit : home[0];
+    const y = spot ? (size.height / 2 - spot[1]) / unit : home[1];
+    const shrink = spot ? 0.42 : 1;
     ref.current.position.set(x, y + Math.sin(clock.elapsedTime) * 0.08, 0);
     if (rings.current) {
       const base = world(845, 482, -0.5);

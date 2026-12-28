@@ -60,6 +60,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
         };
 
   const section = 'relative overflow-x-clip px-4 sm:px-10 py-12 sm:py-20';
+  const sectionCompactMobile = 'relative overflow-x-clip px-4 sm:px-10 pt-6 pb-8 md:py-20';
   const button =
     'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#B81020]/80 bg-gradient-to-r from-[#502870] to-[#B81020] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-10px_rgba(80,40,112,0.45)] cursor-pointer transition-transform active:scale-[0.97]';
   const display = { fontFamily: DISPLAY_FONT, fontStretch: '115%' };
@@ -289,7 +290,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
       </section>
 
       {/* Core Foundation Section */}
-      <section className={`${section} text-center`}>
+      <section className={`${sectionCompactMobile} text-center`}>
         <div className="relative z-10 mx-auto max-w-2xl space-y-4">
           <motion.p
             {...reveal(0)}
@@ -343,7 +344,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
       </section>
 
       {/* Industries Section */}
-      <section id="home-work" className={`${section} scroll-mt-20`}>
+      <section id="home-work" className={`${sectionCompactMobile} scroll-mt-20`}>
         <div className="relative z-10 mx-auto max-w-2xl text-center space-y-3.5">
           <motion.p
             {...reveal(0)}

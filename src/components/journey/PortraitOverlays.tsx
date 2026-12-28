@@ -107,7 +107,7 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
         @keyframes pj-float-l { 0%,100% { transform: perspective(700px) rotateY(8deg) rotate(-0.8deg) translateY(0); } 50% { transform: perspective(700px) rotateY(5deg) rotate(0.3deg) translateY(-6px); } }
         @keyframes pj-float-r { 0%,100% { transform: perspective(700px) rotateY(-8deg) rotate(0.8deg) translateY(-4px); } 50% { transform: perspective(700px) rotateY(-5deg) rotate(-0.3deg) translateY(2px); } }
       `}</style>
-      <div className="flex h-full flex-col justify-center px-4 sm:px-6 py-[clamp(18px,3.5svh,40px)]">
+      <div className="flex min-h-0 h-auto md:h-full flex-col justify-start md:justify-center px-4 sm:px-6 pt-6 pb-8 md:py-[clamp(18px,3.5svh,40px)]">
         <div className="text-center">
           <p className={eyebrow}>• {FOUNDATION_COPY.eyebrow}</p>
           <h2 className="mt-2.5 sm:mt-3 font-bold leading-[1.08] tracking-[-0.025em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4svh), 2.9rem)' }}>
@@ -142,7 +142,7 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
   return (
     <Layer ref={ref}>
-      <div className="flex h-full flex-col justify-center px-4 sm:px-6 py-[clamp(18px,3.5svh,40px)]">
+      <div className="flex min-h-0 h-auto md:h-full flex-col justify-start md:justify-center px-4 sm:px-6 pt-6 pb-8 md:py-[clamp(18px,3.5svh,40px)]">
         <div className="text-center">
           <p className={eyebrow}>✦ Industries</p>
           <h2 className="mt-2.5 sm:mt-3 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.7rem, min(7.6vw, 4.2svh), 2.9rem)' }}>
