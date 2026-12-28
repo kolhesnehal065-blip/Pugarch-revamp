@@ -45,31 +45,55 @@ export const PortraitHero = forwardRef<HTMLDivElement, Actions>(function Portrai
 export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function PortraitAbout(_, ref) {
   return (
     <Layer ref={ref}>
-      <div data-scene-text className="absolute inset-x-0 top-0 px-4 sm:px-5 pt-[2svh]">
+      <div
+        data-scene-text
+        className="absolute inset-x-0 top-0 px-4 sm:px-6 pt-5 sm:pt-7 pb-6 sm:pb-8"
+      >
         <p className={eyebrow}>{ABOUT_COPY.eyebrow}</p>
-        <h2 className="mt-2 font-bold leading-[1.06] tracking-[-0.03em]" style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif', fontSize: 'clamp(1.6rem, min(7.6vw, 4.3svh), 3.1rem)' }}>
-          {ABOUT_COPY.headline[0]} <span className="block text-[#B81020]">{ABOUT_COPY.headline[1]}</span>
+        <h2
+          className="mt-2 font-bold leading-[1.06] tracking-[-0.03em]"
+          style={{
+            fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
+            fontSize: 'clamp(1.55rem, min(7.2vw, 3.8svh), 2.9rem)',
+          }}
+        >
+          {ABOUT_COPY.headline[0]}{' '}
+          <span className="block text-[#B81020]">{ABOUT_COPY.headline[1]}</span>
         </h2>
-        <div className="mt-2.5 max-w-xl space-y-2 text-[#23252c]" style={{ fontSize: 'clamp(13.5px, 1.9svh, 16.5px)', lineHeight: 1.55 }}>
+        <div
+          className="mt-2 max-w-xl space-y-1.5 text-[#23252c]"
+          style={{
+            fontSize: 'clamp(12.5px, 1.65svh, 15.5px)',
+            lineHeight: 1.48,
+          }}
+        >
           {ABOUT_COPY.description.map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}
         </div>
-        <ul className="mt-3.5 grid max-w-xl grid-cols-3 gap-2">
-          {ABOUT_COPY.certifications.map((cert) => (
-            <li
-              key={cert.code}
-              className="flex flex-col items-center rounded-xl border border-[#A574C8]/35 bg-white/85 px-1.5 py-2 text-center shadow-[0_8px_18px_-14px_rgba(80,40,112,0.3)] backdrop-blur-sm"
-            >
-              <img
-                src={cert.image}
-                alt={cert.code}
-                className="h-14 w-14 sm:h-16 sm:w-16 object-contain"
-              />
-              <strong className="mt-1.5 block text-[10px] sm:text-[11px] font-bold leading-tight text-[#08080a]">{cert.code}</strong>
-              <span className="mt-0.5 block text-[9px] sm:text-[10px] leading-tight text-[#3d404a]">{cert.label}</span>
-            </li>
-          ))}
+        <ul className="mt-3.5 grid max-w-xl grid-cols-3 items-stretch gap-2 sm:gap-2.5">
+          {ABOUT_COPY.certifications.map((cert) => {
+            const [prefix, standard] = cert.code.split(' ');
+            return (
+              <li
+                key={cert.code}
+                className="flex flex-col items-center justify-start rounded-2xl border border-[#A574C8]/38 bg-white/95 px-1.5 py-2.5 sm:px-2.5 sm:py-3 text-center shadow-[0_10px_22px_-16px_rgba(80,40,112,0.34)] backdrop-blur-sm"
+              >
+                <img
+                  src={cert.image}
+                  alt={cert.code}
+                  className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain"
+                />
+                <strong className="mt-1.5 flex min-h-[2.3em] flex-col items-center justify-center text-[10px] sm:text-[11.5px] font-bold leading-[1.18] tracking-[-0.015em] text-[#08080a]">
+                  <span className="whitespace-nowrap">{prefix}</span>
+                  <span className="whitespace-nowrap">{standard}</span>
+                </strong>
+                <span className="mt-1 block text-[9px] sm:text-[10.5px] leading-[1.22] text-[#4a4d57]">
+                  {cert.label}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </Layer>

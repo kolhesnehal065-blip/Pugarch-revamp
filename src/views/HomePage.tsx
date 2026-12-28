@@ -55,7 +55,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 pt-14 pb-12 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16 overflow-hidden"
+        className="relative scroll-mt-20 pt-14 pb-5 sm:pt-16 sm:pb-6 lg:pt-20 lg:pb-8 overflow-hidden"
         style={{
           background:
             'linear-gradient(180deg, #F4EEF2 0%, #F8F5F6 48%, #E9DFFF 100%)',
