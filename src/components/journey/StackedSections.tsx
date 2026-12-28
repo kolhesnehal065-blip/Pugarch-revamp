@@ -243,23 +243,30 @@ export function StackedSections({ onWork, onAbout }: Actions) {
             <span className="text-[#B81020]">{ABOUT_COPY.headline[2]}</span>
           </motion.h2>
 
-          <motion.p {...reveal(0.14)} className="text-[15px] leading-relaxed text-[#2f323b]">
-            {ABOUT_COPY.description.join(' ')}
-          </motion.p>
+          <motion.div {...reveal(0.14)} className="space-y-2.5 text-[15px] leading-relaxed text-[#2f323b]">
+            {ABOUT_COPY.description.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </motion.div>
 
           <motion.ul
             {...reveal(0.2)}
-            className="relative grid grid-cols-3 divide-x divide-[#A574C8]/35 overflow-hidden rounded-2xl border border-white/95 bg-gradient-to-br from-white/88 via-[#F7F3F5]/82 to-[#E9DCEB]/65 py-4 text-center shadow-[0_14px_30px_-18px_rgba(75,46,131,0.28),inset_0_1px_0_rgba(255,255,255,0.95)]"
+            className="relative grid grid-cols-1 sm:grid-cols-3 gap-2.5"
           >
-            <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-            {ABOUT_COPY.certifications.map(([code, label]) => (
-              <li key={code} className="relative flex flex-col items-center px-1.5 sm:px-2">
-                <svg width="24" height="27" viewBox="0 0 34 38" fill="none" stroke="#502870" strokeWidth="2.4" aria-hidden="true" className="mb-1">
-                  <path d="M17 2l14 5v11c0 9-6 15-14 18C9 33 3 27 3 18V7z" />
-                  <path d="M11 19l4 4 8-8" stroke="#B81020" />
-                </svg>
-                <strong className="block text-xs sm:text-sm font-bold text-[#08080a]">{code}</strong>
-                <span className="mt-0.5 block text-[11px] sm:text-xs text-[#4a4d57] leading-tight">{label}</span>
+            {ABOUT_COPY.certifications.map((cert) => (
+              <li
+                key={cert.code}
+                className="relative flex sm:flex-col items-center gap-3 sm:gap-1.5 rounded-2xl border border-[#A574C8]/35 bg-white/90 px-3.5 py-2.5 sm:px-2.5 sm:py-3 sm:text-center shadow-[0_12px_26px_-18px_rgba(75,46,131,0.3)]"
+              >
+                <img
+                  src={cert.image}
+                  alt={cert.code}
+                  className="h-16 w-16 sm:h-20 sm:w-20 shrink-0 object-contain"
+                />
+                <div className="min-w-0">
+                  <strong className="block text-xs font-bold leading-tight text-[#08080a]">{cert.code}</strong>
+                  <span className="mt-0.5 block text-[11px] text-[#4a4d57] leading-tight">{cert.label}</span>
+                </div>
               </li>
             ))}
           </motion.ul>
@@ -278,18 +285,6 @@ export function StackedSections({ onWork, onAbout }: Actions) {
               </motion.li>
             ))}
           </ul>
-
-          <motion.div {...reveal(0.24)}>
-            <motion.button
-              type="button"
-              whileTap={reduced ? undefined : { scale: 0.97 }}
-              className={button}
-              onClick={onWork}
-            >
-              <span>Explore Our Work</span>
-              <span aria-hidden="true">→</span>
-            </motion.button>
-          </motion.div>
         </div>
       </section>
 
@@ -384,7 +379,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
 
         {/* Responsive Industry Selector with shared-element active highlight */}
         <div
-          className="relative z-10 mx-auto mt-6 grid max-w-md grid-cols-2 min-[380px]:grid-cols-3 gap-2 sm:gap-2.5"
+          className="relative z-10 mx-auto mt-6 grid max-w-md sm:max-w-2xl grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"
           role="tablist"
           aria-label="Industries we serve"
         >

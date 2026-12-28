@@ -42,7 +42,7 @@ export const PortraitHero = forwardRef<HTMLDivElement, Actions>(function Portrai
   );
 });
 
-export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function PortraitAbout({ onWork }, ref) {
+export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function PortraitAbout(_, ref) {
   return (
     <Layer ref={ref}>
       <div data-scene-text className="absolute inset-x-0 top-0 px-4 sm:px-5 pt-[2svh]">
@@ -50,18 +50,27 @@ export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function Portra
         <h2 className="mt-2 font-bold leading-[1.06] tracking-[-0.03em]" style={{ fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif', fontSize: 'clamp(1.6rem, min(7.6vw, 4.3svh), 3.1rem)' }}>
           {ABOUT_COPY.headline[0]} <span className="block text-[#B81020]">{ABOUT_COPY.headline[1]}</span>
         </h2>
-        <p className="mt-2 max-w-xl text-[#23252c]" style={{ fontSize: 'clamp(13.5px, 1.9svh, 16.5px)', lineHeight: 1.55 }}>
-          {ABOUT_COPY.description.join(' ')}
-        </p>
-        <ul className="mt-3 grid max-w-xl grid-cols-3 divide-x divide-[#A574C8]/40 rounded-xl border border-white/80 bg-white/65 py-2 text-center backdrop-blur-sm">
-          {ABOUT_COPY.certifications.map(([code, label]) => (
-            <li key={code} className="px-1.5">
-              <strong className="block text-[11.5px] sm:text-[12px] text-[#08080a]">{code}</strong>
-              <span className="block text-[10px] leading-snug text-[#3d404a]">{label}</span>
+        <div className="mt-2.5 max-w-xl space-y-2 text-[#23252c]" style={{ fontSize: 'clamp(13.5px, 1.9svh, 16.5px)', lineHeight: 1.55 }}>
+          {ABOUT_COPY.description.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
+        <ul className="mt-3.5 grid max-w-xl grid-cols-3 gap-2">
+          {ABOUT_COPY.certifications.map((cert) => (
+            <li
+              key={cert.code}
+              className="flex flex-col items-center rounded-xl border border-[#A574C8]/35 bg-white/85 px-1.5 py-2 text-center shadow-[0_8px_18px_-14px_rgba(80,40,112,0.3)] backdrop-blur-sm"
+            >
+              <img
+                src={cert.image}
+                alt={cert.code}
+                className="h-14 w-14 sm:h-16 sm:w-16 object-contain"
+              />
+              <strong className="mt-1.5 block text-[10px] sm:text-[11px] font-bold leading-tight text-[#08080a]">{cert.code}</strong>
+              <span className="mt-0.5 block text-[9px] sm:text-[10px] leading-tight text-[#3d404a]">{cert.label}</span>
             </li>
           ))}
         </ul>
-        <button type="button" onClick={onWork} className={`${primary} mt-3`}>Explore Our Work <span aria-hidden="true">→</span></button>
       </div>
     </Layer>
   );

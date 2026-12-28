@@ -19,9 +19,7 @@ type ProductCategory =
   | 'Mining'
   | 'FMCG'
   | 'Security Guard'
-  | 'Facility Management'
-  | 'Agriculture'
-  | 'Logistics';
+  | 'Facility Management';
 
 interface ProductCardItem {
   id: string;
@@ -233,32 +231,6 @@ const PRODUCT_CARDS: ProductCardItem[] = [
       'Shift handover & incident logbooks',
     ],
   },
-  {
-    id: 'agriculture-ops',
-    category: 'Agriculture',
-    eyebrow: 'AGRICULTURE',
-    title: 'AgriField & Supply',
-    tagline: 'Field officer visits, crop inspection forms & farmer outreach.',
-    image: '/assets/projects/agriculture.jpg',
-    bullets: [
-      'Custom crop & soil data collection forms',
-      'Offline field visit logging in rural zones',
-      'Route planning & expense claim submission',
-    ],
-  },
-  {
-    id: 'logistics-ops',
-    category: 'Logistics',
-    eyebrow: 'LOGISTICS & FLEET',
-    title: 'JSG Smile & Dispatch',
-    tagline: 'End-to-end fleet dispatch, delivery verification & route telemetry.',
-    image: '/assets/projects/jsgsmile-live.jpg',
-    bullets: [
-      'Real-time route tracking & proof of delivery',
-      'Multi-hub inventory & dispatch coordination',
-      'Automated WhatsApp & SMS status updates',
-    ],
-  },
 ];
 
 const CATEGORIES: ProductCategory[] = [
@@ -269,8 +241,6 @@ const CATEGORIES: ProductCategory[] = [
   'FMCG',
   'Security Guard',
   'Facility Management',
-  'Agriculture',
-  'Logistics',
 ];
 
 export function ProductsPage({ onNavigate }: ProductsPageProps) {
@@ -437,32 +407,6 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             ))}
           </AnimatePresence>
         </motion.div>
-      </section>
-
-      {/* Bottom Demo CTA */}
-      <section className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="rounded-3xl bg-gradient-to-br from-white/95 via-[#F6F0FC]/95 to-[#EDE2F7]/95 p-8 sm:p-12 text-[#1b0e28] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#A574C8]/45 shadow-[0_24px_60px_-20px_rgba(80,40,112,0.18)] backdrop-blur-md">
-          <div className="space-y-2 max-w-2xl">
-            <p className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-[#B81020]">
-              Enterprise Deployment
-            </p>
-            <h2 className="font-jakarta text-2xl sm:text-3xl font-bold tracking-tight text-[#1b0e28]">
-              Ready to see our platforms in action?
-            </h2>
-            <p className="text-sm text-[#4a4158] leading-relaxed">
-              Schedule a tailored walkthrough of VanRakshak, FieldPulse, PugArch EMS, or FacilityOps with our
-              engineering team.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('contact')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] hover:brightness-110 text-white text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-[0_14px_28px_-10px_rgba(80,40,112,0.45)]"
-          >
-            <span>Request a Demo</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </div>
       </section>
       {/* Product Information Modal (portaled to body so transforms never offset fixed centering) */}
       {selectedProduct && typeof document !== 'undefined' && createPortal(

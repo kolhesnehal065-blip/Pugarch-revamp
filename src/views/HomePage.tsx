@@ -121,7 +121,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
         </SmoothReveal>
 
         {/* Client Logo Marquee */}
-        <div className="relative w-full pt-4 pb-6 overflow-hidden">
+        <div className="relative w-full pt-4 pb-2 overflow-hidden">
           <div className="marquee-wrapper relative z-10 w-full overflow-hidden py-4">
             <div
               className="marquee-track-left flex items-center hover:[animation-play-state:paused]"

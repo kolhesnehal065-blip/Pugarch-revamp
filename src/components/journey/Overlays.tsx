@@ -9,7 +9,6 @@ import {
   type IndustryIconKey,
   type IndustryKey,
   type PrototypeKey,
-  getPortalsForIndustry,
 } from '../../data/pugarchData';
 
 export const DISPLAY_FONT = 'var(--font-journey-display), "Archivo", system-ui, sans-serif';
@@ -151,79 +150,164 @@ export const HeroCopy = forwardRef<HTMLDivElement, Actions>(function HeroCopy({ 
   );
 });
 
-export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy({ onWork }, ref) {
+export const AboutCopy = forwardRef<HTMLDivElement, Actions>(function AboutCopy(_, ref) {
   const [first, second] = ABOUT_COPY.headline;
   return (
     <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
       <div
-        style={at(40, 213, {
-          height: 32,
-          padding: '0 18px',
-          boxSizing: 'border-box',
-          borderRadius: 999,
-          border: '1px solid rgba(165, 116, 200, 0.5)',
-          background: 'rgba(247, 243, 245, 0.55)',
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          font: `600 13px ${BODY_FONT}`,
-          letterSpacing: '0.02em',
-          whiteSpace: 'nowrap',
-          color: '#502870',
+        style={at(40, 172, {
+          width: 616,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
         })}
       >
-        <span aria-hidden="true" style={{ color: '#B81020', marginRight: 8 }}>
-        ✦
-        </span>
-        {ABOUT_COPY.eyebrow}
-      </div>
-      <div aria-hidden="true" style={at(232, 228, { width: 178, height: 1, background: 'linear-gradient(90deg, rgba(188,166,255,0.6), transparent)' })} />
-      <h2
-        style={at(40, 272, {
-          margin: 0,
-          fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
-          fontSize: 54,
-          fontWeight: 700,
-          lineHeight: 1.06,
-          letterSpacing: '-0.03em',
-          color: INK,
-        })}
-      >
-        <span style={{ display: 'block' }}>{first}</span>
-        <span style={{ display: 'block', color: '#B81020' }}>{second}</span>
-      </h2>
-
-      <Paragraph
-        x={40}
-        y={414}
-        lines={ABOUT_COPY.description}
-        size={18}
-        line={26}
-        centre={false}
-        width={620}
-      />
-      {ABOUT_COPY.certifications.map(([code, label], i) => (
-        <div
-          key={code}
-          style={at([115, 312, 513][i], 668, {
-            transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap', color: INK,
-          })}
-        >
-          <svg width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-            <path d="M17 2l14 5v11c0 9-6 15-14 18C9 33 3 27 3 18V7z" />
-            <path d="M11 19l4 4 8-8" />
-          </svg>
-          <div style={{ font: `700 19px/24px ${BODY_FONT}`, marginTop: 2 }}>{code}</div>
-          <div style={{ font: `400 14px/18px ${BODY_FONT}` }}>{label}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, width: '100%' }}>
+          <div
+            style={{
+              height: 32,
+              padding: '0 18px',
+              boxSizing: 'border-box',
+              borderRadius: 999,
+              border: '1px solid rgba(165, 116, 200, 0.5)',
+              background: 'rgba(247, 243, 245, 0.55)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              font: `600 13px ${BODY_FONT}`,
+              letterSpacing: '0.02em',
+              whiteSpace: 'nowrap',
+              color: '#502870',
+              flexShrink: 0,
+            }}
+          >
+            <span aria-hidden="true" style={{ color: '#B81020', marginRight: 8 }}>
+              ✦
+            </span>
+            {ABOUT_COPY.eyebrow}
+          </div>
+          <div
+            aria-hidden="true"
+            style={{
+              width: 178,
+              height: 1,
+              background: 'linear-gradient(90deg, rgba(165,116,200,0.55), transparent)',
+            }}
+          />
         </div>
-      ))}
-      {[213, 411].map((x) => (
-        <div key={x} aria-hidden="true" style={at(x, 670, { width: 1, height: 87, background: 'rgba(165, 116, 200, 0.45)' })} />
-      ))}
-      <button type="button" onClick={onWork} style={at(41, 774, { ...pillButton, width: 182, height: 45 })}>
-        Explore Our Work <span aria-hidden="true">→</span>
-      </button>
-      <ScrollCue x={41} y={856} side />
+
+        <h2
+          style={{
+            margin: '22px 0 0',
+            fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
+            fontSize: 54,
+            fontWeight: 700,
+            lineHeight: 1.06,
+            letterSpacing: '-0.03em',
+            color: INK,
+          }}
+        >
+          <span style={{ display: 'block' }}>{first}</span>
+          <span style={{ display: 'block', color: '#B81020' }}>{second}</span>
+        </h2>
+
+        <div
+          style={{
+            marginTop: 24,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+            maxWidth: 590,
+          }}
+        >
+          {ABOUT_COPY.description.map((paragraph, i) => (
+            <p
+              key={i}
+              style={{
+                margin: 0,
+                font: `400 17px/26px ${BODY_FONT}`,
+                color: '#17181c',
+                textAlign: 'left',
+              }}
+            >
+              {paragraph.split(/(ISO-aligned)/).map((part, j) =>
+                part === 'ISO-aligned' ? (
+                  <span key={j} style={{ whiteSpace: 'nowrap' }}>{part}</span>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
+          ))}
+        </div>
+
+        <div
+          style={{
+            marginTop: 26,
+            width: '100%',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+            gap: 12,
+            alignItems: 'stretch',
+          }}
+        >
+          {ABOUT_COPY.certifications.map((cert) => (
+            <div
+              key={cert.code}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                padding: '10px 10px 13px',
+                borderRadius: 16,
+                border: '1px solid rgba(165, 116, 200, 0.38)',
+                background: 'rgba(255, 255, 255, 0.92)',
+                boxShadow: '0 12px 28px -16px rgba(80, 40, 112, 0.3)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+              }}
+            >
+              <img
+                src={cert.image}
+                alt={cert.code}
+                width={92}
+                height={92}
+                style={{
+                  display: 'block',
+                  width: 92,
+                  height: 92,
+                  objectFit: 'contain',
+                  flexShrink: 0,
+                }}
+              />
+              <div
+                style={{
+                  font: `700 13.5px/17px ${BODY_FONT}`,
+                  color: INK,
+                  marginTop: 6,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {cert.code}
+              </div>
+              <div
+                style={{
+                  font: `400 11.5px/15px ${BODY_FONT}`,
+                  color: '#4a4d57',
+                  marginTop: 2,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {cert.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ScrollCue x={40} y={848} side />
     </div>
   );
 });
@@ -325,14 +409,12 @@ export interface WorkCopyProps extends Actions {
   onSelectIndustry: (id: IndustryKey) => void;
 }
 
-/** Scene 4 overlay inside the 1672 x 875 Three.js stage: Minimalist, aesthetic, animated 3x3 sector grid. */
+/** Scene 4 overlay inside the 1672 x 875 Three.js stage: Balanced 4x2 sector grid matching the portal theme. */
 export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkCopy(
   { selectedIndustry, onSelectIndustry, onWork },
   ref,
 ) {
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
-  const portals = getPortalsForIndustry(selectedIndustry);
-  const leadPortal = portals[0];
 
   return (
     <div
@@ -341,7 +423,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
       style={{
         position: 'absolute',
         inset: 0,
-        padding: 'clamp(1rem, 2.5vh, 2.5rem) clamp(1.5rem, 4.5vw, 5rem)',
+        padding: 'clamp(1rem, 2.2vh, 2.25rem) clamp(1.5rem, 4.5vw, 5rem)',
         boxSizing: 'border-box',
       }}
     >
@@ -359,15 +441,15 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           50% { transform: translateY(-2.5px) scale(1.04); }
         }
         @keyframes work-icon-ring {
-          0% { transform: scale(0.92); opacity: 0.55; }
-          70%, 100% { transform: scale(1.26); opacity: 0; }
+          0% { transform: scale(0.92); opacity: 0.5; }
+          70%, 100% { transform: scale(1.28); opacity: 0; }
         }
         @keyframes work-sparkle-pulse {
           0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
           50% { transform: scale(1.22) rotate(18deg); opacity: 0.78; }
         }
         .work-swap {
-          animation: work-swap-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: work-swap-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .work-card:hover .work-card-sheen {
           animation: work-sheen 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
@@ -376,7 +458,7 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
           animation: work-icon-float 2.8s ease-in-out infinite;
         }
         .work-icon-halo {
-          animation: work-icon-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+          animation: work-icon-ring 2.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
         .work-sparkle {
           display: inline-block;
@@ -389,12 +471,22 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
         }
       `}</style>
 
-      <div className="w-full max-w-[1440px] flex flex-col items-center">
+      <div className="w-full max-w-[1380px] flex flex-col items-center">
         {/* Header Group */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 inline-flex items-center justify-center gap-2.5 rounded-full bg-white/85 border border-[var(--lav-100)] px-5 py-2 text-[15px] uppercase tracking-[0.16em] font-semibold text-[#111315] whitespace-nowrap shadow-[0_6px_20px_-10px_rgba(75,46,131,0.14)] backdrop-blur-md">
-            <span aria-hidden="true" className="work-sparkle text-[15px] text-[var(--lav-700)]">✦</span>
-            <span>Industries</span>
+          <div className="mb-4 flex items-center justify-center gap-4">
+            <span
+              aria-hidden="true"
+              className="h-px w-20 bg-gradient-to-l from-[#A574C8]/65 to-transparent"
+            />
+            <div className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white/88 border border-[#A574C8]/45 px-5 py-1.5 text-[13.5px] uppercase tracking-[0.18em] font-semibold text-[#502870] whitespace-nowrap shadow-[0_8px_22px_-12px_rgba(80,40,112,0.22)] backdrop-blur-md">
+              <span aria-hidden="true" className="work-sparkle text-[14px] text-[#B81020]">✦</span>
+              <span>Industries</span>
+            </div>
+            <span
+              aria-hidden="true"
+              className="h-px w-20 bg-gradient-to-r from-[#A574C8]/65 to-transparent"
+            />
           </div>
 
           <h2
@@ -402,38 +494,50 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
               margin: 0,
               textAlign: 'center',
               fontFamily: 'var(--font-jakarta), "Plus Jakarta Sans", sans-serif',
-              fontSize: '78px',
+              fontSize: '74px',
               whiteSpace: 'nowrap',
             }}
-            className="font-bold tracking-[-0.04em] leading-[1.02] text-[#0F172A]"
+            className="font-bold tracking-[-0.04em] leading-[1.03] text-[#0B0C0E]"
           >
-            Industries <span className="text-[var(--lav-700)]">We Serve</span>
+            Industries{' '}
+            <span
+              className="bg-gradient-to-r from-[#502870] via-[#8F1B45] to-[#B81020] bg-clip-text text-transparent"
+            >
+              We Serve
+            </span>
           </h2>
 
-          {/* Smoothly animated capability subtitle */}
-          <p
-            key={selectedIndustry}
-            style={{ fontSize: '22px' }}
-            className="work-swap mt-4 mb-9 max-w-[64ch] leading-[1.35] text-slate-600"
-          >
-            <span className="font-semibold text-slate-900">{activeIndustry.name}</span>
-            <span className="mx-2.5 text-slate-400" aria-hidden="true">·</span>
-            <span>{activeIndustry.capability}</span>
-          </p>
+          {/* Refined capability subtitle inside a subtle frosted pill */}
+          <div className="mt-4 mb-9 inline-flex items-center justify-center gap-3 rounded-full border border-white/95 bg-white/75 px-6 py-2.5 shadow-[0_10px_28px_-16px_rgba(80,40,112,0.2)] backdrop-blur-md min-h-[46px]">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] shrink-0"
+            />
+            <p
+              key={selectedIndustry}
+              style={{ fontSize: '18.5px' }}
+              className="work-swap m-0 leading-none text-[#3F434D] whitespace-nowrap"
+            >
+              <span className="font-semibold text-[#111315]">{activeIndustry.name}</span>
+              <span className="mx-2.5 text-[#A574C8]" aria-hidden="true">·</span>
+              <span>{activeIndustry.capability}</span>
+            </p>
+          </div>
         </div>
 
-        {/* Clean, airy 3x3 Industries Grid */}
+        {/* Balanced 4x2 Bento Industries Grid (zero orphan slot, equal tile height, no hover arrows) */}
         <div
           role="tablist"
           aria-label="Industries we serve"
-          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
           style={{
-            gap: '22px',
+            gap: '20px',
             pointerEvents: 'auto',
           }}
         >
           {INDUSTRIES.map((industry, idx) => {
             const isSelected = industry.id === selectedIndustry;
+            const num = String(idx + 1).padStart(2, '0');
             return (
               <button
                 key={industry.id}
@@ -443,118 +547,125 @@ export const WorkCopy = forwardRef<HTMLDivElement, WorkCopyProps>(function WorkC
                 data-work-industry-btn
                 data-idx={idx}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`work-card group relative overflow-hidden flex items-center gap-5 w-full min-h-[118px] px-7 py-6 rounded-[20px] text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lav-500)]/45 backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
-                  isSelected
-                    ? 'bg-white/95 border-[1.5px] border-[var(--lav-300)]/85 shadow-[0_24px_48px_-16px_rgba(75,46,131,0.2),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1'
-                    : 'bg-white/80 border border-[var(--lav-100)]/65 shadow-[0_6px_18px_-8px_rgba(17,19,21,0.08)] hover:bg-white/95 hover:border-[var(--lav-300)]/70 hover:shadow-[0_18px_36px_-14px_rgba(75,46,131,0.16)] hover:-translate-y-1'
-                }`}
+                className="group w-full h-full text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E0506A]/55 rounded-[22px] bg-transparent border-0 p-0"
               >
-                {/* Hover sheen sweep */}
-                <span
-                  aria-hidden="true"
-                  className="work-card-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[140%] bg-gradient-to-r from-transparent via-white/75 to-transparent"
-                />
-
-                {/* Animated bottom hairline indicator */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-0 left-7 right-7 h-[2px] origin-center rounded-full bg-gradient-to-r from-transparent via-[var(--lav-700)]/85 to-transparent transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-50'
-                  }`}
-                />
-
-                {/* Animated Icon Tile */}
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: 60,
-                    height: 60,
-                    borderRadius: 15,
-                    display: 'grid',
-                    placeItems: 'center',
-                    flexShrink: 0,
-                  }}
-                  className={`relative z-10 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-6 ${
+                <div
+                  className={`work-card relative overflow-hidden flex flex-col justify-start w-full h-full min-h-[192px] p-6 rounded-[22px] backdrop-blur-xl transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
                     isSelected
-                      ? 'bg-gradient-to-br from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-[0_12px_26px_-8px_rgba(75,46,131,0.52)] work-icon-active'
-                      : 'bg-[var(--lav-100)]/70 text-[var(--lav-900)] group-hover:bg-[var(--lav-700)] group-hover:text-white'
+                      ? 'bg-white/95 border-[1.5px] border-[#A574C8]/85 shadow-[0_26px_52px_-20px_rgba(80,40,112,0.28),0_10px_24px_-12px_rgba(184,16,32,0.14),inset_0_1px_0_rgba(255,255,255,1)] -translate-y-1.5'
+                      : 'bg-white/82 border border-white/95 ring-1 ring-[#A574C8]/20 shadow-[0_10px_26px_-14px_rgba(17,19,21,0.1)] hover:bg-white/95 hover:border-[#A574C8]/65 hover:ring-[#A574C8]/35 hover:shadow-[0_20px_40px_-16px_rgba(80,40,112,0.2)] hover:-translate-y-1.5'
                   }`}
                 >
-                  {isSelected && (
+                  {/* Soft ambient top-right radial glow on active tile */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full blur-2xl transition-opacity duration-500 ${
+                      isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-65'
+                    }`}
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(224,80,106,0.2) 0%, rgba(165,116,200,0.12) 55%, transparent 75%)',
+                    }}
+                  />
+
+                  {/* Hover sheen sweep */}
+                  <span
+                    aria-hidden="true"
+                    className="work-card-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 -translate-x-[140%] bg-gradient-to-r from-transparent via-white/75 to-transparent"
+                  />
+
+                  {/* Animated bottom gradient hairline indicator */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute bottom-0 left-6 right-6 h-[2.5px] origin-center rounded-full bg-gradient-to-r from-[#502870] via-[#E0506A] to-[#B81020] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isSelected ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-60 group-hover:opacity-45'
+                    }`}
+                  />
+
+                  {/* Top Row: Icon Tile + Index Badge */}
+                  <div className="relative z-10 flex items-start justify-between w-full">
                     <span
                       aria-hidden="true"
-                      className="work-icon-halo pointer-events-none absolute inset-0 rounded-[15px] border-2 border-[var(--lav-500)]/60"
-                    />
-                  )}
-                  <svg
-                    width="28"
-                    height="28"
-                    viewBox="0 0 32 32"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="relative z-10 transition-transform duration-300 group-hover:scale-105"
-                  >
-                    {WORK_SECTOR_ICONS[industry.icon]}
-                  </svg>
-                </span>
+                      style={{
+                        width: 56,
+                        height: 56,
+                        borderRadius: 16,
+                        display: 'grid',
+                        placeItems: 'center',
+                        flexShrink: 0,
+                      }}
+                      className={`relative transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:-rotate-3 ${
+                        isSelected
+                          ? 'bg-gradient-to-br from-[#502870] via-[#7E1D4B] to-[#B81020] text-white shadow-[0_14px_28px_-10px_rgba(80,40,112,0.55)] work-icon-active'
+                          : 'bg-gradient-to-br from-[#F7F2FC] to-[#ECE1F7] border border-[#A574C8]/25 text-[#502870] group-hover:bg-gradient-to-br group-hover:from-[#502870] group-hover:to-[#B81020] group-hover:text-white group-hover:border-transparent'
+                      }`}
+                    >
+                      {isSelected && (
+                        <span
+                          aria-hidden="true"
+                          className="work-icon-halo pointer-events-none absolute inset-0 rounded-[16px] border-2 border-[#E0506A]/55"
+                        />
+                      )}
+                      <svg
+                        width="26"
+                        height="26"
+                        viewBox="0 0 32 32"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="relative z-10"
+                      >
+                        {WORK_SECTOR_ICONS[industry.icon]}
+                      </svg>
+                    </span>
 
-                {/* Text */}
-                <span className="relative z-10 flex-1 min-w-0">
-                  <span className="block text-[23px] font-bold tracking-[-0.02em] text-slate-900 leading-[1.2] truncate">
-                    {industry.name}
-                  </span>
-                  <span className="block text-[16.5px] font-normal leading-[1.35] text-slate-600 group-hover:text-slate-700 transition-colors mt-1 line-clamp-2">
-                    {industry.subtitle}
-                  </span>
-                </span>
+                    <span className="inline-flex items-center gap-1.5 pt-1">
+                      {isSelected && (
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]"
+                        />
+                      )}
+                      <span
+                        className={`font-mono text-[13px] font-semibold tracking-[0.06em] transition-colors ${
+                          isSelected ? 'text-[#B81020]' : 'text-[#A574C8]/80 group-hover:text-[#502870]'
+                        }`}
+                      >
+                        {num}
+                      </span>
+                    </span>
+                  </div>
 
-                {/* Gliding arrow */}
-                <span
-                  aria-hidden="true"
-                  className={`relative z-10 shrink-0 text-[20px] font-semibold transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isSelected
-                      ? 'text-[var(--lav-700)] translate-x-0 opacity-100'
-                      : 'text-slate-400 -translate-x-1.5 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-[var(--lav-700)]'
-                  }`}
-                >
-                  →
-                </span>
+                  {/* Bottom Text Block */}
+                  <div className="relative z-10 mt-5">
+                    <span className="block text-[21px] font-bold tracking-[-0.025em] text-[#111315] leading-[1.2]">
+                      {industry.name}
+                    </span>
+                    <span className="block text-[15px] font-normal leading-[1.42] text-[#4A4E59] mt-1.5 min-h-[2.84em]">
+                      {industry.subtitle}
+                    </span>
+                  </div>
+                </div>
               </button>
             );
           })}
         </div>
 
-        {/* Minimal centered CTA + active portal link */}
-        <div className="mt-10 flex flex-col items-center gap-4" style={{ pointerEvents: 'auto' }}>
+        {/* Centered CTA (Featured bottom line & product URL removed) */}
+        <div className="mt-11 flex flex-col items-center" style={{ pointerEvents: 'auto' }}>
           <button
             type="button"
             onClick={onWork}
             style={{ ...pillButton, height: 58, fontSize: 18 }}
-            className="group relative overflow-hidden px-9 font-semibold tracking-[0.01em] shadow-[0_14px_30px_-10px_rgba(15,23,42,0.4)] hover:shadow-[0_20px_38px_-10px_rgba(15,23,42,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="group relative overflow-hidden px-10 font-semibold tracking-[0.01em] shadow-[0_16px_34px_-12px_rgba(80,40,112,0.5)] hover:shadow-[0_22px_42px_-12px_rgba(184,16,32,0.45)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             Explore All Work{' '}
             <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
               →
             </span>
           </button>
-
-          {leadPortal && (
-            <a
-              key={`${selectedIndustry}-${leadPortal.id}`}
-              href={leadPortal.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="work-swap inline-flex items-center gap-2 text-[15.5px] font-medium text-slate-600 hover:text-[var(--lav-700)] transition-colors"
-            >
-              <span className="h-2 w-2 rounded-full bg-[var(--lav-700)] animate-pulse" />
-              <span>Featured: {leadPortal.name}</span>
-              <span className="font-mono text-[14px] text-slate-400">({leadPortal.domain})</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
         </div>
       </div>
     </div>

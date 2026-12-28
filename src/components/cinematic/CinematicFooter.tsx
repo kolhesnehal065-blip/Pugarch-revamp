@@ -384,47 +384,7 @@ export function CinematicFooter({
 
       <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-4 pt-6 md:pb-8 md:pt-20">
 
-        {/* Enterprise CTA */}
-        <div data-ft="pill" className="will-change-transform">
-          <FloatingFooterPanel
-            floatAmplitude={3}
-            floatDelay={0.4}
-            className="block"
-          >
-            <div className="relative flex flex-col gap-2.5 overflow-hidden rounded-2xl border border-black/[0.06] bg-white/75 px-4 py-3.5 shadow-[0_24px_60px_-30px_rgba(75,46,131,0.2)] backdrop-blur-2xl md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-full md:border-[var(--lav-100)]/60 md:bg-white/62 md:px-10 md:py-4">
-              <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-5">
-                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#111315] md:gap-2 md:text-[13px] md:tracking-wide">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)] md:h-2 md:w-2" />
-                  Enterprise &amp; Contact
-                </span>
-
-                <span className="hidden h-5 w-px bg-[var(--lav-100)] md:block" />
-
-                <p className="text-[12.5px] font-medium leading-snug text-[#292d37] md:text-[14px] md:text-[#12141a]">
-                  Build mission-critical mobility, GIS, and AI platforms with us.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 md:gap-5">
-                {/* <button
-                  type="button"
-                  onClick={onJoinTeam}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-[var(--lav-900)]/25 md:gap-2 md:px-6 md:py-2.5 md:text-sm md:pointer-coarse:min-h-11"
-                >
-                  Get in Touch <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                </button> */}
-
-                <button
-                  type="button"
-                  onClick={onRequestDemo}
-                  className="inline-flex min-h-[40px] items-center gap-1 text-xs font-semibold text-[#12141a] md:min-h-0 md:gap-2 md:text-sm md:font-medium md:pointer-coarse:min-h-11"
-                >
-                  Request a Demo <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" />
-                </button>
-              </div>
-            </div>
-          </FloatingFooterPanel>
-        </div>
+       
 
         {/* Main footer glass panel */}
         <div data-ft="panel" className="mt-2.5 md:mt-4 will-change-transform">

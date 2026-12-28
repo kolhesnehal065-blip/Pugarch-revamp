@@ -13,18 +13,26 @@ export const ABOUT_COPY = {
   eyebrow: 'A New Way of Thinking',
   headline: ['A different', 'perspective.'],
   description: [
-    'Technology should do more than solve problems. It should open possibilities,',
-    'create connections and move businesses forward.',
-    'PugArch Technology Pvt. Ltd. is an IT solutions provider specializing in',
-    'website and application development, technology consultancy, and resource',
-    'augmentation.',
-    'Every project we ship is held to strict standards for performance, ISO-aligned',
-    'security, and long-term maintainability.',
+    'Technology should do more than solve problems. It should open possibilities, create connections and move businesses forward.',
+    'PugArch Technology Pvt. Ltd. is an IT solutions provider specializing in website and application development, technology consultancy, and resource augmentation.',
+    'Every project we ship is held to strict standards for performance, ISO-aligned security, and long-term maintainability.',
   ],
   certifications: [
-    ['ISO 9001', '20000-1 · 27001'],
-    ['Enterprise', 'GovTech Ready'],
-    ['Nagpur', 'Mumbai'],
+    {
+      code: 'ISO 9001:2015',
+      label: 'Quality Management',
+      image: '/assets/iso/iso-9001-2015.png',
+    },
+    {
+      code: 'ISO/IEC 20000-1:2018',
+      label: 'IT Service Management',
+      image: '/assets/iso/iso-20000-1-2018.png',
+    },
+    {
+      code: 'ISO/IEC 27001:2022',
+      label: 'Information Security',
+      image: '/assets/iso/iso-27001-2022.png',
+    },
   ],
 };
 
