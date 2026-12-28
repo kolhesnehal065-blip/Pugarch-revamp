@@ -107,26 +107,26 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
         @keyframes pj-float-l { 0%,100% { transform: perspective(700px) rotateY(8deg) rotate(-0.8deg) translateY(0); } 50% { transform: perspective(700px) rotateY(5deg) rotate(0.3deg) translateY(-6px); } }
         @keyframes pj-float-r { 0%,100% { transform: perspective(700px) rotateY(-8deg) rotate(0.8deg) translateY(-4px); } 50% { transform: perspective(700px) rotateY(-5deg) rotate(-0.3deg) translateY(2px); } }
       `}</style>
-      <div className="flex h-full flex-col justify-start px-4 sm:px-5 pt-[clamp(16px,3.2svh,36px)] pb-[clamp(20px,4svh,44px)]">
+      <div className="flex h-full flex-col justify-center px-4 sm:px-6 py-[clamp(18px,3.5svh,40px)]">
         <div className="text-center">
           <p className={eyebrow}>• {FOUNDATION_COPY.eyebrow}</p>
-          <h2 className="mt-2 sm:mt-3 font-bold leading-[1.08] tracking-[-0.025em]" style={{ ...display, fontSize: 'clamp(1.45rem, min(7vw, 3.8svh), 2.8rem)' }}>
+          <h2 className="mt-2.5 sm:mt-3 font-bold leading-[1.08] tracking-[-0.025em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4svh), 2.9rem)' }}>
             {FOUNDATION_COPY.headline}
           </h2>
-          <p className="mx-auto mt-1.5 sm:mt-2 max-w-md text-[12px] sm:text-[13px] leading-snug text-[#23252c]">{FOUNDATION_COPY.description.join(' ')}</p>
+          <p className="mx-auto mt-2 max-w-md text-[12.5px] sm:text-[14px] leading-relaxed text-[#23252c]">{FOUNDATION_COPY.description.join(' ')}</p>
         </div>
-        <div className="mx-auto mt-[clamp(16px,3.2svh,34px)] flex w-full max-w-2xl flex-col gap-[clamp(12px,2.4svh,22px)]">
+        <div className="mx-auto mt-[clamp(24px,4.5svh,46px)] flex w-full max-w-2xl flex-col gap-[clamp(18px,3.2svh,30px)]">
           {FOUNDATION_COPY.panels.map((panel, i) => (
             <article
               key={panel.title}
-              className={`w-[92%] sm:w-[86%] max-w-md rounded-2xl border border-[#A574C8] bg-gradient-to-br from-white/88 via-[#ddd0ff]/55 to-white/82 px-3.5 py-3 sm:p-4 shadow-[0_20px_36px_-18px_rgba(75,46,131,0.36)] backdrop-blur-md ${i === 1 ? 'self-end' : 'self-start'}`}
+              className={`w-[94%] sm:w-[86%] max-w-md rounded-2xl border border-[#A574C8]/80 bg-gradient-to-br from-white/92 via-[#ECE2FB]/65 to-white/86 px-4 py-4 sm:p-5 shadow-[0_22px_40px_-18px_rgba(75,46,131,0.34)] backdrop-blur-md ${i === 1 ? 'self-end' : 'self-start'}`}
               style={{ animation: `${i === 1 ? 'pj-float-r' : 'pj-float-l'} ${7 + i}s ease-in-out ${-i * 2}s infinite` }}
             >
-              <div className="flex items-center gap-2.5 sm:gap-3">
-                <span aria-hidden="true" className="grid h-7 w-7 sm:h-8 sm:w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] text-[10.5px] sm:text-[11px] font-bold text-white">0{i + 1}</span>
-                <h3 className="text-[15px] sm:text-[17px] font-bold leading-tight">{panel.title}</h3>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#502870] to-[#B81020] text-[11px] sm:text-[12px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(80,40,112,0.5)]">0{i + 1}</span>
+                <h3 className="text-[16px] sm:text-[18px] font-bold leading-tight text-[#111315]">{panel.title}</h3>
               </div>
-              <p className="mt-1 sm:mt-1.5 text-[11.5px] sm:text-[12.5px] leading-snug text-[#15161b]">{panel.lines.join(' ')}</p>
+              <p className="mt-2 text-[12.5px] sm:text-[13.5px] leading-relaxed text-[#23252c]">{panel.lines.join(' ')}</p>
             </article>
           ))}
         </div>
@@ -142,17 +142,23 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
   return (
     <Layer ref={ref}>
-      <div className="flex h-full flex-col justify-start px-4 sm:px-5 pt-[clamp(16px,3.2svh,36px)] pb-[clamp(24px,5svh,52px)]">
+      <div className="flex h-full flex-col justify-center px-4 sm:px-6 py-[clamp(18px,3.5svh,40px)]">
         <div className="text-center">
           <p className={eyebrow}>✦ Industries</p>
-          <h2 className="mt-2 sm:mt-2.5 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4.2svh), 2.9rem)' }}>
-            Industries <span className="text-[#B81020]">We Serve</span>
+          <h2 className="mt-2.5 sm:mt-3 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.7rem, min(7.6vw, 4.2svh), 2.9rem)' }}>
+            Industries{' '}
+            <span className="bg-gradient-to-r from-[#502870] via-[#8F1B45] to-[#B81020] bg-clip-text text-transparent">
+              We Serve
+            </span>
           </h2>
-          <p key={selectedIndustry} className="mx-auto mt-1.5 sm:mt-2 line-clamp-2 min-h-[2.6em] max-w-md text-[12px] sm:text-[13px] leading-[1.45] text-slate-600 transition-opacity duration-200">
-            <span className="font-semibold text-slate-900">{activeIndustry.name}</span> · {activeIndustry.capability}
+          <p key={selectedIndustry} className="mx-auto mt-2.5 inline-flex max-w-md items-center justify-center gap-2 rounded-full border border-white/95 bg-white/80 px-3.5 py-1.5 text-[11.5px] sm:text-[12.5px] leading-snug text-[#3F434D] shadow-[0_8px_20px_-14px_rgba(80,40,112,0.25)] backdrop-blur-sm">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+            <span className="line-clamp-2 text-left">
+              <span className="font-semibold text-[#111315]">{activeIndustry.name}</span> · {activeIndustry.capability}
+            </span>
           </p>
         </div>
-        <div role="tablist" aria-label="Industries we serve" className="mx-auto mt-[clamp(16px,3svh,28px)] grid w-full max-w-md md:max-w-2xl grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+        <div role="tablist" aria-label="Industries we serve" className="mx-auto mt-[clamp(20px,3.5svh,34px)] grid w-full max-w-md md:max-w-2xl grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
           {INDUSTRIES.map((industry) => {
             const on = industry.id === selectedIndustry;
             return (
@@ -162,21 +168,36 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
                 role="tab"
                 aria-selected={on}
                 onClick={() => onSelectIndustry(industry.id)}
-                className={`flex min-h-[60px] sm:min-h-[clamp(68px,9svh,86px)] flex-col items-center justify-center gap-1 sm:gap-1.5 rounded-2xl border px-1.5 py-2 sm:px-2 sm:py-2.5 text-center text-[10.5px] sm:text-[11.5px] font-semibold leading-tight break-words transition-all duration-200 active:scale-[0.96] cursor-pointer ${
+                className={`relative overflow-hidden flex min-h-[82px] sm:min-h-[96px] flex-col items-center justify-center gap-2 rounded-2xl border px-2 py-3 text-center text-[11.5px] sm:text-[12.5px] font-semibold leading-tight break-words backdrop-blur-md transition-all duration-200 active:scale-[0.96] cursor-pointer ${
                   on
-                    ? '-translate-y-0.5 border-[#502870] bg-[#502870] text-white shadow-[0_14px_26px_-12px_rgba(75,46,131,0.55)]'
-                    : 'border-white/95 bg-white/92 text-slate-900 shadow-[0_8px_20px_-14px_rgba(24,26,34,0.22)] hover:bg-white'
+                    ? '-translate-y-0.5 border-[#A574C8]/85 bg-white/95 text-[#111315] shadow-[0_16px_30px_-14px_rgba(80,40,112,0.34)]'
+                    : 'border-white/95 bg-white/85 text-[#23252c] ring-1 ring-[#A574C8]/18 shadow-[0_8px_20px_-14px_rgba(24,26,34,0.18)]'
                 }`}
               >
-                <svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true" className="shrink-0 sm:h-5 sm:w-5">
-                  {WORK_SECTOR_ICONS[industry.icon]}
-                </svg>
+                {on && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 inset-x-4 h-[2.5px] rounded-full bg-gradient-to-r from-[#502870] via-[#E0506A] to-[#B81020]"
+                  />
+                )}
+                <span
+                  aria-hidden="true"
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition-colors ${
+                    on
+                      ? 'bg-gradient-to-br from-[#502870] via-[#7E1D4B] to-[#B81020] text-white shadow-[0_8px_18px_-8px_rgba(80,40,112,0.5)]'
+                      : 'bg-gradient-to-br from-[#F7F2FC] to-[#ECE1F7] text-[#502870]'
+                  }`}
+                >
+                  <svg width="19" height="19" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {WORK_SECTOR_ICONS[industry.icon]}
+                  </svg>
+                </span>
                 <span>{industry.name}</span>
               </button>
             );
           })}
         </div>
-        <button type="button" onClick={onWork} className={`${primary} mx-auto mt-[clamp(18px,3.2svh,32px)] self-center`}>Explore All Work <span aria-hidden="true">→</span></button>
+        <button type="button" onClick={onWork} className={`${primary} mx-auto mt-[clamp(22px,3.8svh,36px)] self-center px-6`}>Explore All Work <span aria-hidden="true">→</span></button>
       </div>
     </Layer>
   );

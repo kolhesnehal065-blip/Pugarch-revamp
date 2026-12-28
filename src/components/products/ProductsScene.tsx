@@ -314,11 +314,13 @@ function Island({ index, width, progress, anchors, children }: { index: number; 
     const unit = (size.width / PORTRAIT_W) * 100;
     const px = anchor ? (anchor[0] - size.width / 2) / unit : home[0];
     const py = anchor ? (size.height / 2 - anchor[1]) / unit : home[1];
-    g.scale.setScalar(anchor ? 0.88 : 1);
+    // Slightly tighter scale on portrait so each island sits cleanly inside its 2x2 slot without clipping.
+    const portraitScale = index === 3 ? 0.68 : 0.78;
+    g.scale.setScalar(anchor ? portraitScale : 1);
     const rest = 1 - enter;
     const t = clock.elapsedTime;
     const side = px < 0 ? -1 : 1;
-    g.position.set(px + side * rest * 5, py - rest * 3 + Math.sin(t * 0.8 + index * 1.7) * 0.06, -rest * 8);
+    g.position.set(px + side * rest * (anchor ? 2.5 : 5), py - rest * (anchor ? 1.8 : 3) + Math.sin(t * 0.8 + index * 1.7) * 0.05, -rest * (anchor ? 4 : 8));
     g.rotation.set(0.3, rest * side * -1.8 + Math.sin(t * 0.3 + index) * 0.07, 0);
     if (pinRef.current) pinRef.current.position.y = 1.05 + Math.sin(t * 2) * 0.08;
   });
@@ -362,7 +364,7 @@ function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) 
     const spot = anchors?.current[4];
     const x = spot ? (spot[0] - size.width / 2) / ((size.width / PORTRAIT_W) * 100) : home[0];
     const y = spot ? (size.height / 2 - spot[1]) / ((size.width / PORTRAIT_W) * 100) : home[1];
-    const shrink = spot ? 0.6 : 1;
+    const shrink = spot ? 0.46 : 1;
     ref.current.position.set(x, y + Math.sin(clock.elapsedTime) * 0.08, 0);
     if (rings.current) {
       const base = world(845, 482, -0.5);

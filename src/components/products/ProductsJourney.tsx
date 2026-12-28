@@ -109,6 +109,40 @@ export function ProductsJourney({ onNavigate }: Props) {
     return () => window.clearTimeout(timer);
   }, [cinematic, sceneMounted]);
 
+  // Portrait: measure every [data-p-slot] so each 3D island stands cleanly right above its own card.
+  useEffect(() => {
+    const el = stage.current;
+    if (!portrait || !el) {
+      anchors.current = [];
+      return;
+    }
+    const measure = () => {
+      const stageRect = el.getBoundingClientRect();
+      if (!stageRect.width || !stageRect.height) return;
+      const slots = Array.from(el.querySelectorAll<HTMLElement>('[data-p-slot]'));
+      const pts: [number, number][] = slots.map((slot) => {
+        const r = slot.getBoundingClientRect();
+        return [
+          r.left - stageRect.left + r.width / 2,
+          r.top - stageRect.top + r.height * 0.74,
+        ];
+      });
+      if (pts.length === 4) {
+        const midY = (pts[0][1] + pts[2][1]) / 2 + 34;
+        pts.push([stageRect.width / 2, midY]);
+      }
+      anchors.current = pts;
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    el.querySelectorAll<HTMLElement>('[data-p-slot]').forEach((s) => ro.observe(s));
+    const raf = requestAnimationFrame(measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [portrait, cinematic]);
+
   useEffect(() => {
     const el = stage.current;
     const root = track.current;
@@ -141,19 +175,25 @@ export function ProductsJourney({ onNavigate }: Props) {
       // The heading arrives smoothly as the section enters view, before the stage sticks.
       gsap.fromTo(
         '[data-p-head]',
-        { y: 40, opacity: 0 },
+        { y: portrait ? 24 : 40, opacity: portrait ? 0.25 : 0 },
         {
           y: 0,
           opacity: 1,
-          stagger: 0.06,
+          stagger: 0.05,
           ease: 'power2.out',
-          scrollTrigger: { trigger: root, start: 'top 90%', end: `top top+=${HEADER}`, scrub: 0.35, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.35, invalidateOnRefresh: true },
         },
       );
-      // Front-load all 4 cards with a crisp stagger so everything settles in reliably right away.
+      // Settle all 4 cards quickly so every card stays crisp and legible across the hold.
       PRODUCTS.forEach((_, i) => {
-        const at = 0.04 + i * 0.06;
-        tl.fromTo(`[data-p-card="${i}"]`, { y: 44, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.18 }, at);
+        const at = portrait ? i * 0.025 : 0.04 + i * 0.06;
+        const dur = portrait ? 0.12 : 0.18;
+        tl.fromTo(
+          `[data-p-card="${i}"]`,
+          { y: portrait ? 20 : 44, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: dur },
+          at,
+        );
       });
       progress.current = tl.progress();
     }, root);
@@ -224,13 +264,13 @@ export function ProductsJourney({ onNavigate }: Props) {
         }}
       />
       {portrait ? (
-        <div ref={track} className="relative" style={{ height: '220svh' }}>
-          <div ref={stage} className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
+        <div ref={track} className="relative" style={{ height: '210svh' }}>
+          <div ref={stage} className="sticky top-[65px] flex h-[calc(100dvh-65px)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
             {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
-            <div className="relative px-5 pt-[2svh] text-center [&_h2]:!text-[clamp(1.5rem,7vw,2.6rem)] [&_h2+p]:!mt-2 [&_h2+p]:!text-[13px] [&_h2+p]:!leading-5">
+            <div className="relative z-10 px-4 pt-4 sm:pt-5 text-center [&_h2]:!mt-2 [&_h2]:!text-[clamp(1.45rem,6.4vw,2.4rem)] [&_h2+p]:!mt-1.5 [&_h2+p]:!text-[12.5px] [&_h2+p]:!leading-[1.4]">
               {heading}
             </div>
-            <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-2.5 gap-y-2 px-3 pb-8 sm:gap-x-3 sm:pb-12">
+            <div className="relative z-10 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-x-2.5 gap-y-2 px-3 pb-18 pt-1 sm:gap-x-4 sm:gap-y-3 sm:px-5 sm:pb-20">
               {PRODUCTS.map((product, i) => (
                 <div key={product.key} className="flex min-h-0 flex-col">
                   <div data-p-slot className="min-h-0 flex-1" />
@@ -239,10 +279,22 @@ export function ProductsJourney({ onNavigate }: Props) {
                       type="button"
                       onClick={() => setSelected(product)}
                       aria-label={`${product.title.join(' ')}: view features`}
-                      className={`${glass} relative mt-2 sm:mt-3 flex min-h-[56px] w-full flex-col items-center justify-center rounded-xl px-2.5 py-2 text-center cursor-pointer active:scale-[0.97]`}
+                      className="relative flex min-h-[104px] w-full flex-col items-center justify-start rounded-2xl border border-[#A574C8]/45 bg-white/94 px-2 py-2.5 text-center shadow-[0_12px_26px_-16px_rgba(80,40,112,0.34)] backdrop-blur-md cursor-pointer transition-transform active:scale-[0.97]"
                     >
-                      <span className="block text-[12px] sm:text-[12.5px] font-bold leading-tight text-[#0b0b0f]">{product.title[0]}<br />{product.title[1]}</span>
-                      <span className="mt-1 block text-[10px] leading-tight text-[#3d3f49]">{product.tagline}</span>
+                      <span
+                        aria-hidden="true"
+                        className="mb-1.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-[#F7F2FC] to-[#ECE1F7] text-[#502870]"
+                      >
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                          <path d={ICONS[product.icon]} />
+                        </svg>
+                      </span>
+                      <span className="block text-[11px] sm:text-[13px] font-bold leading-[1.18] text-[#111315]">
+                        {product.title[0]}<br />{product.title[1]}
+                      </span>
+                      <span className="mt-1 flex min-h-[2.3em] items-start justify-center text-[9.5px] sm:text-[11px] leading-[1.18] text-[#4a4d57]">
+                        {product.tagline}
+                      </span>
                     </button>
                   </div>
                 </div>
