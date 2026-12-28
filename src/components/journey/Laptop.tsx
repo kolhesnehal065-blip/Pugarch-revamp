@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LAPTOP_BASE, LAPTOP_LID, Quad, smooth, toWorld } from './design';
 import type { JourneyState } from './journey';
-import { markTexture, softShadowTexture } from './textures';
+import { PUGARCH_LOGO_BADGE_ASPECT, pugarchLogoBadgeTexture, softShadowTexture } from './textures';
 
 /** Extruded slab whose front face lands on the given reference pixels. */
 function slab(quad: Quad, depths: number[], thickness: number, pivot: THREE.Vector3) {
@@ -26,16 +26,31 @@ function slab(quad: Quad, depths: number[], thickness: number, pivot: THREE.Vect
 export function Laptop({ journey }: { journey: MutableRefObject<JourneyState> }) {
   const ref = useRef<THREE.Group>(null);
   const shadowRef = useRef<THREE.Mesh>(null);
-  const mark = useMemo(markTexture, []);
+  const mark = useMemo(pugarchLogoBadgeTexture, []);
   const shadow = useMemo(softShadowTexture, []);
-  const { pivot, lid, base, keys } = useMemo(() => {
+  const { pivot, lid, base, keys, logoPos, logoQuat, logoW, logoH } = useMemo(() => {
     const centre = new THREE.Vector3(...toWorld(1165, 470, 0));
     const keyQuad: Quad = [[1060, 532], [1315, 468], [1232, 514], [972, 575]];
+    const lidDepths = [-0.5, -0.5, 0, 0];
+    const [a, b, c, d] = LAPTOP_LID.map(([x, y], i) => new THREE.Vector3(...toWorld(x, y, lidDepths[i])).sub(centre));
+    const faceCenter = new THREE.Vector3().add(a).add(b).add(c).add(d).multiplyScalar(0.25);
+    const xAxis = new THREE.Vector3().add(b).sub(a).add(c).sub(d).normalize();
+    const rawY = new THREE.Vector3().add(a).sub(d).add(b).sub(c).normalize();
+    const zAxis = new THREE.Vector3().crossVectors(xAxis, rawY).normalize();
+    if (zAxis.z < 0) zAxis.negate();
+    const yAxis = new THREE.Vector3().crossVectors(zAxis, xAxis).normalize();
+    const quat = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis));
+    const lidW = (a.distanceTo(b) + d.distanceTo(c)) * 0.5;
+    const width = lidW * 0.62;
     return {
       pivot: centre,
-      lid: slab(LAPTOP_LID, [-0.5, -0.5, 0, 0], 0.07, centre),
+      lid: slab(LAPTOP_LID, lidDepths, 0.07, centre),
       base: slab(LAPTOP_BASE, [0, 0, 1.1, 1.1], 0.1, centre),
       keys: slab(keyQuad, [0.1, 0.1, 0.95, 0.95], 0.005, centre),
+      logoPos: faceCenter.addScaledVector(zAxis, 0.018),
+      logoQuat: quat,
+      logoW: width,
+      logoH: width / PUGARCH_LOGO_BADGE_ASPECT,
     };
   }, []);
   useEffect(
@@ -64,7 +79,6 @@ export function Laptop({ journey }: { journey: MutableRefObject<JourneyState> })
     if (shadowRef.current) shadowRef.current.scale.setScalar(enter * (1 - Math.sin(t * 0.8) * 0.02));
   });
 
-  const logo = toWorld(1166, 412, -0.2);
   return (
     <>
       <group ref={ref} position={pivot}>
@@ -77,8 +91,8 @@ export function Laptop({ journey }: { journey: MutableRefObject<JourneyState> })
         <mesh geometry={keys} position={[0, 0.012, 0.012]}>
           <meshStandardMaterial color="#251645" metalness={0.5} roughness={0.45} side={THREE.DoubleSide} />
         </mesh>
-        <mesh position={[logo[0] - pivot.x, logo[1] - pivot.y, logo[2] - pivot.z + 0.08]} rotation={[0, 0, 0.3]}>
-          <planeGeometry args={[0.66, 0.66]} />
+        <mesh position={logoPos} quaternion={logoQuat}>
+          <planeGeometry args={[logoW, logoH]} />
           <meshBasicMaterial map={mark} transparent depthWrite={false} toneMapped={false} />
         </mesh>
       </group>

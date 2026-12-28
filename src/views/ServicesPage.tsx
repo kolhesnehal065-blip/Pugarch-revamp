@@ -143,9 +143,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         </motion.div>
       </section>
 
-      {/* 2. What We Offer — 2x2 Core Services Grid */}
-      <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
+      {/* 2. What We Offer — 4-Column Core Services Grid */}
+      <section className="py-12 sm:py-16 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2.5">
           <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B81020]">
             What We Offer
           </div>
@@ -158,53 +158,98 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </p>
         </div>
 
-        <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
           {SERVICES_LIST.slice(0, 4).map((svc, idx) => {
             const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
             return (
-              <div
+              <motion.button
                 key={svc.index}
+                type="button"
                 onClick={() => setSelectedService(svc)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedService(svc);
-                  }
-                }}
-                className="shrink-0 w-[85vw] sm:w-[360px] lg:w-[380px] snap-start group relative bg-white border border-[#E9DCEB] rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_8px_30px_-12px_rgba(80,40,112,0.1)] hover:shadow-[0_18px_40px_-14px_rgba(80,40,112,0.2)] hover:border-[#A574C8] transition-all cursor-pointer overflow-hidden"
+                initial={reduced ? undefined : { opacity: 0, y: 20 }}
+                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative h-full w-full text-left bg-white border border-[#E6DAE9] rounded-2xl p-5 xl:p-6 flex flex-col shadow-[0_1px_2px_rgba(27,14,40,0.04),0_12px_30px_-14px_rgba(80,40,112,0.12)] hover:shadow-[0_4px_12px_rgba(27,14,40,0.05),0_22px_44px_-16px_rgba(80,40,112,0.22)] hover:border-[#A574C8]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#502870] focus-visible:ring-offset-2 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden"
               >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#502870]/10 to-[#B81020]/10 border border-[#E9DCEB] text-[#502870] flex items-center justify-center mb-5">
+                {/* Subtle hover ambient glow */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-[#A574C8]/20 to-[#E0506A]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                {/* Top row: Icon + Index & Category */}
+                <div className="relative z-10 flex items-start justify-between gap-3 mb-5">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#502870]/10 via-[#A574C8]/10 to-[#B81020]/10 border border-[#E6DAE9] text-[#502870] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:from-[#502870] group-hover:via-[#7E1B55] group-hover:to-[#B81020] group-hover:text-white group-hover:border-transparent group-hover:shadow-[0_8px_18px_-8px_rgba(80,40,112,0.55)]">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-[#1b0e28] group-hover:text-[#502870] transition-colors mb-2.5">
-                    {svc.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#3F434D] leading-relaxed mb-4">
-                    {svc.description}
-                  </p>
-
-                  <ul className="space-y-1.5 text-xs text-[#3B2A30] mb-5">
-                    {svc.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#B81020] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="flex flex-col items-end pt-0.5 min-w-0">
+                    <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#B81020]/85 tabular-nums">
+                      {svc.index}
+                    </span>
+                    <span className="text-[10.5px] font-medium text-[#6B5B73] text-right leading-tight mt-0.5 truncate max-w-full">
+                      {svc.category}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="pt-3 flex items-center justify-between text-xs font-mono text-[#7A686E]">
-                  <span className="truncate">{svc.tags.join(' · ')}</span>
-                  <span className="text-[#B81020] font-semibold shrink-0">Details →</span>
+                {/* Title & Description */}
+                <div className="relative z-10">
+                  <h3 className="font-display font-bold text-[17px] xl:text-[18px] leading-[1.28] tracking-[-0.015em] text-[#1b0e28] group-hover:text-[#502870] transition-colors mb-2.5 [text-wrap:balance]">
+                    {svc.title}
+                  </h3>
+                  <p className="text-[13px] text-[#4A4E59] leading-[1.6]">
+                    {svc.description}
+                  </p>
+                </div>
+
+                {/* Deliverables */}
+                <ul className="relative z-10 mt-5 pt-4 border-t border-[#F1E8F4] space-y-2.5 text-[12.5px] text-[#2F2138]">
+                  {svc.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 leading-[1.4]">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#B81020]/10 text-[#B81020]"
+                      >
+                        <Check className="h-2.5 w-2.5 stroke-[3]" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Spacer keeps tags & CTA aligned evenly across all 4 cards */}
+                <div className="relative z-10 mt-auto pt-5 flex flex-col gap-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {svc.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-md border border-[#EAE0EE] bg-[#FBF8FC] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#5A4866] whitespace-nowrap"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="pt-3.5 border-t border-[#F1E8F4] flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#502870] group-hover:text-[#B81020] transition-colors">
+                      Explore Details
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F0F8] text-[#502870] transition-all duration-300 group-hover:bg-[#B81020] group-hover:text-white group-hover:translate-x-0.5"
+                    >
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
                 </div>
 
                 {/* Bottom accent bar matching PugArch logo gradient */}
-                <div className="absolute bottom-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
-              </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A] opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                />
+              </motion.button>
             );
           })}
         </div>

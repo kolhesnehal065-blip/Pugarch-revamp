@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { CAMERA_D, smooth, toWorld } from '../journey/design';
 import { fragmentShader, vertexShader } from '../journey/Ribbons';
+import { PUGARCH_LOGO_ASPECT, pugarchLogoTexture } from '../journey/textures';
 import { PRODUCTS } from './data';
 
 type Progress = MutableRefObject<number>;
@@ -342,31 +343,23 @@ function Island({ index, width, progress, anchors, children }: { index: number; 
   );
 }
 
-/** The extruded PugArch mark in the centre. */
+/** The real PugArch logo floating in the centre with crisp 3D depth slices. */
 function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) {
   const ref = useRef<THREE.Group>(null);
-  const geometry = useMemo(() => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-0.5, 0.58);
-    shape.lineTo(0.22, 0.58);
-    shape.quadraticCurveTo(0.56, 0.56, 0.56, 0.22);
-    shape.quadraticCurveTo(0.55, -0.12, 0.16, -0.14);
-    shape.lineTo(-0.02, -0.14);
-    shape.lineTo(-0.02, 0.1);
-    shape.lineTo(0.18, 0.12);
-    shape.quadraticCurveTo(0.3, 0.14, 0.3, 0.23);
-    shape.quadraticCurveTo(0.3, 0.33, 0.18, 0.34);
-    shape.lineTo(-0.24, 0.34);
-    shape.lineTo(-0.24, -0.6);
-    shape.lineTo(-0.5, -0.46);
-    shape.closePath();
-    const g = new THREE.ExtrudeGeometry(shape, { depth: 0.24, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.04, bevelSegments: 3 });
-    g.center();
-    return g;
-  }, []);
-  useEffect(() => () => geometry.dispose(), [geometry]);
+  const logoTex = useMemo(() => pugarchLogoTexture(), []);
+  const coreTex = useMemo(() => pugarchLogoTexture('#d6d4e2'), []);
+  useEffect(
+    () => () => {
+      logoTex.dispose();
+      coreTex.dispose();
+    },
+    [logoTex, coreTex],
+  );
   const home = world(845, 412);
   const rings = useRef<THREE.Group>(null);
+  const logoW = 2.45;
+  const logoH = logoW / PUGARCH_LOGO_ASPECT;
+  const coreSlices = [-0.048, -0.032, -0.016, 0, 0.016, 0.032, 0.048];
   useFrame(({ clock, size }) => {
     if (!ref.current) return;
     const enter = smooth(0, 0.18, progress.current);
@@ -375,20 +368,33 @@ function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) 
     const unit = Math.min(size.width / PORTRAIT_W, size.height / 760) * 100;
     const x = spot ? (spot[0] - size.width / 2) / unit : home[0];
     const y = spot ? (size.height / 2 - spot[1]) / unit : home[1];
-    const shrink = spot ? 0.42 : 1;
+    const shrink = spot ? 0.48 : 1;
     ref.current.position.set(x, y + Math.sin(clock.elapsedTime) * 0.08, 0);
     if (rings.current) {
       const base = world(845, 482, -0.5);
       rings.current.position.set(x - base[0] * shrink, y - 0.7 * shrink - base[1] * shrink, 0);
       rings.current.scale.setScalar(shrink);
     }
-    ref.current.rotation.y = 0.35 + (1 - enter) * Math.PI * 2 + Math.sin(clock.elapsedTime * 0.5) * 0.25;
+    ref.current.rotation.y = 0.22 + (1 - enter) * Math.PI * 2 + Math.sin(clock.elapsedTime * 0.5) * 0.2;
     ref.current.scale.setScalar((0.4 + enter * 0.6) * shrink);
   });
   return (
     <>
       <group ref={ref}>
-        <mesh geometry={geometry}><Metal color="#e1e2e8" rough={0.16} /></mesh>
+        {coreSlices.map((z) => (
+          <mesh key={z} position={[0, 0, z]}>
+            <planeGeometry args={[logoW, logoH]} />
+            <meshStandardMaterial map={coreTex} alphaTest={0.35} metalness={0.55} roughness={0.28} side={THREE.DoubleSide} />
+          </mesh>
+        ))}
+        <mesh position={[0, 0, 0.062]}>
+          <planeGeometry args={[logoW, logoH]} />
+          <meshBasicMaterial map={logoTex} transparent alphaTest={0.05} toneMapped={false} />
+        </mesh>
+        <mesh position={[0, 0, -0.062]} rotation={[0, Math.PI, 0]}>
+          <planeGeometry args={[logoW, logoH]} />
+          <meshBasicMaterial map={logoTex} transparent alphaTest={0.05} toneMapped={false} />
+        </mesh>
       </group>
       <group ref={rings}>
       {[1.15, 1.75].map((r, i) => (

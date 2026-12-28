@@ -7,7 +7,7 @@ import { HERO_PANELS, toWorld, ZONES } from './design';
 import { GlassPanel } from './GlassPanel';
 import type { JourneyState } from './journey';
 import { portraitSqueeze } from './portrait';
-import { heroTexture, markTexture, softShadowTexture } from './textures';
+import { heroTexture, pugarchLogoBadgeTexture, softShadowTexture } from './textures';
 
 /** Portrait placement of the floating panels: [centre x, centre y, scale]. */
 const PORTRAIT_PANELS: Record<string, [number, number, number]> = {
@@ -63,9 +63,9 @@ function Globe({ portrait, squeeze }: { portrait: boolean; squeeze: number }) {
   );
 }
 
-/** Stacked illuminated platform with the PugArch mark. */
+/** Stacked illuminated platform with the real PugArch logo. */
 function Platform() {
-  const mark = useMemo(markTexture, []);
+  const mark = useMemo(pugarchLogoBadgeTexture, []);
   const shadow = useMemo(softShadowTexture, []);
   useEffect(
     () => () => {
@@ -100,7 +100,7 @@ function Platform() {
         </group>
       ))}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.19, 0]}>
-        <planeGeometry args={[1, 1]} />
+        <planeGeometry args={[2.0, 0.89]} />
         <meshBasicMaterial map={mark} transparent depthWrite={false} toneMapped={false} />
       </mesh>
     </group>

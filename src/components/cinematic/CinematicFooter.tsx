@@ -311,12 +311,6 @@ export function CinematicFooter({
               clearProps: 'transform,opacity',
             },
             0.14
-          )
-          .fromTo(
-            '[data-ft="rule"]',
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.4 },
-            0.3
           );
 
         if (!stacked) {
@@ -499,16 +493,10 @@ export function CinematicFooter({
                 </div>
               </div>
 
-              {/* Bottom divider */}
-              <div
-                data-ft="rule"
-                className="relative my-3 h-px origin-left bg-black/[0.06] md:my-0 md:mt-7 md:bg-[var(--lav-100)]/75"
-              />
-
               {/* Copyright, legal links, and back-to-top */}
               <div
                 data-ft="bar"
-                className="relative flex flex-col items-center justify-between space-y-1 text-center text-[11px] md:flex-row md:gap-4 md:space-y-0 md:pt-5 md:text-left md:text-[13px]"
+                className="relative mt-6 flex flex-col items-center justify-between space-y-1 text-center text-[11px] md:mt-7 md:flex-row md:gap-4 md:space-y-0 md:pt-5 md:text-left md:text-[13px]"
               >
                 <div className="flex flex-col items-center gap-1 md:flex-row md:gap-5">
                   <p className="text-[#292d37]">© 2026 PugArch. All rights reserved.</p>

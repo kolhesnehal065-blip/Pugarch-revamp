@@ -67,15 +67,130 @@ export function projectTexture(lines: string[]) {
   });
 }
 
+export const PUGARCH_LOGO_SRC = '/assets/aistudio/image_1b6b2826.png';
+export const PUGARCH_LOGO_ASPECT = 694 / 285;
+export const PUGARCH_LOGO_BADGE_ASPECT = 1024 / 460;
+
+let logoImageCache: HTMLImageElement | null = null;
+let logoImagePromise: Promise<HTMLImageElement> | null = null;
+
+function loadPugArchLogo(): Promise<HTMLImageElement> {
+  if (logoImageCache?.complete && logoImageCache.naturalWidth > 0) {
+    return Promise.resolve(logoImageCache);
+  }
+  if (!logoImagePromise) {
+    logoImagePromise = new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        logoImageCache = img;
+        resolve(img);
+      };
+      img.onerror = (err) => {
+        logoImagePromise = null;
+        reject(err);
+      };
+      img.src = PUGARCH_LOGO_SRC;
+    });
+  }
+  return logoImagePromise;
+}
+
+function drawLogoFitted(c: CanvasRenderingContext2D, img: HTMLImageElement, boxX: number, boxY: number, boxW: number, boxH: number) {
+  const aspect = img.naturalWidth / img.naturalHeight || PUGARCH_LOGO_ASPECT;
+  let w = boxW;
+  let h = w / aspect;
+  if (h > boxH) {
+    h = boxH;
+    w = h * aspect;
+  }
+  c.drawImage(img, boxX + (boxW - w) / 2, boxY + (boxH - h) / 2, w, h);
+}
+
+/** Real PugArch logo as a crisp luminous white silhouette with soft glow (no background box) for dark purple 3D surfaces. */
+export function pugarchLogoBadgeTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 460;
+  const c = canvas.getContext('2d')!;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+
+  const paint = (img?: HTMLImageElement) => {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    if (!img) {
+      tex.needsUpdate = true;
+      return;
+    }
+
+    const mask = document.createElement('canvas');
+    mask.width = canvas.width;
+    mask.height = canvas.height;
+    const mc = mask.getContext('2d')!;
+    drawLogoFitted(mc, img, 40, 34, canvas.width - 80, canvas.height - 68);
+    mc.save();
+    mc.globalCompositeOperation = 'source-in';
+    mc.fillStyle = '#FFFFFF';
+    mc.fillRect(0, 0, mask.width, mask.height);
+    mc.restore();
+
+    // Soft backlit halo around the exact logo letters, wifi arcs, dot and arrow.
+    c.save();
+    c.shadowColor = 'rgba(255, 255, 255, 0.85)';
+    c.shadowBlur = 18;
+    c.drawImage(mask, 0, 0);
+    c.restore();
+
+    // Crisp pure-white top pass so edges stay razor sharp.
+    c.drawImage(mask, 0, 0);
+    tex.needsUpdate = true;
+  };
+
+  paint(logoImageCache ?? undefined);
+  if (!logoImageCache) {
+    loadPugArchLogo().then(paint).catch(() => {});
+  }
+  return tex;
+}
+
+/** Real PugArch logo with transparent background (plus optional solid metallic silhouette core). */
+export function pugarchLogoTexture(solidCoreColor?: string) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 421;
+  const c = canvas.getContext('2d')!;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+
+  const paint = (img?: HTMLImageElement) => {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    if (!img) {
+      tex.needsUpdate = true;
+      return;
+    }
+    drawLogoFitted(c, img, 12, 12, canvas.width - 24, canvas.height - 24);
+    if (solidCoreColor) {
+      c.save();
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = solidCoreColor;
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      c.restore();
+    }
+    tex.needsUpdate = true;
+  };
+
+  paint(logoImageCache ?? undefined);
+  if (!logoImageCache) {
+    loadPugArchLogo().then(paint).catch(() => {});
+  }
+  return tex;
+}
+
 /** The PugArch mark used on the laptop lid and the hero platform. */
 export function markTexture() {
-  return canvasTexture(256, 256, (c) => {
-    c.fillStyle = '#fff';
-    c.shadowColor = '#fff';
-    c.shadowBlur = 18;
-    const p = new Path2D('M60 40H190L215 70V130L185 160H120V135H165L180 120V82L165 68H92V220L60 195Z');
-    c.fill(p);
-  });
+  return pugarchLogoBadgeTexture();
 }
 
 export function softShadowTexture() {

@@ -184,16 +184,16 @@ export function ProductsJourney({ onNavigate }: Props) {
         onUpdate: () => void (progress.current = tl.progress()),
       });
       tl.to({}, { duration: 1 }, 0);
-      // The heading arrives smoothly as the section enters view, before the stage sticks.
+      // Keep heading text crisp (full opacity, no scaled GPU layer promotion) while gliding into place.
       gsap.fromTo(
         '[data-p-head]',
-        { y: portrait ? 24 : 40, opacity: portrait ? 0.25 : 0 },
+        { y: portrait ? 18 : 28 },
         {
           y: 0,
-          opacity: 1,
-          stagger: 0.05,
+          stagger: 0.04,
+          force3D: false,
           ease: 'power2.out',
-          scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.35, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.25, invalidateOnRefresh: true },
         },
       );
       // Settle all 4 cards quickly so every card stays crisp and legible across the hold.
@@ -257,26 +257,26 @@ export function ProductsJourney({ onNavigate }: Props) {
 
   return (
     <div className="relative" style={{ background: 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F7F3F5 40%, #E9DCEB 76%, #E3D4E5 100%)' }}>
-      {/* Soft top seam blend from CinematicJourney */}
+      {/* Soft top seam blend from CinematicJourney (kept behind content so it never washes out text) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 sm:h-36"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-28 sm:h-36"
         style={{
           background:
             'linear-gradient(180deg, #F1E9EF 0%, rgba(241, 233, 239, 0.65) 45%, rgba(241, 233, 239, 0) 100%)',
         }}
       />
-      {/* Soft bottom seam blend into the Clients section */}
+      {/* Soft bottom seam blend into the Clients section (kept behind content) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 sm:h-48"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 sm:h-48"
         style={{
           background:
             'linear-gradient(180deg, rgba(244, 238, 242, 0) 0%, rgba(244, 238, 242, 0.38) 38%, rgba(244, 238, 242, 0.78) 68%, rgba(244, 238, 242, 0.96) 88%, #F4EEF2 100%)',
         }}
       />
       {portrait ? (
-        <div ref={track} className="relative" style={{ height: '210svh' }}>
+        <div ref={track} className="relative z-10" style={{ height: '210svh' }}>
           <div ref={stage} className="sticky top-[65px] flex h-[calc(100dvh-65px)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
             {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
             <div className="relative z-10 px-4 pt-3 sm:pt-3 text-center [&_h2]:!mt-1.5 [&_h2]:!text-[clamp(1.4rem,5.2vw,2.35rem)] [&_h2+p]:!mt-1 [&_h2+p]:!text-[12.5px] [&_h2+p]:!leading-[1.35]">
@@ -325,7 +325,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : cinematic ? (
-        <div ref={track} className="relative" style={{ height: `calc(210vh - ${HEADER}px)` }}>
+        <div ref={track} className="relative z-10" style={{ height: `calc(210vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100dvh - ${HEADER}px)` }}>
             {sceneMounted && <ProductsScene progress={progress} active={active} />}
             <div
@@ -353,7 +353,7 @@ export function ProductsJourney({ onNavigate }: Props) {
           </div>
         </div>
       ) : (
-        <div data-mobile-stage-host className="relative px-5 py-16 sm:py-20 text-center overflow-x-clip">
+        <div data-mobile-stage-host className="relative z-10 px-5 py-16 sm:py-20 text-center overflow-x-clip">
           <style>{`
             @keyframes p-mob-sheen {
               0% { transform: translateX(-140%) skewX(-18deg); }
