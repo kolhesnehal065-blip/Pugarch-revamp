@@ -4,7 +4,7 @@ import { useEffect, useRef, type MutableRefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { CAMERA_D, FRAME_H, FRAME_W, smooth, toWorld, ZONES } from './design';
+import { CAMERA_D, FRAME_H, FRAME_W, toWorld, ZONES } from './design';
 import type { JourneyState } from './journey';
 import { PORTRAIT_FOCUS } from './portrait';
 
@@ -24,20 +24,19 @@ export function CameraRig({ journey }: { journey: MutableRefObject<JourneyState>
       cam.fov = fov;
       cam.updateProjectionMatrix();
     }
-    const { s, workScroll, pointerX, pointerY } = journey.current;
+    const { s, pointerX, pointerY } = journey.current;
     const maxZone = ZONES.length - 1;
     const clampedS = Math.min(maxZone, Math.max(0, s));
     const from = Math.min(maxZone - 1, Math.floor(clampedS));
-    const t = smooth(0, 1, clampedS - from);
+    const t = clampedS - from;
     const a = ZONES[from];
     const b = ZONES[from + 1];
     parallax.current.x = THREE.MathUtils.damp(parallax.current.x, pointerX * 0.12, 3, delta);
     parallax.current.y = THREE.MathUtils.damp(parallax.current.y, pointerY * 0.08, 3, delta);
-    const dip = Math.sin(t * Math.PI) * -0.6;
-    const workDrift = s >= 2.95 ? -workScroll * 0.28 : 0;
+    const dip = Math.sin(clampedS * Math.PI) * -0.35;
     cam.position.set(
       a[0] + (b[0] - a[0]) * t + parallax.current.x,
-      a[1] + (b[1] - a[1]) * t + dip + workDrift + parallax.current.y,
+      a[1] + (b[1] - a[1]) * t + dip + parallax.current.y,
       a[2] + (b[2] - a[2]) * t + CAMERA_D,
     );
     cam.lookAt(
@@ -54,7 +53,7 @@ function framePortrait(cam: THREE.PerspectiveCamera, size: { width: number; heig
   const max = ZONES.length - 1;
   const s = Math.min(max, Math.max(0, state.s));
   const from = Math.min(max - 1, Math.floor(s));
-  const t = smooth(0, 1, s - from);
+  const t = s - from;
   const view = (i: number) => {
     const f = PORTRAIT_FOCUS[i];
     const top = state.tops?.[i] ?? 0;
@@ -75,9 +74,8 @@ function framePortrait(cam: THREE.PerspectiveCamera, size: { width: number; heig
     cam.fov = fov;
     cam.updateProjectionMatrix();
   }
-  const dip = Math.sin(t * Math.PI) * -0.6;
-  const drift = state.s >= 2.95 ? -state.workScroll * 0.28 : 0;
-  cam.position.set(mix(a.x, b.x, t), mix(a.y, b.y, t) + dip + drift, mix(a.z, b.z, t));
+  const dip = Math.sin(s * Math.PI) * -0.35;
+  cam.position.set(mix(a.x, b.x, t), mix(a.y, b.y, t) + dip, mix(a.z, b.z, t));
   cam.lookAt(cam.position.x, cam.position.y + dip * 0.4, cam.position.z - CAMERA_D);
 }
 

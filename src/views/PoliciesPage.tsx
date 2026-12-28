@@ -20,6 +20,9 @@ import {
   Target,
 } from 'lucide-react';
 import { COMPANY_INFO, RouteKey } from '../data/pugarchData';
+import { PrivacyPolicyView } from '../components/PrivacyPolicyView';
+import { WhatsAppPolicyView } from '../components/WhatsAppPolicyView';
+import { TermsConditionsView } from '../components/TermsConditionsView';
 
 interface PoliciesPageProps {
   policyType: 'legal-about' | 'legal-contact' | 'terms' | 'privacy' | 'whatsapp-policy';
@@ -383,6 +386,15 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           },
         };
         const page = EDITORIAL_PAGES[policyType];
+        if (policyType === 'privacy') {
+          return <PrivacyPolicyView />;
+        }
+        if (policyType === 'whatsapp-policy') {
+          return <WhatsAppPolicyView />;
+        }
+        if (policyType === 'terms') {
+          return <TermsConditionsView onNavigate={onNavigate} />;
+        }
         return (
         <div className="animate-fade-slide-up">
           {/* Section 1: 2-Column Editorial Layout */}
@@ -542,7 +554,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           {/* Main Readable Policy Column */}
           <div ref={articleRef} className="min-w-0">
 
-        {false && (
+      {false && (
           <article className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch animate-fade-slide-up [&>.legal-hero-card]:lg:col-span-2">
             <header className="legal-hero-card">
               <div className="legal-hero-bar" />

@@ -308,7 +308,7 @@ function Island({ index, width, progress, anchors, children }: { index: number; 
   useFrame(({ clock, size }) => {
     const g = ref.current;
     if (!g) return;
-    const enter = smooth(index * 0.05, 0.24 + index * 0.05, progress.current);
+    const enter = smooth(index * 0.09, 0.54 + index * 0.09, progress.current);
     g.visible = enter > 0.001;
     if (!g.visible) return;
     const anchor = anchors?.current[index];
@@ -316,22 +316,27 @@ function Island({ index, width, progress, anchors, children }: { index: number; 
     const unit = fitScale * 100;
     const px = anchor ? (anchor[0] - size.width / 2) / unit : home[0];
     const py = anchor ? (size.height / 2 - anchor[1]) / unit : home[1];
-    // Fit every island cleanly inside its measured slot across phones and short/square tablets.
-    let portraitScale = index === 3 ? 0.68 : 0.78;
+    // Fit every island cleanly inside its measured slot across phones and tablets.
+    let portraitScale = index === 3 ? 0.72 : 0.84;
     if (anchor && anchor[2] && anchor[3]) {
       const slotWorldW = anchor[2] / unit;
       const slotWorldH = anchor[3] / unit;
-      const modelH = index === 1 ? 1.95 : index === 0 ? 1.9 : index === 2 ? 1.65 : 1.3;
-      const byW = (slotWorldW * 0.88) / (width * 1.04);
-      const byH = (slotWorldH * 0.92) / modelH;
+      const modelH = index === 1 ? 1.92 : index === 0 ? 1.88 : index === 2 ? 1.62 : 1.28;
+      const byW = (slotWorldW * 0.92) / (width * 1.02);
+      const byH = (slotWorldH * 0.96) / modelH;
       portraitScale = Math.min(portraitScale, byW, byH);
-      portraitScale = Math.max(0.32, portraitScale);
+      portraitScale = Math.max(0.36, portraitScale);
     }
     g.scale.setScalar(anchor ? portraitScale : 1);
     const rest = 1 - enter;
     const t = clock.elapsedTime;
     const side = px < 0 ? -1 : 1;
-    g.position.set(px + side * rest * (anchor ? 2.5 : 5), py - rest * (anchor ? 1.8 : 3) + Math.sin(t * 0.8 + index * 1.7) * 0.045, -rest * (anchor ? 4 : 8));
+    // Match desktop entrance choreography (wide sweep + depth fly-in + spin) scaled proportionally on portrait.
+    g.position.set(
+      px + side * rest * (anchor ? 4.2 : 5),
+      py - rest * (anchor ? 2.4 : 3) + Math.sin(t * 0.8 + index * 1.7) * 0.045,
+      -rest * (anchor ? 6.5 : 8),
+    );
     g.rotation.set(0.3, rest * side * -1.8 + Math.sin(t * 0.3 + index) * 0.07, 0);
     if (pinRef.current) pinRef.current.position.y = 1.05 + Math.sin(t * 2) * 0.08;
   });
@@ -362,13 +367,23 @@ function Mark({ progress, anchors }: { progress: Progress; anchors?: Anchors }) 
   const coreSlices = [-0.048, -0.032, -0.016, 0, 0.016, 0.032, 0.048];
   useFrame(({ clock, size }) => {
     if (!ref.current) return;
-    const enter = smooth(0, 0.18, progress.current);
-    // Portrait: the mark floats between the heading and the first row of islands.
+    const enter = smooth(0, 0.48, progress.current);
+    // Portrait: the mark floats cleanly inside the measured centre slot between the two rows.
     const spot = anchors?.current[4];
     const unit = Math.min(size.width / PORTRAIT_W, size.height / 760) * 100;
     const x = spot ? (spot[0] - size.width / 2) / unit : home[0];
     const y = spot ? (size.height / 2 - spot[1]) / unit : home[1];
-    const shrink = spot ? 0.48 : 1;
+    let shrink = 1;
+    if (spot) {
+      if (spot[2] && spot[3]) {
+        const slotW = spot[2] / unit;
+        const slotH = spot[3] / unit;
+        shrink = Math.min(0.86, (slotW * 0.65) / logoW, (slotH * 0.82) / logoH);
+        shrink = Math.max(0.48, shrink);
+      } else {
+        shrink = 0.6;
+      }
+    }
     ref.current.position.set(x, y + Math.sin(clock.elapsedTime) * 0.08, 0);
     if (rings.current) {
       const base = world(845, 482, -0.5);
@@ -444,7 +459,7 @@ function Ribbons({ progress }: { progress: Progress }) {
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), t: new THREE.Vector3(), side: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0) }), []);
   const lastUpdate = useRef({ drawn: -1, time: -1 });
   useFrame(({ clock }) => {
-    const drawn = Math.max(0.001, smooth(0, 0.42, progress.current));
+    const drawn = Math.max(0.001, smooth(0, 0.88, progress.current));
     const time = clock.elapsedTime;
     const needsGeometry = Math.abs(drawn - lastUpdate.current.drawn) > 0.0015 || time - lastUpdate.current.time > 0.066;
     if (needsGeometry) {
@@ -477,8 +492,9 @@ const CUBES: [number, number, number, number][] = [
   [92, 290, 0, 46], [128, 697, 0.8, 48], [213, 812, 0.5, 34], [1618, 566, -0.5, 32], [1562, 700, 1, 56],
 ];
 
-function Scenery({ progress }: { progress: Progress }) {
+function Scenery({ progress, anchors }: { progress: Progress; anchors?: Anchors }) {
   const cubes = useRef<THREE.InstancedMesh>(null);
+  const floorRef = useRef<THREE.Group>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const grid = useMemo(() => {
     const pts: THREE.Vector3[] = [];
@@ -489,16 +505,55 @@ function Scenery({ progress }: { progress: Progress }) {
     return new THREE.BufferGeometry().setFromPoints(pts);
   }, []);
   useEffect(() => () => grid.dispose(), [grid]);
-  useFrame(({ clock }) => {
+  useFrame(({ clock, size }) => {
+    const rest = 1 - smooth(0, 0.72, progress.current);
+    const t = clock.elapsedTime;
+    const isPortrait = !!anchors;
+    const unit = Math.min(size.width / PORTRAIT_W, size.height / 760) * 100;
+    const halfW = size.width / unit / 2;
+    const halfH = size.height / unit / 2;
+
+    if (floorRef.current) {
+      if (isPortrait) {
+        // Anchor the silver platform, red orbital ring & perspective grid along the bottom edge,
+        // matching the desktop composition edge-to-edge on phones and upright tablets.
+        const floorScale = Math.min(0.76, Math.max(0.52, (halfW * 2) / 13.8));
+        const floorHomeY = world(838, 825, -1)[1];
+        const targetBottomY = -halfH + 0.38;
+        floorRef.current.scale.setScalar(floorScale);
+        floorRef.current.position.set(0, targetBottomY - floorHomeY * floorScale, 0);
+      } else {
+        floorRef.current.scale.setScalar(1);
+        floorRef.current.position.set(0, 0, 0);
+      }
+    }
+
     const mesh = cubes.current;
     if (!mesh) return;
-    const rest = 1 - smooth(0, 0.32, progress.current);
-    const t = clock.elapsedTime;
-    CUBES.forEach(([px, py, z, size], i) => {
-      const home = world(px, py, z);
-      dummy.position.set(home[0] * (1 + rest * 0.8), home[1] + Math.sin(t * 0.7 + i) * 0.12 - rest * (i + 1) * 0.5, z);
+    CUBES.forEach(([px, py, z, sizePx], i) => {
+      let hx: number;
+      let hy: number;
+      let sc: number;
+      if (isPortrait) {
+        // Place the 5 floating crimson cubes cleanly along the outer edges flanking the 2x2 islands & cards.
+        const edgePositions: [number, number][] = [
+          [-halfW * 0.89, halfH * 0.34],
+          [-halfW * 0.86, -halfH * 0.24],
+          [-halfW * 0.72, -halfH * 0.74],
+          [halfW * 0.90, -halfH * 0.14],
+          [halfW * 0.82, -halfH * 0.62],
+        ];
+        [hx, hy] = edgePositions[i];
+        sc = (sizePx / 100) * 0.56;
+      } else {
+        const home = world(px, py, z);
+        hx = home[0];
+        hy = home[1];
+        sc = (sizePx / 100) * 0.72;
+      }
+      dummy.position.set(hx * (1 + rest * 0.8), hy + Math.sin(t * 0.7 + i) * 0.12 - rest * (i + 1) * 0.5, z);
       dummy.rotation.set(0.5 + rest * 3, 0.6 + t * 0.15 * (i % 2 ? 1 : -1), 0.15);
-      dummy.scale.setScalar((size / 100) * 0.72);
+      dummy.scale.setScalar(sc);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
     });
@@ -506,15 +561,17 @@ function Scenery({ progress }: { progress: Progress }) {
   });
   return (
     <>
-      <lineSegments geometry={grid}><lineBasicMaterial color="#E0506A" transparent opacity={0.34} /></lineSegments>
-      <mesh position={world(838, 825, -1)} rotation={[0.13, 0, 0]}>
-        <cylinderGeometry args={[4.1, 4.15, 0.12, 80]} />
-        <Metal />
-      </mesh>
-      <mesh position={world(836, 790, -0.5)} rotation={[-1.45, 0, 0]} scale={[1, 0.55, 1]}>
-        <torusGeometry args={[7.7, 0.014, 6, 180]} />
-        <meshBasicMaterial color="#B81020" transparent opacity={0.55} />
-      </mesh>
+      <group ref={floorRef}>
+        <lineSegments geometry={grid}><lineBasicMaterial color="#E0506A" transparent opacity={0.34} /></lineSegments>
+        <mesh position={world(838, 825, -1)} rotation={[0.13, 0, 0]}>
+          <cylinderGeometry args={[4.1, 4.15, 0.12, 80]} />
+          <Metal />
+        </mesh>
+        <mesh position={world(836, 790, -0.5)} rotation={[-1.45, 0, 0]} scale={[1, 0.55, 1]}>
+          <torusGeometry args={[7.7, 0.014, 6, 180]} />
+          <meshBasicMaterial color="#B81020" transparent opacity={0.55} />
+        </mesh>
+      </group>
       <instancedMesh ref={cubes} args={[undefined, undefined, CUBES.length]} frustumCulled={false}>
         <boxGeometry />
         <Metal color="#B81020" rough={0.18} />
@@ -527,6 +584,7 @@ function World({ progress, anchors }: { progress: Progress; anchors?: Anchors })
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
+  const ribbonsRef = useRef<THREE.Group>(null);
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const room = new RoomEnvironment();
@@ -551,16 +609,32 @@ function World({ progress, anchors }: { progress: Progress; anchors?: Anchors })
       cam.fov = fov;
       cam.updateProjectionMatrix();
     }
+    if (ribbonsRef.current) {
+      if (anchors) {
+        const unit = scale * 100;
+        const halfW = size.width / unit / 2;
+        const spot = anchors.current[4];
+        const rowTop = anchors.current[0];
+        const rowBot = anchors.current[2];
+        const centerY = spot ? (size.height / 2 - spot[1]) / unit : 0;
+        const rowSpan =
+          rowTop && rowBot ? Math.abs(rowBot[1] - rowTop[1]) / unit : 4.2;
+        const xScale = Math.min(0.68, Math.max(0.48, (halfW * 2) / 14.4));
+        const yScale = Math.min(1.35, Math.max(0.75, rowSpan / 3.4));
+        ribbonsRef.current.scale.set(xScale, yScale, 1);
+        ribbonsRef.current.position.set(0, centerY + 0.35 * yScale, 0);
+      } else {
+        ribbonsRef.current.scale.set(1, 1, 1);
+        ribbonsRef.current.position.set(0, 0, 0);
+      }
+    }
   });
   return (
     <>
       <hemisphereLight args={['#ffffff', '#8e909c', 0.8]} />
       <directionalLight position={[4, 8, 7]} intensity={1.3} />
-      {/* Portrait: the floor sits low and small, the ribbons stretch to the tall screen. */}
-      <group scale={anchors ? 0.46 : 1} position={[0, anchors ? -5 : 0, 0]}>
-        <Scenery progress={progress} />
-      </group>
-      <group scale={anchors ? [0.46, 1.3, 1] : 1}>
+      <Scenery progress={progress} anchors={anchors} />
+      <group ref={ribbonsRef}>
         <Ribbons progress={progress} />
       </group>
       <Mark progress={progress} anchors={anchors} />
@@ -577,7 +651,7 @@ export default function ProductsScene({ progress, active, anchors }: { progress:
     <Canvas
       flat
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.25]}
+      dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, near: 0.1, far: 60, position: [0, 0, CAMERA_D] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}

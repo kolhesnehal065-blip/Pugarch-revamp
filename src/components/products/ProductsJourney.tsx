@@ -77,7 +77,7 @@ export function ProductsJourney({ onNavigate }: Props) {
   const [selected, setSelected] = useState<Product | null>(null);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 768px) and (min-aspect-ratio: 11/8)');
+    const desktop = window.matchMedia('(min-width: 768px) and (min-aspect-ratio: 5/4)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const webgl = !!document.createElement('canvas').getContext('webgl2');
     const upright = window.matchMedia(PORTRAIT_QUERY);
@@ -139,15 +139,26 @@ export function ProductsJourney({ onNavigate }: Props) {
           r.height,
         ];
       });
+      const logoSlot = el.querySelector<HTMLElement>('[data-p-logo-slot]');
       if (pts.length === 4) {
-        const midY = (pts[0][1] + pts[2][1]) / 2 + 26;
-        pts.push([stageRect.width / 2, midY]);
+        if (logoSlot) {
+          const lr = logoSlot.getBoundingClientRect();
+          pts.push([
+            lr.left - stageRect.left + lr.width / 2,
+            lr.top - stageRect.top + lr.height / 2,
+            lr.width,
+            lr.height,
+          ]);
+        } else {
+          const midY = (pts[0][1] + pts[2][1]) / 2 + 26;
+          pts.push([stageRect.width / 2, midY]);
+        }
       }
       anchors.current = pts;
     };
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    el.querySelectorAll<HTMLElement>('[data-p-slot]').forEach((s) => ro.observe(s));
+    el.querySelectorAll<HTMLElement>('[data-p-slot], [data-p-logo-slot]').forEach((s) => ro.observe(s));
     const raf = requestAnimationFrame(measure);
     return () => {
       cancelAnimationFrame(raf);
@@ -173,12 +184,12 @@ export function ProductsJourney({ onNavigate }: Props) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        defaults: { ease: 'power2.out' },
+        defaults: { ease: 'power1.out' },
         scrollTrigger: {
           trigger: root,
           start: `top top+=${HEADER}`,
           end: 'bottom bottom',
-          scrub: 0.35,
+          scrub: 0.15,
           invalidateOnRefresh: true,
         },
         onUpdate: () => void (progress.current = tl.progress()),
@@ -192,17 +203,17 @@ export function ProductsJourney({ onNavigate }: Props) {
           y: 0,
           stagger: 0.04,
           force3D: false,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.25, invalidateOnRefresh: true },
+          ease: 'none',
+          scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.15, invalidateOnRefresh: true },
         },
       );
-      // Settle all 4 cards quickly so every card stays crisp and legible across the hold.
+      // Spread all 4 cards continuously across the full sticky track so scrolling never stalls.
       PRODUCTS.forEach((_, i) => {
-        const at = portrait ? i * 0.025 : 0.04 + i * 0.06;
-        const dur = portrait ? 0.12 : 0.18;
+        const at = 0.04 + i * 0.12;
+        const dur = 0.46;
         tl.fromTo(
           `[data-p-card="${i}"]`,
-          { y: portrait ? 20 : 44, autoAlpha: 0 },
+          { y: portrait ? 32 : 44, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: dur },
           at,
         );
@@ -238,13 +249,13 @@ export function ProductsJourney({ onNavigate }: Props) {
 
   const heading = (
     <>
-      <p data-p-head className="flex items-center justify-center gap-4 text-[15px] font-semibold uppercase tracking-[0.14em] text-[#111315]">
-        <span className="h-px w-16 sm:w-56 bg-gradient-to-l from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
-        <span className="inline-flex items-center gap-2">
+      <p data-p-head className="flex items-center justify-center gap-3 sm:gap-4 text-[11px] sm:text-[13px] md:text-[15px] font-semibold uppercase tracking-[0.14em] text-[#111315]">
+        <span className="h-px w-10 sm:w-32 md:w-56 bg-gradient-to-l from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--lav-700)]" />
           Our Products
         </span>
-        <span className="h-px w-16 sm:w-56 bg-gradient-to-r from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
+        <span className="h-px w-10 sm:w-32 md:w-56 bg-gradient-to-r from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
       </p>
       <h2 data-p-head className="mt-4 font-bold leading-[1.18] tracking-[-0.02em] text-[#0b0b0f]" style={{ fontSize: cinematic ? 46 : 'clamp(1.8rem,7vw,2.9rem)', fontFamily: 'var(--font-inter)' }}>
         Innovative Solutions<br />for a <span className="text-[var(--lav-700)]">Smarter</span> Tomorrow.
@@ -266,24 +277,24 @@ export function ProductsJourney({ onNavigate }: Props) {
             'linear-gradient(180deg, #F1E9EF 0%, rgba(241, 233, 239, 0.65) 45%, rgba(241, 233, 239, 0) 100%)',
         }}
       />
-      {/* Soft bottom seam blend into the Clients section (kept behind content) */}
+      {/* Soft bottom seam blend into the Clients section (above the 3D canvas so the platform and grid lines dissolve smoothly) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 sm:h-48"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 sm:h-56"
         style={{
           background:
-            'linear-gradient(180deg, rgba(244, 238, 242, 0) 0%, rgba(244, 238, 242, 0.38) 38%, rgba(244, 238, 242, 0.78) 68%, rgba(244, 238, 242, 0.96) 88%, #F4EEF2 100%)',
+            'linear-gradient(180deg, rgba(244, 238, 242, 0) 0%, rgba(244, 238, 242, 0.14) 24%, rgba(244, 238, 242, 0.42) 48%, rgba(244, 238, 242, 0.76) 72%, rgba(244, 238, 242, 0.95) 88%, #F4EEF2 100%)',
         }}
       />
       {portrait ? (
-        <div ref={track} className="relative z-10" style={{ height: '210svh' }}>
+        <div ref={track} className="relative z-10" style={{ height: '165svh' }}>
           <div ref={stage} className="sticky top-[65px] flex h-[calc(100dvh-65px)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
             {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
             <div className="relative z-10 px-4 pt-3 sm:pt-3 text-center [&_h2]:!mt-1.5 [&_h2]:!text-[clamp(1.4rem,5.2vw,2.35rem)] [&_h2+p]:!mt-1 [&_h2+p]:!text-[12.5px] [&_h2+p]:!leading-[1.35]">
               {heading}
             </div>
-            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[820px] flex-1 grid-cols-2 grid-rows-2 gap-x-3 gap-y-2 px-3 pb-18 pt-1 sm:gap-x-6 sm:gap-y-2 sm:px-6 sm:pb-10">
-              {PRODUCTS.map((product, i) => (
+            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[820px] flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-3 gap-y-1 px-3 pb-12 pt-1 sm:gap-x-7 sm:gap-y-2 sm:px-6 sm:pb-16">
+              {PRODUCTS.slice(0, 2).map((product, i) => (
                 <div key={product.key} className="flex min-h-0 flex-col items-center">
                   <div data-p-slot className="min-h-0 w-full flex-1" />
                   <div
@@ -296,7 +307,7 @@ export function ProductsJourney({ onNavigate }: Props) {
                       onClick={() => setSelected(product)}
                       aria-label={`${product.title.join(' ')}: view features`}
                       style={{ transform: CARD_TILTS[i] }}
-                      className={`${glass} group relative flex h-full min-h-[88px] sm:min-h-[116px] w-full items-center gap-2 sm:gap-3.5 rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3 text-left backdrop-blur-md cursor-pointer transition-all duration-300 hover:bg-white/95 active:scale-[0.97]`}
+                      className={`${glass} group relative flex h-full min-h-[90px] sm:min-h-[120px] w-full items-center gap-2 sm:gap-3.5 rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3.5 text-left backdrop-blur-md cursor-pointer transition-all duration-300 hover:bg-white/95 active:scale-[0.97]`}
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -321,11 +332,56 @@ export function ProductsJourney({ onNavigate }: Props) {
                   </div>
                 </div>
               ))}
+
+              {/* Dedicated centre breathing room for the floating 3D PugArch logo & orbital rings */}
+              <div data-p-logo-slot aria-hidden="true" className="col-span-2 h-14 sm:h-24 w-full pointer-events-none" />
+
+              {PRODUCTS.slice(2, 4).map((product, j) => {
+                const i = j + 2;
+                return (
+                  <div key={product.key} className="flex min-h-0 flex-col items-center">
+                    <div data-p-slot className="min-h-0 w-full flex-1" />
+                    <div
+                      data-p-card={i}
+                      className="w-full max-w-[328px] will-change-[transform,opacity]"
+                      style={{ transformStyle: 'preserve-3d' }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSelected(product)}
+                        aria-label={`${product.title.join(' ')}: view features`}
+                        style={{ transform: CARD_TILTS[i] }}
+                        className={`${glass} group relative flex h-full min-h-[90px] sm:min-h-[120px] w-full items-center gap-2 sm:gap-3.5 rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3.5 text-left backdrop-blur-md cursor-pointer transition-all duration-300 hover:bg-white/95 active:scale-[0.97]`}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="#502870"
+                          aria-hidden="true"
+                          className="h-5 w-5 sm:h-8 sm:w-8 shrink-0"
+                        >
+                          <path d={ICONS[product.icon]} />
+                        </svg>
+                        <span className="block min-w-0">
+                          <span className="block text-[10.5px] sm:text-[14.5px] font-bold leading-[1.18] text-[#0b0b0f]">
+                            {product.title[0]}<br />{product.title[1]}
+                          </span>
+                          <span className="mt-0.5 sm:mt-1 block text-[9px] sm:text-[11px] font-medium leading-[1.2] text-[#22232a]">
+                            {product.tagline}
+                          </span>
+                          <span className="hidden sm:block mt-1 text-[10px] leading-[1.3] text-[#474953] line-clamp-3">
+                            {product.description}
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       ) : cinematic ? (
-        <div ref={track} className="relative z-10" style={{ height: `calc(210vh - ${HEADER}px)` }}>
+        <div ref={track} className="relative z-10" style={{ height: `calc(165vh - ${HEADER}px)` }}>
           <div ref={stage} className="sticky overflow-hidden" style={{ top: HEADER, height: `calc(100dvh - ${HEADER}px)` }}>
             {sceneMounted && <ProductsScene progress={progress} active={active} />}
             <div
