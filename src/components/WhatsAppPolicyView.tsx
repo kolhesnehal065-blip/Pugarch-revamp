@@ -151,31 +151,39 @@ const SUMMARY_POINTS = [
   'Full compliance with WhatsApp Business and Commerce Policies',
 ] as const;
 
-function SectionBar({
-  label,
+const CARD =
+  'rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(80,40,112,0.13)] transition-all duration-200 hover:border-[#D4B8E4] hover:shadow-[0_22px_50px_-22px_rgba(80,40,112,0.2)] scroll-mt-32';
+
+const SOFT_BOX = 'rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-5';
+
+function SectionHeader({
+  eyebrow,
   title,
   icon: Icon,
-  accent = 'border-[#502870]',
+  accent = 'text-[#502870]',
 }: {
-  label: string;
+  eyebrow: string;
   title: string;
   icon: typeof Shield;
   accent?: string;
 }) {
   return (
-    <div className={`flex items-center justify-between gap-4 border-b border-[#D5CADB] border-l-[4px] ${accent} bg-[#FAF8FB] px-6 py-4`}>
-      <div className="space-y-0.5">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#502870]">
-          {label}
-        </p>
+    <div className="flex items-start justify-between gap-4 border-b border-[#F1E8F5] pb-5">
+      <div className="space-y-1">
+        <p className={`text-xs font-semibold tracking-[0.06em] ${accent}`}>{eyebrow}</p>
         <h2
           style={{ textWrap: 'balance' }}
-          className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B0C0E]"
+          className="font-display text-2xl sm:text-[1.65rem] font-bold tracking-[-0.02em] leading-tight text-[#111315]"
         >
           {title}
         </h2>
       </div>
-      <Icon className="w-5 h-5 text-[#502870] shrink-0 hidden sm:block" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F8F4FA] border border-[#EFE5F4] text-[#502870]"
+      >
+        <Icon className="w-5 h-5" />
+      </span>
     </div>
   );
 }
@@ -234,15 +242,15 @@ export function WhatsAppPolicyView() {
 
   return (
     <div className="animate-fade-slide-up">
-      {/* Sticky Single-Row Sharp Horizontal Tabs (No Numbering) */}
-      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-white border-b border-[#D5CADB]">
+      {/* Sticky Single-Row Rounded Pill Tabs */}
+      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-white/90 backdrop-blur-xl border-b border-[#E9DCEB] shadow-[0_10px_30px_-22px_rgba(80,40,112,0.22)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="WhatsApp usage policy sections"
             data-wa-tab-scroller
-            className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="flex flex-nowrap items-center justify-start lg:justify-center w-max min-w-full">
+            <div className="flex flex-nowrap items-center justify-start lg:justify-center gap-1.5 w-max min-w-full">
               {NAV_TABS.map((tab) => {
                 const isActive = activeId === tab.id;
                 return (
@@ -254,58 +262,58 @@ export function WhatsAppPolicyView() {
                     type="button"
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => jumpTo(tab.id)}
-                    className={`relative shrink-0 rounded-t-lg px-3 py-3.5 text-xs font-semibold uppercase tracking-[0.08em] whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#502870] ${
+                    className={`inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B81020]/50 ${
                       isActive
-                        ? 'text-[#0B0C0E] bg-[#FAF8FB]'
-                        : 'text-[#525663] hover:text-[#0B0C0E] hover:bg-[#FAF8FB]/60'
+                        ? 'bg-gradient-to-r from-[#502870] to-[#B81020] text-white shadow-[0_8px_18px_-8px_rgba(80,40,112,0.5)]'
+                        : 'text-[#3F434D] bg-[#F8F4FA]/90 border border-[#E9DCEB]/80 hover:border-[#C9A8DF] hover:text-[#111315] hover:bg-white'
                     }`}
                   >
                     {tab.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors ${
-                        isActive ? 'bg-[#B81020]' : 'bg-transparent'
-                      }`}
-                    />
                   </button>
                 );
               })}
             </div>
           </nav>
         </div>
-        <div className="h-[2px] w-full bg-[#EFE9F3]" aria-hidden="true">
+        <div className="h-[2px] w-full bg-[#F1E8F5]" aria-hidden="true">
           <div
-            className="h-full origin-left bg-[#0B0C0E] transition-transform duration-300 ease-out"
+            className="h-full origin-left bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A] transition-transform duration-300 ease-out"
             style={{ transform: `scaleX(${(progressPct / 100).toFixed(3)})` }}
           />
         </div>
       </div>
 
-      {/* Main Swiss Architectural Grid */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 space-y-8">
-        {/* Section 1: Service Operator Identity */}
-        <article id="wa-operator" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-7 p-6 sm:p-10 space-y-5 border-b lg:border-b-0 lg:border-r border-[#D5CADB]">
+      {/* Main Soft Rounded Card Layout */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 space-y-6 sm:space-y-8">
+        {/* Service Operator Identity */}
+        <article
+          id="wa-operator"
+          className="rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 lg:p-10 shadow-[0_16px_44px_-22px_rgba(80,40,112,0.16)] scroll-mt-32"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#502870]">
+                <span className="text-xs font-semibold tracking-[0.06em] text-[#502870]">
                   Service Operator Identity
                 </span>
-                <span className="rounded-full border border-[#D5CADB] bg-[#FAF8FB] px-3 py-1 font-mono text-[11px] font-semibold text-[#0B0C0E] tabular-nums">
+                <span className="inline-flex items-center rounded-full border border-[#B81020]/15 bg-[#FDF2F3] px-3.5 py-1 text-xs font-medium text-[#B81020] tabular-nums">
                   Last Updated: February 5, 2026
                 </span>
               </div>
               <h2
                 style={{ fontFamily: 'var(--font-jakarta), Georgia, serif', textWrap: 'balance' }}
-                className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15] text-[#0B0C0E]"
+                className="text-3xl sm:text-4xl font-light tracking-[-0.02em] leading-[1.15] text-[#1b0e28]"
               >
-                WhatsApp Usage Policy
+                WhatsApp Usage{' '}
+                <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent font-normal">
+                  Policy
+                </span>
               </h2>
-              <div className="w-14 h-[2px] bg-[#B81020]" />
-              <p className="max-w-[65ch] text-sm sm:text-base leading-relaxed text-[#3F434D]">
+              <div className="w-16 h-[2.5px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+              <p className="max-w-[65ch] text-sm sm:text-[15px] leading-relaxed text-[#3F434D]">
                 Transparent information about how we use WhatsApp Business API to communicate with
                 you. This WhatsApp service is operated by{' '}
-                <strong className="font-semibold text-[#0B0C0E]">
+                <strong className="font-semibold text-[#111315]">
                   PugArch Technology Pvt Ltd
                 </strong>
                 , a private technology service provider.
@@ -313,66 +321,62 @@ export function WhatsAppPolicyView() {
               <button
                 type="button"
                 onClick={() => jumpTo('wa-contact')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B0C0E] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#0B0C0E] hover:bg-[#0B0C0E] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-10px_rgba(80,40,112,0.5)] hover:brightness-105 transition cursor-pointer"
               >
                 <span>Registered Office &amp; Contacts</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="lg:col-span-5 bg-[#120A1E] text-white p-6 sm:p-10 flex flex-col justify-between gap-6">
-              <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E9DCEB]">
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-6 sm:p-7 text-white shadow-[0_18px_40px_-18px_rgba(80,40,112,0.4)] space-y-5">
+              <div className="flex items-center justify-between border-b border-white/20 pb-3.5">
+                <span className="text-xs font-semibold tracking-[0.06em] text-[#F3EAF5]">
                   WhatsApp Service Operated By
                 </span>
-                <Building2 className="w-4 h-4 text-[#E0506A]" aria-hidden="true" />
+                <Building2 className="w-4 h-4 text-[#F5A3B5]" aria-hidden="true" />
               </div>
-              <dl className="divide-y divide-white/12 text-xs sm:text-sm">
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Entity
-                  </dt>
-                  <dd className="font-semibold text-right">PugArch Technology Pvt Ltd</dd>
+              <dl className="divide-y divide-white/15 text-sm">
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Entity</dt>
+                  <dd className="font-semibold text-right text-xs sm:text-sm">
+                    PugArch Technology Pvt Ltd
+                  </dd>
                 </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Type
-                  </dt>
-                  <dd className="font-medium text-right">
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Type</dt>
+                  <dd className="font-medium text-right text-xs sm:text-sm">
                     Private Limited Company (Technology Service Provider)
                   </dd>
                 </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    API Status
-                  </dt>
-                  <dd className="font-medium text-right text-emerald-300">
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">API Status</dt>
+                  <dd className="font-medium text-right text-xs sm:text-sm text-emerald-200">
                     Authorized WhatsApp Business API
                   </dd>
                 </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Consent Mode
-                  </dt>
-                  <dd className="font-semibold text-right">Explicit Opt-In Only</dd>
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Consent Mode</dt>
+                  <dd className="font-semibold text-right text-xs sm:text-sm">
+                    Explicit Opt-In Only
+                  </dd>
                 </div>
               </dl>
             </div>
           </div>
         </article>
 
-        {/* Section 2: Government Relationship Clarification */}
-        <article id="wa-government" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Important Notice"
+        {/* Government Relationship Clarification */}
+        <article id="wa-government" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Important Notice"
             title="Government Relationship Clarification"
             icon={Landmark}
-            accent="border-[#B81020]"
+            accent="text-[#B81020]"
           />
-          <div className="border-b border-[#D5CADB] bg-[#FDF2F3] px-6 py-5 flex items-start gap-3.5">
+          <div className="rounded-2xl border border-[#B81020]/15 bg-[#FDF2F3] p-5 flex items-start gap-3.5">
             <AlertTriangle className="w-5 h-5 text-[#B81020] shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="text-sm sm:text-base font-bold text-[#0B0C0E]">
+              <p className="text-sm sm:text-base font-bold text-[#111315]">
                 PugArch Technology Pvt Ltd is NOT a government authority and does not issue official
                 government decisions.
               </p>
@@ -385,12 +389,10 @@ export function WhatsAppPolicyView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#D5CADB]">
-            <div className="p-6 sm:p-8 space-y-4">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0B0C0E]">
-                What This Means
-              </h3>
-              <ul className="divide-y divide-[#EFE9F3] text-sm text-[#3F434D]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#111315]">What This Means</h3>
+              <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#3F434D]">
                 {[
                   'We provide the technology platform and infrastructure',
                   'We do not represent or impersonate any government body',
@@ -398,23 +400,26 @@ export function WhatsAppPolicyView() {
                   'We do not make governmental decisions or policy determinations',
                   'Our role is strictly limited to technology service provision',
                 ].map((line) => (
-                  <li key={line} className="py-2.5 flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B81020] shrink-0" aria-hidden="true" />
+                  <li key={line} className="flex items-start gap-2.5">
+                    <span
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B81020] shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-4 bg-[#FAF8FB]/60">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#502870]">
+            <div className={`${SOFT_BOX} space-y-4`}>
+              <h3 className="font-display text-base font-bold text-[#502870]">
                 Platform Usage by Government Departments
               </h3>
-              <p className="text-sm text-[#3F434D] leading-relaxed">
+              <p className="text-xs sm:text-[13.5px] text-[#3F434D] leading-relaxed">
                 The platform may be used by government departments for citizen communication,
                 including:
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-xl overflow-hidden bg-[#D5CADB] border border-[#D5CADB]">
+              <ul className="flex flex-wrap gap-2">
                 {[
                   'Service notifications and updates',
                   'Application status tracking',
@@ -422,13 +427,16 @@ export function WhatsAppPolicyView() {
                   'Public information dissemination',
                   'Citizen grievance acknowledgments',
                 ].map((item) => (
-                  <li key={item} className="bg-white px-4 py-3 text-xs sm:text-[13px] font-medium text-[#111315]">
+                  <li
+                    key={item}
+                    className="rounded-full bg-white border border-[#E9DCEB] px-3.5 py-1.5 text-xs font-medium text-[#111315]"
+                  >
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="rounded-r-xl border-l-[3px] border-[#502870] bg-white px-4 py-3 text-xs leading-relaxed text-[#3F434D]">
-                <strong className="text-[#0B0C0E]">Clarification:</strong> When government
+              <p className="rounded-xl bg-white border border-[#E9DCEB] px-4 py-3 text-xs leading-relaxed text-[#3F434D]">
+                <strong className="text-[#111315]">Clarification:</strong> When government
                 departments use our platform, they are the message senders and decision-makers. We
                 merely provide the communication infrastructure. All official government
                 communications, decisions, and services remain the responsibility of the respective
@@ -438,30 +446,33 @@ export function WhatsAppPolicyView() {
           </div>
         </article>
 
-        {/* Section 3: Purpose of WhatsApp Communication */}
-        <article id="wa-purpose" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Communication Scope"
+        {/* Purpose of WhatsApp Communication */}
+        <article id="wa-purpose" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Communication Scope"
             title="Purpose of WhatsApp Communication"
             icon={MessageSquare}
           />
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#D5CADB]">
-            {/* Permitted Use Cases */}
-            <div className="lg:col-span-7">
-              <div className="border-b border-[#D5CADB] border-t-[3px] border-t-[#065F46] bg-[#F2FBF7] px-6 py-3 flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#065F46]" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#065F46]">
-                  Permitted Use Cases
-                </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#F2FBF7] border border-emerald-200 px-3.5 py-1 text-xs font-semibold text-[#065F46]">
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Permitted Use Cases</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#D5CADB]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {PERMITTED_USES.map((group) => (
-                  <div key={group.title} className="bg-white p-6 space-y-3">
-                    <h3 className="text-sm font-bold text-[#0B0C0E]">{group.title}</h3>
-                    <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3F434D]">
+                  <div
+                    key={group.title}
+                    className="rounded-2xl bg-[#F2FBF7]/75 border border-emerald-200/70 p-5 space-y-2.5"
+                  >
+                    <h3 className="font-display text-sm font-bold text-[#111315]">{group.title}</h3>
+                    <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#28473c]">
                       {group.points.map((pt) => (
                         <li key={pt} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#065F46] mt-0.5 shrink-0" aria-hidden="true" />
+                          <Check
+                            className="w-3.5 h-3.5 text-[#065F46] mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          />
                           <span>{pt}</span>
                         </li>
                       ))}
@@ -471,20 +482,20 @@ export function WhatsAppPolicyView() {
               </div>
             </div>
 
-            {/* Prohibited Use Cases */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="border-b border-[#D5CADB] border-t-[3px] border-t-[#B81020] bg-[#FDF2F3] px-6 py-3 flex items-center gap-2">
-                <Ban className="w-4 h-4 text-[#B81020]" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#B81020]">
-                  Prohibited Use Cases
-                </span>
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#FDF2F3] border border-[#B81020]/20 px-3.5 py-1 text-xs font-semibold text-[#B81020]">
+                <Ban className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Prohibited Use Cases</span>
               </div>
-              <div className="divide-y divide-[#D5CADB] flex-1">
+              <div className="space-y-3">
                 {PROHIBITED_USES.map((item) => (
-                  <div key={item.title} className="px-6 py-5 flex items-start gap-3">
+                  <div
+                    key={item.title}
+                    className="rounded-2xl bg-[#FDF2F3]/75 border border-[#F2D6DA] p-4 flex items-start gap-3"
+                  >
                     <X className="w-4 h-4 text-[#B81020] mt-0.5 shrink-0" aria-hidden="true" />
                     <div className="space-y-0.5">
-                      <h3 className="text-sm font-bold text-[#0B0C0E]">{item.title}</h3>
+                      <h3 className="text-sm font-bold text-[#111315]">{item.title}</h3>
                       <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">
                         {item.desc}
                       </p>
@@ -496,54 +507,46 @@ export function WhatsAppPolicyView() {
           </div>
         </article>
 
-        {/* Section 4: Opt-In Mechanism */}
-        <article id="wa-opt-in" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Consent-Based Communication Only"
+        {/* Opt-In Mechanism */}
+        <article id="wa-opt-in" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Consent-Based Communication Only"
             title="Opt-In Mechanism"
             icon={Lock}
-            accent="border-[#065F46]"
+            accent="text-[#065F46]"
           />
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#D5CADB]">
-            <div className="p-6 sm:p-8 space-y-4">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#0B0C0E]">
-                How Opt-In Works
-              </h3>
-              <ul className="divide-y divide-[#EFE9F3] text-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#111315]">How Opt-In Works</h3>
+              <ul className="space-y-2.5 text-sm">
                 {OPT_IN_METHODS.map((m) => (
-                  <li key={m.title} className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-                    <span className="sm:col-span-4 font-semibold text-[#0B0C0E]">{m.title}</span>
-                    <span className="sm:col-span-8 text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">
-                      {m.desc}
-                    </span>
+                  <li key={m.title} className="rounded-xl bg-white border border-[#EFE5F4] p-3.5">
+                    <span className="font-semibold text-[#111315]">{m.title}: </span>
+                    <span className="text-xs sm:text-[13px] text-[#4A4E5A]">{m.desc}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-4 bg-[#FAF8FB]/60">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#065F46]">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#065F46]">
                 Consent Requirements
               </h3>
-              <ul className="divide-y divide-[#D5CADB]/70 text-sm">
+              <ul className="space-y-2.5 text-sm">
                 {CONSENT_REQUIREMENTS.map((r) => (
-                  <li key={r.title} className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3">
-                    <span className="sm:col-span-4 font-semibold text-[#065F46]">{r.title}</span>
-                    <span className="sm:col-span-8 text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                      {r.desc}
-                    </span>
+                  <li key={r.title} className="rounded-xl bg-white border border-[#EFE5F4] p-3.5">
+                    <span className="font-semibold text-[#065F46]">{r.title}: </span>
+                    <span className="text-xs sm:text-[13px] text-[#3F434D]">{r.desc}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <div className="border-t border-[#D5CADB] bg-[#F2FBF7] px-6 py-5 flex items-start gap-3">
+          <div className="rounded-2xl bg-[#F2FBF7] border border-emerald-200/80 p-5 flex items-start gap-3">
             <CheckSquare className="w-4 h-4 text-[#065F46] shrink-0 mt-1" aria-hidden="true" />
             <div className="space-y-1">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#065F46]">
-                Example Opt-In Language
-              </div>
-              <p className="text-xs sm:text-sm italic leading-relaxed text-[#0B0C0E]">
+              <div className="text-xs font-semibold text-[#065F46]">Example Opt-In Language</div>
+              <p className="text-xs sm:text-sm italic leading-relaxed text-[#143026]">
                 &ldquo;I agree to receive transactional notifications and service updates via
                 WhatsApp from [Service Name] operated by PugArch Technology Pvt Ltd. I understand I
                 can opt out at any time by replying STOP.&rdquo;
@@ -552,26 +555,24 @@ export function WhatsAppPolicyView() {
           </div>
         </article>
 
-        {/* Section 5: Opt-Out Mechanism */}
-        <article id="wa-opt-out" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Easy Opt-Out Anytime"
+        {/* Opt-Out Mechanism */}
+        <article id="wa-opt-out" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Easy Opt-Out Anytime"
             title="Opt-Out Mechanism"
             icon={LogOut}
-            accent="border-[#B81020]"
+            accent="text-[#B81020]"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D5CADB] border-b border-[#D5CADB]">
-            <div className="bg-white p-6 space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B81020]">
-                Method 1 · Reply STOP
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <div className="text-xs font-semibold text-[#B81020]">Method 1 · Reply STOP</div>
               <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
                 Simply reply with the word <strong>STOP</strong> to any WhatsApp message you receive
                 from us.
               </p>
-              <div className="rounded-xl border border-[#D5CADB] bg-[#0B0C0E] text-white p-3 font-mono text-[11px] space-y-1">
+              <div className="rounded-xl bg-[#20132f] text-white p-3.5 text-xs space-y-1">
                 <div>
-                  <span className="text-[#C7B6D6]">You:</span> STOP
+                  <span className="text-[#D8C7E8]">You:</span> STOP
                 </div>
                 <div>
                   <span className="text-emerald-300">System:</span> You have been unsubscribed from
@@ -579,19 +580,15 @@ export function WhatsAppPolicyView() {
                 </div>
               </div>
             </div>
-            <div className="bg-white p-6 space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#502870]">
-                Method 2 · Account Settings
-              </div>
+            <div className={`${SOFT_BOX} space-y-2`}>
+              <div className="text-xs font-semibold text-[#502870]">Method 2 · Account Settings</div>
               <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
                 Log in to your account and disable WhatsApp notifications in communication
                 preferences.
               </p>
             </div>
-            <div className="bg-white p-6 space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#502870]">
-                Method 3 · Email Request
-              </div>
+            <div className={`${SOFT_BOX} space-y-2`}>
+              <div className="text-xs font-semibold text-[#502870]">Method 3 · Email Request</div>
               <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
                 Send an email to{' '}
                 <a href="mailto:info@pugarch.in" className="font-semibold text-[#B81020] underline">
@@ -600,15 +597,13 @@ export function WhatsAppPolicyView() {
                 with your phone number and opt-out request.
               </p>
             </div>
-            <div className="bg-white p-6 space-y-3">
-              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#502870]">
-                Method 4 · Contact Support
-              </div>
+            <div className={`${SOFT_BOX} space-y-2`}>
+              <div className="text-xs font-semibold text-[#502870]">Method 4 · Contact Support</div>
               <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
                 Call{' '}
                 <a
                   href="tel:+918180006916"
-                  className="font-mono font-semibold text-[#0B0C0E] hover:text-[#B81020] tabular-nums"
+                  className="font-semibold text-[#111315] hover:text-[#B81020] tabular-nums"
                 >
                   +91 8180006916
                 </a>{' '}
@@ -617,23 +612,24 @@ export function WhatsAppPolicyView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#EFE9F3] bg-[#FAF8FB]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               { title: 'Immediate Effect', desc: 'Opt-out requests are processed within minutes' },
               { title: 'Confirmation', desc: 'You will receive a message acknowledging your opt-out' },
               { title: 'No Further Messages', desc: 'No further WhatsApp messages (except confirmation)' },
               { title: 'Re-Opt-In Available', desc: 'You can opt back in anytime via the same channels' },
             ].map((step) => (
-              <div key={step.title} className="px-6 py-4 space-y-0.5">
-                <div className="text-xs font-bold uppercase tracking-[0.06em] text-[#0B0C0E]">
-                  {step.title}
-                </div>
+              <div
+                key={step.title}
+                className="rounded-xl bg-white border border-[#E9DCEB] px-4 py-3.5 space-y-0.5"
+              >
+                <div className="text-xs font-bold text-[#111315]">{step.title}</div>
                 <p className="text-xs text-[#4A4E5A] leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="border-t border-[#D5CADB] bg-amber-50 px-6 py-4 flex items-start gap-3">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5 flex items-start gap-3">
             <AlertTriangle className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-xs sm:text-[13px] leading-relaxed text-amber-950">
               <strong>Important Note:</strong> Opting out of WhatsApp messages does not affect other
@@ -644,24 +640,29 @@ export function WhatsAppPolicyView() {
           </div>
         </article>
 
-        {/* Section 6: Message Categories */}
-        <article id="wa-categories" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Message Taxonomy"
+        {/* Message Categories */}
+        <article id="wa-categories" className={`${CARD} space-y-5`}>
+          <SectionHeader
+            eyebrow="Message Taxonomy"
             title="Message Categories"
             icon={ClipboardList}
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D5CADB]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             {MESSAGE_CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               return (
-                <div key={cat.title} className="bg-white p-6 space-y-3">
-                  <Icon className="w-4 h-4 text-[#B81020]" aria-hidden="true" />
-                  <h3 className="text-sm font-bold text-[#0B0C0E]">{cat.title}</h3>
+                <div key={cat.title} className={`${SOFT_BOX} space-y-3`}>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#E9DCEB] text-[#B81020]">
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-sm font-bold text-[#111315]">{cat.title}</h3>
                   <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3F434D]">
                     {cat.items.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="mt-2 h-1 w-1 rounded-full bg-[#502870] shrink-0" aria-hidden="true" />
+                        <span
+                          className="mt-2 h-1.5 w-1.5 rounded-full bg-[#502870] shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -670,36 +671,34 @@ export function WhatsAppPolicyView() {
               );
             })}
           </div>
-          <div className="border-t border-[#D5CADB] bg-[#FAF8FB] px-6 py-3.5 text-xs text-[#3F434D]">
-            <strong className="text-[#0B0C0E]">Note:</strong> All messages are service-related and
+          <p className="text-xs text-[#525663] border-t border-[#F1E8F5] pt-3">
+            <strong className="text-[#111315]">Note:</strong> All messages are service-related and
             non-promotional. We do not send marketing, advertising, or sales messages via WhatsApp.
-          </div>
+          </p>
         </article>
 
-        {/* Section 7: Data Handling Principles */}
-        <article id="wa-data" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Your WhatsApp Data is Protected"
+        {/* Data Handling Principles */}
+        <article id="wa-data" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Your WhatsApp Data is Protected"
             title="Data Handling Principles"
             icon={Database}
-            accent="border-[#065F46]"
+            accent="text-[#065F46]"
           />
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-[#D5CADB]">
-            <div className="bg-white p-6 sm:p-7 space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870]">
-                Data We Collect
-              </h3>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#502870]">Data We Collect</h3>
               <ul className="space-y-2 text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                <li><strong className="text-[#0B0C0E]">Phone Number:</strong> Your WhatsApp-registered phone number</li>
-                <li><strong className="text-[#0B0C0E]">Message Content:</strong> Messages you send to us (for support purposes only)</li>
-                <li><strong className="text-[#0B0C0E]">Delivery Status:</strong> Whether messages were delivered, read, or failed</li>
-                <li><strong className="text-[#0B0C0E]">Timestamps:</strong> When messages were sent and received</li>
-                <li><strong className="text-[#0B0C0E]">Profile Information:</strong> Name and profile picture (as provided by WhatsApp API)</li>
+                <li><strong className="text-[#111315]">Phone Number:</strong> Your WhatsApp-registered phone number</li>
+                <li><strong className="text-[#111315]">Message Content:</strong> Messages you send to us (for support purposes only)</li>
+                <li><strong className="text-[#111315]">Delivery Status:</strong> Whether messages were delivered, read, or failed</li>
+                <li><strong className="text-[#111315]">Timestamps:</strong> When messages were sent and received</li>
+                <li><strong className="text-[#111315]">Profile Information:</strong> Name and profile picture (as provided by WhatsApp API)</li>
               </ul>
             </div>
 
-            <div className="bg-white p-6 sm:p-7 space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870]">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#502870]">
                 How We Use WhatsApp Data
               </h3>
               <ul className="space-y-2 text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
@@ -711,26 +710,29 @@ export function WhatsAppPolicyView() {
                   'Complying with legal and regulatory requirements',
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
-                    <Check className="w-3.5 h-3.5 text-[#502870] mt-1 shrink-0" aria-hidden="true" />
+                    <Check
+                      className="w-3.5 h-3.5 text-[#502870] mt-1 shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{pt}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-[#FAF8FB] p-6 sm:p-7 space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#065F46]">
+            <div className="rounded-2xl bg-[#F2FBF7]/80 border border-emerald-200/70 p-5 space-y-3">
+              <h3 className="font-display text-base font-bold text-[#065F46]">
                 Data Protection Commitments
               </h3>
-              <ul className="divide-y divide-[#D5CADB]/70 text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
+              <ul className="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[#28473c]">
                 {[
                   { title: 'No Selling or Sharing', desc: 'Never sold, rented, or shared with third parties for marketing' },
                   { title: 'No Cross-Platform Marketing', desc: 'Not used for email or SMS marketing without separate consent' },
                   { title: 'Secure Storage', desc: 'Encrypted and stored on secure, compliant infrastructure' },
                   { title: 'Limited Retention', desc: 'Retained only as long as necessary for delivery and compliance' },
                 ].map((c) => (
-                  <li key={c.title} className="py-2.5 first:pt-0 last:pb-0">
-                    <strong className="block text-[#0B0C0E]">{c.title}</strong>
+                  <li key={c.title}>
+                    <strong className="block text-[#143026]">{c.title}</strong>
                     <span>{c.desc}</span>
                   </li>
                 ))}
@@ -739,80 +741,90 @@ export function WhatsAppPolicyView() {
           </div>
         </article>
 
-        {/* Section 8: Commerce Policy Compliance */}
-        <article id="wa-commerce" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Policy Compliance"
+        {/* Commerce Policy Compliance */}
+        <article id="wa-commerce" className={`${CARD} space-y-5`}>
+          <SectionHeader
+            eyebrow="Policy Compliance"
             title="WhatsApp Commerce Policy Compliance"
             icon={ShieldCheck}
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#D5CADB]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {COMMERCE_RULES.map((rule) => (
-              <div key={rule.title} className="bg-white p-6 space-y-1.5">
+              <div key={rule.title} className={`${SOFT_BOX} space-y-1.5`}>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#065F46] shrink-0" aria-hidden="true" />
-                  <h3 className="text-sm font-bold text-[#0B0C0E]">{rule.title}</h3>
+                  <h3 className="text-sm font-bold text-[#111315]">{rule.title}</h3>
                 </div>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">{rule.desc}</p>
+                <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">
+                  {rule.desc}
+                </p>
               </div>
             ))}
           </div>
         </article>
 
-        {/* Section 9 & 10: Disclaimer + User Rights */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <article id="wa-disclaimer" className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar
-              label="Platform Notice"
+        {/* Disclaimer + User Rights */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+          <article id="wa-disclaimer" className={`${CARD} flex flex-col space-y-5`}>
+            <SectionHeader
+              eyebrow="Platform Notice"
               title="WhatsApp Platform Disclaimer"
               icon={Scale}
-              accent="border-[#0B0C0E]"
             />
-            <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col">
-              <p className="text-sm font-semibold text-[#0B0C0E]">
-                WhatsApp is a messaging platform owned and operated by Meta Platforms, Inc.
-              </p>
-              <ul className="divide-y divide-[#EFE9F3] text-xs sm:text-[13px] text-[#3F434D]">
-                {[
-                  'We are an authorized user of WhatsApp Business APIs',
-                  'We are not affiliated with, endorsed by, or representing Meta Platforms, Inc.',
-                  'WhatsApp service availability and features are controlled by Meta',
-                  "All WhatsApp communications are subject to WhatsApp's Terms of Service and Privacy Policy",
-                  'We are not responsible for WhatsApp platform changes, outages, or policy modifications',
-                ].map((line) => (
-                  <li key={line} className="py-2.5 flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#0B0C0E] shrink-0" aria-hidden="true" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-4 border-t border-[#D5CADB]">
-                <a
-                  href="https://www.whatsapp.com/legal"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#0B0C0E] px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#0B0C0E] hover:bg-[#0B0C0E] hover:text-white transition-colors"
+            <p className="text-sm font-semibold text-[#111315]">
+              WhatsApp is a messaging platform owned and operated by Meta Platforms, Inc.
+            </p>
+            <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#3F434D]">
+              {[
+                'We are an authorized user of WhatsApp Business APIs',
+                'We are not affiliated with, endorsed by, or representing Meta Platforms, Inc.',
+                'WhatsApp service availability and features are controlled by Meta',
+                "All WhatsApp communications are subject to WhatsApp's Terms of Service and Privacy Policy",
+                'We are not responsible for WhatsApp platform changes, outages, or policy modifications',
+              ].map((line) => (
+                <li
+                  key={line}
+                  className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-2.5"
                 >
-                  <span>WhatsApp Legal Information</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
+                  <span
+                    className="mt-2 h-1.5 w-1.5 rounded-full bg-[#502870] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto pt-2">
+              <a
+                href="https://www.whatsapp.com/legal"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#502870]/40 bg-[#F8F4FA] px-4 py-2 text-xs font-semibold text-[#502870] hover:bg-[#502870] hover:text-white transition-colors"
+              >
+                <span>WhatsApp Legal Information</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
             </div>
           </article>
 
-          <article id="wa-rights" className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar label="User Controls" title="Your Rights" icon={UserCheck} />
-            <div className="divide-y divide-[#D5CADB] flex-1">
+          <article id="wa-rights" className={`${CARD} flex flex-col space-y-5`}>
+            <SectionHeader eyebrow="User Controls" title="Your Rights" icon={UserCheck} />
+            <div className="space-y-2.5 flex-1">
               {USER_RIGHTS.map((r) => (
-                <div key={r.title} className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
-                  <span className="sm:col-span-4 text-sm font-bold text-[#0B0C0E]">{r.title}</span>
+                <div
+                  key={r.title}
+                  className="rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3"
+                >
+                  <span className="sm:col-span-4 text-sm font-semibold text-[#502870]">
+                    {r.title}
+                  </span>
                   <span className="sm:col-span-8 text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">
                     {r.desc}
                   </span>
                 </div>
               ))}
             </div>
-            <div className="border-t border-[#D5CADB] bg-[#FAF8FB] px-6 py-4 text-xs sm:text-[13px] text-[#3F434D]">
+            <p className="text-xs sm:text-[13px] text-[#3F434D] border-t border-[#F1E8F5] pt-3">
               To exercise your rights, contact us via{' '}
               <button
                 type="button"
@@ -822,106 +834,112 @@ export function WhatsAppPolicyView() {
                 the contact desk below
               </button>
               .
-            </div>
+            </p>
           </article>
         </div>
 
-        {/* Section 11: Policy Updates */}
-        <article id="wa-updates" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar label="Revisions" title="Policy Updates" icon={RefreshCw} />
-          <div className="p-6 sm:p-8 space-y-5">
-            <p className="max-w-[75ch] text-sm leading-relaxed text-[#3F434D]">
-              We may update this WhatsApp Usage Policy to reflect changes in our practices,
-              WhatsApp policies, or legal requirements. Significant changes will be communicated
-              via:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px rounded-xl overflow-hidden bg-[#D5CADB] border border-[#D5CADB]">
-              {[
-                'WhatsApp notification to opted-in users',
-                'Email notification',
-                'Website announcement',
-              ].map((channel) => (
-                <div key={channel} className="bg-[#FAF8FB] px-5 py-4 text-sm font-semibold text-[#0B0C0E] flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
-                  <span>{channel}</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-[#525663]">
-              Continued use of WhatsApp services after changes constitutes acceptance of the updated
-              policy.
-            </p>
+        {/* Policy Updates */}
+        <article id="wa-updates" className={`${CARD} space-y-5`}>
+          <SectionHeader eyebrow="Revisions" title="Policy Updates" icon={RefreshCw} />
+          <p className="max-w-[75ch] text-sm leading-relaxed text-[#3F434D]">
+            We may update this WhatsApp Usage Policy to reflect changes in our practices, WhatsApp
+            policies, or legal requirements. Significant changes will be communicated via:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              'WhatsApp notification to opted-in users',
+              'Email notification',
+              'Website announcement',
+            ].map((channel) => (
+              <div
+                key={channel}
+                className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] px-5 py-4 text-sm font-medium text-[#111315] flex items-center gap-2.5"
+              >
+                <Check className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
+                <span>{channel}</span>
+              </div>
+            ))}
           </div>
+          <p className="text-xs text-[#525663]">
+            Continued use of WhatsApp services after changes constitutes acceptance of the updated
+            policy.
+          </p>
         </article>
 
-        {/* Section 12: Contact Us (Single Authoritative Contact Block) */}
-        <article id="wa-contact" className="rounded-2xl overflow-hidden border border-[#0B0C0E] bg-[#120A1E] text-white shadow-[0_14px_38px_-18px_rgba(18,10,30,0.45)] scroll-mt-32">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-6 p-7 sm:p-10 space-y-3 border-b lg:border-b-0 lg:border-r border-white/15">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0506A]">
-                Compliance Desk
-              </div>
-              <h2
-                style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                className="text-3xl font-semibold tracking-[-0.02em]"
-              >
-                Contact Us
-              </h2>
-              <p className="max-w-[52ch] text-sm leading-relaxed text-[#E9DCEB]/90">
-                For questions, concerns, or requests regarding WhatsApp communications, reach our
-                registered office directly.
-              </p>
+        {/* Contact Us */}
+        <article
+          id="wa-contact"
+          className="rounded-3xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-7 sm:p-10 text-white shadow-[0_24px_56px_-22px_rgba(80,40,112,0.45)] grid grid-cols-1 md:grid-cols-12 gap-7 items-center scroll-mt-32"
+        >
+          <div className="md:col-span-6 space-y-3">
+            <span className="text-xs font-semibold tracking-[0.06em] text-[#F3EAF5]">
+              Compliance Desk
+            </span>
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-3xl sm:text-4xl font-light tracking-[-0.02em]"
+            >
+              Contact Us
+            </h2>
+            <p className="max-w-[52ch] text-sm sm:text-[15px] leading-relaxed text-white/90">
+              For questions, concerns, or requests regarding WhatsApp communications, reach our
+              registered office directly.
+            </p>
+          </div>
+          <div className="md:col-span-6 rounded-2xl bg-white text-[#111315] p-6 sm:p-7 shadow-[0_20px_45px_-16px_rgba(0,0,0,0.28)] space-y-4">
+            <div className="font-display text-lg font-bold text-[#111315]">
+              PugArch Technology Pvt Ltd
             </div>
-            <div className="lg:col-span-6 bg-white text-[#0B0C0E] p-7 sm:p-10 space-y-4">
-              <div className="text-lg font-bold text-[#0B0C0E]">PugArch Technology Pvt Ltd</div>
-              <div className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3F434D]">
-                <MapPin className="w-4 h-4 text-[#B81020] shrink-0 mt-1" aria-hidden="true" />
-                <span>
-                  L-18 LIG Mahada Colony, Laxman Nagar, Manewada
-                  <br />
-                  Nagpur, Maharashtra - 440027, India
-                </span>
-              </div>
-              <div className="pt-3 border-t border-[#D5CADB] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-                <a
-                  href="mailto:info@pugarch.in"
-                  className="inline-flex items-center gap-2 font-semibold text-[#B81020] hover:underline"
-                >
-                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>info@pugarch.in</span>
-                </a>
-                <a
-                  href="tel:+918180006916"
-                  className="inline-flex items-center gap-2 font-mono font-semibold text-[#0B0C0E] hover:text-[#B81020] tabular-nums"
-                >
-                  <Phone className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
-                  <span>+91 8180006916</span>
-                </a>
-                <a
-                  href="https://www.pugarch.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-[#502870] hover:underline"
-                >
-                  <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>www.pugarch.in</span>
-                </a>
-              </div>
+            <div className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3F434D]">
+              <MapPin className="w-4 h-4 text-[#B81020] shrink-0 mt-1" aria-hidden="true" />
+              <span>
+                L-18 LIG Mahada Colony, Laxman Nagar, Manewada
+                <br />
+                Nagpur, Maharashtra - 440027, India
+              </span>
+            </div>
+            <div className="pt-3 border-t border-[#F1E8F5] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <a
+                href="mailto:info@pugarch.in"
+                className="inline-flex items-center gap-2 font-semibold text-[#B81020] hover:underline"
+              >
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>info@pugarch.in</span>
+              </a>
+              <a
+                href="tel:+918180006916"
+                className="inline-flex items-center gap-2 font-semibold text-[#111315] hover:text-[#B81020] tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
+                <span>+91 8180006916</span>
+              </a>
+              <a
+                href="https://www.pugarch.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-semibold text-[#502870] hover:underline"
+              >
+                <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>www.pugarch.in</span>
+              </a>
             </div>
           </div>
         </article>
 
         {/* Summary Checklist */}
-        <article id="wa-summary" className="rounded-2xl overflow-hidden border border-[#0B0C0E] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Compliance Verification"
+        <article id="wa-summary" className={`${CARD} space-y-5`}>
+          <SectionHeader
+            eyebrow="Compliance Verification"
             title="Summary"
             icon={FileCheck2}
-            accent="border-[#065F46]"
+            accent="text-[#065F46]"
           />
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D5CADB]">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {SUMMARY_POINTS.map((point) => (
-              <li key={point} className="bg-white p-5 flex items-start gap-2.5 text-xs sm:text-[13px] font-medium leading-relaxed text-[#111315]">
+              <li
+                key={point}
+                className="rounded-2xl bg-[#F2FBF7]/80 border border-emerald-200/70 p-4 flex items-start gap-2.5 text-xs sm:text-[13px] font-medium leading-relaxed text-[#143026]"
+              >
                 <Check className="w-4 h-4 text-[#065F46] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{point}</span>
               </li>

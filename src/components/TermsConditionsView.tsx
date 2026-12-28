@@ -50,20 +50,20 @@ const NAV_TABS = [
 
 const DEFINITIONS = [
   {
-    term: '"Services"',
-    def: 'Refers to all technology services, platforms, APIs, software, and communication tools provided by PugArch Technology.',
+    term: 'Services',
+    def: 'All technology services, platforms, APIs, software, and communication tools provided by PugArch Technology.',
   },
   {
-    term: '"User"',
-    def: 'Refers to any individual or organization accessing or using our services.',
+    term: 'User',
+    def: 'Any individual or organization accessing or using our services.',
   },
   {
-    term: '"Platform"',
-    def: 'Refers to our website, web applications, mobile applications, and related infrastructure.',
+    term: 'Platform',
+    def: 'Our website, web applications, mobile applications, and related infrastructure.',
   },
   {
-    term: '"Third-Party Platforms"',
-    def: 'Refers to external services we integrate with, including WhatsApp Business API, SMS gateways, and other communication channels.',
+    term: 'Third-Party Platforms',
+    def: 'External services we integrate with, including WhatsApp Business API, SMS gateways, and other communication channels.',
   },
 ] as const;
 
@@ -135,33 +135,39 @@ const MISC_PROVISIONS = [
   },
 ] as const;
 
-function SectionBar({
-  label,
+const CARD =
+  'rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(80,40,112,0.13)] transition-all duration-200 hover:border-[#D4B8E4] hover:shadow-[0_22px_50px_-22px_rgba(80,40,112,0.2)] scroll-mt-32';
+
+const SOFT_BOX = 'rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-5';
+
+function SectionHeader({
+  eyebrow,
   title,
   icon: Icon,
-  accent = 'border-[#502870]',
+  accent = 'text-[#502870]',
 }: {
-  label: string;
+  eyebrow: string;
   title: string;
   icon: typeof Shield;
   accent?: string;
 }) {
   return (
-    <div
-      className={`flex items-center justify-between gap-4 border-b border-[#D5CADB] border-l-[4px] ${accent} bg-[#FAF8FB] px-6 py-4`}
-    >
-      <div className="space-y-0.5">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#502870]">
-          {label}
-        </p>
+    <div className="flex items-start justify-between gap-4 border-b border-[#F1E8F5] pb-5">
+      <div className="space-y-1">
+        <p className={`text-xs font-semibold tracking-[0.06em] ${accent}`}>{eyebrow}</p>
         <h2
           style={{ textWrap: 'balance' }}
-          className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B0C0E]"
+          className="font-display text-2xl sm:text-[1.65rem] font-bold tracking-[-0.02em] leading-tight text-[#111315]"
         >
           {title}
         </h2>
       </div>
-      <Icon className="w-5 h-5 text-[#502870] shrink-0 hidden sm:block" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F8F4FA] border border-[#EFE5F4] text-[#502870]"
+      >
+        <Icon className="w-5 h-5" />
+      </span>
     </div>
   );
 }
@@ -224,15 +230,15 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
 
   return (
     <div className="animate-fade-slide-up">
-      {/* Sticky Single-Row Sharp Horizontal Tabs (No Numbering) */}
-      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-white border-b border-[#D5CADB]">
+      {/* Sticky Single-Row Rounded Pill Tabs */}
+      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-white/90 backdrop-blur-xl border-b border-[#E9DCEB] shadow-[0_10px_30px_-22px_rgba(80,40,112,0.22)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Terms and conditions sections"
             data-tc-tab-scroller
-            className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="flex flex-nowrap items-center justify-start xl:justify-center w-max min-w-full">
+            <div className="flex flex-nowrap items-center justify-start xl:justify-center gap-1.5 w-max min-w-full">
               {NAV_TABS.map((tab) => {
                 const isActive = activeId === tab.id;
                 return (
@@ -244,60 +250,60 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                     type="button"
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => jumpTo(tab.id)}
-                    className={`relative shrink-0 rounded-t-lg px-2.5 py-3.5 text-[11.5px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#502870] ${
+                    className={`inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B81020]/50 ${
                       isActive
-                        ? 'text-[#0B0C0E] bg-[#FAF8FB]'
-                        : 'text-[#525663] hover:text-[#0B0C0E] hover:bg-[#FAF8FB]/60'
+                        ? 'bg-gradient-to-r from-[#502870] to-[#B81020] text-white shadow-[0_8px_18px_-8px_rgba(80,40,112,0.5)]'
+                        : 'text-[#3F434D] bg-[#F8F4FA]/90 border border-[#E9DCEB]/80 hover:border-[#C9A8DF] hover:text-[#111315] hover:bg-white'
                     }`}
                   >
                     {tab.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors ${
-                        isActive ? 'bg-[#B81020]' : 'bg-transparent'
-                      }`}
-                    />
                   </button>
                 );
               })}
             </div>
           </nav>
         </div>
-        <div className="h-[2px] w-full bg-[#EFE9F3]" aria-hidden="true">
+        <div className="h-[2px] w-full bg-[#F1E8F5]" aria-hidden="true">
           <div
-            className="h-full origin-left bg-[#0B0C0E] transition-transform duration-300 ease-out"
+            className="h-full origin-left bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A] transition-transform duration-300 ease-out"
             style={{ transform: `scaleX(${(progressPct / 100).toFixed(3)})` }}
           />
         </div>
       </div>
 
-      {/* Main Swiss Architectural Grid */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 space-y-8">
+      {/* Main Soft Rounded Card Layout */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24 space-y-6 sm:space-y-8">
         {/* 1. Introduction and Acceptance */}
-        <article id="tc-intro" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-7 p-6 sm:p-10 space-y-5 border-b lg:border-b-0 lg:border-r border-[#D5CADB]">
+        <article
+          id="tc-intro"
+          className="rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 lg:p-10 shadow-[0_16px_44px_-22px_rgba(80,40,112,0.16)] scroll-mt-32"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#502870]">
+                <span className="text-xs font-semibold tracking-[0.06em] text-[#502870]">
                   Introduction and Acceptance
                 </span>
-                <span className="rounded-full border border-[#D5CADB] bg-[#FAF8FB] px-3 py-1 font-mono text-[11px] font-semibold text-[#0B0C0E] tabular-nums">
+                <span className="inline-flex items-center rounded-full border border-[#B81020]/15 bg-[#FDF2F3] px-3.5 py-1 text-xs font-medium text-[#B81020] tabular-nums">
                   Last Updated: February 5, 2026
                 </span>
               </div>
               <h2
                 style={{ fontFamily: 'var(--font-jakarta), Georgia, serif', textWrap: 'balance' }}
-                className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] leading-[1.15] text-[#0B0C0E]"
+                className="text-3xl sm:text-4xl font-light tracking-[-0.02em] leading-[1.15] text-[#1b0e28]"
               >
-                Terms &amp; Conditions
+                Terms &amp;{' '}
+                <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent font-normal">
+                  Conditions
+                </span>
               </h2>
-              <div className="w-14 h-[2px] bg-[#B81020]" />
-              <div className="space-y-3 max-w-[65ch] text-sm sm:text-base leading-relaxed text-[#3F434D]">
+              <div className="w-16 h-[2.5px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+              <div className="space-y-3 max-w-[65ch] text-sm sm:text-[15px] leading-relaxed text-[#3F434D]">
                 <p>
                   Please read these terms carefully before using our services. These Terms and
                   Conditions (&ldquo;Terms&rdquo;) govern your access to and use of the services,
                   website, and platforms provided by{' '}
-                  <strong className="font-semibold text-[#0B0C0E]">
+                  <strong className="font-semibold text-[#111315]">
                     PugArch Technology Pvt Ltd
                   </strong>{' '}
                   (&ldquo;Company,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;).
@@ -310,44 +316,42 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
               <button
                 type="button"
                 onClick={() => jumpTo('tc-contact')}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B0C0E] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#0B0C0E] hover:bg-[#0B0C0E] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-10px_rgba(80,40,112,0.5)] hover:brightness-105 transition cursor-pointer"
               >
                 <span>Company Contact Information</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="lg:col-span-5 bg-[#120A1E] text-white p-6 sm:p-10 flex flex-col justify-between gap-6">
-              <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E9DCEB]">
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-6 sm:p-7 text-white shadow-[0_18px_40px_-18px_rgba(80,40,112,0.4)] space-y-5">
+              <div className="flex items-center justify-between border-b border-white/20 pb-3.5">
+                <span className="text-xs font-semibold tracking-[0.06em] text-[#F3EAF5]">
                   Legal Framework
                 </span>
-                <Scale className="w-4 h-4 text-[#E0506A]" aria-hidden="true" />
+                <Scale className="w-4 h-4 text-[#F5A3B5]" aria-hidden="true" />
               </div>
-              <dl className="divide-y divide-white/12 text-xs sm:text-sm">
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Entity
-                  </dt>
-                  <dd className="font-semibold text-right">Private Limited Company</dd>
+              <dl className="divide-y divide-white/15 text-sm">
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Entity</dt>
+                  <dd className="font-semibold text-right text-xs sm:text-sm">
+                    Private Limited Company
+                  </dd>
                 </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Governing Law
-                  </dt>
-                  <dd className="font-medium text-right">Laws of India</dd>
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Governing Law</dt>
+                  <dd className="font-medium text-right text-xs sm:text-sm">Laws of India</dd>
                 </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Jurisdiction
-                  </dt>
-                  <dd className="font-medium text-right">Nagpur, Maharashtra</dd>
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Jurisdiction</dt>
+                  <dd className="font-medium text-right text-xs sm:text-sm">
+                    Nagpur, Maharashtra
+                  </dd>
                 </div>
-                <div className="py-3 flex justify-between gap-4">
-                  <dt className="text-[#C7B6D6] uppercase font-mono text-[11px] tracking-[0.1em]">
-                    Resolution Window
-                  </dt>
-                  <dd className="font-semibold text-right tabular-nums">30 Days Negotiation</dd>
+                <div className="py-2.5 flex justify-between gap-4">
+                  <dt className="text-[#E9DCEB]/85 text-xs">Resolution Window</dt>
+                  <dd className="font-semibold text-right text-xs sm:text-sm tabular-nums">
+                    30 Days Negotiation
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -355,100 +359,104 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
         </article>
 
         {/* 2. Definitions */}
-        <article id="tc-definitions" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar label="Key Terms" title="Definitions" icon={FileText} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D5CADB]">
+        <article id="tc-definitions" className={`${CARD} space-y-5`}>
+          <SectionHeader eyebrow="Key Terms" title="Definitions" icon={FileText} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
             {DEFINITIONS.map((d) => (
-              <div key={d.term} className="bg-white p-6 space-y-2">
-                <h3 className="font-mono text-sm font-bold text-[#0B0C0E]">{d.term}</h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">{d.def}</p>
+              <div key={d.term} className={`${SOFT_BOX} space-y-1.5`}>
+                <h3 className="font-display text-sm font-bold text-[#502870]">{d.term}</h3>
+                <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#4A4E5A]">{d.def}</p>
               </div>
             ))}
           </div>
         </article>
 
         {/* 3. Service Description */}
-        <article id="tc-services" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar label="Platform Scope" title="Service Description" icon={Code2} />
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#D5CADB]">
-            <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
+        <article id="tc-services" className={`${CARD} space-y-6`}>
+          <SectionHeader eyebrow="Platform Scope" title="Service Description" icon={Code2} />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 space-y-3">
               <p className="text-sm text-[#3F434D]">
                 PugArch Technology provides technology services including but not limited to:
               </p>
-              <ul className="divide-y divide-[#EFE9F3] text-sm text-[#111315]">
+              <ul className="space-y-2.5 text-sm text-[#111315]">
                 {SERVICES_LIST.map((svc) => (
-                  <li key={svc} className="py-2.5 flex items-start gap-2.5">
+                  <li
+                    key={svc}
+                    className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3"
+                  >
                     <Check className="w-4 h-4 text-[#502870] mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{svc}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="lg:col-span-5 bg-[#FDF2F3] p-6 sm:p-8 flex flex-col justify-center gap-3 border-l-[3px] border-l-[#B81020] lg:border-l-0">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#B81020]">
+            <div className="lg:col-span-5 rounded-2xl border border-[#B81020]/15 bg-[#FDF2F3] p-6 flex flex-col justify-center gap-3">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#B81020]">
                 <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Important Clarification</span>
               </div>
-              <p className="text-xs sm:text-sm leading-relaxed text-[#0B0C0E]">
+              <p className="text-xs sm:text-sm leading-relaxed text-[#111315]">
                 PugArch Technology is a private technology service provider and is{' '}
-                <strong>NOT a government authority, government department, or public sector organization</strong>.
-                We provide technology platforms that may be used by various organizations, including
-                government departments, but we do not represent or act on behalf of any government
-                body unless explicitly authorized.
+                <strong>
+                  NOT a government authority, government department, or public sector organization
+                </strong>
+                . We provide technology platforms that may be used by various organizations,
+                including government departments, but we do not represent or act on behalf of any
+                government body unless explicitly authorized.
               </p>
             </div>
           </div>
         </article>
 
         {/* 4. Third-Party Platform Disclaimer */}
-        <article id="tc-third-party" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Mandatory Third-Party Platform Clause"
+        <article id="tc-third-party" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Mandatory Third-Party Platform Clause"
             title="Third-Party Platform Disclaimer"
             icon={Layers}
-            accent="border-[#0B0C0E]"
           />
-          <div className="border-b border-[#D5CADB] bg-[#120A1E] text-white px-6 py-4 text-xs sm:text-sm">
+          <div className="rounded-2xl bg-gradient-to-r from-[#4a2668] to-[#7a2a6b] text-white px-5 py-4 text-xs sm:text-sm leading-relaxed">
             Our platform facilitates communication using third-party messaging platforms and does not
             control their policies or availability.
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#D5CADB]">
-            <div className="p-6 sm:p-8 space-y-4">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#502870]">
                 WhatsApp Business API
               </h3>
-              <ul className="divide-y divide-[#EFE9F3] text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                <li className="py-2.5">
-                  <strong className="text-[#0B0C0E]">Ownership:</strong> WhatsApp is owned and
+              <ul className="space-y-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
+                <li>
+                  <strong className="text-[#111315]">Ownership:</strong> WhatsApp is owned and
                   operated by Meta Platforms, Inc. We are an authorized user of WhatsApp Business
                   APIs.
                 </li>
-                <li className="py-2.5">
-                  <strong className="text-[#0B0C0E]">Governing Policies:</strong> All WhatsApp
+                <li>
+                  <strong className="text-[#111315]">Governing Policies:</strong> All WhatsApp
                   communications are subject to WhatsApp&apos;s Terms of Service, Business Policy,
                   and Commerce Policy.
                 </li>
-                <li className="py-2.5">
-                  <strong className="text-[#0B0C0E]">No Affiliation:</strong> We are not affiliated
+                <li>
+                  <strong className="text-[#111315]">No Affiliation:</strong> We are not affiliated
                   with, endorsed by, or representing Meta Platforms, Inc. or WhatsApp.
                 </li>
-                <li className="py-2.5">
-                  <strong className="text-[#0B0C0E]">Service Availability:</strong> WhatsApp service
+                <li>
+                  <strong className="text-[#111315]">Service Availability:</strong> WhatsApp service
                   availability, features, and policies are controlled by Meta. We are not
                   responsible for changes, interruptions, or discontinuation of WhatsApp services.
                 </li>
               </ul>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-4 bg-[#FAF8FB]/60">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0C0E]">
+            <div className={`${SOFT_BOX} space-y-3`}>
+              <h3 className="font-display text-base font-bold text-[#111315]">
                 Other Third-Party Services
               </h3>
-              <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
+              <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
                 We integrate with various third-party services (SMS gateways, email providers, cloud
                 platforms). We are not responsible for:
               </p>
-              <ul className="space-y-2.5 text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
+              <ul className="space-y-2 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
                 {[
                   'Third-party service outages, policy changes, or discontinuation',
                   'Data handling practices of third-party platforms (governed by their privacy policies)',
@@ -456,7 +464,10 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                   'Compliance violations by third-party platforms',
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#0B0C0E] shrink-0" aria-hidden="true" />
+                    <span
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[#502870] shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -466,19 +477,19 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
         </article>
 
         {/* 5. User Obligations and Acceptable Use */}
-        <article id="tc-obligations" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Acceptable Use"
+        <article id="tc-obligations" className={`${CARD} space-y-6`}>
+          <SectionHeader
+            eyebrow="Acceptable Use"
             title="User Obligations and Acceptable Use"
             icon={UserCheck}
           />
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#D5CADB]">
-            <div className="lg:col-span-6 p-6 sm:p-8 space-y-6">
-              <div className="space-y-3">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <div className="space-y-5">
+              <div className={`${SOFT_BOX} space-y-3`}>
+                <h3 className="font-display text-base font-bold text-[#502870]">
                   Account Responsibilities
                 </h3>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-[#3F434D]">
+                <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#3F434D]">
                   {[
                     'Maintaining the confidentiality of account credentials',
                     'All activities conducted under their account',
@@ -486,18 +497,21 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                     'Promptly notifying us of any unauthorized access',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#065F46] mt-0.5 shrink-0" aria-hidden="true" />
+                      <Check
+                        className="w-4 h-4 text-[#065F46] mt-0.5 shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="border-t border-[#D5CADB] pt-6 space-y-3">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#065F46]">
+              <div className="rounded-2xl bg-[#F2FBF7] border border-emerald-200/70 p-5 space-y-3">
+                <h3 className="font-display text-base font-bold text-[#065F46]">
                   WhatsApp-Specific Obligations
                 </h3>
-                <ul className="space-y-2 text-xs sm:text-[13px] text-[#3F434D]">
+                <ul className="space-y-2 text-xs sm:text-[13.5px] text-[#1f3d32]">
                   {[
                     'Obtain explicit opt-in consent before sending WhatsApp messages',
                     'Provide clear opt-out mechanisms (e.g., "Reply STOP to unsubscribe")',
@@ -507,7 +521,10 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                     'Respect user privacy and data protection regulations',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#065F46] mt-0.5 shrink-0" aria-hidden="true" />
+                      <Check
+                        className="w-4 h-4 text-[#065F46] mt-0.5 shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -515,16 +532,14 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-[#FDF2F3]/50">
-              <div className="border-b border-[#D5CADB] border-t-[3px] border-t-[#B81020] bg-[#FDF2F3] px-6 py-3 flex items-center gap-2">
-                <Ban className="w-4 h-4 text-[#B81020]" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#B81020]">
-                  Prohibited Activities — Users Must NOT
-                </span>
+            <div className="rounded-2xl border border-[#B81020]/15 bg-[#FDF2F3]/75 p-6 space-y-4">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#B81020]">
+                <Ban className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Prohibited Activities — Users Must NOT</span>
               </div>
-              <ul className="divide-y divide-[#EBD5D7] text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
+              <ul className="space-y-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
                 {PROHIBITED_ACTIVITIES.map((act) => (
-                  <li key={act} className="px-6 py-3.5 flex items-start gap-2.5">
+                  <li key={act} className="flex items-start gap-2.5">
                     <X className="w-4 h-4 text-[#B81020] mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{act}</span>
                   </li>
@@ -535,75 +550,70 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
         </article>
 
         {/* 6 & 7: Intellectual Property + Payment & Billing */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <article id="tc-ip" className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar label="Ownership" title="Intellectual Property Rights" icon={Copyright} />
-            <div className="p-6 sm:p-8 space-y-5 flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+          <article id="tc-ip" className={`${CARD} flex flex-col space-y-5`}>
+            <SectionHeader eyebrow="Ownership" title="Intellectual Property Rights" icon={Copyright} />
+            <p className="text-sm leading-relaxed text-[#3F434D]">
+              All content, software, code, designs, logos, trademarks, and materials on our platform
+              are the intellectual property of PugArch Technology Pvt Ltd or our licensors,
+              protected by copyright, trademark, and other intellectual property laws.
+            </p>
+            <div className={`${SOFT_BOX} space-y-2.5`}>
+              <h3 className="font-display text-sm font-bold text-[#502870]">License Grant</h3>
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
-                All content, software, code, designs, logos, trademarks, and materials on our
-                platform are the intellectual property of PugArch Technology Pvt Ltd or our
-                licensors, protected by copyright, trademark, and other intellectual property laws.
+                We grant you a limited, non-exclusive, non-transferable, revocable license to use
+                our services for their intended purpose. This license does not include rights to:
               </p>
-              <div className="rounded-xl border border-[#D5CADB] bg-[#FAF8FB] p-5 space-y-2.5">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870]">
-                  License Grant
-                </h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                  We grant you a limited, non-exclusive, non-transferable, revocable license to use
-                  our services for their intended purpose. This license does not include rights to:
-                </p>
-                <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3F434D]">
-                  {[
-                    'Reproduce, distribute, or create derivative works',
-                    'Sell, rent, lease, or sublicense our services',
-                    'Remove or modify proprietary notices',
-                  ].map((pt) => (
-                    <li key={pt} className="flex items-start gap-2">
-                      <span className="mt-2 h-1 w-1 rounded-full bg-[#B81020] shrink-0" aria-hidden="true" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="border-t border-[#D5CADB] pt-4 space-y-1.5">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0C0E]">
-                  User Content
-                </h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                  You retain ownership of content you submit through our platform. By submitting
-                  content, you grant us a license to use, store, and process it solely for service
-                  delivery purposes.
-                </p>
-              </div>
+              <ul className="space-y-1.5 text-xs sm:text-[13.5px] text-[#3F434D]">
+                {[
+                  'Reproduce, distribute, or create derivative works',
+                  'Sell, rent, lease, or sublicense our services',
+                  'Remove or modify proprietary notices',
+                ].map((pt) => (
+                  <li key={pt} className="flex items-start gap-2">
+                    <span
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B81020] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-auto border-t border-[#F1E8F5] pt-4 space-y-1">
+              <h3 className="font-display text-sm font-bold text-[#111315]">User Content</h3>
+              <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
+                You retain ownership of content you submit through our platform. By submitting
+                content, you grant us a license to use, store, and process it solely for service
+                delivery purposes.
+              </p>
             </div>
           </article>
 
-          <article id="tc-billing" className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar label="Subscriptions" title="Payment and Billing" icon={CreditCard} />
-            <div className="divide-y divide-[#D5CADB] flex-1">
+          <article id="tc-billing" className={`${CARD} flex flex-col space-y-5`}>
+            <SectionHeader eyebrow="Subscriptions" title="Payment and Billing" icon={CreditCard} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
               {BILLING_TERMS.map((b) => (
-                <div key={b.label} className="px-6 py-4 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
-                  <span className="sm:col-span-4 text-sm font-bold text-[#0B0C0E]">{b.label}</span>
-                  <span className="sm:col-span-8 text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">
-                    {b.desc}
-                  </span>
+                <div key={b.label} className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 space-y-1">
+                  <div className="text-sm font-semibold text-[#111315]">{b.label}</div>
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">{b.desc}</p>
                 </div>
               ))}
             </div>
-            <div className="border-t border-[#D5CADB] bg-[#FAF8FB] px-6 py-3.5 text-xs text-[#525663]">
+            <p className="text-xs text-[#525663] border-t border-[#F1E8F5] pt-3">
               Applies when subscribing to paid PugArch Technology services.
-            </div>
+            </p>
           </article>
         </div>
 
         {/* 8. Service Availability and Modifications */}
-        <article id="tc-availability" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Operations"
+        <article id="tc-availability" className={`${CARD} space-y-5`}>
+          <SectionHeader
+            eyebrow="Operations"
             title="Service Availability and Modifications"
             icon={Server}
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#D5CADB]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {[
               {
                 title: 'Availability',
@@ -618,109 +628,120 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                 desc: 'Service availability may be affected by third-party platform changes (WhatsApp, SMS providers, cloud services). We are not liable for disruptions caused by third-party services.',
               },
             ].map((col) => (
-              <div key={col.title} className="bg-white p-6 space-y-2">
-                <h3 className="text-sm font-bold text-[#0B0C0E]">{col.title}</h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">{col.desc}</p>
+              <div key={col.title} className={`${SOFT_BOX} space-y-1.5`}>
+                <h3 className="font-display text-sm sm:text-base font-bold text-[#111315]">
+                  {col.title}
+                </h3>
+                <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#4A4E5A]">
+                  {col.desc}
+                </p>
               </div>
             ))}
           </div>
         </article>
 
         {/* 9 & 10: Limitation of Liability + Indemnification */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <article id="tc-liability" className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#0B0C0E] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar
-              label="To the Maximum Extent Permitted by Law"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+          <article id="tc-liability" className={`${CARD} flex flex-col space-y-5`}>
+            <SectionHeader
+              eyebrow="To the maximum extent permitted by law"
               title="Limitation of Liability"
               icon={ShieldAlert}
-              accent="border-[#B81020]"
+              accent="text-[#B81020]"
             />
-            <div className="p-6 sm:p-8 space-y-4 flex-1 flex flex-col">
-              <ul className="divide-y divide-[#EFE9F3] text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                {LIABILITY_POINTS.map((pt) => (
-                  <li key={pt} className="py-2.5 flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B81020] shrink-0" aria-hidden="true" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-auto rounded-r-xl border-l-[3px] border-[#0B0C0E] bg-[#FAF8FB] px-4 py-3 text-xs leading-relaxed text-[#3F434D]">
-                Some jurisdictions do not allow limitation of liability for certain damages. In such
-                cases, our liability shall be limited to the maximum extent permitted by law.
-              </p>
-            </div>
+            <ul className="space-y-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
+              {LIABILITY_POINTS.map((pt) => (
+                <li
+                  key={pt}
+                  className="flex items-start gap-2.5 rounded-xl bg-[#FDF2F3]/60 border border-[#F5DCE0] px-4 py-3"
+                >
+                  <span
+                    className="mt-2 h-1.5 w-1.5 rounded-full bg-[#B81020] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto text-xs leading-relaxed text-[#525663] border-t border-[#F1E8F5] pt-4">
+              Some jurisdictions do not allow limitation of liability for certain damages. In such
+              cases, our liability shall be limited to the maximum extent permitted by law.
+            </p>
           </article>
 
-          <article id="tc-indemnity" className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar label="Hold Harmless" title="Indemnification" icon={Shield} />
-            <div className="p-6 sm:p-8 space-y-4 flex-1">
-              <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
-                You agree to indemnify, defend, and hold harmless PugArch Technology, its officers,
-                directors, employees, and agents from any claims, damages, losses, liabilities, and
-                expenses (including legal fees) arising from:
-              </p>
-              <ul className="divide-y divide-[#EFE9F3] text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
-                {INDEMNITY_POINTS.map((pt) => (
-                  <li key={pt} className="py-2.5 flex items-start gap-2.5">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#502870] shrink-0" aria-hidden="true" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <article id="tc-indemnity" className={`${CARD} flex flex-col space-y-5`}>
+            <SectionHeader eyebrow="Hold Harmless" title="Indemnification" icon={Shield} />
+            <p className="text-sm leading-relaxed text-[#3F434D]">
+              You agree to indemnify, defend, and hold harmless PugArch Technology, its officers,
+              directors, employees, and agents from any claims, damages, losses, liabilities, and
+              expenses (including legal fees) arising from:
+            </p>
+            <ul className="space-y-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
+              {INDEMNITY_POINTS.map((pt) => (
+                <li
+                  key={pt}
+                  className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3"
+                >
+                  <span
+                    className="mt-2 h-1.5 w-1.5 rounded-full bg-[#502870] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
           </article>
         </div>
 
         {/* 11 & 12: Data Protection/Privacy + Termination */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <article id="tc-privacy" className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar label="Data Practices" title="Data Protection and Privacy" icon={Lock} />
-            <div className="p-6 sm:p-8 space-y-5 flex-1 flex flex-col">
-              <p className="text-sm leading-relaxed text-[#3F434D]">
-                Your use of our services is also governed by our Privacy Policy, which describes how
-                we collect, use, and protect your personal information.
-              </p>
-              <p className="text-sm leading-relaxed text-[#3F434D]">
-                By using our services, you consent to our data practices as described in the Privacy
-                Policy.
-              </p>
-              <div className="mt-auto">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('privacy')}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#502870] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#502870] hover:bg-[#502870] hover:text-white transition-colors cursor-pointer"
-                >
-                  <span>Read Privacy Policy</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          <article id="tc-privacy" className={`lg:col-span-5 ${CARD} flex flex-col space-y-5`}>
+            <SectionHeader eyebrow="Data Practices" title="Data Protection and Privacy" icon={Lock} />
+            <p className="text-sm leading-relaxed text-[#3F434D]">
+              Your use of our services is also governed by our Privacy Policy, which describes how
+              we collect, use, and protect your personal information.
+            </p>
+            <p className="text-sm leading-relaxed text-[#3F434D]">
+              By using our services, you consent to our data practices as described in the Privacy
+              Policy.
+            </p>
+            <div className="mt-auto">
+              <button
+                type="button"
+                onClick={() => onNavigate('privacy')}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_10px_22px_-10px_rgba(80,40,112,0.45)] hover:brightness-105 transition cursor-pointer"
+              >
+                <span>Read Privacy Policy</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
             </div>
           </article>
 
-          <article id="tc-termination" className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] flex flex-col scroll-mt-32">
-            <SectionBar
-              label="Account Closure"
+          <article id="tc-termination" className={`lg:col-span-7 ${CARD} flex flex-col space-y-5`}>
+            <SectionHeader
+              eyebrow="Account Closure"
               title="Termination"
               icon={PowerOff}
-              accent="border-[#B81020]"
+              accent="text-[#B81020]"
             />
-            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#D5CADB] flex-1">
-              <div className="p-6 space-y-4">
-                <div>
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870] mb-1.5">
-                    By User
-                  </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
+              <div className="space-y-4">
+                <div className={`${SOFT_BOX} space-y-1.5`}>
+                  <h3 className="font-display text-sm font-bold text-[#502870]">By User</h3>
                   <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
                     You may terminate your account at any time by contacting us at{' '}
-                    <a href="mailto:info@pugarch.in" className="font-semibold text-[#B81020] underline">
+                    <a
+                      href="mailto:info@pugarch.in"
+                      className="font-semibold text-[#B81020] underline"
+                    >
                       info@pugarch.in
                     </a>
                     . Paid subscriptions may be subject to refund policies specified in your service
                     agreement.
                   </p>
                 </div>
-                <div className="border-t border-[#EFE9F3] pt-4">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#0B0C0E] mb-1.5">
+                <div className={`${SOFT_BOX} space-y-1.5`}>
+                  <h3 className="font-display text-sm font-bold text-[#111315]">
                     Effect of Termination
                   </h3>
                   <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
@@ -730,15 +751,13 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                 </div>
               </div>
 
-              <div className="p-6 space-y-3 bg-[#FAF8FB]/60">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#B81020]">
-                  By Company
-                </h3>
+              <div className="rounded-2xl border border-[#B81020]/15 bg-[#FDF2F3]/75 p-5 space-y-3">
+                <h3 className="font-display text-sm font-bold text-[#B81020]">By Company</h3>
                 <p className="text-xs sm:text-[13px] text-[#3F434D]">
                   We reserve the right to suspend or terminate access immediately, without notice,
                   for:
                 </p>
-                <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#3F434D]">
+                <ul className="space-y-2 text-xs sm:text-[13px] text-[#3F434D]">
                   {[
                     'Violation of these Terms',
                     'Fraudulent or illegal activities',
@@ -758,14 +777,13 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
         </div>
 
         {/* 13. Governing Law and Dispute Resolution */}
-        <article id="tc-law" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar
-            label="Dispute Framework"
+        <article id="tc-law" className={`${CARD} space-y-5`}>
+          <SectionHeader
+            eyebrow="Dispute Framework"
             title="Governing Law and Dispute Resolution"
             icon={Gavel}
-            accent="border-[#0B0C0E]"
           />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#D5CADB]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
             {[
               {
                 title: 'Governing Law',
@@ -780,125 +798,133 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                 desc: 'Before initiating legal proceedings, parties agree to attempt good-faith resolution through negotiation. If unresolved within 30 days, either party may pursue legal remedies.',
               },
             ].map((item) => (
-              <div key={item.title} className="bg-white p-6 space-y-2">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#502870]">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">{item.desc}</p>
+              <div key={item.title} className={`${SOFT_BOX} space-y-1.5`}>
+                <h3 className="font-display text-sm font-bold text-[#502870]">{item.title}</h3>
+                <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </article>
 
-        {/* 14 & 15: Miscellaneous + Changes to Terms */}
-        <article id="tc-misc" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar label="General Clauses" title="Miscellaneous Provisions" icon={FileText} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px bg-[#D5CADB]">
+        {/* 14. Miscellaneous Provisions */}
+        <article id="tc-misc" className={`${CARD} space-y-5`}>
+          <SectionHeader
+            eyebrow="General Clauses"
+            title="Miscellaneous Provisions"
+            icon={FileText}
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
             {MISC_PROVISIONS.map((m) => (
-              <div key={m.title} className="bg-white p-5 sm:p-6 space-y-2">
-                <h3 className="text-sm font-bold text-[#0B0C0E]">{m.title}</h3>
+              <div key={m.title} className={`${SOFT_BOX} space-y-1.5`}>
+                <h3 className="font-display text-sm font-bold text-[#111315]">{m.title}</h3>
                 <p className="text-xs leading-relaxed text-[#4A4E5A]">{m.desc}</p>
               </div>
             ))}
           </div>
         </article>
 
-        <article id="tc-changes" className="rounded-2xl overflow-hidden border border-[#D5CADB] bg-white shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)] scroll-mt-32">
-          <SectionBar label="Revisions" title="Changes to Terms" icon={RefreshCw} />
-          <div className="p-6 sm:p-8 space-y-5">
-            <p className="max-w-[78ch] text-sm leading-relaxed text-[#3F434D]">
-              We reserve the right to modify these Terms at any time. Changes will be effective upon
-              posting to our website with an updated &ldquo;Last Modified&rdquo; date. Significant
-              changes will be communicated via:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px rounded-xl overflow-hidden bg-[#D5CADB] border border-[#D5CADB]">
-              {[
-                'Email notification to registered users',
-                'Prominent notice on our website',
-                'In-app notifications (where applicable)',
-              ].map((channel) => (
-                <div
-                  key={channel}
-                  className="bg-[#FAF8FB] px-5 py-4 text-sm font-semibold text-[#0B0C0E] flex items-center gap-2.5"
-                >
-                  <Check className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
-                  <span>{channel}</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-[#525663]">
-              Continued use of services after changes constitutes acceptance of the modified Terms.
-              If you do not agree with changes, you must discontinue use of services.
-            </p>
+        {/* 15. Changes to Terms */}
+        <article id="tc-changes" className={`${CARD} space-y-5`}>
+          <SectionHeader eyebrow="Revisions" title="Changes to Terms" icon={RefreshCw} />
+          <p className="max-w-[78ch] text-sm leading-relaxed text-[#3F434D]">
+            We reserve the right to modify these Terms at any time. Changes will be effective upon
+            posting to our website with an updated &ldquo;Last Modified&rdquo; date. Significant
+            changes will be communicated via:
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              'Email notification to registered users',
+              'Prominent notice on our website',
+              'In-app notifications (where applicable)',
+            ].map((channel) => (
+              <div
+                key={channel}
+                className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] px-5 py-4 text-sm font-medium text-[#111315] flex items-center gap-2.5"
+              >
+                <Check className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
+                <span>{channel}</span>
+              </div>
+            ))}
           </div>
+          <p className="text-xs text-[#525663]">
+            Continued use of services after changes constitutes acceptance of the modified Terms. If
+            you do not agree with changes, you must discontinue use of services.
+          </p>
         </article>
 
-        {/* 16. Contact Information (Single Authoritative Block) */}
-        <article id="tc-contact" className="rounded-2xl overflow-hidden border border-[#0B0C0E] bg-[#120A1E] text-white shadow-[0_14px_38px_-18px_rgba(18,10,30,0.45)] scroll-mt-32">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-6 p-7 sm:p-10 space-y-3 border-b lg:border-b-0 lg:border-r border-white/15">
-              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0506A]">
-                Legal Desk
-              </div>
-              <h2
-                style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                className="text-3xl font-semibold tracking-[-0.02em]"
-              >
-                Contact Information
-              </h2>
-              <p className="max-w-[52ch] text-sm leading-relaxed text-[#E9DCEB]/90">
-                For questions, concerns, or clarifications regarding these Terms, please contact us:
-              </p>
+        {/* 16. Contact Information */}
+        <article
+          id="tc-contact"
+          className="rounded-3xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-7 sm:p-10 text-white shadow-[0_24px_56px_-22px_rgba(80,40,112,0.45)] grid grid-cols-1 md:grid-cols-12 gap-7 items-center scroll-mt-32"
+        >
+          <div className="md:col-span-6 space-y-3">
+            <span className="text-xs font-semibold tracking-[0.06em] text-[#F3EAF5]">
+              Legal Desk
+            </span>
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-3xl sm:text-4xl font-light tracking-[-0.02em]"
+            >
+              Contact Information
+            </h2>
+            <p className="max-w-[52ch] text-sm sm:text-[15px] leading-relaxed text-white/90">
+              For questions, concerns, or clarifications regarding these Terms, please contact us:
+            </p>
+          </div>
+          <div className="md:col-span-6 rounded-2xl bg-white text-[#111315] p-6 sm:p-7 shadow-[0_20px_45px_-16px_rgba(0,0,0,0.28)] space-y-4">
+            <div className="font-display text-lg font-bold text-[#111315]">
+              PugArch Technology Pvt Ltd
             </div>
-            <div className="lg:col-span-6 bg-white text-[#0B0C0E] p-7 sm:p-10 space-y-4">
-              <div className="text-lg font-bold text-[#0B0C0E]">PugArch Technology Pvt Ltd</div>
-              <div className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3F434D]">
-                <MapPin className="w-4 h-4 text-[#B81020] shrink-0 mt-1" aria-hidden="true" />
-                <span>
-                  L-18 LIG Mahada Colony, Laxman Nagar, Manewada
-                  <br />
-                  Nagpur, Maharashtra - 440027, India
-                </span>
-              </div>
-              <div className="pt-3 border-t border-[#D5CADB] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-                <a
-                  href="mailto:info@pugarch.in"
-                  className="inline-flex items-center gap-2 font-semibold text-[#B81020] hover:underline"
-                >
-                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>info@pugarch.in</span>
-                </a>
-                <a
-                  href="tel:+918180006916"
-                  className="inline-flex items-center gap-2 font-mono font-semibold text-[#0B0C0E] hover:text-[#B81020] tabular-nums"
-                >
-                  <Phone className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
-                  <span>+91 8180006916</span>
-                </a>
-                <a
-                  href="https://www.pugarch.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-[#502870] hover:underline"
-                >
-                  <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>www.pugarch.in</span>
-                </a>
-              </div>
+            <div className="flex items-start gap-2.5 text-sm leading-relaxed text-[#3F434D]">
+              <MapPin className="w-4 h-4 text-[#B81020] shrink-0 mt-1" aria-hidden="true" />
+              <span>
+                L-18 LIG Mahada Colony, Laxman Nagar, Manewada
+                <br />
+                Nagpur, Maharashtra - 440027, India
+              </span>
+            </div>
+            <div className="pt-3 border-t border-[#F1E8F5] flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <a
+                href="mailto:info@pugarch.in"
+                className="inline-flex items-center gap-2 font-semibold text-[#B81020] hover:underline"
+              >
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>info@pugarch.in</span>
+              </a>
+              <a
+                href="tel:+918180006916"
+                className="inline-flex items-center gap-2 font-semibold text-[#111315] hover:text-[#B81020] tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
+                <span>+91 8180006916</span>
+              </a>
+              <a
+                href="https://www.pugarch.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-semibold text-[#502870] hover:underline"
+              >
+                <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>www.pugarch.in</span>
+              </a>
             </div>
           </div>
         </article>
 
         {/* Acknowledgment */}
-        <article className="rounded-2xl overflow-hidden border-2 border-[#0B0C0E] bg-[#FAF8FB] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4 shadow-[0_8px_28px_-16px_rgba(80,40,112,0.14)]">
-          <FileCheck2 className="w-6 h-6 text-[#065F46] shrink-0" aria-hidden="true" />
+        <article className="rounded-3xl border border-emerald-200/80 bg-[#F2FBF7] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-[#065F46]">
+            <FileCheck2 className="w-5 h-5" aria-hidden="true" />
+          </span>
           <div className="space-y-1">
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#065F46]">
+            <div className="text-xs font-semibold tracking-[0.06em] text-[#065F46]">
               Acknowledgment
             </div>
-            <p className="text-xs sm:text-sm font-bold tracking-[0.02em] text-[#0B0C0E] leading-relaxed">
-              BY USING OUR SERVICES, YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE
-              BOUND BY THESE TERMS AND CONDITIONS.
+            <p className="text-xs sm:text-sm font-medium leading-relaxed text-[#143026]">
+              By using our services, you acknowledge that you have read, understood, and agree to be
+              bound by these Terms and Conditions.
             </p>
           </div>
         </article>
