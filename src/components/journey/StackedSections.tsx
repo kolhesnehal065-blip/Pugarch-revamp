@@ -290,7 +290,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
       </section>
 
       {/* Core Foundation Section */}
-      <section className="relative overflow-hidden h-auto min-h-0 px-4 pt-10 pb-8 md:px-10 md:py-20 text-center">
+      <section className="relative overflow-hidden h-auto min-h-0 px-4 pt-8 pb-8 md:px-10 md:py-20 text-center">
         <div className="relative z-10 mx-auto max-w-2xl space-y-4">
           <motion.p
             {...reveal(0)}
@@ -306,64 +306,59 @@ export function StackedSections({ onWork, onAbout }: Actions) {
           >
             {FOUNDATION_COPY.headline}
           </motion.h2>
-          <motion.p {...reveal(0.14)} className="text-balance text-[15px] leading-relaxed text-[#3a3d47]">
+          <motion.p {...reveal(0.14)} className="mx-auto max-w-[320px] text-balance text-sm leading-relaxed text-gray-600 md:max-w-2xl md:text-[15px] md:text-[#3a3d47]">
             {FOUNDATION_COPY.description.join(' ')}
           </motion.p>
         </div>
 
-        <div className="relative z-10 mx-auto mt-6 md:mt-9 flex w-full max-w-full md:max-w-md flex-col gap-4 text-left md:[perspective:900px]">
-          {FOUNDATION_COPY.panels.map((panel, i) => (
-            <motion.article
-              key={panel.title}
-              initial={reduced ? undefined : { opacity: 0, y: 20 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.14 }}
-              transition={{ duration: 0.55, delay: 0.06 + i * 0.08, ease: EASE_OUT }}
-              className={`relative w-full rotate-0 overflow-hidden rounded-2xl border border-purple-200/70 border-l-4 border-l-[#8b1e4b] bg-white/75 p-5 shadow-sm backdrop-blur-md md:border-[#A574C8]/55 md:border-l md:bg-gradient-to-br md:from-white/92 md:via-[#F7F3F5]/86 md:to-[#E9DCEB]/72 md:p-6 md:shadow-[0_20px_38px_-20px_rgba(75,46,131,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] ${
-                i === 1 ? 'md:ml-6 md:m-card-bob-slow' : i === 2 ? 'md:mr-6 md:m-card-bob-alt' : 'md:mr-6 md:m-card-bob'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -top-1 right-3 font-bold text-5xl leading-none text-[#502870] opacity-[0.06] md:hidden"
+        <div className="relative z-10 mx-auto mt-7 md:mt-9 flex w-full max-w-full md:max-w-md flex-col space-y-6 md:space-y-0 md:gap-4 text-left md:[perspective:900px]">
+          {FOUNDATION_COPY.panels.map((panel, i) => {
+            const mobileCopy = [
+              'Building innovative software that solves real-world problems and creates lasting value through scalable web & AI platforms, reliable engineering, and measurable business growth.',
+              'To be a global leader in technology, recognized for innovation, quality, and trust—blending modern software craft, resilient architecture, and long-term partnerships.',
+              'Innovation, Integrity, Collaboration, and Excellence—the core principles that guide every product we build and every partnership we keep.',
+            ];
+            return (
+              <motion.article
+                key={panel.title}
+                initial={reduced ? undefined : { opacity: 0, y: 20 }}
+                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.14 }}
+                transition={{ duration: 0.55, delay: 0.06 + i * 0.08, ease: EASE_OUT }}
+                className={`relative w-full rotate-0 overflow-hidden rounded-2xl border border-purple-100/80 border-l-4 border-l-[#8b1e4b] bg-white/95 p-5 shadow-sm md:border-[#A574C8]/55 md:border-l md:bg-gradient-to-br md:from-white/92 md:via-[#F7F3F5]/86 md:to-[#E9DCEB]/72 md:p-6 md:shadow-[0_20px_38px_-20px_rgba(75,46,131,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] md:backdrop-blur-md ${
+                  i === 1 ? 'md:ml-6 md:m-card-bob-slow' : i === 2 ? 'md:mr-6 md:m-card-bob-alt' : 'md:mr-6 md:m-card-bob'
+                }`}
               >
-                0{i + 1}
-              </span>
-              <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
-              <div className="relative flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#A574C8]/40 bg-white/85 text-[#502870] shadow-[0_6px_14px_-6px_rgba(80,40,112,0.3)]">
-                  <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {FOUNDATION_ICONS[i]}
-                  </svg>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none select-none absolute top-2 right-3.5 font-bold text-5xl leading-none text-[#502870] opacity-[0.06] md:hidden"
+                >
+                  0{i + 1}
                 </span>
-                <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B81020]">0{i + 1}</span>
-                  <h3 className="text-lg sm:text-xl font-bold leading-tight text-[#08080a]">{panel.title}</h3>
-                </div>
-              </div>
-              {i === 2 ? (
-                <>
-                  <div className="relative z-10 mt-3 grid grid-cols-2 gap-2 md:hidden">
-                    {['Innovation', 'Integrity', 'Collaboration', 'Excellence'].map((val) => (
-                      <span
-                        key={val}
-                        className="rounded-full border border-purple-200/60 bg-purple-50 px-3 py-1.5 text-center text-xs font-medium text-[#5b1d5c]"
-                      >
-                        {val}
-                      </span>
-                    ))}
+                <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
+                <div className="relative z-10 flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#A574C8]/40 bg-white/85 text-[#502870] shadow-[0_6px_14px_-6px_rgba(80,40,112,0.3)]">
+                    <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {FOUNDATION_ICONS[i]}
+                    </svg>
+                  </span>
+                  <div>
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B81020]">0{i + 1}</span>
+                    <h3 className="text-lg sm:text-xl font-bold leading-tight text-[#08080a]">{panel.title}</h3>
                   </div>
-                  <p className="relative mt-3 hidden text-[14px] leading-relaxed text-[#3d404a] md:block">
-                    {panel.lines.join(' ')}
-                  </p>
-                </>
-              ) : (
-                <p className="relative mt-3 text-[14px] leading-relaxed text-[#3d404a]">
+                </div>
+
+                {/* Mobile-only clean prose text (no divider line, no bullet points) */}
+                <p className="relative z-10 mt-2.5 text-[13.5px] leading-relaxed text-gray-700 md:hidden">
+                  {mobileCopy[i]}
+                </p>
+
+                <p className="relative mt-3 hidden text-[14px] leading-relaxed text-[#3d404a] md:block">
                   {panel.lines.join(' ')}
                 </p>
-              )}
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </section>
 

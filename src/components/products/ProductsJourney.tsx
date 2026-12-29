@@ -12,6 +12,7 @@ import type { RouteKey } from '../../data/pugarchData';
 import { quadMatrix } from '../journey/homography';
 import type { Quad } from '../journey/design';
 import { PRODUCTS, type Product } from './data';
+import { ProductsMobileShowcase } from './ProductsMobileShowcase';
 import { PORTRAIT_QUERY } from '../journey/portrait';
 import { MobileStage } from '../motion/MobileStage';
 
@@ -62,6 +63,7 @@ export function ProductsJourney({ onNavigate }: Props) {
   const sceneBox = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const [portrait, setPortrait] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
@@ -72,21 +74,26 @@ export function ProductsJourney({ onNavigate }: Props) {
   const [selected, setSelected] = useState<Product | null>(null);
 
   useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 767px)');
     const desktop = window.matchMedia('(min-width: 768px) and (min-aspect-ratio: 5/4)');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const webgl = !!document.createElement('canvas').getContext('webgl2');
     const upright = window.matchMedia(PORTRAIT_QUERY);
     const decide = () => {
-      const tall = webgl && !reduced.matches && !desktop.matches && (upright.matches || !desktop.matches);
+      const mob = mobile.matches;
+      const tall = webgl && !reduced.matches && !desktop.matches && !mob && (upright.matches || !desktop.matches);
+      setIsMobile(mob);
       setIsDesktop(desktop.matches);
       setPortrait(tall);
       setCinematic(webgl && !reduced.matches && (desktop.matches || tall));
     };
     decide();
+    mobile.addEventListener('change', decide);
     upright.addEventListener('change', decide);
     desktop.addEventListener('change', decide);
     reduced.addEventListener('change', decide);
     return () => {
+      mobile.removeEventListener('change', decide);
       desktop.removeEventListener('change', decide);
       upright.removeEventListener('change', decide);
       reduced.removeEventListener('change', decide);
@@ -154,33 +161,31 @@ export function ProductsJourney({ onNavigate }: Props) {
 
     const ctx = gsap.context(() => {
       if (portrait) {
-        // Mobile (<768px): full live sticky 3D scroll animation matching desktop — islands fly in & spin,
-        // chrome ribbons draw themselves, red cubes glide inward, center logo rotates 360°, and cards glide up.
+        // Mobile (<768px): compact zero-dead-space section with full live 0 -> 1 scroll choreography
+        // (islands fly in & spin, ribbons draw, red cubes glide, center logo spins, cards glide up).
         mm.add('(max-width: 767px)', () => {
           const tl = gsap.timeline({
             defaults: { ease: 'power1.out' },
             scrollTrigger: {
               trigger: root,
-              start: 'top top+=64',
-              end: 'bottom bottom',
+              start: 'top 95%',
+              end: 'center 40%',
               scrub: 0.15,
               invalidateOnRefresh: true,
             },
-            onUpdate: () => void (progress.current = Math.min(1, tl.progress() / 0.88)),
+            onUpdate: () => void (progress.current = tl.progress()),
           });
 
-          tl.to({}, { duration: 0.88 }, 0);
+          tl.to({}, { duration: 1 }, 0);
           PRODUCTS.forEach((_, i) => {
             tl.fromTo(
               `[data-p-card="${i}"]`,
-              { y: 48, autoAlpha: 0 },
-              { y: 0, autoAlpha: 1, duration: 0.4 },
-              0.04 + i * 0.1,
+              { y: 40, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.45 },
+              0.04 + i * 0.12,
             );
           });
-          // Hold the completed composition cleanly before scrolling into Our Clients.
-          tl.to({}, { duration: 0.12 });
-          progress.current = Math.min(1, tl.progress() / 0.88);
+          progress.current = tl.progress();
 
           return () => {
             tl.scrollTrigger?.kill();
@@ -346,15 +351,17 @@ export function ProductsJourney({ onNavigate }: Props) {
       {/* Soft bottom seam blend into the Clients section (above the 3D canvas so the platform and grid lines dissolve smoothly) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-48 sm:h-56"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 sm:h-24 md:h-48 lg:h-56"
         style={{
           background:
             'linear-gradient(180deg, rgba(244, 238, 242, 0) 0%, rgba(244, 238, 242, 0.14) 24%, rgba(244, 238, 242, 0.42) 48%, rgba(244, 238, 242, 0.76) 72%, rgba(244, 238, 242, 0.95) 88%, #F4EEF2 100%)',
         }}
       />
-      {portrait ? (
-        <div ref={track} className="relative z-10 w-full h-[160svh]">
-          <div className="sticky top-[64px] sm:top-[72px] flex min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-72px)] flex-col justify-center overflow-hidden py-4">
+      {isMobile ? (
+        <ProductsMobileShowcase onSelect={setSelected} />
+      ) : portrait ? (
+        <div ref={track} className="relative z-10 w-full h-auto min-h-0 py-8 pb-4 md:h-[150svh] md:py-0">
+          <div className="flex flex-col justify-center overflow-hidden md:sticky md:top-[72px] md:min-h-[calc(100dvh-72px)] md:py-4">
           {/* Heading kept outside the scaled canvas so it remains naturally readable on mobile & tablet */}
           <div className="relative z-10 px-4 pb-2 sm:pb-4 text-center">
             {heading}

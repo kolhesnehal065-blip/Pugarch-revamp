@@ -101,7 +101,11 @@ export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function Portra
 });
 
 export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFoundation(_, ref) {
-  const VALUE_PILLS = ['Innovation', 'Integrity', 'Collaboration', 'Excellence'];
+  const MOBILE_COPY = [
+    'Building innovative software that solves real-world problems and creates lasting value through scalable web & AI platforms, reliable engineering, and measurable business growth.',
+    'To be a global leader in technology, recognized for innovation, quality, and trust—blending modern software craft, resilient architecture, and long-term partnerships.',
+    'Innovation, Integrity, Collaboration, and Excellence—the core principles that guide every product we build and every partnership we keep.',
+  ];
   return (
     <Layer ref={ref}>
       <style>{`
@@ -113,24 +117,24 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
           .pj-card-2 { animation: pj-float-l 9s ease-in-out -4s infinite; }
         }
       `}</style>
-      <div className="relative overflow-hidden flex h-auto min-h-0 flex-col justify-start px-4 pt-10 pb-8 md:h-full md:justify-center md:overflow-visible md:px-6 md:py-[clamp(18px,3.5svh,40px)]">
+      <div className="relative overflow-hidden flex h-auto min-h-0 flex-col justify-start px-4 pt-8 pb-8 md:h-full md:justify-center md:overflow-visible md:px-6 md:py-[clamp(18px,3.5svh,40px)]">
         <div className="relative z-10 text-center">
           <p className={eyebrow}>• {FOUNDATION_COPY.eyebrow}</p>
           <h2 className="mt-2.5 sm:mt-3 font-bold leading-[1.08] tracking-[-0.025em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4svh), 2.9rem)' }}>
             {FOUNDATION_COPY.headline}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-balance rounded-xl bg-white/55 px-2 py-1 text-[12.5px] sm:text-[14px] leading-relaxed text-[#23252c] md:bg-transparent md:px-0 md:py-0">{FOUNDATION_COPY.description.join(' ')}</p>
+          <p className="mx-auto mt-2 max-w-[320px] text-balance text-sm leading-relaxed text-gray-600 md:max-w-md md:text-[14px] md:text-[#23252c]">{FOUNDATION_COPY.description.join(' ')}</p>
         </div>
-        <div className="relative z-10 mx-auto mt-6 flex w-full max-w-full flex-col gap-4 md:mt-[clamp(24px,4.5svh,46px)] md:max-w-2xl md:gap-[clamp(18px,3.2svh,30px)]">
+        <div className="relative z-10 mx-auto mt-7 flex w-full max-w-full flex-col space-y-6 md:mt-[clamp(24px,4.5svh,46px)] md:max-w-2xl md:space-y-0 md:gap-[clamp(18px,3.2svh,30px)]">
           {FOUNDATION_COPY.panels.map((panel, i) => (
             <article
               key={panel.title}
-              className={`pj-card-${i} relative overflow-hidden w-full max-w-full rotate-0 rounded-2xl border border-purple-200/70 border-l-4 border-l-[#8b1e4b] bg-white/75 p-5 text-left shadow-sm backdrop-blur-md md:w-[86%] md:max-w-md md:overflow-visible md:border-[#A574C8]/80 md:border-l md:bg-gradient-to-br md:from-white/92 md:via-[#ECE2FB]/65 md:to-white/86 md:shadow-[0_22px_40px_-18px_rgba(75,46,131,0.34)] ${i === 1 ? 'md:self-end' : 'md:self-start'}`}
+              className={`pj-card-${i} relative overflow-hidden w-full max-w-full rotate-0 rounded-2xl border border-purple-100/80 border-l-4 border-l-[#8b1e4b] bg-white/95 p-5 text-left shadow-sm md:w-[86%] md:max-w-md md:overflow-visible md:border-[#A574C8]/80 md:border-l md:bg-gradient-to-br md:from-white/92 md:via-[#ECE2FB]/65 md:to-white/86 md:p-5 md:shadow-[0_22px_40px_-18px_rgba(75,46,131,0.34)] md:backdrop-blur-md ${i === 1 ? 'md:self-end' : 'md:self-start'}`}
             >
-              {/* Subtle oversized watermark numeral (mobile only) */}
+              {/* Consistent oversized watermark numeral (mobile only) */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -top-1 right-3 font-bold text-5xl leading-none text-[#502870] opacity-[0.06] md:hidden"
+                className="pointer-events-none select-none absolute top-2 right-3.5 font-bold text-5xl leading-none text-[#502870] opacity-[0.06] md:hidden"
               >
                 0{i + 1}
               </span>
@@ -138,23 +142,14 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
                 <span aria-hidden="true" className="grid h-8 w-8 sm:h-9 sm:w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#502870] to-[#B81020] text-[11px] sm:text-[12px] font-bold text-white shadow-[0_8px_18px_-8px_rgba(80,40,112,0.5)]">0{i + 1}</span>
                 <h3 className="text-[16px] sm:text-[18px] font-bold leading-tight text-[#111315]">{panel.title}</h3>
               </div>
-              {i === 2 ? (
-                <>
-                  <div className="relative z-10 mt-3 grid grid-cols-2 gap-2 md:hidden">
-                    {VALUE_PILLS.map((val) => (
-                      <span
-                        key={val}
-                        className="rounded-full border border-purple-200/60 bg-purple-50 px-3 py-1.5 text-center text-xs font-medium text-[#5b1d5c]"
-                      >
-                        {val}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="relative z-10 mt-2 hidden text-[13.5px] leading-relaxed text-[#23252c] md:block">{panel.lines.join(' ')}</p>
-                </>
-              ) : (
-                <p className="relative z-10 mt-2.5 text-[12.5px] sm:text-[13.5px] leading-relaxed text-[#23252c]">{panel.lines.join(' ')}</p>
-              )}
+
+              {/* Mobile-only clean prose text (no divider line, no bullet points) */}
+              <p className="relative z-10 mt-2.5 text-[13.5px] leading-relaxed text-gray-700 md:hidden">
+                {MOBILE_COPY[i]}
+              </p>
+
+              {/* Tablet/Desktop unchanged */}
+              <p className="relative z-10 mt-2 hidden text-[13.5px] leading-relaxed text-[#23252c] md:block">{panel.lines.join(' ')}</p>
             </article>
           ))}
         </div>
