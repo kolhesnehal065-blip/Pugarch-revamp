@@ -269,11 +269,11 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       : PRODUCT_CARDS.filter((item) => item.category === activeCategory);
 
   return (
-    <main className="relative z-10 pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45">
+    <main className="relative z-10 pb-12 sm:pb-16 lg:pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45">
       {/* Full-Bleed Studio Hero Banner */}
       <section
         aria-label="Our Products Hero"
-        className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1b0e28]"
+        className="relative w-full min-h-[220px] sm:min-h-[280px] lg:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1b0e28]"
       >
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-40"
@@ -295,14 +295,14 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           initial={reduced ? undefined : { opacity: 0, y: 18 }}
           animate={reduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="relative z-10 text-center px-6 py-14"
+          className="relative z-10 text-center px-4 sm:px-6 py-10 lg:py-14"
         >
-          <p className="text-xs sm:text-xs font-mono font-semibold uppercase tracking-[0.3em] text-[#E9DCEB] mb-3">
+          <p className="text-xs font-mono font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#E9DCEB] mb-2.5 lg:mb-3">
             Company Product Suite
           </p>
           <h1
             style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-            className="text-5xl sm:text-6xl md:text-7xl font-light tracking-[-0.02em] leading-none"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-[-0.02em] leading-none"
           >
             <span className="text-white">Our </span>
             <span className="text-[#E0506A]">Work</span>
@@ -316,7 +316,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
         whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.55, ease: EASE_OUT }}
-        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center"
+        className="py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center"
       >
         <p className="text-[#3F434D] text-sm sm:text-base leading-relaxed">
           At PugArch Technology, we specialize in delivering comprehensive, enterprise-grade software platforms
@@ -326,8 +326,8 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       </motion.section>
 
       {/* Brand Animated Filter Bar */}
-      <section className="w-full bg-gradient-to-r from-[#1f0d30] via-[#502870] to-[#3a164d] py-4 px-4 sm:px-6 lg:px-8 border-y border-[#E0506A]/20">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+      <section className="w-full bg-gradient-to-r from-[#1f0d30] via-[#502870] to-[#3a164d] py-3 lg:py-4 px-4 sm:px-6 lg:px-8 border-y border-[#E0506A]/20">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 lg:gap-2.5">
           {CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -335,7 +335,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`relative px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none ${
+                className={`relative px-3.5 sm:px-4 lg:px-5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap focus:outline-none ${
                   isActive
                     ? 'text-white'
                     : 'text-[#E9DCEB] hover:text-white hover:bg-white/10'
@@ -356,8 +356,8 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       </section>
 
       {/* 3-Column Visual Product Grid */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((item, i) => (
               <motion.article
@@ -369,7 +369,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 whileTap={reduced ? undefined : { scale: 0.985 }}
                 transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24), ease: EASE_OUT }}
                 onClick={() => setSelectedProduct(item)}
-                className="group relative h-[330px] sm:h-[360px] rounded-2xl overflow-hidden bg-[#1b0e28] border border-[#E9DCEB]/30 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.28)] cursor-pointer"
+                className="group relative h-[300px] sm:h-[330px] lg:h-[360px] rounded-2xl overflow-hidden bg-[#1b0e28] border border-[#E9DCEB]/30 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.28)] cursor-pointer"
               >
                 <img
                   src={item.image}

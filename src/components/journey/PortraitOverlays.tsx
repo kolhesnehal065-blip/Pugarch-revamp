@@ -77,12 +77,12 @@ export const PortraitAbout = forwardRef<HTMLDivElement, Actions>(function Portra
             return (
               <li
                 key={cert.code}
-                className="flex flex-col items-center justify-start rounded-2xl border border-[#A574C8]/38 bg-white/95 px-1.5 py-2.5 sm:px-2.5 sm:py-3 text-center shadow-[0_10px_22px_-16px_rgba(80,40,112,0.34)] backdrop-blur-sm"
+                className="flex flex-col items-center justify-start rounded-2xl border border-[#A574C8]/38 bg-white/95 px-1.5 pt-3.5 pb-2.5 sm:px-2.5 sm:pt-4 sm:pb-3 text-center shadow-[0_10px_22px_-16px_rgba(80,40,112,0.34)] backdrop-blur-sm"
               >
                 <img
                   src={cert.image}
                   alt={cert.code}
-                  className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 object-contain"
+                  className="h-12 w-12 sm:h-14 sm:w-14 shrink-0 object-contain"
                 />
                 <strong className="mt-1.5 flex min-h-[2.3em] flex-col items-center justify-center text-[10px] sm:text-[11.5px] font-bold leading-[1.18] tracking-[-0.015em] text-[#08080a]">
                   <span className="whitespace-nowrap">{prefix}</span>

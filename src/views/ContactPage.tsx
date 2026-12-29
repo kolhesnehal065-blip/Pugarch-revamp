@@ -62,7 +62,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     'w-full px-3.5 sm:px-4 py-2.5 rounded-xl bg-[var(--lav-50)]/65 border border-[var(--lav-100)] text-sm text-slate-600 transition-colors file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gradient-to-r file:from-[var(--lav-900)] file:to-[var(--lav-700)] file:text-white hover:file:opacity-90 focus:bg-white focus:outline-none focus:border-[var(--lav-700)] focus:ring-2 focus:ring-[var(--lav-500)]/20';
 
   return (
-    <main ref={mainRef} className="relative z-10 pt-8 pb-16 sm:pt-12 sm:pb-24 studio-bright overflow-x-clip">
+    <main ref={mainRef} className="relative z-10 pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-24 studio-bright overflow-x-clip">
       <StudioBackdrop variant="ribbon" targetRef={mainRef} />
       <StudioBackdrop variant="grid" />
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8 sm:space-y-14">
@@ -201,7 +201,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => handleFormSwitch(option.id)}
-                          className={`min-h-[44px] py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                          className={`min-h-[44px] py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs md:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
                             isActive
                               ? 'bg-gradient-to-r from-[var(--lav-900)] to-[var(--lav-700)] text-white shadow-sm shadow-[var(--lav-900)]/20'
                               : 'text-[var(--lav-900)]/75 hover:text-[var(--lav-900)] hover:bg-white/80'

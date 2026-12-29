@@ -72,6 +72,7 @@ html {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -1445,6 +1446,20 @@ button:not(:disabled):active,
   background: linear-gradient(145deg, #1e2127 0%, #0e1013 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 44px -12px rgba(11, 12, 14, 0.35);
+}
+
+@media (max-width: 767px) {
+  .tilt-3d-card:hover,
+  .hover-lift:hover,
+  .service-showcase-card:hover,
+  .service-mockup-3d,
+  .service-showcase-card:hover .service-mockup-3d {
+    transform: none;
+  }
+
+  .tilt-sheen {
+    display: none;
+  }
 }
 
 /* -------------------------------------------------------------------------- */

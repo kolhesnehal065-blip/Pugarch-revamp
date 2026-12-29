@@ -15,19 +15,56 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  * native scrolling inside modal dialogs and nested scrollable containers.
  */
 export function SmoothScrollController() {
-  // Trigger positions go stale when the page height changes (layout swaps, late content).
+  // Trigger positions go stale when the page height changes (layout swaps, late content,
+  // orientation changes, or fonts/images finishing load).
   useEffect(() => {
     let timer = 0;
     let height = document.body.offsetHeight;
+    let width = window.innerWidth;
+
+    const scheduleRefresh = (delay = 200) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(true), delay);
+    };
+
     const observer = new ResizeObserver(() => {
       if (document.body.offsetHeight === height) return;
       height = document.body.offsetHeight;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => ScrollTrigger.refresh(true), 200);
+      scheduleRefresh(200);
     });
     observer.observe(document.body);
+
+    const onResize = () => {
+      // Ignore mobile address-bar height-only resizes; refresh on real width/layout changes.
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      scheduleRefresh(180);
+    };
+
+    const onOrientationChange = () => {
+      width = window.innerWidth;
+      scheduleRefresh(260);
+    };
+
+    const onWindowLoad = () => scheduleRefresh(120);
+
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('orientationchange', onOrientationChange, { passive: true });
+    window.addEventListener('load', onWindowLoad);
+
+    let cancelled = false;
+    if ('fonts' in document) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) scheduleRefresh(100);
+      });
+    }
+
     return () => {
+      cancelled = true;
       observer.disconnect();
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onOrientationChange);
+      window.removeEventListener('load', onWindowLoad);
       window.clearTimeout(timer);
     };
   }, []);

@@ -121,7 +121,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         return (
           <section
             aria-label={`${currentHero.lead} ${currentHero.accent} Hero`}
-            className="relative w-full min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1b0e28] mb-10 sm:mb-12"
+            className="relative w-full min-h-[210px] sm:min-h-[270px] lg:min-h-[340px] flex items-center justify-center overflow-hidden bg-[#1b0e28] mb-6 sm:mb-9 lg:mb-12"
           >
             <div
               className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 opacity-45"
@@ -139,13 +139,13 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
               aria-hidden="true"
             />
 
-            <div className="relative z-10 text-center px-6 py-14">
-              <p className="text-xs sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E9DCEB] mb-3">
+            <div className="relative z-10 text-center px-4 sm:px-6 py-10 lg:py-14">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] sm:tracking-[0.3em] text-[#E9DCEB] mb-2.5 lg:mb-3">
                 {currentHero.eyebrow}
               </p>
               <h1
                 style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                className="text-5xl sm:text-6xl md:text-7xl font-light tracking-[-0.02em] leading-none"
+                className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-[-0.02em] leading-none"
               >
                 <span className="text-white">{currentHero.lead} </span>
                 <span className="text-[#E0506A]">{currentHero.accent}</span>
@@ -398,8 +398,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
         return (
         <div className="animate-fade-slide-up">
           {/* Section 1: 2-Column Editorial Layout */}
-          <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <section className="py-8 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
               {/* Left Column: Narrative */}
               <div className="lg:col-span-7 space-y-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#B81020]">
@@ -463,8 +463,8 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           </section>
 
           {/* Section 2: PugArch Brand Dark Band with 2 Side-by-Side Cards */}
-          <section className="w-full bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          <section className="w-full bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
               <div className="rounded-xl bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
                 <div className="p-8 sm:p-10 space-y-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870]">
@@ -494,7 +494,7 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
           </section>
 
           {/* Section 3: Centered Editorial Section */}
-          <section className="py-14 sm:py-20 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-6">
+          <section className="py-10 sm:py-14 lg:py-20 pb-14 sm:pb-20 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center space-y-5 lg:space-y-6">
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#B81020]">
               {page.sec3Eyebrow}
             </p>

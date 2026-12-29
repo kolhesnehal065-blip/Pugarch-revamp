@@ -181,187 +181,195 @@ export function CinematicFooter({
 
     const mm = gsap.matchMedia();
 
-    mm.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        const cubes = gsap.utils.toArray<HTMLElement>(
-          '[data-ft="cube"]',
-          root
-        );
+    const setupFooter = (tier: 'desktop' | 'tablet' | 'mobile') => {
+      const isMobile = tier === 'mobile';
+      const isTablet = tier === 'tablet';
+      const scaleDist = isMobile ? 0.45 : isTablet ? 0.7 : 1;
 
-        const spins = gsap.utils.toArray<HTMLElement>(
-          '[data-ft="cube-spin"]',
-          root
-        );
+      const cubes = gsap.utils.toArray<HTMLElement>(
+        '[data-ft="cube"]',
+        root
+      );
 
-        // Continuous cube rotation
-        spins.forEach((element, index) => {
-          gsap.to(element, {
-            rotationX: index % 2 ? '-=360' : '+=360',
-            rotationY: '+=360',
-            duration: 38 + index * 10,
-            repeat: -1,
-            ease: 'none',
-          });
+      const spins = gsap.utils.toArray<HTMLElement>(
+        '[data-ft="cube-spin"]',
+        root
+      );
+
+      // Continuous cube rotation
+      spins.forEach((element, index) => {
+        gsap.to(element, {
+          rotationX: index % 2 ? '-=360' : '+=360',
+          rotationY: '+=360',
+          duration: (38 + index * 10) * (isMobile ? 1.25 : 1),
+          repeat: -1,
+          ease: 'none',
         });
+      });
 
-        // Light reflection across glass
-        gsap.fromTo(
-          '[data-ft="sheen"]',
-          { xPercent: -140 },
-          {
-            xPercent: 360,
-            duration: 4,
-            ease: 'power1.inOut',
-            repeat: -1,
-            repeatDelay: 4,
-          }
-        );
-
-        // The stacked phone footer is several screens tall, so its lower items get
-        // their own triggers; otherwise they finish animating before they are seen.
-        const compact = isCompactScreen();
-        const stopWatching: (() => void)[] = [];
-        const stacked = window.matchMedia('(max-width: 767px)').matches;
-        if (stacked) {
-          gsap.utils
-            .toArray<HTMLElement>('[data-ft="col"], [data-ft="bar"]', root)
-            .forEach((element) => {
-              const item = gsap.fromTo(
-                element,
-                { x: -22, opacity: 0 },
-                {
-                  x: 0,
-                  opacity: 1,
-                  duration: 0.5,
-                  ease: 'power3.out',
-                  clearProps: 'transform,opacity',
-                  paused: true,
-                }
-              );
-              stopWatching.push(playOnEnter(item, element));
-            });
+      // Light reflection across glass
+      gsap.fromTo(
+        '[data-ft="sheen"]',
+        { xPercent: -140 },
+        {
+          xPercent: 360,
+          duration: 4,
+          ease: 'power1.inOut',
+          repeat: -1,
+          repeatDelay: isMobile ? 5.5 : 4,
         }
+      );
 
-        // Scroll-triggered entrance that completes reliably on every page height & mobile viewport
-        const timeline = gsap.timeline({
-          paused: compact,
-          scrollTrigger: compact ? undefined : {
-            trigger: root,
-            start: 'top 92%',
-            once: true,
-            invalidateOnRefresh: true,
-          },
-          defaults: { ease: 'power3.out' },
-        });
-
-        timeline
-          .fromTo(
-            '[data-ft="ribbon-a"]',
-            { y: -40, x: -30, opacity: 0 },
-            { y: 0, x: 0, opacity: 1, duration: 0.7 },
-            0
-          )
-          .fromTo(
-            '[data-ft="ribbon-b"]',
-            { y: 40, x: 30, opacity: 0 },
-            { y: 0, x: 0, opacity: 1, duration: 0.7 },
-            0.04
-          )
-          .fromTo(
-            '[data-ft="slab"]',
-            { y: 40, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6 },
-            0.06
-          )
-          .fromTo(
-            '[data-ft="floor"]',
-            { opacity: 0, yPercent: 12 },
-            { opacity: 1, yPercent: 0, duration: 0.6 },
-            0.08
-          )
-          .fromTo(
-            '[data-ft="pill"]',
-            {
-              y: 36,
-              opacity: 0,
-              transformPerspective: 1200,
-            },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.55,
-              clearProps: 'transform,opacity',
-            },
-            0.08
-          )
-          .fromTo(
-            '[data-ft="panel"]',
-            {
-              y: 48,
-              scale: 0.97,
-              opacity: 0,
-              transformPerspective: 1400,
-            },
-            {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.6,
-              clearProps: 'transform,opacity',
-            },
-            0.14
-          );
-
-        if (!stacked) {
-          timeline
-            .fromTo(
-              '[data-ft="col"]',
-              { y: 18, opacity: 0 },
+      // The stacked phone footer is several screens tall, so its lower items get
+      // their own triggers; otherwise they finish animating before they are seen.
+      const compact = isCompactScreen();
+      const stopWatching: (() => void)[] = [];
+      if (isMobile) {
+        gsap.utils
+          .toArray<HTMLElement>('[data-ft="col"], [data-ft="bar"]', root)
+          .forEach((element) => {
+            const item = gsap.fromTo(
+              element,
+              { y: 14, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.4,
-                stagger: 0.05,
+                duration: 0.42,
+                ease: 'power2.out',
                 clearProps: 'transform,opacity',
-              },
-              0.22
-            )
-            .fromTo(
-              '[data-ft="bar"]',
-              { y: 14, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
-              0.34
-            )
-            .fromTo(
-              '[data-ft="top"]',
-              { scale: 0.7, opacity: 0 },
-              { scale: 1, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' },
-              0.38
+                paused: true,
+              }
             );
+            stopWatching.push(playOnEnter(item, element));
+          });
+      }
+
+      // Scroll-triggered entrance that completes reliably on every page height & mobile viewport
+      const timeline = gsap.timeline({
+        paused: compact,
+        scrollTrigger: compact ? undefined : {
+          trigger: root,
+          start: 'top 92%',
+          once: true,
+          invalidateOnRefresh: true,
+        },
+        defaults: { ease: 'power3.out' },
+      });
+
+      timeline
+        .fromTo(
+          '[data-ft="ribbon-a"]',
+          { y: -40 * scaleDist, x: -30 * scaleDist, opacity: 0 },
+          { y: 0, x: 0, opacity: 1, duration: isMobile ? 0.5 : 0.7 },
+          0
+        )
+        .fromTo(
+          '[data-ft="ribbon-b"]',
+          { y: 40 * scaleDist, x: 30 * scaleDist, opacity: 0 },
+          { y: 0, x: 0, opacity: 1, duration: isMobile ? 0.5 : 0.7 },
+          0.04
+        )
+        .fromTo(
+          '[data-ft="slab"]',
+          { y: 40 * scaleDist, opacity: 0 },
+          { y: 0, opacity: 1, duration: isMobile ? 0.45 : 0.6 },
+          0.06
+        )
+        .fromTo(
+          '[data-ft="floor"]',
+          { opacity: 0, yPercent: isMobile ? 6 : 12 },
+          { opacity: 1, yPercent: 0, duration: isMobile ? 0.45 : 0.6 },
+          0.08
+        );
+
+        const pillEl = root.querySelector('[data-ft="pill"]');
+        if (pillEl) {
+          timeline.fromTo(
+            pillEl,
+            {
+              y: 36 * scaleDist,
+              opacity: 0,
+              ...(isMobile ? {} : { transformPerspective: 1200 }),
+            },
+            {
+              y: 0,
+              opacity: 1,
+              duration: isMobile ? 0.42 : 0.55,
+              clearProps: 'transform,opacity',
+            },
+            0.08
+          );
         }
 
-        cubes.forEach((cube, index) => {
-          timeline.fromTo(
-            cube,
-            { y: 50 + index * 18, opacity: 0, scale: 0.8 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.6 },
-            0.1 + index * 0.05
+        timeline.fromTo(
+          '[data-ft="panel"]',
+          {
+            y: 48 * scaleDist,
+            scale: isMobile ? 0.99 : 0.97,
+            opacity: 0,
+            ...(isMobile ? {} : { transformPerspective: 1400 }),
+          },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: isMobile ? 0.45 : 0.6,
+            clearProps: 'transform,opacity',
+          },
+          isMobile ? 0.08 : 0.14
+        );
+
+      if (!isMobile) {
+        timeline
+          .fromTo(
+            '[data-ft="col"]',
+            { y: 18 * scaleDist, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.4,
+              stagger: 0.05,
+              clearProps: 'transform,opacity',
+            },
+            0.22
+          )
+          .fromTo(
+            '[data-ft="bar"]',
+            { y: 14 * scaleDist, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, clearProps: 'transform,opacity' },
+            0.34
+          )
+          .fromTo(
+            '[data-ft="top"]',
+            { scale: 0.7, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.3, clearProps: 'transform,opacity' },
+            0.38
           );
-        });
+      }
 
-        if (compact) stopWatching.push(playOnEnter(timeline, root));
+      cubes.forEach((cube, index) => {
+        timeline.fromTo(
+          cube,
+          { y: (50 + index * 18) * scaleDist, opacity: 0, scale: isMobile ? 0.9 : 0.8 },
+          { y: 0, opacity: 1, scale: 1, duration: isMobile ? 0.45 : 0.6 },
+          0.1 + index * 0.05
+        );
+      });
 
-        return () => {
-          stopWatching.forEach((stop) => stop());
-          timeline.scrollTrigger?.kill();
-          timeline.kill();
-          gsap.killTweensOf(spins);
-          gsap.killTweensOf('[data-ft="sheen"]');
-        };
-      },
-      root
-    );
+      if (compact) stopWatching.push(playOnEnter(timeline, root));
+
+      return () => {
+        stopWatching.forEach((stop) => stop());
+        timeline.scrollTrigger?.kill();
+        timeline.kill();
+        gsap.killTweensOf(spins);
+        gsap.killTweensOf('[data-ft="sheen"]');
+      };
+    };
+
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => setupFooter('desktop'));
+    mm.add('(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => setupFooter('tablet'));
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => setupFooter('mobile'));
 
     return () => mm.revert();
   }, []);
@@ -557,7 +565,7 @@ export function CinematicFooter({
         </div>
 
         {/* Company disclaimer */}
-        <p className="mx-auto mt-2.5 max-w-3xl px-4 text-center text-[10.5px] leading-snug text-[#292d37]/70 md:mt-4 md:px-0 md:text-xs md:leading-relaxed md:text-[#292d37]/80">
+        <p className="mx-auto mt-2.5 max-w-3xl px-14 text-center text-[10.5px] leading-snug text-[#292d37]/70 md:mt-4 md:px-0 md:text-xs md:leading-relaxed md:text-[#292d37]/80">
           PugArch Technology is a private technology service provider
           and is not a government authority.
         </p>

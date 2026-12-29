@@ -11,17 +11,17 @@ interface AboutPageProps {
 
 export function AboutPage(_props: AboutPageProps) {
   return (
-    <main className="relative z-10 pt-12 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <main className="relative z-10 pt-8 pb-14 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-24 overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12 lg:space-y-16">
         {/* ABOUT US — Your Technology Partner for the Future */}
-        <div className="space-y-8">
+        <div className="space-y-6 lg:space-y-8">
           <AboutPartnerShowcase />
         </div>
 
         {/* MISSION, VISION & VALUES */}
-        <section className="pt-14 border-t border-slate-200">
+        <section className="pt-10 lg:pt-14 border-t border-slate-200">
           <SmoothReveal>
-            <div className="max-w-3xl mx-auto space-y-14 py-4">
+            <div className="max-w-3xl mx-auto space-y-10 lg:space-y-14 py-2 lg:py-4">
               {/* MISSION */}
               <div className="text-center space-y-4">
                 <div className="inline-flex items-center justify-center gap-4">

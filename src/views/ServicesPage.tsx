@@ -115,7 +115,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   return (
     <main className="relative z-10 bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45 text-[#1b0e28] overflow-x-clip">
       {/* 1. Hero Banner */}
-      <section className="relative bg-[#1b0e28] text-white py-14 sm:py-20 overflow-hidden border-b border-[#E0506A]/25">
+      <section className="relative bg-[#1b0e28] text-white py-10 sm:py-14 lg:py-20 overflow-hidden border-b border-[#E0506A]/25">
         <img
           src="/images/services-hero-bg.jpg"
           alt=""
@@ -134,7 +134,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           <div className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-[#E9DCEB]">
             Our Offerings
           </div>
-          <h1 className="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white">
             Services
           </h1>
           <p className="text-sm sm:text-base text-[#E9DCEB]/90 max-w-2xl mx-auto pt-1">
@@ -144,7 +144,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 2. What We Offer — 4-Column Core Services Grid */}
-      <section className="relative py-12 sm:py-16 lg:py-[4.25rem] overflow-hidden">
+      <section className="relative py-9 sm:py-12 lg:py-[4.25rem] overflow-hidden">
         {/* Subtle layered atmospheric wash + architectural hairline grid */}
         <div
           aria-hidden="true"
@@ -345,7 +345,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
       {/* 3. Project Journey Band */}
       <section
-        className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-white py-12 sm:py-16 border-y border-[#E0506A]/30"
+        className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-white py-9 sm:py-12 lg:py-16 border-y border-[#E0506A]/30"
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
         onFocus={() => setIsHovering(true)}
@@ -640,7 +640,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 4. Our Expertise — Balanced 2-Column Capability Grid */}
-      <section className="py-12 sm:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-9 sm:py-12 lg:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-2.5">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#502870] shadow-xs">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B81020]" />
@@ -654,7 +654,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
           {EXPERTISE_ITEMS.map((item, idx) => (
             <div
               key={item}
@@ -677,8 +677,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 5. Process Detail Split Section */}
-      <section className="py-10 sm:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E9DCEB]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="py-9 sm:py-12 lg:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E9DCEB]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4">
             <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B81020]">
               Our Process
@@ -712,7 +712,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   ISO-Certified
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-4 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
                 <div className="p-3.5 rounded-xl bg-white/10 border border-white/15">
                   <div className="text-white font-semibold mb-1">Sprint Cadence</div>
                   <div className="text-[#E9DCEB]/90">2-week iterative releases with live staging previews</div>
@@ -728,9 +728,9 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 6. Engineering Excellence Split Band */}
-      <section className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-[#FFFFFF] py-12 sm:py-16 border-t border-[#E0506A]/30">
+      <section className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-[#FFFFFF] py-9 sm:py-12 lg:py-16 border-t border-[#E0506A]/30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5">
               <div className="rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm p-6 sm:p-8 text-center space-y-4">
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#502870] to-[#B81020] flex items-center justify-center text-white shadow-lg">

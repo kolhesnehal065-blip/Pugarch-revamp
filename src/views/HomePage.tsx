@@ -55,7 +55,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 pt-14 pb-5 sm:pt-16 sm:pb-6 lg:pt-20 lg:pb-8 overflow-hidden"
+        className="relative scroll-mt-20 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:pt-20 lg:pb-8 overflow-hidden"
         style={{
           background:
             'linear-gradient(180deg, #F4EEF2 0%, #F8F5F6 48%, #E9DFFF 100%)',
@@ -76,7 +76,7 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
 
         <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <StaggerReveal
-            className="text-center max-w-2xl mx-auto mb-10"
+            className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 lg:mb-10"
             stagger={0.1}
           >
             {/* Clean centered OUR CLIENTS badge matching the portal theme */}

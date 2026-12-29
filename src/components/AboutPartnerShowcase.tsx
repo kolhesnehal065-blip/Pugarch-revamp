@@ -94,16 +94,18 @@ export function AboutPartnerShowcase() {
     const mm = gsap.matchMedia();
     let splitPrimary: SplitText | null = null;
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const runReveal = (tier: 'desktop' | 'tablet' | 'mobile') => {
+      const isMobile = tier === 'mobile';
+      const isTablet = tier === 'tablet';
       const paragraphs = container.querySelectorAll<HTMLElement>('[data-text-land]');
       const badges = container.querySelectorAll<HTMLElement>('[data-badge-land]');
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
-          start: 'top 85%',
+          start: isMobile ? 'top 90%' : 'top 85%',
           end: 'bottom 15%',
-          toggleActions: 'play reverse play reverse',
+          toggleActions: isMobile ? 'play none none none' : 'play reverse play reverse',
         },
       });
 
@@ -111,7 +113,7 @@ export function AboutPartnerShowcase() {
         tl.from(eyebrowLineRef.current, {
           scaleX: 0,
           transformOrigin: 'left center',
-          duration: 0.45,
+          duration: isMobile ? 0.35 : 0.45,
           ease: 'expo.out',
         });
       }
@@ -121,8 +123,8 @@ export function AboutPartnerShowcase() {
           eyebrowTextRef.current,
           {
             opacity: 0,
-            x: -10,
-            duration: 0.45,
+            x: isMobile ? -6 : -10,
+            duration: isMobile ? 0.35 : 0.45,
             ease: 'power3.out',
           },
           '-=0.3'
@@ -130,20 +132,33 @@ export function AboutPartnerShowcase() {
       }
 
       if (headlinePrimaryRef.current) {
-        splitPrimary = new SplitText(headlinePrimaryRef.current, { type: 'words' });
-        gsap.set(headlinePrimaryRef.current, { perspective: 800 });
-        tl.from(
-          splitPrimary.words,
-          {
-            opacity: 0,
-            y: 22,
-            rotateX: -40,
-            duration: 0.6,
-            stagger: 0.045,
-            ease: 'expo.out',
-          },
-          '-=0.25'
-        );
+        if (isMobile) {
+          tl.from(
+            headlinePrimaryRef.current,
+            {
+              opacity: 0,
+              y: 14,
+              duration: 0.45,
+              ease: 'power3.out',
+            },
+            '-=0.2'
+          );
+        } else {
+          splitPrimary = new SplitText(headlinePrimaryRef.current, { type: 'words' });
+          gsap.set(headlinePrimaryRef.current, { perspective: 800 });
+          tl.from(
+            splitPrimary.words,
+            {
+              opacity: 0,
+              y: isTablet ? 16 : 22,
+              rotateX: isTablet ? -20 : -40,
+              duration: isTablet ? 0.5 : 0.6,
+              stagger: 0.045,
+              ease: 'expo.out',
+            },
+            '-=0.25'
+          );
+        }
       }
 
       if (headlineScriptRef.current) {
@@ -151,9 +166,9 @@ export function AboutPartnerShowcase() {
           headlineScriptRef.current,
           {
             opacity: 0,
-            y: 24,
-            scale: 0.95,
-            duration: 0.65,
+            y: isMobile ? 14 : isTablet ? 18 : 24,
+            scale: isMobile ? 0.98 : 0.95,
+            duration: isMobile ? 0.45 : 0.65,
             ease: 'expo.out',
           },
           '-=0.35'
@@ -165,9 +180,9 @@ export function AboutPartnerShowcase() {
           paragraphs,
           {
             opacity: 0,
-            y: 16,
-            duration: 0.55,
-            stagger: 0.09,
+            y: isMobile ? 10 : 16,
+            duration: isMobile ? 0.4 : 0.55,
+            stagger: isMobile ? 0.06 : 0.09,
             ease: 'power3.out',
           },
           '-=0.35'
@@ -179,16 +194,20 @@ export function AboutPartnerShowcase() {
           badges,
           {
             opacity: 0,
-            y: 12,
-            scale: 0.96,
-            duration: 0.45,
-            stagger: 0.07,
+            y: isMobile ? 8 : 12,
+            scale: isMobile ? 0.98 : 0.96,
+            duration: isMobile ? 0.35 : 0.45,
+            stagger: isMobile ? 0.05 : 0.07,
             ease: 'power2.out',
           },
           '-=0.25'
         );
       }
-    });
+    };
+
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => runReveal('desktop'));
+    mm.add('(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => runReveal('tablet'));
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => runReveal('mobile'));
 
     return () => {
       splitPrimary?.revert();
@@ -269,8 +288,8 @@ export function AboutPartnerShowcase() {
       </div>
 
       {/* Left Interactive Architectural Connection Orbit */}
-      <div className="lg:col-span-6 lg:order-1">
-        <div className="relative h-[430px] sm:h-[470px] w-full flex items-center justify-center overflow-hidden">
+      <div className="lg:col-span-6 lg:order-1 pb-6 sm:pb-0">
+        <div className="relative h-[380px] sm:h-[470px] w-full flex items-center justify-center overflow-hidden">
           {/* Warm Champagne & Burgundy Ambient Glow */}
           <div
             className="pointer-events-none absolute inset-0 m-auto w-[340px] sm:w-[400px] aspect-square rounded-full blur-3xl opacity-80"

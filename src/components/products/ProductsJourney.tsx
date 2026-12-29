@@ -202,7 +202,7 @@ export function ProductsJourney({ onNavigate }: Props) {
         { y: portrait ? 18 : 28 },
         {
           y: 0,
-          stagger: 0.04,
+          stagger: portrait ? 0 : 0.04,
           force3D: false,
           ease: 'none',
           scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.15, invalidateOnRefresh: true },

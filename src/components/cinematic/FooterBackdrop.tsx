@@ -197,21 +197,23 @@ export function FooterBackdrop() {
         </svg>
       </div>
 
-      {/* Floating 3D glass cubes */}
-      <GlassCube
-        size={34}
-        style={{ left: '43%', top: '15%' }}
-      />
+      {/* Floating 3D glass cubes (scaled softly on mobile/tablet so edges never clip awkwardly) */}
+      <div className="origin-center scale-75 md:scale-90 lg:scale-100 absolute inset-0 pointer-events-none">
+        <GlassCube
+          size={34}
+          style={{ left: '43%', top: '15%' }}
+        />
 
-      <GlassCube
-        size={42}
-        style={{ left: '70%', top: '11%' }}
-      />
+        <GlassCube
+          size={42}
+          style={{ left: '70%', top: '11%' }}
+        />
 
-      <GlassCube
-        size={58}
-        style={{ left: '90%', top: '5%' }}
-      />
+        <GlassCube
+          size={58}
+          style={{ left: '90%', top: '5%' }}
+        />
+      </div>
 
       {/* Reflective floor */}
       <div

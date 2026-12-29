@@ -22,7 +22,15 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
 
     const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const setup = (opts: {
+      parallaxAmp: number;
+      rotScale: number;
+      tiltScale: number;
+      landY: number;
+      landDuration: number;
+      floatScale: number;
+      scrub: number;
+    }) => {
       const compact = isCompactScreen();
       let stopWatching: (() => void) | undefined;
 
@@ -32,13 +40,13 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         if (landEls.length > 0) {
           const landing = gsap.fromTo(
             landEls,
-            { opacity: 0, y: -42, scale: 0.92 },
+            { opacity: 0, y: opts.landY, scale: opts.tiltScale === 0 ? 0.96 : 0.92 },
             {
               opacity: 1,
               y: 0,
               scale: 1,
-              duration: 0.95,
-              stagger: 0.08,
+              duration: opts.landDuration,
+              stagger: opts.tiltScale === 0 ? 0.05 : 0.08,
               ease: 'power4.out',
               clearProps: 'transform,opacity',
               paused: compact,
@@ -56,26 +64,26 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         const parallaxEls = bg.querySelectorAll<HTMLElement>('[data-speed]');
         parallaxEls.forEach((el) => {
           const speed = parseFloat(el.dataset.speed || '0');
-          const tilt = parseFloat(el.dataset.tilt || '0');
-          const rot = parseFloat(el.dataset.rot || '0');
+          const tilt = parseFloat(el.dataset.tilt || '0') * opts.tiltScale;
+          const rot = parseFloat(el.dataset.rot || '0') * opts.rotScale;
 
           gsap.fromTo(
             el,
             {
-              y: -speed * 45,
-              rotate: -rot,
-              rotateX: -tilt,
+              y: -speed * opts.parallaxAmp,
+              ...(opts.rotScale > 0 ? { rotate: -rot } : {}),
+              ...(opts.tiltScale > 0 ? { rotateX: -tilt } : {}),
             },
             {
-              y: speed * 45,
-              rotate: rot,
-              rotateX: tilt,
+              y: speed * opts.parallaxAmp,
+              ...(opts.rotScale > 0 ? { rotate: rot } : {}),
+              ...(opts.tiltScale > 0 ? { rotateX: tilt } : {}),
               ease: 'none',
               scrollTrigger: {
                 trigger: section,
                 start: 'top bottom',
                 end: 'bottom top',
-                scrub: 1,
+                scrub: opts.scrub,
                 invalidateOnRefresh: true,
               },
             },
@@ -94,7 +102,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               trigger: section,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 1,
+              scrub: opts.scrub,
             },
           });
         }
@@ -102,7 +110,8 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         // 3. Idle ambient continuous float on cubes/panels/nodes
         const floatEls = bg.querySelectorAll<HTMLElement>('[data-float]');
         floatEls.forEach((el, idx) => {
-          const amp = parseFloat(el.dataset.float || '8');
+          const amp = parseFloat(el.dataset.float || '8') * opts.floatScale;
+          if (amp <= 0) return;
           gsap.to(el, {
             yPercent: idx % 2 === 0 ? -amp : amp,
             duration: 3.6 + (idx % 3) * 0.9,
@@ -117,7 +126,22 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
         stopWatching?.();
         ctx.revert();
       };
-    });
+    };
+
+    // Desktop (>=1024px): exact existing parallax, tilt, rotation, and float timings unchanged.
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () =>
+      setup({ parallaxAmp: 45, rotScale: 1, tiltScale: 1, landY: -42, landDuration: 0.95, floatScale: 1, scrub: 1 }),
+    );
+
+    // Tablet (768px–1023px): proportionally scaled parallax, tilt, and rotation.
+    mm.add('(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)', () =>
+      setup({ parallaxAmp: 26, rotScale: 0.6, tiltScale: 0.5, landY: -26, landDuration: 0.75, floatScale: 0.7, scrub: 0.6 }),
+    );
+
+    // Mobile (<768px): subtle lightweight vertical parallax, no 3D tilt/rotation for smooth 60fps scrolling.
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () =>
+      setup({ parallaxAmp: 14, rotScale: 0, tiltScale: 0, landY: -18, landDuration: 0.55, floatScale: 0.5, scrub: 0.4 }),
+    );
 
     return () => mm.revert();
   }, [sectionRef]);
