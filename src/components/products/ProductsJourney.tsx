@@ -342,7 +342,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       {/* Soft top seam blend from CinematicJourney (kept behind content so it never washes out text) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-28 sm:h-36"
+        className="hidden md:block pointer-events-none absolute inset-x-0 top-0 z-0 h-28 sm:h-36"
         style={{
           background:
             'linear-gradient(180deg, #F1E9EF 0%, rgba(241, 233, 239, 0.65) 45%, rgba(241, 233, 239, 0) 100%)',
@@ -351,7 +351,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       {/* Soft bottom seam blend into the Clients section (above the 3D canvas so the platform and grid lines dissolve smoothly) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 sm:h-24 md:h-48 lg:h-56"
+        className="hidden md:block pointer-events-none absolute inset-x-0 bottom-0 z-20 md:h-48 lg:h-56"
         style={{
           background:
             'linear-gradient(180deg, rgba(244, 238, 242, 0) 0%, rgba(244, 238, 242, 0.14) 24%, rgba(244, 238, 242, 0.42) 48%, rgba(244, 238, 242, 0.76) 72%, rgba(244, 238, 242, 0.95) 88%, #F4EEF2 100%)',

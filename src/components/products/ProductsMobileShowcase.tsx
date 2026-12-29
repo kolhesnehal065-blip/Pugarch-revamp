@@ -430,7 +430,7 @@ export function ProductsMobileShowcase({ onSelect }: ProductsMobileShowcaseProps
   return (
     <div
       ref={sectionRef}
-      className="relative h-auto min-h-0 w-full overflow-hidden px-4 pt-10 pb-8 md:hidden"
+      className="relative h-auto min-h-0 w-full overflow-hidden px-4 pt-6 pb-8 md:hidden"
       style={{
         fontFamily: 'var(--font-poppins), Poppins, sans-serif',
         background:

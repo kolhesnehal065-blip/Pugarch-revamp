@@ -313,10 +313,10 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
       {/* Soft bottom seam blend into ProductsJourney */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 sm:h-44"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 sm:h-16 md:h-32 lg:h-44"
         style={{
           background:
-            'linear-gradient(180deg, rgba(233, 220, 235, 0) 0%, rgba(233, 220, 235, 0.58) 55%, rgba(241, 233, 239, 0.94) 88%, #F1E9EF 100%)',
+            'linear-gradient(180deg, rgba(233, 220, 235, 0) 0%, rgba(246, 239, 250, 0.72) 62%, #F6EFFA 100%)',
         }}
       />
     </div>

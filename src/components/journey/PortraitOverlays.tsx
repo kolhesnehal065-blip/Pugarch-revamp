@@ -117,7 +117,7 @@ export const PortraitFoundation = forwardRef<HTMLDivElement>(function PortraitFo
           .pj-card-2 { animation: pj-float-l 9s ease-in-out -4s infinite; }
         }
       `}</style>
-      <div className="relative overflow-hidden flex h-auto min-h-0 flex-col justify-start px-4 pt-8 pb-8 md:h-full md:justify-center md:overflow-visible md:px-6 md:py-[clamp(18px,3.5svh,40px)]">
+      <div className="relative overflow-hidden flex h-full min-h-0 flex-col justify-center px-4 py-4 md:h-full md:justify-center md:overflow-visible md:px-6 md:py-[clamp(18px,3.5svh,40px)]">
         <div className="relative z-10 text-center">
           <p className={eyebrow}>• {FOUNDATION_COPY.eyebrow}</p>
           <h2 className="mt-2.5 sm:mt-3 font-bold leading-[1.08] tracking-[-0.025em]" style={{ ...display, fontSize: 'clamp(1.6rem, min(7.4vw, 4svh), 2.9rem)' }}>
@@ -165,7 +165,7 @@ export const PortraitWork = forwardRef<HTMLDivElement, WorkCopyProps>(function P
   const activeIndustry = INDUSTRIES.find((i) => i.id === selectedIndustry) ?? INDUSTRIES[0];
   return (
     <Layer ref={ref}>
-      <div className="flex h-auto min-h-0 flex-col justify-start px-4 py-10 pb-8 md:h-full md:justify-center md:px-6 md:py-[clamp(18px,3.5svh,40px)]">
+      <div className="flex h-full min-h-0 flex-col justify-center px-4 py-4 md:h-full md:justify-center md:px-6 md:py-[clamp(18px,3.5svh,40px)]">
         <div className="text-center">
           <p className={eyebrow}>✦ Industries</p>
           <h2 className="mt-2.5 sm:mt-3 font-bold tracking-[-0.03em]" style={{ ...display, fontSize: 'clamp(1.7rem, min(7.6vw, 4.2svh), 2.9rem)' }}>
