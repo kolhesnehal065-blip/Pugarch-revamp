@@ -170,7 +170,7 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
     <div
       ref={bgRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
+      className="hidden md:block pointer-events-none absolute inset-0 z-[1] overflow-hidden select-none"
     >
       {/* Orbital Arc SVG: stroke-dashoffset tied to scroll + soft #E0506A glow */}
       <svg

@@ -55,23 +55,35 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
       <section
         id="home-clients"
         ref={clientsRef}
-        className="relative scroll-mt-20 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:pt-20 lg:pb-8 overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(180deg, #F4EEF2 0%, #F8F5F6 48%, #E9DFFF 100%)',
-        }}
+        className="relative scroll-mt-20 pt-10 pb-4 sm:pt-14 sm:pb-6 lg:pt-20 lg:pb-8 overflow-x-hidden overflow-y-hidden bg-gradient-to-b from-white via-purple-50/60 to-purple-100/70 md:bg-none"
       >
+        {/* Desktop background gradient (unchanged on md+ screens) */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #F4EEF2 0%, #F8F5F6 48%, #E9DFFF 100%)',
+          }}
+        />
+
+        {/* Mobile-only gentle blurred purple radial glow behind the heading */}
+        <div
+          aria-hidden="true"
+          className="md:hidden pointer-events-none absolute left-1/2 top-8 z-[1] h-44 w-72 -translate-x-1/2 rounded-full bg-purple-300/35 blur-3xl"
+        />
+
         {/* Top atmospheric fade so the seam from Products dissolves smoothly */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 sm:h-24"
+          className="hidden md:block pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 sm:h-24"
           style={{
             background:
               'linear-gradient(180deg, #F4EEF2 0%, rgba(244, 238, 242, 0.72) 45%, rgba(244, 238, 242, 0) 100%)',
           }}
         />
 
-        {/* GSAP ScrollTrigger 60fps Parallax Background */}
+        {/* GSAP ScrollTrigger 60fps Parallax Background (desktop md+ only) */}
         <ClientsParallaxBg sectionRef={clientsRef} />
 
         <SmoothReveal className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,15 +98,15 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
             >
               <span
                 aria-hidden="true"
-                className="h-px w-12 sm:w-28 bg-gradient-to-l from-[var(--lav-300)]/60 to-transparent"
+                className="h-px w-10 sm:w-28 bg-gradient-to-l from-[var(--lav-300)]/60 to-transparent"
               />
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--lav-100)] bg-white/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-[0_6px_18px_-8px_rgba(75,46,131,0.1)] backdrop-blur-md">
+              <span className="inline-flex items-center gap-2 rounded-full border border-purple-100 md:border-[var(--lav-100)] bg-white/95 md:bg-white/75 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#111315] shadow-sm md:shadow-[0_6px_18px_-8px_rgba(75,46,131,0.1)] backdrop-blur-md">
                 <span aria-hidden="true" className="text-xs text-[var(--lav-700)]">✦</span>
                 Our Clients
               </span>
               <span
                 aria-hidden="true"
-                className="h-px w-12 sm:w-28 bg-gradient-to-r from-[var(--lav-300)]/60 to-transparent"
+                className="h-px w-10 sm:w-28 bg-gradient-to-r from-[var(--lav-300)]/60 to-transparent"
               />
             </div>
 
@@ -105,14 +117,14 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
               style={{ textWrap: 'balance', fontFamily: 'var(--font-poppins), Poppins, sans-serif' }}
             >
               Trusted{' '}
-              <span className="font-bold text-[var(--lav-700)]">
+              <span className="font-bold text-red-700 md:text-[var(--lav-700)]">
                 Collaborations.
               </span>
             </SplitHeadline>
 
             <p
               data-reveal
-              className="text-sm sm:text-base text-[#3F3F46] mt-3.5 leading-relaxed max-w-xl mx-auto"
+              className="text-sm sm:text-base text-[#3F3F46] mt-3.5 leading-relaxed max-w-sm md:max-w-xl mx-auto text-balance"
             >
               We&apos;re proud to collaborate with industry-leading organizations that trust us to deliver
               innovation and results.
@@ -120,8 +132,62 @@ export function HomePage({ onNavigate, onSelectPrototype, onJourneyStage }: Home
           </StaggerReveal>
         </SmoothReveal>
 
-        {/* Client Logo Marquee */}
-        <div className="relative w-full pt-4 pb-2 overflow-hidden">
+        {/* Mobile-only smooth infinite horizontal marquee with rounded square cards & soft edge fade mask */}
+        <div
+          className="relative z-10 flex md:hidden w-full overflow-hidden py-5"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
+            maskImage:
+              'linear-gradient(to right, transparent, black 12%, black 88%, transparent)',
+          }}
+        >
+          <div
+            className="marquee-track-left flex items-center hover:[animation-play-state:paused] active:[animation-play-state:paused]"
+            style={{ animationDuration: '28s' }}
+          >
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={`mob-clients-${dupIdx}`}
+                aria-hidden={dupIdx === 1}
+                className="flex shrink-0 items-center gap-4 pr-4"
+              >
+                {[
+                  { id: 'jis', name: 'JIS Group', logo: '/assets/clients/jis.svg' },
+                  { id: 'zp-dhule', name: 'Zilla Parishad, Dhule', logo: '/assets/clients/zp-dhule.png' },
+                  { id: 'nmc-nagpur', name: 'Nagpur Municipal Corporation', logo: '/assets/clients/nmc-nagpur.svg' },
+                  { id: 'gmc-nagpur', name: 'Government Medical College, Nagpur', logo: '/assets/clients/gmc-nagpur.png' },
+                  { id: 'ycce-nagpur', name: 'Yeshwantrao Chavan College of Engineering', logo: '/assets/clients/ycce-nagpur.jpg' },
+                  { id: 'meghe-group', name: 'Meghe Group of Institutions', logo: '/assets/clients/meghe-group.png' },
+                  { id: 'vnit-nagpur', name: 'Visvesvaraya National Institute of Technology', logo: '/assets/clients/vnit-nagpur.jpeg' },
+                  { id: 'sipna-coet', name: 'Sipna College of Engineering & Technology', logo: '/assets/clients/sipna-coet.png' },
+                  { id: 'ceinsys', name: 'Ceinsys Tech', logo: '/assets/clients/ceinsys.png' },
+                  { id: 'dmims', name: 'Datta Meghe Institute of Medical Sciences', logo: '/assets/clients/dmims.png' },
+                  { id: 'achievers-school', name: 'The Achievers School', logo: '/assets/clients/achievers-school.png' },
+                  { id: 'gayatri-vidya-peeth', name: 'J.L.M. Gayatri Vidya Peeth', logo: '/assets/clients/gayatri-vidya-peeth.png' },
+                  { id: 'balaji-convent', name: 'Balaji Convent, Butibori', logo: '/assets/clients/balaji-convent.png' },
+                ].map((client) => (
+                  <div
+                    key={`${client.id}-mob-${dupIdx}`}
+                    title={client.name}
+                    aria-label={client.name}
+                    className="shrink-0 w-20 h-20 rounded-2xl bg-white/90 border border-purple-100 p-2.5 shadow-sm flex items-center justify-center"
+                  >
+                    <img
+                      src={client.logo}
+                      alt={`${client.name} logo`}
+                      loading="lazy"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Client Logo Marquee (unchanged on md+ screens) */}
+        <div className="hidden md:block relative w-full pt-4 pb-2 overflow-hidden">
           <div className="marquee-wrapper relative z-10 w-full overflow-hidden py-4">
             <div
               className="marquee-track-left flex items-center hover:[animation-play-state:paused]"
