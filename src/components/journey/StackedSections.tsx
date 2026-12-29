@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
-import { Eye, Sparkles, Target } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ABOUT_COPY, FOUNDATION_COPY, HERO_COPY } from './content';
 import { PROJECT_PANELS } from './design';
@@ -307,83 +306,37 @@ export function StackedSections({ onWork, onAbout }: Actions) {
           >
             {FOUNDATION_COPY.headline}
           </motion.h2>
-          <motion.p {...reveal(0.14)} className="mx-auto max-w-[300px] text-balance text-[13.5px] leading-relaxed text-[#4A4656] md:max-w-2xl md:text-[15px] md:text-[#3a3d47]">
-            <span className="md:hidden">Purpose-built software shaped by clarity, craft, and trust.</span>
-            <span className="hidden md:inline">{FOUNDATION_COPY.description.join(' ')}</span>
+          <motion.p {...reveal(0.14)} className="mx-auto max-w-[320px] text-balance text-sm leading-relaxed text-gray-600 md:max-w-2xl md:text-[15px] md:text-[#3a3d47]">
+            {FOUNDATION_COPY.description.join(' ')}
           </motion.p>
         </div>
 
-        <div className="relative z-10 mx-auto mt-7 md:mt-9 flex w-full max-w-full md:max-w-md flex-col space-y-4 md:space-y-0 md:gap-4 text-left md:[perspective:900px]">
+        <div className="relative z-10 mx-auto mt-7 md:mt-9 flex w-full max-w-full md:max-w-md flex-col space-y-6 md:space-y-0 md:gap-4 text-left md:[perspective:900px]">
           {FOUNDATION_COPY.panels.map((panel, i) => {
-            const mobileCards = [
-              {
-                label: '01 · Purpose',
-                copy: 'Building reliable web & AI software that solves real problems.',
-                Icon: Target,
-              },
-              {
-                label: '02 · Direction',
-                copy: 'Leading technology globally through innovation, quality, and trust.',
-                Icon: Eye,
-              },
-              {
-                label: '03 · Principles',
-                copy: 'Innovation, integrity, collaboration, and excellence in every build.',
-                Icon: Sparkles,
-              },
+            const mobileCopy = [
+              'Building innovative software that solves real-world problems and creates lasting value through scalable web & AI platforms, reliable engineering, and measurable business growth.',
+              'To be a global leader in technology, recognized for innovation, quality, and trust—blending modern software craft, resilient architecture, and long-term partnerships.',
+              'Innovation, Integrity, Collaboration, and Excellence—the core principles that guide every product we build and every partnership we keep.',
             ];
-            const m = mobileCards[i];
-            const Icon = m.Icon;
             return (
               <motion.article
                 key={panel.title}
-                initial={reduced ? undefined : { opacity: 0, y: 20, scale: 0.96 }}
-                whileInView={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                initial={reduced ? undefined : { opacity: 0, y: 20 }}
+                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.56, delay: 0.08 + i * 0.1, ease: EASE_OUT }}
-                className={`relative w-full rotate-0 overflow-hidden rounded-3xl border border-[#502870]/12 bg-gradient-to-br from-white/95 via-white/92 to-[#F5ECFB]/85 p-5 shadow-[0_14px_34px_-18px_rgba(80,40,112,0.22),inset_0_1px_0_rgba(255,255,255,1)] md:rounded-2xl md:border-[#A574C8]/55 md:bg-gradient-to-br md:from-white/92 md:via-[#F7F3F5]/86 md:to-[#E9DCEB]/72 md:p-6 md:shadow-[0_20px_38px_-20px_rgba(75,46,131,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] md:backdrop-blur-md ${
+                transition={{ duration: 0.55, delay: 0.06 + i * 0.08, ease: EASE_OUT }}
+                className={`relative w-full rotate-0 overflow-hidden rounded-2xl border border-purple-100/80 border-l-4 border-l-[#8b1e4b] bg-white/95 p-5 shadow-sm md:border-[#A574C8]/55 md:border-l md:bg-gradient-to-br md:from-white/92 md:via-[#F7F3F5]/86 md:to-[#E9DCEB]/72 md:p-6 md:shadow-[0_20px_38px_-20px_rgba(75,46,131,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] md:backdrop-blur-md ${
                   i === 1 ? 'md:ml-6 md:m-card-bob-slow' : i === 2 ? 'md:mr-6 md:m-card-bob-alt' : 'md:mr-6 md:m-card-bob'
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#502870]/60 via-[#B81020]/55 to-transparent md:hidden"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#A574C8]/14 blur-2xl md:hidden"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute bottom-1.5 right-4 font-bold text-[3.4rem] leading-none tracking-[-0.04em] text-[#502870] opacity-[0.055] md:hidden"
+                  className="pointer-events-none select-none absolute top-2 right-3.5 font-bold text-5xl leading-none text-[#502870] opacity-[0.06] md:hidden"
                 >
                   0{i + 1}
                 </span>
                 <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
-
-                {/* Mobile-only elevated icon + mono label + concise copy */}
-                <div className="relative z-10 flex items-start gap-3.5 md:hidden">
-                  <span
-                    aria-hidden="true"
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#502870] via-[#7E1B4B] to-[#B81020] text-white shadow-[0_10px_20px_-8px_rgba(80,40,112,0.45)]"
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={1.9} />
-                  </span>
-                  <div className="min-w-0 flex-1 pr-6">
-                    <span className="block font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8B1E4B]">
-                      {m.label}
-                    </span>
-                    <h3 className="mt-0.5 text-[17px] font-bold leading-tight tracking-[-0.015em] text-[#111315]">
-                      {panel.title}
-                    </h3>
-                    <p className="mt-1.5 text-[13px] leading-[1.45] text-[#434654]">
-                      {m.copy}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Desktop/Tablet unchanged */}
-                <div className="relative z-10 hidden items-center gap-3 md:flex">
+                <div className="relative z-10 flex items-center gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#A574C8]/40 bg-white/85 text-[#502870] shadow-[0_6px_14px_-6px_rgba(80,40,112,0.3)]">
                     <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {FOUNDATION_ICONS[i]}
@@ -391,9 +344,15 @@ export function StackedSections({ onWork, onAbout }: Actions) {
                   </span>
                   <div>
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B81020]">0{i + 1}</span>
-                    <h3 className="text-xl font-bold leading-tight text-[#08080a]">{panel.title}</h3>
+                    <h3 className="text-lg sm:text-xl font-bold leading-tight text-[#08080a]">{panel.title}</h3>
                   </div>
                 </div>
+
+                {/* Mobile-only clean prose text (no divider line, no bullet points) */}
+                <p className="relative z-10 mt-2.5 text-[13.5px] leading-relaxed text-gray-700 md:hidden">
+                  {mobileCopy[i]}
+                </p>
+
                 <p className="relative mt-3 hidden text-[14px] leading-relaxed text-[#3d404a] md:block">
                   {panel.lines.join(' ')}
                 </p>
