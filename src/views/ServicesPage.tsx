@@ -144,114 +144,202 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       </section>
 
       {/* 2. What We Offer — 4-Column Core Services Grid */}
-      <section className="py-12 sm:py-16 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2.5">
-          <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B81020]">
-            What We Offer
+      <section className="relative py-12 sm:py-16 lg:py-[4.25rem] overflow-hidden">
+        {/* Subtle layered atmospheric wash + architectural hairline grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_50%_at_18%_12%,rgba(165,116,200,0.12),transparent_65%),radial-gradient(ellipse_65%_45%_at_84%_88%,rgba(224,80,106,0.09),transparent_65%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45 [background-image:linear-gradient(to_right,rgba(80,40,112,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(80,40,112,0.045)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_80%_75%_at_50%_45%,#000_40%,transparent_100%)]"
+        />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#502870] shadow-[0_2px_10px_-4px_rgba(80,40,112,0.18)] backdrop-blur-sm">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B81020]" />
+              <span>What We Offer</span>
+            </div>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.55rem] lg:leading-[1.12] text-[#1b0e28] tracking-[-0.025em] [text-wrap:balance]">
+              Comprehensive Technology{' '}
+              <span className="bg-gradient-to-r from-[#502870] via-[#841D57] to-[#B81020] bg-clip-text text-transparent">
+                Solutions
+              </span>
+            </h2>
+            <p className="text-sm sm:text-[15px] text-[#4A4E59] leading-relaxed max-w-xl mx-auto [text-wrap:pretty]">
+              From concept to deployment, we deliver a full spectrum of software engineering and cloud services tailored to your mission.
+            </p>
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1b0e28] tracking-tight">
-            Comprehensive Technology{' '}
-            <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent">Solutions</span>
-          </h2>
-          <p className="text-sm sm:text-base text-[#3F434D] leading-relaxed">
-            From concept to deployment, we deliver a full spectrum of software engineering and cloud services tailored to your mission.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
-          {SERVICES_LIST.slice(0, 4).map((svc, idx) => {
-            const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
-            return (
-              <motion.button
-                key={svc.index}
-                type="button"
-                onClick={() => setSelectedService(svc)}
-                initial={reduced ? undefined : { opacity: 0, y: 20 }}
-                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative h-full w-full text-left bg-white border border-[#E6DAE9] rounded-2xl p-5 xl:p-6 flex flex-col shadow-[0_1px_2px_rgba(27,14,40,0.04),0_12px_30px_-14px_rgba(80,40,112,0.12)] hover:shadow-[0_4px_12px_rgba(27,14,40,0.05),0_22px_44px_-16px_rgba(80,40,112,0.22)] hover:border-[#A574C8]/80 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#502870] focus-visible:ring-offset-2 active:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden"
-              >
-                {/* Subtle hover ambient glow */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br from-[#A574C8]/20 to-[#E0506A]/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-x-4 xl:gap-x-5 lg:gap-y-0 items-stretch">
+            {SERVICES_LIST.slice(0, 4).map((svc, idx) => {
+              const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
+              const isCrimson = svc.accent === 'red';
+              const isSelected = selectedService?.index === svc.index;
 
-                {/* Top row: Icon + Index & Category */}
-                <div className="relative z-10 flex items-start justify-between gap-3 mb-5">
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#502870]/10 via-[#A574C8]/10 to-[#B81020]/10 border border-[#E6DAE9] text-[#502870] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:from-[#502870] group-hover:via-[#7E1B55] group-hover:to-[#B81020] group-hover:text-white group-hover:border-transparent group-hover:shadow-[0_8px_18px_-8px_rgba(80,40,112,0.55)]">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div className="flex flex-col items-end pt-0.5 min-w-0">
-                    <span className="font-mono text-[11px] font-bold tracking-[0.12em] text-[#B81020]/85 tabular-nums">
-                      {svc.index}
-                    </span>
-                    <span className="text-[10.5px] font-medium text-[#6B5B73] text-right leading-tight mt-0.5 truncate max-w-full">
-                      {svc.category}
-                    </span>
-                  </div>
-                </div>
+              return (
+                <motion.article
+                  key={svc.index}
+                  onClick={() => setSelectedService(svc)}
+                  initial={reduced ? undefined : { opacity: 0, y: 20 }}
+                  whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.48, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className={`group relative flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-4 h-full w-full rounded-[22px] bg-white border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden shadow-[0_1px_2px_rgba(27,14,40,0.03),0_12px_32px_-16px_rgba(80,40,112,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_6px_16px_-4px_rgba(27,14,40,0.06),0_26px_48px_-18px_rgba(80,40,112,0.24)] has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-[#502870] has-[button:focus-visible]:ring-offset-2 ${
+                    isSelected
+                      ? 'border-[#502870]/60 shadow-[0_20px_44px_-16px_rgba(80,40,112,0.28)]'
+                      : isCrimson
+                        ? 'border-[#E6DAE9] hover:border-[#E0506A]/55'
+                        : 'border-[#E6DAE9] hover:border-[#A574C8]/75'
+                  }`}
+                >
+                  {/* Precision top accent hairline revealed on hover */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 inset-x-0 z-20 h-[3px] origin-left scale-x-[0.22] opacity-80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 ${
+                      isCrimson
+                        ? 'bg-gradient-to-r from-[#B81020] via-[#E0506A] to-[#502870]'
+                        : 'bg-gradient-to-r from-[#502870] via-[#A574C8] to-[#B81020]'
+                    }`}
+                  />
 
-                {/* Title & Description */}
-                <div className="relative z-10">
-                  <h3 className="font-display font-bold text-[17px] xl:text-[18px] leading-[1.28] tracking-[-0.015em] text-[#1b0e28] group-hover:text-[#502870] transition-colors mb-2.5 [text-wrap:balance]">
-                    {svc.title}
-                  </h3>
-                  <p className="text-[13px] text-[#4A4E59] leading-[1.6]">
-                    {svc.description}
-                  </p>
-                </div>
+                  {/* Soft corner ambient hover wash */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 ${
+                      isCrimson
+                        ? 'bg-gradient-to-br from-[#E0506A]/22 to-[#B81020]/10'
+                        : 'bg-gradient-to-br from-[#A574C8]/25 to-[#502870]/12'
+                    }`}
+                  />
 
-                {/* Deliverables */}
-                <ul className="relative z-10 mt-5 pt-4 border-t border-[#F1E8F4] space-y-2.5 text-[12.5px] text-[#2F2138]">
-                  {svc.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 leading-[1.4]">
-                      <span
-                        aria-hidden="true"
-                        className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#B81020]/10 text-[#B81020]"
-                      >
-                        <Check className="h-2.5 w-2.5 stroke-[3]" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                  {/* Row 1: Icon + Unobstructed Editorial Index Numeral */}
+                  <div className="relative z-10 px-5 xl:px-6 pt-5 pb-3.5 flex items-start justify-between gap-3">
+                    <div
+                      className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ring-4 ring-[#FBF8FC] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white group-hover:border-transparent group-hover:ring-transparent group-hover:scale-[1.04] ${
+                        isCrimson
+                          ? 'bg-gradient-to-br from-[#FDF2F4] to-[#F7F1F8] border-[#F0DCE2] text-[#B81020] group-hover:from-[#B81020] group-hover:via-[#8C1948] group-hover:to-[#502870] group-hover:shadow-[0_10px_22px_-8px_rgba(184,16,32,0.5)]'
+                          : 'bg-gradient-to-br from-[#F4EEF9] to-[#FBF5F9] border-[#E5D7EE] text-[#502870] group-hover:from-[#502870] group-hover:via-[#7E1B55] group-hover:to-[#B81020] group-hover:shadow-[0_10px_22px_-8px_rgba(80,40,112,0.5)]'
+                      }`}
+                    >
+                      <Icon className="w-[20px] h-[20px] stroke-[1.9]" aria-hidden="true" />
+                    </div>
 
-                {/* Spacer keeps tags & CTA aligned evenly across all 4 cards */}
-                <div className="relative z-10 mt-auto pt-5 flex flex-col gap-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {svc.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center rounded-md border border-[#EAE0EE] bg-[#FBF8FC] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#5A4866] whitespace-nowrap"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="pt-3.5 border-t border-[#F1E8F4] flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#502870] group-hover:text-[#B81020] transition-colors">
-                      Explore Details
-                    </span>
                     <span
                       aria-hidden="true"
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F0F8] text-[#502870] transition-all duration-300 group-hover:bg-[#B81020] group-hover:text-white group-hover:translate-x-0.5"
+                      className={`select-none font-display font-extrabold text-[2.45rem] leading-[0.9] tracking-[-0.06em] tabular-nums transition-colors duration-300 pt-0.5 ${
+                        isCrimson
+                          ? 'text-[#B81020]/[0.11] group-hover:text-[#B81020]/[0.24]'
+                          : 'text-[#502870]/[0.11] group-hover:text-[#502870]/[0.24]'
+                      }`}
                     >
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      {svc.index}
                     </span>
                   </div>
-                </div>
 
-                {/* Bottom accent bar matching PugArch logo gradient */}
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A] opacity-75 transition-opacity duration-300 group-hover:opacity-100"
-                />
-              </motion.button>
-            );
-          })}
+                  {/* Row 2: Category Pill + Title & Description (subgrid aligns divider across all 4 cards) */}
+                  <div className="relative z-10 px-5 xl:px-6 pb-4 flex flex-col">
+                    <div className="mb-2.5">
+                      <span
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-[0.07em] whitespace-nowrap border ${
+                          isCrimson
+                            ? 'bg-[#FDF4F6] text-[#9E1426] border-[#F2D9DF]'
+                            : 'bg-[#F5F0F9] text-[#4C266A] border-[#E6DAF0]'
+                        }`}
+                      >
+                        {svc.category}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-[18px] xl:text-[18.5px] leading-[1.24] tracking-[-0.02em] text-[#1b0e28] group-hover:text-[#502870] transition-colors duration-200 mb-2 [text-wrap:balance]">
+                      {svc.title}
+                    </h3>
+                    <p className="text-[12.75px] text-[#4E525E] leading-[1.58] [text-wrap:pretty]">
+                      {svc.description}
+                    </p>
+                  </div>
+
+                  {/* Row 3: Aligned Deliverables Section */}
+                  <div className="relative z-10 px-5 xl:px-6 pt-3.5 pb-4 border-t border-[#F0E8F3] flex-1">
+                    <div className="mb-2.5 flex items-center justify-between">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A6B82]">
+                        Key Deliverables
+                      </span>
+                      <span className="font-mono text-[10px] font-medium text-[#9B8DA4] tabular-nums">
+                        {String(svc.deliverables.length).padStart(2, '0')} items
+                      </span>
+                    </div>
+                    <ul className="space-y-2 text-[12.5px] text-[#2F2138]">
+                      {svc.deliverables.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 leading-[1.4]">
+                          <span
+                            aria-hidden="true"
+                            className={`mt-0.5 flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
+                              isCrimson
+                                ? 'bg-[#FDF2F4] border-[#F0D6DC] text-[#B81020] group-hover:bg-[#B81020]/12 group-hover:border-[#B81020]/30'
+                                : 'bg-[#F4EEF8] border-[#E4D6EE] text-[#502870] group-hover:bg-[#502870]/12 group-hover:border-[#502870]/30'
+                            }`}
+                          >
+                            <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Row 4: Tinted Tech Stack & CTA Footer Dock */}
+                  <div className="relative z-10 mt-auto flex flex-col bg-[#FAF7FC]/85 border-t border-[#EFE6F3] transition-colors duration-300 group-hover:bg-[#F7F1FA]">
+                    <div className="px-4 xl:px-5 pt-3 pb-2.5">
+                      <div className="flex flex-wrap items-center gap-1">
+                        {svc.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center rounded-md border border-[#E5DAE9] bg-white px-[7px] py-[3px] text-[10px] font-medium tracking-[-0.015em] text-[#544260] whitespace-nowrap shadow-[0_1px_1px_rgba(27,14,40,0.03)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="px-5 xl:px-6 py-3 border-t border-[#EFE6F3]/80 flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedService(svc);
+                        }}
+                        aria-expanded={isSelected}
+                        aria-label={`Explore details for ${svc.title}`}
+                        className="inline-flex items-center justify-between w-full gap-2 text-left focus-visible:outline-none cursor-pointer"
+                      >
+                        <span
+                          className={`text-[12.5px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${
+                            isCrimson
+                              ? 'text-[#1b0e28] group-hover:text-[#B81020]'
+                              : 'text-[#1b0e28] group-hover:text-[#502870]'
+                          }`}
+                        >
+                          Explore Details
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-7 w-7 items-center justify-center rounded-full border bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-transparent group-hover:text-white group-hover:translate-x-0.5 ${
+                            isCrimson
+                              ? 'border-[#E6DAE9] text-[#B81020] group-hover:bg-[#B81020] group-hover:shadow-[0_6px_14px_-4px_rgba(184,16,32,0.45)]'
+                              : 'border-[#E6DAE9] text-[#502870] group-hover:bg-[#502870] group-hover:shadow-[0_6px_14px_-4px_rgba(80,40,112,0.45)]'
+                          }`}
+                        >
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
       </section>
 

@@ -36,6 +36,7 @@ function parseHashRoute(): RouteKey {
   if (typeof window === 'undefined') return 'home';
   const rawHash = window.location.hash.replace('#', '');
   if (rawHash === 'talk-to-us' || rawHash === 'careers') return 'contact';
+  if (rawHash === 'home-clients' || rawHash === 'clients') return 'home';
   const hash = rawHash as RouteKey;
   return ROUTE_META[hash] ? hash : 'home';
 }
@@ -67,6 +68,7 @@ export default function App() {
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const scrollBarRef = useRef<HTMLDivElement>(null);
   const shouldScrollTopRef = useRef(false);
+  const pendingSectionRef = useRef<string | null>(null);
 
   const resetScrollToTop = useCallback(() => {
     window.dispatchEvent(new Event('pugarch:scroll-top'));
@@ -77,6 +79,28 @@ export default function App() {
     }
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
+  }, []);
+
+  const scrollToSection = useCallback((sectionId: string, immediate = false) => {
+    const el = document.getElementById(sectionId);
+    if (!el) return false;
+
+    const header = document.querySelector('header');
+    const headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 72;
+
+    const detail = {
+      id: sectionId,
+      offset: -headerHeight,
+      immediate,
+      handled: false,
+    };
+    window.dispatchEvent(new CustomEvent('pugarch:scroll-to-section', { detail }));
+
+    if (!detail.handled) {
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight);
+      window.scrollTo({ top, behavior: immediate ? 'auto' : 'smooth' });
+    }
+    return true;
   }, []);
 
   // Prevent browser from restoring mid-page or bottom scroll offsets on reload or navigation
@@ -93,6 +117,9 @@ export default function App() {
   const navigate = useCallback((nextRoute: RouteKey, pushState = true, scrollTop = true) => {
     const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
     shouldScrollTopRef.current = scrollTop;
+    if (scrollTop) {
+      pendingSectionRef.current = null;
+    }
     setRoute(validRoute);
     setMobileMenuOpen(false);
     document.title = ROUTE_META[validRoute].title;
@@ -106,7 +133,36 @@ export default function App() {
     }
   }, [resetScrollToTop]);
 
+  const navigateToSection = useCallback((nextRoute: RouteKey, sectionId: string) => {
+    const validRoute = ROUTE_META[nextRoute] ? nextRoute : 'home';
+    const isSameRoute = route === validRoute;
+    const wasMobileMenuOpen = mobileMenuOpen;
+
+    shouldScrollTopRef.current = false;
+    setMobileMenuOpen(false);
+    document.title = ROUTE_META[validRoute].title;
+
+    if (window.location.hash !== `#${sectionId}`) {
+      window.history.pushState({ route: validRoute, sectionId }, ROUTE_META[validRoute].title, `#${sectionId}`);
+    }
+
+    if (isSameRoute && !wasMobileMenuOpen) {
+      pendingSectionRef.current = null;
+      scrollToSection(sectionId);
+      return;
+    }
+
+    pendingSectionRef.current = sectionId;
+    if (!isSameRoute) {
+      setRoute(validRoute);
+    }
+  }, [mobileMenuOpen, route, scrollToSection]);
+
   useEffect(() => {
+    const rawHash = window.location.hash.replace('#', '');
+    if (rawHash === 'home-clients' || rawHash === 'clients') {
+      pendingSectionRef.current = 'home-clients';
+    }
     const initialRoute = parseHashRoute();
     if (initialRoute !== 'home') {
       setRoute(initialRoute);
@@ -144,10 +200,42 @@ export default function App() {
     };
   }, [mobileMenuOpen]);
 
-  // Ensure new routes open at the very top after body scroll lock is released and layout paints,
-  // and refresh GSAP ScrollTrigger positions for the newly rendered page across all screen sizes.
+  // Ensure new routes open at the very top (or scroll to a requested section) after body scroll lock
+  // is released and layout paints, and refresh GSAP ScrollTrigger positions across all screen sizes.
   useEffect(() => {
     if (mobileMenuOpen) return;
+
+    const pendingSection = pendingSectionRef.current;
+    if (pendingSection) {
+      pendingSectionRef.current = null;
+      let cancelled = false;
+      let attempts = 0;
+      let rafId = 0;
+      let settleTimer = 0;
+
+      const tryScroll = () => {
+        if (cancelled) return;
+        const found = scrollToSection(pendingSection);
+        if (found) {
+          settleTimer = window.setTimeout(() => {
+            ScrollTrigger.refresh(true);
+          }, 320);
+          return;
+        }
+        if (attempts < 20) {
+          attempts += 1;
+          rafId = requestAnimationFrame(tryScroll);
+        }
+      };
+
+      rafId = requestAnimationFrame(tryScroll);
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(rafId);
+        window.clearTimeout(settleTimer);
+      };
+    }
+
     if (shouldScrollTopRef.current) {
       shouldScrollTopRef.current = false;
       resetScrollToTop();
@@ -166,16 +254,21 @@ export default function App() {
       ScrollTrigger.refresh(true);
     }, 320);
     return () => window.clearTimeout(refreshTimer);
-  }, [route, mobileMenuOpen, resetScrollToTop]);
+  }, [route, mobileMenuOpen, resetScrollToTop, scrollToSection]);
 
   useEffect(() => {
     const handlePopState = () => {
+      const rawHash = window.location.hash.replace('#', '');
+      if (rawHash === 'home-clients' || rawHash === 'clients') {
+        navigateToSection('home', 'home-clients');
+        return;
+      }
       const nextRoute = parseHashRoute();
       navigate(nextRoute, false);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [navigate]);
+  }, [navigate, navigateToSection]);
 
   useEffect(() => {
     let rafId = 0;
@@ -355,13 +448,7 @@ export default function App() {
                   type="button"
                   onClick={() => {
                     if (item.sectionId) {
-                      navigate(item.key, true, false);
-                      window.setTimeout(() => {
-                        document.getElementById(item.sectionId!)?.scrollIntoView({
-                          behavior: 'smooth',
-                          block: 'start',
-                        });
-                      }, 60);
+                      navigateToSection(item.key, item.sectionId);
                     } else {
                       navigate(item.key);
                     }
@@ -460,13 +547,7 @@ export default function App() {
                           transition={{ delay: 0.04 + idx * 0.035, duration: 0.28 }}
                           onClick={() => {
                             if (item.sectionId) {
-                              navigate(item.key, true, false);
-                              window.setTimeout(() => {
-                                document.getElementById(item.sectionId!)?.scrollIntoView({
-                                  behavior: 'smooth',
-                                  block: 'start',
-                                });
-                              }, 80);
+                              navigateToSection(item.key, item.sectionId);
                             } else {
                               navigate(item.key);
                             }

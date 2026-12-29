@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
@@ -493,17 +494,28 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
               )}
 
               <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedProduct(null);
-                    onNavigate('contact');
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] hover:brightness-110 text-white text-xs font-semibold transition-all cursor-pointer shadow-lg"
-                >
-                  <span>Request a Demo</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedProduct(null);
+                      onNavigate('contact');
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] hover:brightness-110 text-white text-xs font-semibold transition-all cursor-pointer shadow-lg"
+                  >
+                    <span>Request a Demo</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                  {selectedProduct.id === 'pugarch-fsm' && (
+                    <Link
+                      href="/fsm-privacy-policy"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors"
+                    >
+                      <span>App Privacy Policy</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => setSelectedProduct(null)}

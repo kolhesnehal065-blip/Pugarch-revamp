@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronRight, X } from 'lucide-react';
@@ -492,10 +493,18 @@ export function ProductsJourney({ onNavigate }: Props) {
             <ul className="mt-4 space-y-1.5 text-sm">
               {selected.features.map((f) => <li key={f} className="flex gap-2"><span aria-hidden="true" className="text-[var(--lav-700)]">✦</span>{f}</li>)}
             </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button type="button" onClick={() => onNavigate('contact')} className="rounded-full bg-black px-5 py-3 text-sm font-semibold text-white cursor-pointer">
                 Contact Us
               </button>
+              {selected.key === 'fsm' && (
+                <Link
+                  href="/fsm-privacy-policy"
+                  className="rounded-full border border-[#502870]/30 bg-white px-5 py-3 text-sm font-semibold text-[#502870] hover:border-[#B81020]/50 hover:text-[#B81020] transition-colors"
+                >
+                  App Privacy Policy
+                </Link>
+              )}
             </div>
           </div>
         </div>,

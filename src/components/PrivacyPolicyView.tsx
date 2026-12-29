@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   Activity,
   AlertTriangle,
@@ -884,6 +885,29 @@ export function PrivacyPolicyView() {
               </a>
             </div>
           </div>
+        </article>
+
+        {/* Product-Specific Policies */}
+        <article className="rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(80,40,112,0.13)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="space-y-1">
+            <span className="text-xs font-semibold tracking-[0.06em] text-[#502870]">
+              Product-Specific Policy
+            </span>
+            <h3 className="font-display text-lg font-bold text-[#111315]">
+              PugArch FSM Mobile App Privacy Policy
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4A4E5A]">
+              Dedicated privacy terms covering GPS location, facial recognition images, and app
+              diagnostics.
+            </p>
+          </div>
+          <Link
+            href="/fsm-privacy-policy"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-[#502870]/35 bg-[#F8F4FA] px-5 py-2.5 text-xs font-semibold text-[#502870] hover:bg-[#502870] hover:text-white transition-colors"
+          >
+            <span>View FSM App Policy</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
         </article>
       </div>
     </div>
