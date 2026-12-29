@@ -35,15 +35,15 @@ const focusWithoutScroll = (el: HTMLButtonElement | null) => el?.focus({ prevent
 function CardBody({ product }: { product: Product }) {
   return (
     <>
-      <svg viewBox="0 0 24 24" fill="#502870" aria-hidden="true" className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 mt-0.5 sm:mt-0">
+      <svg viewBox="0 0 24 24" fill="#502870" aria-hidden="true" className="h-10 w-10 shrink-0">
         <path d={ICONS[product.icon]} />
       </svg>
       <span className="block min-w-0">
-        <span className="block text-[17px] sm:text-[20px] font-bold leading-[22px] sm:leading-[24px] text-[#0b0b0f]">
+        <span className="block text-[20px] font-bold leading-[24px] text-[#0b0b0f]">
           {product.title[0]}<br />{product.title[1]}
         </span>
-        <span className="mt-1.5 sm:mt-2 block text-[13px] sm:text-[14px] font-medium text-[#22232a]">{product.tagline}</span>
-        <span data-p-desc className="mt-1.5 sm:mt-2 block text-[12.5px] sm:text-[13.5px] leading-[17px] sm:leading-[18px] text-[#474953]">{product.description}</span>
+        <span className="mt-2 block text-[14px] font-medium text-[#22232a]">{product.tagline}</span>
+        <span data-p-desc className="mt-2 block text-[13.5px] leading-[18px] text-[#474953]">{product.description}</span>
       </span>
     </>
   );
@@ -52,14 +52,6 @@ function CardBody({ product }: { product: Product }) {
 const glass =
   'border border-[#A574C8]/80 bg-gradient-to-br from-white/92 via-[#F7F3F5]/88 to-[#E9DCEB]/78 shadow-[0_20px_40px_-20px_rgba(75,46,131,0.28),inset_0_0_20px_rgba(255,255,255,0.75)]';
 
-/** Subtle 3D perspective tilts mirroring the 4 desktop quadMatrix card angles (left tilt inward right, right tilt inward left). */
-const CARD_TILTS = [
-  'perspective(760px) rotateY(9deg) rotateX(2deg) rotateZ(1.6deg)',
-  'perspective(760px) rotateY(-9deg) rotateX(2deg) rotateZ(-1.6deg)',
-  'perspective(760px) rotateY(9deg) rotateX(-1.5deg) rotateZ(1.2deg)',
-  'perspective(760px) rotateY(-9deg) rotateX(-1.5deg) rotateZ(-1.2deg)',
-];
-
 interface Props {
   onNavigate: (route: RouteKey) => void;
 }
@@ -67,14 +59,16 @@ interface Props {
 export function ProductsJourney({ onNavigate }: Props) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const sceneBox = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
-  const anchors = useRef<number[][]>([]);
   const [portrait, setPortrait] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   const prefersReduced = useReducedMotion();
   const [cinematic, setCinematic] = useState(false);
   const [sceneMounted, setSceneMounted] = useState(false);
   const [active, setActive] = useState(false);
   const [scale, setScale] = useState(1);
+  const [portraitScale, setPortraitScale] = useState(1);
   const [selected, setSelected] = useState<Product | null>(null);
 
   useEffect(() => {
@@ -83,7 +77,8 @@ export function ProductsJourney({ onNavigate }: Props) {
     const webgl = !!document.createElement('canvas').getContext('webgl2');
     const upright = window.matchMedia(PORTRAIT_QUERY);
     const decide = () => {
-      const tall = webgl && !reduced.matches && !desktop.matches && upright.matches;
+      const tall = webgl && !reduced.matches && !desktop.matches && (upright.matches || !desktop.matches);
+      setIsDesktop(desktop.matches);
       setPortrait(tall);
       setCinematic(webgl && !reduced.matches && (desktop.matches || tall));
     };
@@ -118,60 +113,32 @@ export function ProductsJourney({ onNavigate }: Props) {
     return () => window.clearTimeout(timer);
   }, [cinematic, sceneMounted]);
 
-  // Portrait: measure every [data-p-slot] so each 3D island stands cleanly right above its own card.
+  // Portrait/mobile: scale the fixed 1672x875 desktop coordinate canvas proportionally to fit viewport width.
   useEffect(() => {
-    const el = stage.current;
-    if (!portrait || !el) {
-      anchors.current = [];
-      return;
-    }
+    const el = sceneBox.current;
+    if (!portrait || !el) return;
     const measure = () => {
-      const stageRect = el.getBoundingClientRect();
-      if (!stageRect.width || !stageRect.height) return;
-      const slots = Array.from(el.querySelectorAll<HTMLElement>('[data-p-slot]'));
-      const pts: number[][] = slots.map((slot) => {
-        const r = slot.getBoundingClientRect();
-        // Lift the platform slightly higher inside compact tablet slots so its tilted base clears the card top edge.
-        const anchorY = r.height < 130 ? 0.46 : 0.68;
-        return [
-          r.left - stageRect.left + r.width / 2,
-          r.top - stageRect.top + r.height * anchorY,
-          r.width,
-          r.height,
-        ];
-      });
-      const logoSlot = el.querySelector<HTMLElement>('[data-p-logo-slot]');
-      if (pts.length === 4) {
-        if (logoSlot) {
-          const lr = logoSlot.getBoundingClientRect();
-          pts.push([
-            lr.left - stageRect.left + lr.width / 2,
-            lr.top - stageRect.top + lr.height / 2,
-            lr.width,
-            lr.height,
-          ]);
-        } else {
-          const midY = (pts[0][1] + pts[2][1]) / 2 + 26;
-          pts.push([stageRect.width / 2, midY]);
-        }
+      if (el.clientWidth > 0) {
+        setPortraitScale(el.clientWidth / 1672);
       }
-      anchors.current = pts;
     };
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    el.querySelectorAll<HTMLElement>('[data-p-slot], [data-p-logo-slot]').forEach((s) => ro.observe(s));
-    const raf = requestAnimationFrame(measure);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-    };
+    measure();
+    return () => ro.disconnect();
   }, [portrait, cinematic]);
 
   useEffect(() => {
-    const el = stage.current;
+    const el = portrait ? sceneBox.current : stage.current;
     const root = track.current;
     if (!cinematic || !el || !root) return;
-    const resize = new ResizeObserver(() => setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875)));
+    const resize = new ResizeObserver(() => {
+      if (portrait) {
+        if (el.clientWidth > 0) setPortraitScale(el.clientWidth / 1672);
+      } else {
+        setScale(Math.min(el.clientWidth / 1672, el.clientHeight / 875));
+      }
+    });
     resize.observe(el);
     // Keep WebGL mounted once warmed up; toggle frameloop when near/in view so scrolling never re-creates the context.
     const near = new IntersectionObserver(
@@ -184,6 +151,33 @@ export function ProductsJourney({ onNavigate }: Props) {
     near.observe(root);
 
     const ctx = gsap.context(() => {
+      if (portrait) {
+        // Mobile/tablet: drive the exact desktop 3D composition smoothly as the section scrolls into view
+        // so all 4 angled cards, islands, ribbons, cubes, and the center PugArch logo settle cleanly.
+        const tl = gsap.timeline({
+          defaults: { ease: 'power1.out' },
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 92%',
+            end: 'center 52%',
+            scrub: 0.25,
+            invalidateOnRefresh: true,
+          },
+          onUpdate: () => void (progress.current = tl.progress()),
+        });
+        tl.to({}, { duration: 1 }, 0);
+        PRODUCTS.forEach((_, i) => {
+          tl.fromTo(
+            `[data-p-card="${i}"]`,
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 0.5 },
+            0.05 + i * 0.08,
+          );
+        });
+        progress.current = tl.progress();
+        return;
+      }
+
       const tl = gsap.timeline({
         defaults: { ease: 'power1.out' },
         scrollTrigger: {
@@ -199,10 +193,10 @@ export function ProductsJourney({ onNavigate }: Props) {
       // Keep heading text crisp (full opacity, no scaled GPU layer promotion) while gliding into place.
       gsap.fromTo(
         '[data-p-head]',
-        { y: portrait ? 18 : 28 },
+        { y: 28 },
         {
           y: 0,
-          stagger: portrait ? 0 : 0.04,
+          stagger: 0.04,
           force3D: false,
           ease: 'none',
           scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.15, invalidateOnRefresh: true },
@@ -214,7 +208,7 @@ export function ProductsJourney({ onNavigate }: Props) {
         const dur = 0.46;
         tl.fromTo(
           `[data-p-card="${i}"]`,
-          { y: portrait ? 32 : 44, autoAlpha: 0 },
+          { y: 44, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: dur },
           at,
         );
@@ -258,10 +252,10 @@ export function ProductsJourney({ onNavigate }: Props) {
         </span>
         <span className="h-px w-10 sm:w-32 md:w-56 bg-gradient-to-r from-[var(--lav-300)]/70 to-transparent" aria-hidden="true" />
       </p>
-      <h2 data-p-head className="mt-4 font-bold leading-[1.18] tracking-[-0.02em] text-[#0b0b0f]" style={{ fontSize: cinematic ? 46 : 'clamp(1.8rem,7vw,2.9rem)', fontFamily: 'var(--font-inter)' }}>
+      <h2 data-p-head className="mt-4 font-bold leading-[1.18] tracking-[-0.02em] text-[#0b0b0f]" style={{ fontSize: isDesktop ? 46 : 'clamp(1.65rem,6vw,2.6rem)', fontFamily: 'var(--font-inter)' }}>
         Innovative Solutions<br />for a <span className="text-[var(--lav-700)]">Smarter</span> Tomorrow.
       </h2>
-      <p data-p-head className="mt-4 text-[17px] leading-6 text-[#2b2d35]">
+      <p data-p-head className="mt-2.5 sm:mt-4 text-[13.5px] sm:text-[15.5px] lg:text-[17px] leading-snug sm:leading-6 text-[#2b2d35]">
         Powering efficiency, productivity and sustainability<br className="hidden sm:block" /> across diverse industries.
       </p>
     </>
@@ -288,93 +282,53 @@ export function ProductsJourney({ onNavigate }: Props) {
         }}
       />
       {portrait ? (
-        <div ref={track} className="relative z-10" style={{ height: '165svh' }}>
-          <div ref={stage} className="sticky top-[65px] flex h-[calc(100dvh-65px)] flex-col overflow-hidden sm:top-[73px] sm:h-[calc(100dvh-73px)]">
-            {sceneMounted && <ProductsScene progress={progress} active={active} anchors={anchors} />}
-            <div className="relative z-10 px-4 pt-3 sm:pt-3 text-center [&_h2]:!mt-1.5 [&_h2]:!text-[clamp(1.4rem,5.2vw,2.35rem)] [&_h2+p]:!mt-1 [&_h2+p]:!text-[12.5px] [&_h2+p]:!leading-[1.35]">
-              {heading}
-            </div>
-            <div className="relative z-10 mx-auto grid min-h-0 w-full max-w-[820px] flex-1 grid-cols-2 grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-x-3 gap-y-1 px-3 pb-12 pt-1 sm:gap-x-7 sm:gap-y-2 sm:px-6 sm:pb-16">
-              {PRODUCTS.slice(0, 2).map((product, i) => (
-                <div key={product.key} className="flex min-h-0 flex-col items-center">
-                  <div data-p-slot className="min-h-0 w-full flex-1" />
-                  <div
-                    data-p-card={i}
-                    className="w-full max-w-[328px] will-change-[transform,opacity]"
-                    style={{ transformStyle: 'preserve-3d' }}
-                  >
+        <div ref={track} className="relative z-10 w-full pt-8 pb-6 sm:pt-12 sm:pb-10">
+          {/* Heading kept outside the scaled canvas so it remains naturally readable on mobile & tablet */}
+          <div className="relative z-10 px-4 pb-2 sm:pb-4 text-center">
+            {heading}
+          </div>
+
+          {/* Fixed-aspect-ratio viewport container matching the exact desktop coordinate system (1672 x 875) */}
+          <div
+            ref={sceneBox}
+            className="relative w-full overflow-hidden"
+            style={{ aspectRatio: '1672 / 875' }}
+          >
+            {/* 3D WebGL scene without anchors prop: renders exact desktop islands, ribbons, cubes & centered logo */}
+            {sceneMounted && <ProductsScene progress={progress} active={active} />}
+
+            {/* Fixed desktop coordinate overlay scaled proportionally to fit viewport width */}
+            <div
+              className="pointer-events-none"
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: '50%',
+                width: 1672,
+                height: 875,
+                transformOrigin: 'top center',
+                transform: `translateX(-50%) scale(${portraitScale})`,
+              }}
+            >
+              {PRODUCTS.map((product, i) => {
+                const quad = product.card.map(([x, y]) => [x, y - 33]) as Quad;
+                return (
+                  <div key={product.key} data-p-card={i} className="absolute inset-0 will-change-[opacity]">
                     <button
                       type="button"
                       onClick={() => setSelected(product)}
                       aria-label={`${product.title.join(' ')}: view features`}
-                      style={{ transform: CARD_TILTS[i] }}
-                      className={`${glass} group relative flex h-full min-h-[90px] sm:min-h-[120px] w-full items-center gap-2 sm:gap-3.5 rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3.5 text-left backdrop-blur-md cursor-pointer transition-all duration-300 hover:bg-white/95 active:scale-[0.97]`}
+                      className={`${glass} pointer-events-auto absolute left-0 top-0 flex items-center gap-4 rounded-xl px-5 text-left cursor-pointer hover:bg-white/75`}
+                      style={{
+                        width: CARD_W,
+                        height: CARD_H,
+                        transformOrigin: '0 0',
+                        transform: quadMatrix(CARD_W, CARD_H, quad),
+                        transition: 'background-color .25s',
+                      }}
                     >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="#502870"
-                        aria-hidden="true"
-                        className="h-5 w-5 sm:h-8 sm:w-8 shrink-0"
-                      >
-                        <path d={ICONS[product.icon]} />
-                      </svg>
-                      <span className="block min-w-0">
-                        <span className="block text-[10.5px] sm:text-[14.5px] font-bold leading-[1.18] text-[#0b0b0f]">
-                          {product.title[0]}<br />{product.title[1]}
-                        </span>
-                        <span className="mt-0.5 sm:mt-1 block text-[9px] sm:text-[11px] font-medium leading-[1.2] text-[#22232a]">
-                          {product.tagline}
-                        </span>
-                        <span className="hidden sm:block mt-1 text-[10px] leading-[1.3] text-[#474953] line-clamp-3">
-                          {product.description}
-                        </span>
-                      </span>
+                      <CardBody product={product} />
                     </button>
-                  </div>
-                </div>
-              ))}
-
-              {/* Dedicated centre breathing room for the floating 3D PugArch logo & orbital rings */}
-              <div data-p-logo-slot aria-hidden="true" className="col-span-2 h-14 sm:h-24 w-full pointer-events-none" />
-
-              {PRODUCTS.slice(2, 4).map((product, j) => {
-                const i = j + 2;
-                return (
-                  <div key={product.key} className="flex min-h-0 flex-col items-center">
-                    <div data-p-slot className="min-h-0 w-full flex-1" />
-                    <div
-                      data-p-card={i}
-                      className="w-full max-w-[328px] will-change-[transform,opacity]"
-                      style={{ transformStyle: 'preserve-3d' }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setSelected(product)}
-                        aria-label={`${product.title.join(' ')}: view features`}
-                        style={{ transform: CARD_TILTS[i] }}
-                        className={`${glass} group relative flex h-full min-h-[90px] sm:min-h-[120px] w-full items-center gap-2 sm:gap-3.5 rounded-xl px-2.5 py-2.5 sm:px-4 sm:py-3.5 text-left backdrop-blur-md cursor-pointer transition-all duration-300 hover:bg-white/95 active:scale-[0.97]`}
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="#502870"
-                          aria-hidden="true"
-                          className="h-5 w-5 sm:h-8 sm:w-8 shrink-0"
-                        >
-                          <path d={ICONS[product.icon]} />
-                        </svg>
-                        <span className="block min-w-0">
-                          <span className="block text-[10.5px] sm:text-[14.5px] font-bold leading-[1.18] text-[#0b0b0f]">
-                            {product.title[0]}<br />{product.title[1]}
-                          </span>
-                          <span className="mt-0.5 sm:mt-1 block text-[9px] sm:text-[11px] font-medium leading-[1.2] text-[#22232a]">
-                            {product.tagline}
-                          </span>
-                          <span className="hidden sm:block mt-1 text-[10px] leading-[1.3] text-[#474953] line-clamp-3">
-                            {product.description}
-                          </span>
-                        </span>
-                      </button>
-                    </div>
                   </div>
                 );
               })}
