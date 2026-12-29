@@ -120,8 +120,16 @@ export function SmoothScrollController() {
         duration: 1.0,
       });
     };
+    const onScrollToY = (event: Event) => {
+      const customEvent = event as CustomEvent<{ top: number; handled?: boolean }>;
+      if (typeof customEvent.detail?.top !== 'number') return;
+      customEvent.detail.handled = true;
+      lenis.resize();
+      lenis.scrollTo(customEvent.detail.top, { force: true, duration: 0.9 });
+    };
     window.addEventListener('pugarch:scroll-top', onScrollTop);
     window.addEventListener('pugarch:scroll-to-section', onScrollToSection);
+    window.addEventListener('pugarch:scroll-to-y', onScrollToY);
 
     const onReducedChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
@@ -133,6 +141,7 @@ export function SmoothScrollController() {
     return () => {
       window.removeEventListener('pugarch:scroll-top', onScrollTop);
       window.removeEventListener('pugarch:scroll-to-section', onScrollToSection);
+      window.removeEventListener('pugarch:scroll-to-y', onScrollToY);
       reducedMotion.removeEventListener('change', onReducedChange);
       gsap.ticker.remove(tick);
       lenis.destroy();

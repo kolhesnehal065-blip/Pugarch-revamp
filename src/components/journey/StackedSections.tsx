@@ -290,7 +290,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
       </section>
 
       {/* Core Foundation Section */}
-      <section className={`${sectionCompactMobile} text-center`}>
+      <section className={`${sectionCompactMobile} h-auto min-h-0 py-12 pb-10 md:py-20 text-center`}>
         <div className="relative z-10 mx-auto max-w-2xl space-y-4">
           <motion.p
             {...reveal(0)}
@@ -311,16 +311,16 @@ export function StackedSections({ onWork, onAbout }: Actions) {
           </motion.p>
         </div>
 
-        <div className="relative z-10 mx-auto mt-9 flex max-w-md flex-col gap-4 text-left [perspective:900px]">
+        <div className="relative z-10 mx-auto mt-6 md:mt-9 flex w-full max-w-full md:max-w-md flex-col gap-4 text-left md:[perspective:900px]">
           {FOUNDATION_COPY.panels.map((panel, i) => (
             <motion.article
               key={panel.title}
-              initial={reduced ? undefined : { opacity: 0, y: 26, rotateX: 10 }}
-              whileInView={reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
+              initial={reduced ? undefined : { opacity: 0, y: 20 }}
+              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.14 }}
-              transition={{ duration: 0.6, delay: 0.08 + i * 0.1, ease: EASE_OUT }}
-              className={`relative overflow-hidden rounded-2xl border border-[#A574C8]/55 bg-gradient-to-br from-white/92 via-[#F7F3F5]/86 to-[#E9DCEB]/72 p-5 sm:p-6 shadow-[0_20px_38px_-20px_rgba(75,46,131,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] ${
-                i === 1 ? 'sm:ml-6 m-card-bob-slow' : i === 2 ? 'sm:mr-6 m-card-bob-alt' : 'sm:mr-6 m-card-bob'
+              transition={{ duration: 0.55, delay: 0.06 + i * 0.08, ease: EASE_OUT }}
+              className={`relative w-full rotate-0 overflow-hidden rounded-2xl border border-[#A574C8]/55 bg-gradient-to-br from-white/95 via-[#F7F3F5]/90 to-[#E9DCEB]/78 p-5 md:p-6 shadow-[0_20px_38px_-20px_rgba(75,46,131,0.32),inset_0_1px_0_rgba(255,255,255,0.95)] ${
+                i === 1 ? 'md:ml-6 md:m-card-bob-slow' : i === 2 ? 'md:mr-6 md:m-card-bob-alt' : 'md:mr-6 md:m-card-bob'
               }`}
             >
               <span aria-hidden="true" className="m-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent" />
@@ -344,7 +344,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
       </section>
 
       {/* Industries Section */}
-      <section id="home-work" className={`${sectionCompactMobile} scroll-mt-20`}>
+      <section id="home-work" className={`${sectionCompactMobile} h-auto min-h-0 py-10 pb-8 md:py-20 scroll-mt-20`}>
         <div className="relative z-10 mx-auto max-w-2xl text-center space-y-3.5">
           <motion.p
             {...reveal(0)}
@@ -369,7 +369,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
               animate={reduced ? undefined : { opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: EASE_OUT }}
-              className="min-h-[2.8em] text-sm sm:text-base text-[#3a3d47]"
+              className="mx-auto min-h-[2.6em] max-w-md px-4 py-2 text-center text-sm leading-snug text-balance text-[#3a3d47] md:px-0 md:py-0 md:text-base"
             >
               <span className="font-semibold text-[#08080a]">{activeIndustry.name}</span>
               <span className="mx-1.5 text-slate-400">·</span>
@@ -380,7 +380,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
 
         {/* Responsive Industry Selector with shared-element active highlight */}
         <div
-          className="relative z-10 mx-auto mt-6 grid max-w-md sm:max-w-2xl grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5"
+          className="relative z-10 mx-auto mt-6 grid max-w-md sm:max-w-2xl grid-cols-2 sm:grid-cols-4 items-stretch gap-3 md:gap-2.5"
           role="tablist"
           aria-label="Industries we serve"
         >
@@ -393,7 +393,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedIndustry(industry.id)}
-                className={`relative flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-2xl px-1.5 py-2 sm:px-2 sm:py-2.5 text-center text-[11px] sm:text-[11.5px] font-semibold leading-tight break-words cursor-pointer focus:outline-none transition-transform duration-200 active:scale-[0.96] ${
+                className={`relative flex h-full min-h-[104px] md:min-h-[64px] flex-col items-center justify-center gap-2 rounded-2xl px-3 py-4 md:px-2 md:py-2.5 text-center text-sm md:text-[11.5px] font-semibold leading-tight break-words cursor-pointer focus:outline-none transition-transform duration-200 active:scale-[0.96] ${
                   active
                     ? 'text-white'
                     : 'border border-white/95 bg-white/90 text-[#23252c] shadow-[0_8px_20px_-14px_rgba(24,26,34,0.2)]'
@@ -420,7 +420,7 @@ export function StackedSections({ onWork, onAbout }: Actions) {
                 >
                   {WORK_SECTOR_ICONS[industry.icon]}
                 </svg>
-                <span className="relative z-10">{industry.name}</span>
+                <span className="relative z-10 text-balance">{industry.name}</span>
               </button>
             );
           })}

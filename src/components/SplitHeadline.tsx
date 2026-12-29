@@ -56,14 +56,14 @@ export function SplitHeadline({
           ? {
               y: 18,
               opacity: 0,
-              duration: 0.55,
+              duration: 0.6,
               ease: 'power3.out',
               stagger: 0.05,
               clearProps: 'transform,opacity',
             }
           : {
               yPercent: 100,
-              duration: 0.8,
+              duration: 0.75,
               ease: 'power3.out',
               stagger: 0.08,
             };
@@ -73,8 +73,8 @@ export function SplitHeadline({
       } else if (!immediate) {
         animConfig.scrollTrigger = {
           trigger: el,
-          start: 'top 88%',
-          once: true,
+          start: 'top 80%',
+          toggleActions: 'play none none none',
         };
       }
 

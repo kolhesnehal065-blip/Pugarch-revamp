@@ -244,13 +244,13 @@ export function CinematicFooter({
           });
       }
 
-      // Scroll-triggered entrance that completes reliably on every page height & mobile viewport
+      // Scroll-triggered one-shot entrance that completes reliably on every page height & viewport
       const timeline = gsap.timeline({
         paused: compact,
         scrollTrigger: compact ? undefined : {
           trigger: root,
-          start: 'top 92%',
-          once: true,
+          start: 'top 80%',
+          toggleActions: 'play none none none',
           invalidateOnRefresh: true,
         },
         defaults: { ease: 'power3.out' },

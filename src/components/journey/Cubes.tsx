@@ -37,9 +37,14 @@ export function Cubes({ journey }: { journey: MutableRefObject<JourneyState> }) 
     const { s } = journey.current;
     const t = clock.elapsedTime;
     const squeeze = portraitSqueeze(size.width, size.height);
+    const isMobile = size.width < 768;
+    const mat = mesh.material as THREE.MeshStandardMaterial;
+    const inFoundation = s > 1.35 && s < 2.65;
+    mat.opacity = isMobile && inFoundation ? 0.32 : 0.92;
     homes.forEach((h, i) => {
       const distance = Math.abs(s - h.zone);
       const push = 1 + Math.min(1, distance) * 0.9;
+      const mobileScale = isMobile && h.zone === 2 ? 0.62 : 1;
       dummy.position.set(
         h.origin[0] + (journey.current.portrait
           ? toWorld(PORTRAIT_FOCUS[h.zone].cx, 0)[0] + (h.x - toWorld(PORTRAIT_FOCUS[h.zone].cx, 0)[0]) * squeeze * push
@@ -48,7 +53,7 @@ export function Cubes({ journey }: { journey: MutableRefObject<JourneyState> }) 
         h.origin[2] + h.z,
       );
       dummy.rotation.set(0.45 + Math.sin(t * 0.2 + i) * 0.3, 0.6 + t * 0.12 * (i % 2 ? 1 : -1), 0.1);
-      dummy.scale.setScalar(h.size * (1 - smooth(0.6, 0.98, distance)));
+      dummy.scale.setScalar(h.size * mobileScale * (1 - smooth(0.6, 0.98, distance)));
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
     });

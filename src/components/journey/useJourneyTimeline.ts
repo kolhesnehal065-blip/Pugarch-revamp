@@ -55,25 +55,49 @@ export function useJourneyTimeline(enabled: boolean, headerHeight: number, refs:
       );
     };
 
-    const ctx = gsap.context(() => {
-      // Single continuous linear sweep with no holds or stops between compositions.
-      gsap
-        .timeline({
-          onUpdate: apply,
-          scrollTrigger: {
-            trigger: track,
-            start: `top top+=${headerHeight}`,
-            end: 'bottom bottom',
-            scrub: 0.15,
-            invalidateOnRefresh: true,
+    const mm = gsap.matchMedia();
+
+    const buildTimeline = (isMobile: boolean) => {
+      const tl = gsap.timeline({
+        onUpdate: apply,
+        scrollTrigger: {
+          trigger: track,
+          start: `top top+=${headerHeight}`,
+          end: 'bottom bottom',
+          scrub: isMobile ? 0.1 : 0.15,
+          invalidateOnRefresh: true,
+          snap: {
+            snapTo: 'labelsDirectional',
+            duration: isMobile ? { min: 0.2, max: 0.35 } : { min: 0.25, max: 0.5 },
+            delay: 0.08,
+            ease: 'power2.inOut',
           },
-        })
-        .to(state, { s: 3, workScroll: 1, duration: 1, ease: 'none' });
-    }, track);
+        },
+      });
+
+      tl.addLabel('hero', 0)
+        .to(state, { s: 1, workScroll: 0, duration: 1 / 3, ease: 'none' }, 0)
+        .addLabel('about', 1 / 3)
+        .to(state, { s: 2, workScroll: 0.35, duration: 1 / 3, ease: 'none' }, 1 / 3)
+        .addLabel('foundation', 2 / 3)
+        .to(state, { s: 3, workScroll: 1, duration: 1 / 3, ease: 'none' }, 2 / 3)
+        .addLabel('work', 1)
+        // Short hold pause at the end so the final Work composition rests cleanly.
+        .to({}, { duration: 0.08 })
+        .addLabel('end');
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
+    };
+
+    mm.add('(min-width: 768px)', () => buildTimeline(false));
+    mm.add('(max-width: 767px)', () => buildTimeline(true));
     apply();
 
     return () => {
-      ctx.revert();
+      mm.revert();
       state.s = 0;
       state.workScroll = 0;
     };

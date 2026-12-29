@@ -103,9 +103,9 @@ export function AboutPartnerShowcase() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
-          start: isMobile ? 'top 90%' : 'top 85%',
+          start: 'top 80%',
           end: 'bottom 15%',
-          toggleActions: isMobile ? 'play none none none' : 'play reverse play reverse',
+          toggleActions: isMobile ? 'play none none none' : 'play none none reverse',
         },
       });
 

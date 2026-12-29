@@ -61,8 +61,8 @@ export function StaggerReveal({
       } else if (!immediate) {
         vars.scrollTrigger = {
           trigger: container,
-          start: 'top 86%',
-          once: true,
+          start: 'top 80%',
+          toggleActions: 'play none none none',
         };
       }
 

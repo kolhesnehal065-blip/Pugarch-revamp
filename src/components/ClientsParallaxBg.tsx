@@ -27,15 +27,15 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       rotScale: number;
       tiltScale: number;
       landY: number;
-      landDuration: number;
+      duration: number;
       floatScale: number;
-      scrub: number;
+      toggleActions: string;
     }) => {
       const compact = isCompactScreen();
       let stopWatching: (() => void) | undefined;
 
       const ctx = gsap.context(() => {
-        // 0. Dedicated landing entrance animation (decoupled from parallax y so both run cleanly)
+        // 0. Dedicated landing entrance animation (one-shot auto-completing reveal)
         const landEls = bg.querySelectorAll<HTMLElement>('[data-land]');
         if (landEls.length > 0) {
           const landing = gsap.fromTo(
@@ -45,66 +45,86 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
               opacity: 1,
               y: 0,
               scale: 1,
-              duration: opts.landDuration,
-              stagger: opts.tiltScale === 0 ? 0.05 : 0.08,
-              ease: 'power4.out',
+              duration: opts.duration,
+              stagger: opts.tiltScale === 0 ? 0.05 : 0.07,
+              ease: 'power3.out',
               clearProps: 'transform,opacity',
               paused: compact,
               scrollTrigger: compact ? undefined : {
                 trigger: section,
-                start: 'top 84%',
-                once: true,
+                start: 'top 80%',
+                toggleActions: opts.toggleActions,
               },
             },
           );
           if (compact) stopWatching = playOnEnter(landing, section);
         }
 
-        // 1. Scrubbed Parallax by data-speed (GPU-only transform)
+        // 1. One-shot smooth reveal by data-speed (no scrub, completes even if user stops scrolling)
         const parallaxEls = bg.querySelectorAll<HTMLElement>('[data-speed]');
-        parallaxEls.forEach((el) => {
+        parallaxEls.forEach((el, idx) => {
           const speed = parseFloat(el.dataset.speed || '0');
           const tilt = parseFloat(el.dataset.tilt || '0') * opts.tiltScale;
           const rot = parseFloat(el.dataset.rot || '0') * opts.rotScale;
 
-          gsap.fromTo(
+          const tween = gsap.fromTo(
             el,
             {
-              y: -speed * opts.parallaxAmp,
-              ...(opts.rotScale > 0 ? { rotate: -rot } : {}),
-              ...(opts.tiltScale > 0 ? { rotateX: -tilt } : {}),
+              y: speed * opts.parallaxAmp,
+              opacity: 0.35,
+              ...(opts.rotScale > 0 ? { rotate: -rot * 0.5 } : {}),
+              ...(opts.tiltScale > 0 ? { rotateX: -tilt * 0.5 } : {}),
             },
             {
-              y: speed * opts.parallaxAmp,
-              ...(opts.rotScale > 0 ? { rotate: rot } : {}),
-              ...(opts.tiltScale > 0 ? { rotateX: tilt } : {}),
-              ease: 'none',
-              scrollTrigger: {
+              y: 0,
+              opacity: 1,
+              ...(opts.rotScale > 0 ? { rotate: 0 } : {}),
+              ...(opts.tiltScale > 0 ? { rotateX: 0 } : {}),
+              duration: opts.duration,
+              delay: Math.min(idx * 0.03, 0.18),
+              ease: 'power3.out',
+              paused: compact,
+              scrollTrigger: compact ? undefined : {
                 trigger: section,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: opts.scrub,
-                invalidateOnRefresh: true,
+                start: 'top 80%',
+                toggleActions: opts.toggleActions,
               },
             },
           );
+          if (compact) {
+            const stop = playOnEnter(tween, section);
+            const prev = stopWatching;
+            stopWatching = () => {
+              prev?.();
+              stop();
+            };
+          }
         });
 
-        // 2. Orbital Arc SVG stroke-dashoffset tied to scroll progress
+        // 2. Orbital Arc SVG stroke-dashoffset one-shot draw (finishes cleanly on enter)
         const arc = bg.querySelector<SVGPathElement>('[data-orbital-arc]');
         if (arc) {
           const length = arc.getTotalLength();
-          gsap.set(arc, { strokeDasharray: length, strokeDashoffset: length * 0.35 });
-          gsap.to(arc, {
+          gsap.set(arc, { strokeDasharray: length, strokeDashoffset: length * 0.4 });
+          const arcTween = gsap.to(arc, {
             strokeDashoffset: 0,
-            ease: 'none',
-            scrollTrigger: {
+            duration: 0.8,
+            ease: 'power2.out',
+            paused: compact,
+            scrollTrigger: compact ? undefined : {
               trigger: section,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: opts.scrub,
+              start: 'top 80%',
+              toggleActions: opts.toggleActions,
             },
           });
+          if (compact) {
+            const stop = playOnEnter(arcTween, section);
+            const prev = stopWatching;
+            stopWatching = () => {
+              prev?.();
+              stop();
+            };
+          }
         }
 
         // 3. Idle ambient continuous float on cubes/panels/nodes
@@ -128,19 +148,19 @@ export default function ClientsParallaxBg({ sectionRef }: ClientsParallaxBgProps
       };
     };
 
-    // Desktop (>=1024px): exact existing parallax, tilt, rotation, and float timings unchanged.
+    // Desktop (>=1024px): smooth fast one-shot reveal on enter, reverses cleanly on scroll back.
     mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () =>
-      setup({ parallaxAmp: 45, rotScale: 1, tiltScale: 1, landY: -42, landDuration: 0.95, floatScale: 1, scrub: 1 }),
+      setup({ parallaxAmp: 32, rotScale: 1, tiltScale: 1, landY: -36, duration: 0.72, floatScale: 1, toggleActions: 'play none none reverse' }),
     );
 
-    // Tablet (768px–1023px): proportionally scaled parallax, tilt, and rotation.
+    // Tablet (768px–1023px): proportionally scaled one-shot reveal.
     mm.add('(min-width: 768px) and (max-width: 1023px) and (prefers-reduced-motion: no-preference)', () =>
-      setup({ parallaxAmp: 26, rotScale: 0.6, tiltScale: 0.5, landY: -26, landDuration: 0.75, floatScale: 0.7, scrub: 0.6 }),
+      setup({ parallaxAmp: 22, rotScale: 0.6, tiltScale: 0.5, landY: -24, duration: 0.65, floatScale: 0.7, toggleActions: 'play none none none' }),
     );
 
-    // Mobile (<768px): subtle lightweight vertical parallax, no 3D tilt/rotation for smooth 60fps scrolling.
+    // Mobile (<768px): quick auto-completing vertical entrance, no 3D tilt/rotation.
     mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () =>
-      setup({ parallaxAmp: 14, rotScale: 0, tiltScale: 0, landY: -18, landDuration: 0.55, floatScale: 0.5, scrub: 0.4 }),
+      setup({ parallaxAmp: 14, rotScale: 0, tiltScale: 0, landY: -16, duration: 0.6, floatScale: 0.5, toggleActions: 'play none none none' }),
     );
 
     return () => mm.revert();

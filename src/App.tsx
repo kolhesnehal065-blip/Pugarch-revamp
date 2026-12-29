@@ -19,6 +19,7 @@ import { PageLoader, type JourneyLoadStage } from './components/PageLoader';
 import { MagneticButton } from './components/MagneticButton';
 import { SmoothScrollController } from './components/SmoothScrollController';
 import { ContextCursorPill } from './components/ContextCursorPill';
+import { SectionProgressDots } from './components/SectionProgressDots';
 import { TouchGlow } from './components/motion/TouchGlow';
 import { HomePage } from './views/HomePage';
 
@@ -406,6 +407,7 @@ export default function App() {
       />
 
       <ContextCursorPill />
+      <SectionProgressDots route={route} />
       <TouchGlow />
 
       <div

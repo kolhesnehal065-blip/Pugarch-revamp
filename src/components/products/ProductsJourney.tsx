@@ -150,34 +150,79 @@ export function ProductsJourney({ onNavigate }: Props) {
     );
     near.observe(root);
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
       if (portrait) {
-        // Mobile/tablet: drive the exact desktop 3D composition smoothly as the section scrolls into view
-        // so all 4 angled cards, islands, ribbons, cubes, and the center PugArch logo settle cleanly.
-        const tl = gsap.timeline({
-          defaults: { ease: 'power1.out' },
-          scrollTrigger: {
-            trigger: root,
-            start: 'top 92%',
-            end: 'center 52%',
-            scrub: 0.25,
-            invalidateOnRefresh: true,
-          },
-          onUpdate: () => void (progress.current = tl.progress()),
+        // Mobile (<768px): fast auto-completing one-shot reveal (NO scrub) so touch users never stop mid-animation.
+        mm.add('(max-width: 767px)', () => {
+          const tl = gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+              invalidateOnRefresh: true,
+            },
+            onUpdate: () => void (progress.current = tl.progress()),
+          });
+          tl.to({}, { duration: 0.7 }, 0);
+          PRODUCTS.forEach((_, i) => {
+            tl.fromTo(
+              `[data-p-card="${i}"]`,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: 0.45 },
+              0.08 + i * 0.08,
+            );
+          });
+          return () => {
+            tl.scrollTrigger?.kill();
+            tl.kill();
+          };
         });
-        tl.to({}, { duration: 1 }, 0);
-        PRODUCTS.forEach((_, i) => {
-          tl.fromTo(
-            `[data-p-card="${i}"]`,
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.5 },
-            0.05 + i * 0.08,
-          );
+
+        // Tablet portrait (>=768px): scrubbed 3D reveal with directional snap to start/end labels.
+        mm.add('(min-width: 768px)', () => {
+          const tl = gsap.timeline({
+            defaults: { ease: 'power1.out' },
+            scrollTrigger: {
+              trigger: root,
+              start: 'top 85%',
+              end: 'center 52%',
+              scrub: 0.2,
+              invalidateOnRefresh: true,
+              snap: {
+                snapTo: 'labelsDirectional',
+                duration: { min: 0.25, max: 0.5 },
+                delay: 0.08,
+                ease: 'power2.inOut',
+              },
+            },
+            onUpdate: () => void (progress.current = tl.progress()),
+          });
+          tl.addLabel('start', 0)
+            .to({}, { duration: 0.92 }, 0);
+          PRODUCTS.forEach((_, i) => {
+            tl.fromTo(
+              `[data-p-card="${i}"]`,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: 0.45 },
+              0.05 + i * 0.08,
+            );
+          });
+          tl.addLabel('revealed', 0.92)
+            .to({}, { duration: 0.08 })
+            .addLabel('end');
+          progress.current = tl.progress();
+          return () => {
+            tl.scrollTrigger?.kill();
+            tl.kill();
+          };
         });
-        progress.current = tl.progress();
         return;
       }
 
+      // Desktop pinned 3D showcase: keep scrub with labels, short end hold pause, and directional snap.
       const tl = gsap.timeline({
         defaults: { ease: 'power1.out' },
         scrollTrigger: {
@@ -186,23 +231,38 @@ export function ProductsJourney({ onNavigate }: Props) {
           end: 'bottom bottom',
           scrub: 0.15,
           invalidateOnRefresh: true,
+          snap: {
+            snapTo: 'labelsDirectional',
+            duration: { min: 0.25, max: 0.5 },
+            delay: 0.08,
+            ease: 'power2.inOut',
+          },
         },
         onUpdate: () => void (progress.current = tl.progress()),
       });
-      tl.to({}, { duration: 1 }, 0);
-      // Keep heading text crisp (full opacity, no scaled GPU layer promotion) while gliding into place.
+      tl.addLabel('start', 0)
+        .to({}, { duration: 1 }, 0);
+      // Convert heading to a fast one-shot reveal so it never freezes mid-glide.
       gsap.fromTo(
         '[data-p-head]',
-        { y: 28 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
-          stagger: 0.04,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.06,
           force3D: false,
-          ease: 'none',
-          scrollTrigger: { trigger: root, start: 'top 92%', end: `top top+=${HEADER}`, scrub: 0.15, invalidateOnRefresh: true },
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: root,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+            invalidateOnRefresh: true,
+          },
         },
       );
-      // Spread all 4 cards continuously across the full sticky track so scrolling never stalls.
+      // Spread all 4 cards continuously across the sticky track, then hold briefly at the end.
       PRODUCTS.forEach((_, i) => {
         const at = 0.04 + i * 0.12;
         const dur = 0.46;
@@ -213,6 +273,9 @@ export function ProductsJourney({ onNavigate }: Props) {
           at,
         );
       });
+      tl.addLabel('revealed', 0.96)
+        .to({}, { duration: 0.08 })
+        .addLabel('end');
       progress.current = tl.progress();
     }, root);
 
@@ -222,6 +285,7 @@ export function ProductsJourney({ onNavigate }: Props) {
       window.clearTimeout(refreshTimer);
       resize.disconnect();
       near.disconnect();
+      mm.revert();
       ctx.revert();
       progress.current = 0;
     };
