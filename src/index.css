@@ -72,7 +72,6 @@ html {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -80,7 +79,6 @@ html {
 
 main > section,
 [data-snap-section] {
-  scroll-snap-align: start;
   scroll-margin-top: 72px;
 }
 
@@ -88,12 +86,6 @@ main > section,
   main > section,
   [data-snap-section] {
     scroll-margin-top: 64px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-snap-type: none;
   }
 }
 
