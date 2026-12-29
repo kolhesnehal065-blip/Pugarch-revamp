@@ -154,42 +154,49 @@ export function ProductsJourney({ onNavigate }: Props) {
 
     const ctx = gsap.context(() => {
       if (portrait) {
-        // Mobile (<768px): fast auto-completing one-shot reveal (NO scrub) so touch users never stop mid-animation.
+        // Mobile (<768px): full live sticky 3D scroll animation matching desktop — islands fly in & spin,
+        // chrome ribbons draw themselves, red cubes glide inward, center logo rotates 360°, and cards glide up.
         mm.add('(max-width: 767px)', () => {
           const tl = gsap.timeline({
-            defaults: { ease: 'power3.out' },
+            defaults: { ease: 'power1.out' },
             scrollTrigger: {
               trigger: root,
-              start: 'top 80%',
-              toggleActions: 'play none none none',
+              start: 'top top+=64',
+              end: 'bottom bottom',
+              scrub: 0.15,
               invalidateOnRefresh: true,
             },
-            onUpdate: () => void (progress.current = tl.progress()),
+            onUpdate: () => void (progress.current = Math.min(1, tl.progress() / 0.88)),
           });
-          tl.to({}, { duration: 0.7 }, 0);
+
+          tl.to({}, { duration: 0.88 }, 0);
           PRODUCTS.forEach((_, i) => {
             tl.fromTo(
               `[data-p-card="${i}"]`,
-              { autoAlpha: 0 },
-              { autoAlpha: 1, duration: 0.45 },
-              0.08 + i * 0.08,
+              { y: 48, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.4 },
+              0.04 + i * 0.1,
             );
           });
+          // Hold the completed composition cleanly before scrolling into Our Clients.
+          tl.to({}, { duration: 0.12 });
+          progress.current = Math.min(1, tl.progress() / 0.88);
+
           return () => {
             tl.scrollTrigger?.kill();
             tl.kill();
           };
         });
 
-        // Tablet portrait (>=768px): scrubbed 3D reveal with directional snap to start/end labels.
+        // Tablet portrait (>=768px): scrubbed sticky 3D reveal with directional snap to labels.
         mm.add('(min-width: 768px)', () => {
           const tl = gsap.timeline({
             defaults: { ease: 'power1.out' },
             scrollTrigger: {
               trigger: root,
-              start: 'top 85%',
-              end: 'center 52%',
-              scrub: 0.2,
+              start: 'top top+=72',
+              end: 'bottom bottom',
+              scrub: 0.18,
               invalidateOnRefresh: true,
               snap: {
                 snapTo: 'labelsDirectional',
@@ -198,22 +205,22 @@ export function ProductsJourney({ onNavigate }: Props) {
                 ease: 'power2.inOut',
               },
             },
-            onUpdate: () => void (progress.current = tl.progress()),
+            onUpdate: () => void (progress.current = Math.min(1, tl.progress() / 0.88)),
           });
           tl.addLabel('start', 0)
-            .to({}, { duration: 0.92 }, 0);
+            .to({}, { duration: 0.88 }, 0);
           PRODUCTS.forEach((_, i) => {
             tl.fromTo(
               `[data-p-card="${i}"]`,
-              { autoAlpha: 0 },
-              { autoAlpha: 1, duration: 0.45 },
-              0.05 + i * 0.08,
+              { y: 44, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.42 },
+              0.04 + i * 0.1,
             );
           });
-          tl.addLabel('revealed', 0.92)
-            .to({}, { duration: 0.08 })
+          tl.addLabel('revealed', 0.88)
+            .to({}, { duration: 0.12 })
             .addLabel('end');
-          progress.current = tl.progress();
+          progress.current = Math.min(1, tl.progress() / 0.88);
           return () => {
             tl.scrollTrigger?.kill();
             tl.kill();
@@ -346,7 +353,8 @@ export function ProductsJourney({ onNavigate }: Props) {
         }}
       />
       {portrait ? (
-        <div ref={track} className="relative z-10 w-full pt-8 pb-6 sm:pt-12 sm:pb-10">
+        <div ref={track} className="relative z-10 w-full h-[160svh]">
+          <div className="sticky top-[64px] sm:top-[72px] flex min-h-[calc(100dvh-64px)] sm:min-h-[calc(100dvh-72px)] flex-col justify-center overflow-hidden py-4">
           {/* Heading kept outside the scaled canvas so it remains naturally readable on mobile & tablet */}
           <div className="relative z-10 px-4 pb-2 sm:pb-4 text-center">
             {heading}
@@ -377,7 +385,7 @@ export function ProductsJourney({ onNavigate }: Props) {
               {PRODUCTS.map((product, i) => {
                 const quad = product.card.map(([x, y]) => [x, y - 33]) as Quad;
                 return (
-                  <div key={product.key} data-p-card={i} className="absolute inset-0 will-change-[opacity]">
+                  <div key={product.key} data-p-card={i} className="absolute inset-0 will-change-[transform,opacity]">
                     <button
                       type="button"
                       onClick={() => setSelected(product)}
@@ -397,6 +405,7 @@ export function ProductsJourney({ onNavigate }: Props) {
                 );
               })}
             </div>
+          </div>
           </div>
         </div>
       ) : cinematic ? (
@@ -467,13 +476,13 @@ export function ProductsJourney({ onNavigate }: Props) {
                   prefersReduced
                     ? undefined
                     : {
-                        opacity: 1,
-                        y: 0,
-                        rotateX: i < 2 ? 1.5 : -1,
-                        rotateY: i % 2 === 0 ? 7 : -7,
-                        rotateZ: i % 2 === 0 ? 1.2 : -1.2,
-                        scale: 1,
-                      }
+                      opacity: 1,
+                      y: 0,
+                      rotateX: i < 2 ? 1.5 : -1,
+                      rotateY: i % 2 === 0 ? 7 : -7,
+                      rotateZ: i % 2 === 0 ? 1.2 : -1.2,
+                      scale: 1,
+                    }
                 }
                 viewport={{ once: true, amount: 0.12 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.975 }}
