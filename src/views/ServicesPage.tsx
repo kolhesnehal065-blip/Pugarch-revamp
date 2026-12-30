@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   Check,
-  ChevronDown,
   Cloud,
   Code2,
   Compass,
@@ -20,6 +19,7 @@ import {
 } from 'lucide-react';
 import { RouteKey, ServiceItem, SERVICES_LIST } from '../data/pugarchData';
 import { ServiceDetailModal } from '../components/ServiceDetailModal';
+import { useMobileCenterFocus } from '../components/motion/useMobileCenterFocus';
 
 interface ServicesPageProps {
   onNavigate: (route: RouteKey) => void;
@@ -99,10 +99,33 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
+  const [isJourneyInView, setIsJourneyInView] = useState(true);
   const reduced = useReducedMotion();
 
-  const autoPlaying = !reduced && !isPaused && !isHovering;
+  const servicesGridRef = useRef<HTMLDivElement>(null);
+  const expertiseGridRef = useRef<HTMLDivElement>(null);
+  const journeyRef = useRef<HTMLElement>(null);
+
+  useMobileCenterFocus(servicesGridRef, '[data-service-card]');
+  useMobileCenterFocus(expertiseGridRef, '[data-expertise-card]');
+
+  useEffect(() => {
+    const el = journeyRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsJourneyInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsJourneyInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const autoPlaying = !reduced && !isPaused && isJourneyInView;
 
   useEffect(() => {
     if (!autoPlaying) return;
@@ -113,7 +136,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
   }, [autoPlaying]);
 
   return (
-    <main className="relative z-10 bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45 text-[#1b0e28] overflow-x-clip">
+    <main className="relative z-10 font-sans bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45 text-[#1b0e28] overflow-x-clip">
       {/* 1. Hero Banner */}
       <section className="relative bg-[#1b0e28] text-white py-10 sm:py-14 lg:py-20 overflow-hidden border-b border-[#E0506A]/25">
         <img
@@ -131,10 +154,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3"
         >
-          <div className="text-xs font-mono font-semibold uppercase tracking-[0.24em] text-[#E9DCEB]">
+          <div className="text-xs font-semibold uppercase tracking-[0.22em] sm:tracking-[0.3em] text-[#E9DCEB]">
             Our Offerings
           </div>
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white">
+          <h1
+            style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-[-0.02em] leading-none text-white"
+          >
             Services
           </h1>
           <p className="text-sm sm:text-base text-[#E9DCEB]/90 max-w-2xl mx-auto pt-1">
@@ -157,13 +183,16 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#502870] shadow-[0_2px_10px_-4px_rgba(80,40,112,0.18)] backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#502870] shadow-[0_2px_10px_-4px_rgba(80,40,112,0.18)] backdrop-blur-sm">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B81020]" />
               <span>What We Offer</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.55rem] lg:leading-[1.12] text-[#1b0e28] tracking-[-0.025em] [text-wrap:balance]">
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12] font-light text-[#1b0e28] tracking-[-0.02em] [text-wrap:balance]"
+            >
               Comprehensive Technology{' '}
-              <span className="bg-gradient-to-r from-[#502870] via-[#841D57] to-[#B81020] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#502870] via-[#841D57] to-[#B81020] bg-clip-text text-transparent font-normal">
                 Solutions
               </span>
             </h2>
@@ -172,7 +201,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-x-4 xl:gap-x-5 lg:gap-y-0 items-stretch">
+          <div
+            ref={servicesGridRef}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-x-4 xl:gap-x-5 lg:gap-y-0 items-stretch"
+          >
             {SERVICES_LIST.slice(0, 4).map((svc, idx) => {
               const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
               const isCrimson = svc.accent === 'red';
@@ -181,23 +213,24 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               return (
                 <motion.article
                   key={svc.index}
+                  data-service-card
                   onClick={() => setSelectedService(svc)}
                   initial={reduced ? undefined : { opacity: 0, y: 20 }}
                   whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{ duration: 0.48, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  className={`group relative flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-4 h-full w-full rounded-[22px] bg-white border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden shadow-[0_1px_2px_rgba(27,14,40,0.03),0_12px_32px_-16px_rgba(80,40,112,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_6px_16px_-4px_rgba(27,14,40,0.06),0_26px_48px_-18px_rgba(80,40,112,0.24)] has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-[#502870] has-[button:focus-visible]:ring-offset-2 ${
+                  className={`group relative flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-4 h-full w-full rounded-[22px] bg-white border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer overflow-hidden shadow-[0_1px_2px_rgba(27,14,40,0.03),0_12px_32px_-16px_rgba(80,40,112,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] hover:-translate-y-1.5 hover:shadow-[0_6px_16px_-4px_rgba(27,14,40,0.06),0_26px_48px_-18px_rgba(80,40,112,0.24)] data-[mobile-focus=true]:-translate-y-1.5 data-[mobile-focus=true]:shadow-[0_6px_16px_-4px_rgba(27,14,40,0.06),0_26px_48px_-18px_rgba(80,40,112,0.24)] has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-[#502870] has-[button:focus-visible]:ring-offset-2 ${
                     isSelected
                       ? 'border-[#502870]/60 shadow-[0_20px_44px_-16px_rgba(80,40,112,0.28)]'
                       : isCrimson
-                        ? 'border-[#E6DAE9] hover:border-[#E0506A]/55'
-                        : 'border-[#E6DAE9] hover:border-[#A574C8]/75'
+                        ? 'border-[#E6DAE9] hover:border-[#E0506A]/55 data-[mobile-focus=true]:border-[#E0506A]/55'
+                        : 'border-[#E6DAE9] hover:border-[#A574C8]/75 data-[mobile-focus=true]:border-[#A574C8]/75'
                   }`}
                 >
-                  {/* Precision top accent hairline revealed on hover */}
+                  {/* Precision top accent hairline revealed on hover or mobile focus */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute top-0 inset-x-0 z-20 h-[3px] origin-left scale-x-[0.22] opacity-80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 ${
+                    className={`pointer-events-none absolute top-0 inset-x-0 z-20 h-[3px] origin-left scale-x-[0.22] opacity-80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-data-[mobile-focus=true]:scale-x-100 group-data-[mobile-focus=true]:opacity-100 ${
                       isCrimson
                         ? 'bg-gradient-to-r from-[#B81020] via-[#E0506A] to-[#502870]'
                         : 'bg-gradient-to-r from-[#502870] via-[#A574C8] to-[#B81020]'
@@ -207,7 +240,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   {/* Soft corner ambient hover wash */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 ${
+                    className={`pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 group-data-[mobile-focus=true]:opacity-100 ${
                       isCrimson
                         ? 'bg-gradient-to-br from-[#E0506A]/22 to-[#B81020]/10'
                         : 'bg-gradient-to-br from-[#A574C8]/25 to-[#502870]/12'
@@ -217,10 +250,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   {/* Row 1: Icon + Unobstructed Editorial Index Numeral */}
                   <div className="relative z-10 px-5 xl:px-6 pt-5 pb-3.5 flex items-start justify-between gap-3">
                     <div
-                      className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ring-4 ring-[#FBF8FC] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white group-hover:border-transparent group-hover:ring-transparent group-hover:scale-[1.04] ${
+                      className={`w-11 h-11 rounded-2xl border flex items-center justify-center shrink-0 ring-4 ring-[#FBF8FC] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-white group-hover:border-transparent group-hover:ring-transparent group-hover:scale-[1.04] group-data-[mobile-focus=true]:text-white group-data-[mobile-focus=true]:border-transparent group-data-[mobile-focus=true]:ring-transparent group-data-[mobile-focus=true]:scale-[1.04] ${
                         isCrimson
-                          ? 'bg-gradient-to-br from-[#FDF2F4] to-[#F7F1F8] border-[#F0DCE2] text-[#B81020] group-hover:from-[#B81020] group-hover:via-[#8C1948] group-hover:to-[#502870] group-hover:shadow-[0_10px_22px_-8px_rgba(184,16,32,0.5)]'
-                          : 'bg-gradient-to-br from-[#F4EEF9] to-[#FBF5F9] border-[#E5D7EE] text-[#502870] group-hover:from-[#502870] group-hover:via-[#7E1B55] group-hover:to-[#B81020] group-hover:shadow-[0_10px_22px_-8px_rgba(80,40,112,0.5)]'
+                          ? 'bg-gradient-to-br from-[#FDF2F4] to-[#F7F1F8] border-[#F0DCE2] text-[#B81020] group-hover:from-[#B81020] group-hover:via-[#8C1948] group-hover:to-[#502870] group-hover:shadow-[0_10px_22px_-8px_rgba(184,16,32,0.5)] group-data-[mobile-focus=true]:from-[#B81020] group-data-[mobile-focus=true]:via-[#8C1948] group-data-[mobile-focus=true]:to-[#502870] group-data-[mobile-focus=true]:shadow-[0_10px_22px_-8px_rgba(184,16,32,0.5)]'
+                          : 'bg-gradient-to-br from-[#F4EEF9] to-[#FBF5F9] border-[#E5D7EE] text-[#502870] group-hover:from-[#502870] group-hover:via-[#7E1B55] group-hover:to-[#B81020] group-hover:shadow-[0_10px_22px_-8px_rgba(80,40,112,0.5)] group-data-[mobile-focus=true]:from-[#502870] group-data-[mobile-focus=true]:via-[#7E1B55] group-data-[mobile-focus=true]:to-[#B81020] group-data-[mobile-focus=true]:shadow-[0_10px_22px_-8px_rgba(80,40,112,0.5)]'
                       }`}
                     >
                       <Icon className="w-[20px] h-[20px] stroke-[1.9]" aria-hidden="true" />
@@ -230,8 +263,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       aria-hidden="true"
                       className={`select-none font-display font-extrabold text-[2.45rem] leading-[0.9] tracking-[-0.06em] tabular-nums transition-colors duration-300 pt-0.5 ${
                         isCrimson
-                          ? 'text-[#B81020]/[0.11] group-hover:text-[#B81020]/[0.24]'
-                          : 'text-[#502870]/[0.11] group-hover:text-[#502870]/[0.24]'
+                          ? 'text-[#B81020]/[0.11] group-hover:text-[#B81020]/[0.24] group-data-[mobile-focus=true]:text-[#B81020]/[0.24]'
+                          : 'text-[#502870]/[0.11] group-hover:text-[#502870]/[0.24] group-data-[mobile-focus=true]:text-[#502870]/[0.24]'
                       }`}
                     >
                       {svc.index}
@@ -242,7 +275,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   <div className="relative z-10 px-5 xl:px-6 pb-4 flex flex-col">
                     <div className="mb-2.5">
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-[0.07em] whitespace-nowrap border ${
+                        className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.07em] whitespace-nowrap border ${
                           isCrimson
                             ? 'bg-[#FDF4F6] text-[#9E1426] border-[#F2D9DF]'
                             : 'bg-[#F5F0F9] text-[#4C266A] border-[#E6DAF0]'
@@ -251,7 +284,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                         {svc.category}
                       </span>
                     </div>
-                    <h3 className="font-display font-bold text-[18px] xl:text-[18.5px] leading-[1.24] tracking-[-0.02em] text-[#1b0e28] group-hover:text-[#502870] transition-colors duration-200 mb-2 [text-wrap:balance]">
+                    <h3
+                      style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                      className="font-light text-[18px] xl:text-[18.5px] leading-[1.24] tracking-[-0.02em] text-[#1b0e28] group-hover:text-[#502870] group-data-[mobile-focus=true]:text-[#502870] transition-colors duration-200 mb-2 [text-wrap:balance]"
+                    >
                       {svc.title}
                     </h3>
                     <p className="text-[12.75px] text-[#4E525E] leading-[1.58] [text-wrap:pretty]">
@@ -262,10 +298,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   {/* Row 3: Aligned Deliverables Section */}
                   <div className="relative z-10 px-5 xl:px-6 pt-3.5 pb-4 border-t border-[#F0E8F3] flex-1">
                     <div className="mb-2.5 flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A6B82]">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A6B82]">
                         Key Deliverables
                       </span>
-                      <span className="font-mono text-[10px] font-medium text-[#9B8DA4] tabular-nums">
+                      <span className="text-[10px] font-medium text-[#9B8DA4] tabular-nums">
                         {String(svc.deliverables.length).padStart(2, '0')} items
                       </span>
                     </div>
@@ -276,8 +312,8 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                             aria-hidden="true"
                             className={`mt-0.5 flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-md border transition-colors duration-300 ${
                               isCrimson
-                                ? 'bg-[#FDF2F4] border-[#F0D6DC] text-[#B81020] group-hover:bg-[#B81020]/12 group-hover:border-[#B81020]/30'
-                                : 'bg-[#F4EEF8] border-[#E4D6EE] text-[#502870] group-hover:bg-[#502870]/12 group-hover:border-[#502870]/30'
+                                ? 'bg-[#FDF2F4] border-[#F0D6DC] text-[#B81020] group-hover:bg-[#B81020]/12 group-hover:border-[#B81020]/30 group-data-[mobile-focus=true]:bg-[#B81020]/12 group-data-[mobile-focus=true]:border-[#B81020]/30'
+                                : 'bg-[#F4EEF8] border-[#E4D6EE] text-[#502870] group-hover:bg-[#502870]/12 group-hover:border-[#502870]/30 group-data-[mobile-focus=true]:bg-[#502870]/12 group-data-[mobile-focus=true]:border-[#502870]/30'
                             }`}
                           >
                             <Check className="h-2.5 w-2.5 stroke-[2.75]" />
@@ -289,7 +325,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   </div>
 
                   {/* Row 4: Tinted Tech Stack & CTA Footer Dock */}
-                  <div className="relative z-10 mt-auto flex flex-col bg-[#FAF7FC]/85 border-t border-[#EFE6F3] transition-colors duration-300 group-hover:bg-[#F7F1FA]">
+                  <div className="relative z-10 mt-auto flex flex-col bg-[#FAF7FC]/85 border-t border-[#EFE6F3] transition-colors duration-300 group-hover:bg-[#F7F1FA] group-data-[mobile-focus=true]:bg-[#F7F1FA]">
                     <div className="px-4 xl:px-5 pt-3 pb-2.5">
                       <div className="flex flex-wrap items-center gap-1">
                         {svc.tags.map((tag) => (
@@ -317,18 +353,18 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                         <span
                           className={`text-[12.5px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${
                             isCrimson
-                              ? 'text-[#1b0e28] group-hover:text-[#B81020]'
-                              : 'text-[#1b0e28] group-hover:text-[#502870]'
+                              ? 'text-[#1b0e28] group-hover:text-[#B81020] group-data-[mobile-focus=true]:text-[#B81020]'
+                              : 'text-[#1b0e28] group-hover:text-[#502870] group-data-[mobile-focus=true]:text-[#502870]'
                           }`}
                         >
                           Explore Details
                         </span>
                         <span
                           aria-hidden="true"
-                          className={`flex h-7 w-7 items-center justify-center rounded-full border bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-transparent group-hover:text-white group-hover:translate-x-0.5 ${
+                          className={`flex h-7 w-7 items-center justify-center rounded-full border bg-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-transparent group-hover:text-white group-hover:translate-x-0.5 group-data-[mobile-focus=true]:border-transparent group-data-[mobile-focus=true]:text-white group-data-[mobile-focus=true]:translate-x-0.5 ${
                             isCrimson
-                              ? 'border-[#E6DAE9] text-[#B81020] group-hover:bg-[#B81020] group-hover:shadow-[0_6px_14px_-4px_rgba(184,16,32,0.45)]'
-                              : 'border-[#E6DAE9] text-[#502870] group-hover:bg-[#502870] group-hover:shadow-[0_6px_14px_-4px_rgba(80,40,112,0.45)]'
+                              ? 'border-[#E6DAE9] text-[#B81020] group-hover:bg-[#B81020] group-hover:shadow-[0_6px_14px_-4px_rgba(184,16,32,0.45)] group-data-[mobile-focus=true]:bg-[#B81020] group-data-[mobile-focus=true]:shadow-[0_6px_14px_-4px_rgba(184,16,32,0.45)]'
+                              : 'border-[#E6DAE9] text-[#502870] group-hover:bg-[#502870] group-hover:shadow-[0_6px_14px_-4px_rgba(80,40,112,0.45)] group-data-[mobile-focus=true]:bg-[#502870] group-data-[mobile-focus=true]:shadow-[0_6px_14px_-4px_rgba(80,40,112,0.45)]'
                           }`}
                         >
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -345,22 +381,18 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
 
       {/* 3. Project Journey Band */}
       <section
+        ref={journeyRef}
         className="bg-gradient-to-br from-[#3c2259] via-[#5d3380] to-[#472466] text-white py-9 sm:py-12 lg:py-16 border-y border-[#E0506A]/30"
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
-        onFocus={() => setIsHovering(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-            setIsHovering(false);
-          }
-        }}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-1.5 mb-7 sm:mb-10">
-            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
               Our Process
             </div>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-white">
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-white"
+            >
               Project Journey
             </h2>
             {!reduced && (
@@ -388,133 +420,143 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             )}
           </div>
 
-          {/* Mobile Vertical Connected Timeline (eliminates 2+2+1 orphan step) */}
-          <div className="sm:hidden relative space-y-2.5">
-            {/* Vertical background & progress track */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-7 bottom-7 left-[23px] w-[2px] rounded-full bg-white/15 overflow-hidden"
-            >
-              <motion.div
-                className="h-full w-full origin-top bg-gradient-to-b from-[#A574C8] via-[#E0506A] to-[#B81020]"
-                initial={false}
-                animate={{ scaleY: activeStep / (PROCESS_STEPS.length - 1) }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
+          {/* Mobile Vertical Connected Timeline + Fixed-Height Detail Panel (zero layout shift) */}
+          <div className="sm:hidden space-y-4">
+            <div className="relative space-y-2.5">
+              {/* Vertical background & progress track */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-7 bottom-7 left-[23px] w-[2px] rounded-full bg-white/15 overflow-hidden"
+              >
+                <motion.div
+                  className="h-full w-full origin-top bg-gradient-to-b from-[#A574C8] via-[#E0506A] to-[#B81020]"
+                  initial={false}
+                  animate={{ scaleY: activeStep / (PROCESS_STEPS.length - 1) }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
 
-            {PROCESS_STEPS.map((step, i) => {
-              const isActive = activeStep === i;
-              const isDone = i < activeStep;
-              return (
-                <div key={step.num} className="relative pl-14">
-                  {/* Step circle aligned to vertical track */}
-                  <div className="absolute left-0 top-2.5 flex h-12 w-12 items-center justify-center">
-                    {isActive && autoPlaying && (
-                      <motion.span
-                        key={`m-pulse-${activeStep}`}
-                        aria-hidden="true"
-                        initial={{ scale: 0.9, opacity: 0.55 }}
-                        animate={{ scale: 1.45, opacity: 0 }}
-                        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
-                        className="absolute inset-0 rounded-full border border-white/55"
-                      />
-                    )}
+              {PROCESS_STEPS.map((step, i) => {
+                const isActive = activeStep === i;
+                const isDone = i < activeStep;
+                return (
+                  <div key={step.num} className="relative pl-14">
+                    {/* Step circle aligned to vertical track */}
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center">
+                      {isActive && autoPlaying && (
+                        <motion.span
+                          key={`m-pulse-${activeStep}`}
+                          aria-hidden="true"
+                          initial={{ scale: 0.9, opacity: 0.55 }}
+                          animate={{ scale: 1.45, opacity: 0 }}
+                          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
+                          className="absolute inset-0 rounded-full border border-white/55"
+                        />
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveStep(i);
+                          setIsPaused(true);
+                        }}
+                        aria-label={`Step ${step.num}: ${step.title}`}
+                        aria-current={isActive ? 'step' : undefined}
+                        className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border font-display font-bold text-xs tabular-nums transition-colors duration-300 cursor-pointer ${
+                          isActive
+                            ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_20px_rgba(224,80,106,0.45)]'
+                            : isDone
+                              ? 'bg-[#E9DCEB] text-[#502870] border-[#E9DCEB]'
+                              : 'border-white/25 bg-[#462666] text-[#F2E9F5]/90'
+                        }`}
+                      >
+                        {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
+                      </button>
+                    </div>
+
+                    {/* Compact step selector row (constant height) */}
                     <button
                       type="button"
                       onClick={() => {
                         setActiveStep(i);
                         setIsPaused(true);
                       }}
-                      aria-label={`Step ${step.num}: ${step.title}`}
-                      aria-expanded={isActive}
-                      className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border font-display font-bold text-xs transition-colors duration-300 cursor-pointer ${
+                      aria-current={isActive ? 'step' : undefined}
+                      className={`flex min-h-[60px] w-full items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-left transition-colors duration-300 cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_20px_rgba(224,80,106,0.45)]'
-                          : isDone
-                            ? 'bg-[#E9DCEB] text-[#502870] border-[#E9DCEB]'
-                            : 'border-white/25 bg-[#462666] text-[#F2E9F5]/90'
+                          ? 'bg-[#2d1845]/80 border-[#E0506A]/60 shadow-[0_12px_30px_-14px_rgba(12,6,20,0.65)]'
+                          : 'bg-white/[0.06] border-white/15'
                       }`}
-                    >
-                      {isDone ? <Check className="w-4 h-4 stroke-[2.5]" aria-hidden="true" /> : step.num}
-                    </button>
-                  </div>
-
-                  {/* Interactive step card with inline expandable details */}
-                  <div
-                    className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                      isActive
-                        ? 'bg-[#2d1845]/75 border-[#E0506A]/55 shadow-[0_12px_30px_-14px_rgba(12,6,20,0.65)]'
-                        : 'bg-white/[0.06] border-white/15'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveStep(i);
-                        setIsPaused(true);
-                      }}
-                      aria-expanded={isActive}
-                      className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <span className={`font-display font-bold text-[15px] ${isActive ? 'text-white' : 'text-[#F2E9F5]'}`}>
                             {step.title}
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-[#E0506A]">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E0506A] tabular-nums">
                             {step.num}
                           </span>
                         </div>
                         <div className="text-xs text-[#E9DCEB]/75 mt-0.5 truncate">{step.desc}</div>
                       </div>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#E9DCEB]/75 transition-transform duration-300 ${isActive ? 'rotate-180 text-[#E0506A]' : ''}`}
+                      <span
                         aria-hidden="true"
+                        className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-300 ${
+                          isActive ? 'bg-[#E0506A] shadow-[0_0_10px_rgba(224,80,106,0.8)]' : 'bg-white/20'
+                        }`}
                       />
                     </button>
-
-                    <AnimatePresence initial={false}>
-                      {isActive && (
-                        <motion.div
-                          initial={reduced ? undefined : { height: 0, opacity: 0 }}
-                          animate={reduced ? undefined : { height: 'auto', opacity: 1 }}
-                          exit={reduced ? undefined : { height: 0, opacity: 0 }}
-                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-4 pb-4 pt-0.5 space-y-3 border-t border-white/10">
-                            <p className="text-[13px] text-[#E9DCEB] leading-relaxed">
-                              {step.detail}
-                            </p>
-                            <div className="flex flex-wrap gap-1.5">
-                              {step.deliverables.map((d) => (
-                                <span
-                                  key={d}
-                                  className="px-2.5 py-1 rounded-full bg-[#462666]/85 border border-[#E0506A]/40 text-[11px] font-medium text-[#F2E9F5]"
-                                >
-                                  {d}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                          {autoPlaying && (
-                            <motion.div
-                              key={`m-bar-${activeStep}`}
-                              aria-hidden="true"
-                              initial={{ scaleX: 0 }}
-                              animate={{ scaleX: 1 }}
-                              transition={{ duration: 3.6, ease: 'linear' }}
-                              className="h-[2px] w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
-                            />
-                          )}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+
+            {/* Grid-stacked detail card: permanently sized to the tallest step so height never jumps */}
+            <div className="relative overflow-hidden rounded-2xl bg-[#2d1845]/75 border border-[#E0506A]/45 shadow-[0_12px_30px_-14px_rgba(12,6,20,0.65)]">
+              <div className="grid">
+                {PROCESS_STEPS.map((step, i) => {
+                  const isActive = activeStep === i;
+                  return (
+                    <div
+                      key={step.num}
+                      aria-hidden={!isActive}
+                      className={`col-start-1 row-start-1 p-4 pb-5 space-y-3 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive
+                          ? 'opacity-100 translate-y-0 z-10'
+                          : 'opacity-0 translate-y-1.5 pointer-events-none select-none'
+                      }`}
+                    >
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[#E0506A] tabular-nums">
+                        Step {step.num} / 0{PROCESS_STEPS.length} · {step.title}
+                      </div>
+                      <p className="text-[13px] text-[#E9DCEB] leading-relaxed">
+                        {step.detail}
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {step.deliverables.map((d) => (
+                          <span
+                            key={d}
+                            className="px-2.5 py-1 rounded-full bg-[#462666]/85 border border-[#E0506A]/40 text-[11px] font-medium text-[#F2E9F5]"
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {autoPlaying && (
+                <motion.div
+                  key={`m-bar-${activeStep}`}
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 3.6, ease: 'linear' }}
+                  className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
+                />
+              )}
+            </div>
           </div>
 
           {/* Tablet/Desktop Horizontal Stepper */}
@@ -564,7 +606,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       <motion.div
                         animate={{ scale: isActive ? 1.08 : 1 }}
                         transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                        className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm transition-colors duration-300 ${
+                        className={`relative flex h-12 w-12 items-center justify-center rounded-full border font-display font-bold text-sm tabular-nums transition-colors duration-300 ${
                           isActive
                             ? 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white border-[#E0506A] shadow-[0_0_24px_rgba(224,80,106,0.45)]'
                             : isDone
@@ -589,41 +631,45 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               })}
             </div>
 
+            {/* Grid-stacked detail panel: locks height to the tallest step, text first then capsules */}
             <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#2d1845]/55 border border-[#E0506A]/35 backdrop-blur-sm">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStep}
-                  initial={reduced ? undefined : { opacity: 0, y: 12 }}
-                  animate={reduced ? undefined : { opacity: 1, y: 0 }}
-                  exit={reduced ? undefined : { opacity: 0, y: -10 }}
-                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                  className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1.5 max-w-2xl">
-                    <div className="text-xs font-mono uppercase tracking-wider text-[#E0506A]">
-                      Step {PROCESS_STEPS[activeStep].num} / 0{PROCESS_STEPS.length} · {PROCESS_STEPS[activeStep].title}
+              <div className="grid">
+                {PROCESS_STEPS.map((step, i) => {
+                  const isActive = activeStep === i;
+                  return (
+                    <div
+                      key={step.num}
+                      aria-hidden={!isActive}
+                      className={`col-start-1 row-start-1 p-5 sm:p-6 flex flex-col gap-4 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isActive
+                          ? 'opacity-100 translate-y-0 z-10'
+                          : 'opacity-0 translate-y-2 pointer-events-none select-none'
+                      }`}
+                    >
+                      <div className="space-y-1.5">
+                        <div className="text-xs font-semibold uppercase tracking-wider text-[#E0506A] tabular-nums">
+                          Step {step.num} / 0{PROCESS_STEPS.length} · {step.title}
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#E9DCEB] leading-relaxed max-w-3xl">
+                          {step.detail}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {step.deliverables.map((d) => (
+                          <span
+                            key={d}
+                            className="px-3 py-1 rounded-full bg-[#462666]/80 border border-[#E0506A]/40 text-xs text-[#F2E9F5]"
+                          >
+                            {d}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#E9DCEB] leading-relaxed">
-                      {PROCESS_STEPS[activeStep].detail}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-2 shrink-0">
-                    {PROCESS_STEPS[activeStep].deliverables.map((d, di) => (
-                      <motion.span
-                        key={d}
-                        initial={reduced ? undefined : { opacity: 0, y: 6 }}
-                        animate={reduced ? undefined : { opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25, delay: 0.08 + di * 0.05 }}
-                        className="px-3 py-1 rounded-full bg-[#462666]/80 border border-[#E0506A]/40 text-xs text-[#F2E9F5]"
-                      >
-                        {d}
-                      </motion.span>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                  );
+                })}
+              </div>
 
-              {/* Hairline auto-advance progress bar */}
+              {/* Hairline auto-advance progress bar (absolute so toggling pause never shifts height) */}
               {autoPlaying && (
                 <motion.div
                   key={`bar-${activeStep}`}
@@ -631,7 +677,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 3.6, ease: 'linear' }}
-                  className="h-[2px] w-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
+                  className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#B81020]"
                 />
               )}
             </div>
@@ -642,33 +688,40 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       {/* 4. Our Expertise — Balanced 2-Column Capability Grid */}
       <section className="py-9 sm:py-12 lg:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#502870] shadow-xs">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#502870]/15 bg-white/90 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#502870] shadow-xs">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#B81020]" />
             <span>Core Capabilities</span>
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#1b0e28] tracking-tight">
-            Our <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent">Expertise</span>
+          <h2
+            style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+            className="text-3xl sm:text-4xl font-light text-[#1b0e28] tracking-[-0.02em]"
+          >
+            Our <span className="bg-gradient-to-r from-[#502870] to-[#B81020] bg-clip-text text-transparent font-normal">Expertise</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#3F434D] leading-relaxed">
             Specialized engineering domains powering reliable enterprise and public-sector platforms.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+        <div
+          ref={expertiseGridRef}
+          className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5"
+        >
           {EXPERTISE_ITEMS.map((item, idx) => (
             <div
               key={item}
-              className="group relative flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 rounded-2xl bg-white border border-[#502870]/18 p-3.5 sm:px-4 sm:py-3.5 shadow-[0_8px_22px_-12px_rgba(80,40,112,0.16)] hover:border-[#B81020]/45 hover:shadow-[0_14px_28px_-12px_rgba(80,40,112,0.22)] transition-all"
+              data-expertise-card
+              className="group relative flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 rounded-2xl bg-white border border-[#502870]/18 p-3.5 sm:px-4 sm:py-3.5 shadow-[0_8px_22px_-12px_rgba(80,40,112,0.16)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#B81020]/45 hover:shadow-[0_14px_28px_-12px_rgba(80,40,112,0.22)] data-[mobile-focus=true]:-translate-y-0.5 data-[mobile-focus=true]:border-[#B81020]/45 data-[mobile-focus=true]:shadow-[0_14px_28px_-12px_rgba(80,40,112,0.22)]"
             >
               <div className="flex items-center justify-between sm:justify-start gap-2 shrink-0">
-                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-[#502870] to-[#B81020] text-white flex items-center justify-center shrink-0 shadow-[0_6px_14px_-6px_rgba(80,40,112,0.45)]">
+                <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-[#502870] to-[#B81020] text-white flex items-center justify-center shrink-0 shadow-[0_6px_14px_-6px_rgba(80,40,112,0.45)] transition-transform duration-300 group-hover:scale-105 group-data-[mobile-focus=true]:scale-105">
                   <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" aria-hidden="true" />
                 </span>
-                <span className="sm:hidden font-mono text-[10px] font-semibold text-[#502870]/55">
+                <span className="sm:hidden text-[10px] font-semibold text-[#502870]/55 tabular-nums transition-colors duration-300 group-hover:text-[#B81020] group-data-[mobile-focus=true]:text-[#B81020]">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
               </div>
-              <span className="text-[12.5px] sm:text-sm font-semibold leading-snug text-[#1b0e28]">
+              <span className="text-[12.5px] sm:text-sm font-semibold leading-snug text-[#1b0e28] transition-colors duration-300 group-hover:text-[#502870] group-data-[mobile-focus=true]:text-[#502870]">
                 {item}
               </span>
             </div>
@@ -680,10 +733,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
       <section className="py-9 sm:py-12 lg:py-14 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E9DCEB]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <div className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#B81020]">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B81020]">
               Our Process
             </div>
-            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#1b0e28] leading-tight">
+            <h2
+              style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+              className="text-2xl sm:text-4xl font-light tracking-[-0.02em] text-[#1b0e28] leading-[1.15]"
+            >
               Project Journey: From First Idea to Final Handover
             </h2>
             <p className="text-sm text-[#3F434D] leading-relaxed">
@@ -704,11 +760,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <div className="flex items-center gap-2.5">
                   <Layers className="w-5 h-5 text-[#E0506A]" aria-hidden="true" />
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#E9DCEB]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#E9DCEB]">
                     Delivery Blueprint
                   </span>
                 </div>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-white/15 text-white">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">
                   ISO-Certified
                 </span>
               </div>
@@ -736,7 +792,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#502870] to-[#B81020] flex items-center justify-center text-white shadow-lg">
                   <ShieldCheck className="w-7 h-7" aria-hidden="true" />
                 </div>
-                <div className="font-display font-bold text-xl text-white">
+                <div
+                  style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                  className="font-light tracking-[-0.02em] text-xl text-white"
+                >
                   Built for Mission-Critical Scale
                 </div>
                 <p className="text-xs text-[#E9DCEB]/90 leading-relaxed">
@@ -754,11 +813,14 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#E0506A]">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Engineering Excellence</span>
               </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+              <h2
+                style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                className="text-3xl sm:text-4xl font-light tracking-[-0.02em] text-white leading-[1.15]"
+              >
                 Where Creativity Meets Precision
               </h2>
               <p className="text-sm text-[#E9DCEB]/90 leading-relaxed max-w-xl">
@@ -776,7 +838,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     key={stat.label}
                     className="rounded-xl border border-[#E0506A]/35 bg-[#2d1845]/45 backdrop-blur-sm px-3 py-3.5 sm:px-5 sm:py-4 text-center"
                   >
-                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                    <div className="font-display font-extrabold text-2xl sm:text-3xl text-white tabular-nums">
                       {stat.value}
                     </div>
                     <div className="text-xs text-[#E9DCEB]/85 mt-1">{stat.label}</div>

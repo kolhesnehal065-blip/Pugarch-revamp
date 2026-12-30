@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Building2,
+  Check,
   CheckCircle2,
   Clock,
   Code2,
@@ -23,6 +24,7 @@ import { COMPANY_INFO, RouteKey } from '../data/pugarchData';
 import { PrivacyPolicyView } from '../components/PrivacyPolicyView';
 import { WhatsAppPolicyView } from '../components/WhatsAppPolicyView';
 import { TermsConditionsView } from '../components/TermsConditionsView';
+import { useMobileCenterFocus } from '../components/motion/useMobileCenterFocus';
 
 interface PoliciesPageProps {
   policyType: 'legal-about' | 'legal-contact' | 'terms' | 'privacy' | 'whatsapp-policy';
@@ -36,6 +38,10 @@ interface TocItem {
 
 export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
   const articleRef = useRef<HTMLDivElement>(null);
+  const asideCardsRef = useRef<HTMLDivElement>(null);
+  const visionMissionGridRef = useRef<HTMLDivElement>(null);
+  useMobileCenterFocus(asideCardsRef, '[data-editorial-card]');
+  useMobileCenterFocus(visionMissionGridRef, '[data-vision-card]');
   const [tocItems, setTocItems] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>('');
 
@@ -421,75 +427,170 @@ export function PoliciesPage({ policyType, onNavigate }: PoliciesPageProps) {
                 </div>
               </div>
 
-              {/* Right Column: Framed Cards */}
-              <div className="lg:col-span-5 space-y-8">
-                <div className="p-3 rounded-[28px] border border-[#E9DCEB] bg-[#F7F3F5]/90 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.18)]">
-                  <div className="rounded-[20px] bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-7 sm:p-8 text-white space-y-5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#F3EAF5]">
+              {/* Right Column: Editorial Profile & Capabilities Cards */}
+              <div ref={asideCardsRef} className="lg:col-span-5 space-y-6">
+                {/* Dark Glassmorphic Profile Card */}
+                <article
+                  data-editorial-card
+                  className="group relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#1f0d30] via-[#462066] to-[#7d183b] border border-[#E0506A]/30 p-6 sm:p-7 text-white shadow-[0_16px_40px_-16px_rgba(27,14,40,0.45)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#E0506A]/60 hover:shadow-[0_24px_54px_-16px_rgba(80,40,112,0.5),0_10px_24px_-8px_rgba(184,16,32,0.3)] data-[mobile-focus=true]:-translate-y-1.5 data-[mobile-focus=true]:border-[#E0506A]/60 data-[mobile-focus=true]:shadow-[0_24px_54px_-16px_rgba(80,40,112,0.5),0_10px_24px_-8px_rgba(184,16,32,0.3)]"
+                >
+                  {/* Ambient radial orb */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-[#E0506A]/25 blur-3xl transition-opacity duration-500 opacity-70 group-hover:opacity-100 group-data-[mobile-focus=true]:opacity-100"
+                  />
+
+                  <div className="relative z-10 space-y-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3EAF5] backdrop-blur-sm">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#E0506A]" />
                         {page.darkCardLabel}
                       </span>
-                      <Building2 className="w-4 h-4 text-[#F5A3B5]" />
+                      <span
+                        aria-hidden="true"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-[#F5A3B5] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 group-hover:scale-105 group-hover:bg-gradient-to-br group-hover:from-[#B81020] group-hover:to-[#E0506A] group-hover:text-white group-hover:border-transparent group-data-[mobile-focus=true]:scale-105 group-data-[mobile-focus=true]:bg-gradient-to-br group-data-[mobile-focus=true]:from-[#B81020] group-data-[mobile-focus=true]:to-[#E0506A] group-data-[mobile-focus=true]:text-white group-data-[mobile-focus=true]:border-transparent"
+                      >
+                        <Building2 className="w-4.5 h-4.5" />
+                      </span>
                     </div>
+
                     <div>
-                      <h3 className="text-xl font-semibold tracking-tight">{page.darkCardTitle}</h3>
-                      <p className="text-xs text-[#E9DCEB]/85 mt-1">{page.darkCardSubtitle}</p>
+                      <h3
+                        style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                        className="text-xl sm:text-[1.35rem] font-light tracking-[-0.02em] text-white"
+                      >
+                        {page.darkCardTitle}
+                      </h3>
+                      <p className="text-xs text-[#E9DCEB]/80 mt-1">{page.darkCardSubtitle}</p>
                     </div>
-                    <div className="pt-3 border-t border-white/15 space-y-2.5 text-xs text-white/90">
+
+                    <div className="space-y-2 pt-1">
                       {page.darkCardRows.map((row) => (
-                        <div key={row.label} className="flex justify-between gap-4">
-                          <span className="text-[#E9DCEB]/80 shrink-0">{row.label}</span>
-                          <span className="font-medium text-right">{row.value}</span>
+                        <div
+                          key={row.label}
+                          className="flex items-start justify-between gap-4 rounded-xl border border-white/12 bg-white/[0.07] px-3.5 py-2.5 text-xs transition-colors duration-200 hover:bg-white/[0.12] hover:border-[#E0506A]/45"
+                        >
+                          <span className="text-[#E9DCEB]/75 shrink-0">{row.label}</span>
+                          <span className="font-medium text-white text-right leading-snug">
+                            {row.value}
+                          </span>
                         </div>
                       ))}
                     </div>
                   </div>
-                </div>
+                </article>
 
-                <div className="p-3 rounded-[28px] border border-[#E9DCEB] bg-[#F7F3F5]/90 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.12)]">
-                  <div className="rounded-[20px] bg-white border border-[#E9DCEB] p-6 sm:p-7 space-y-3">
-                    <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#B81020]">
-                      {page.lightCardLabel}
-                    </span>
-                    <ul className="space-y-2 text-sm text-[#3F434D]">
-                      {page.lightCardBullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
+                {/* Light Capabilities Card (Services-aligned) */}
+                <article
+                  data-editorial-card
+                  className="group relative overflow-hidden rounded-[22px] bg-white border border-[#E6DAE9] p-6 sm:p-7 shadow-[0_1px_2px_rgba(27,14,40,0.03),0_12px_32px_-16px_rgba(80,40,112,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#A574C8]/75 hover:shadow-[0_6px_16px_-4px_rgba(27,14,40,0.06),0_26px_48px_-18px_rgba(80,40,112,0.24)] data-[mobile-focus=true]:-translate-y-1.5 data-[mobile-focus=true]:border-[#A574C8]/75 data-[mobile-focus=true]:shadow-[0_6px_16px_-4px_rgba(27,14,40,0.06),0_26px_48px_-18px_rgba(80,40,112,0.24)]"
+                >
+                  {/* Soft corner ambient hover wash */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-14 -top-14 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 group-data-[mobile-focus=true]:opacity-100 bg-gradient-to-br from-[#A574C8]/25 to-[#502870]/12"
+                  />
+
+                  <div className="relative z-10 space-y-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#E5D7EE] bg-gradient-to-br from-[#F4EEF9] to-[#FBF5F9] text-[#502870] ring-4 ring-[#FBF8FC] transition-all duration-300 group-hover:scale-[1.04] group-hover:border-transparent group-hover:ring-transparent group-hover:from-[#502870] group-hover:via-[#7E1B55] group-hover:to-[#B81020] group-hover:text-white group-hover:shadow-[0_10px_22px_-8px_rgba(80,40,112,0.5)] group-data-[mobile-focus=true]:scale-[1.04] group-data-[mobile-focus=true]:border-transparent group-data-[mobile-focus=true]:ring-transparent group-data-[mobile-focus=true]:from-[#502870] group-data-[mobile-focus=true]:via-[#7E1B55] group-data-[mobile-focus=true]:to-[#B81020] group-data-[mobile-focus=true]:text-white group-data-[mobile-focus=true]:shadow-[0_10px_22px_-8px_rgba(80,40,112,0.5)]"
+                        >
+                          <Layers className="w-4.5 h-4.5" />
+                        </span>
+                        <span className="inline-flex items-center rounded-full border border-[#F2D9DF] bg-[#FDF4F6] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#9E1426]">
+                          {page.lightCardLabel}
+                        </span>
+                      </div>
+                      <span className="text-[10.5px] font-medium text-[#9B8DA4] tabular-nums shrink-0">
+                        {String(page.lightCardBullets.length).padStart(2, '0')} items
+                      </span>
+                    </div>
+
+                    <ul className="space-y-2.5 border-t border-[#F0E8F3] pt-4 text-[13.5px] text-[#2F2138]">
+                      {page.lightCardBullets.map((b) => {
+                        const cleanText = b.replace(/^[•·\-]\s*/, '');
+                        return (
+                          <li
+                            key={b}
+                            className="flex items-start gap-2.5 rounded-xl px-2 py-1.5 -mx-2 leading-snug transition-colors duration-200 hover:bg-[#FAF7FC]"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border border-[#E4D6EE] bg-[#F4EEF8] text-[#502870] transition-colors duration-300 group-hover:bg-[#502870]/12 group-hover:border-[#502870]/30 group-data-[mobile-focus=true]:bg-[#502870]/12 group-data-[mobile-focus=true]:border-[#502870]/30"
+                            >
+                              <Check className="h-2.5 w-2.5 stroke-[2.75]" />
+                            </span>
+                            <span className="font-medium text-[#2F2138]">{cleanText}</span>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
-                </div>
+                </article>
               </div>
             </div>
           </section>
 
           {/* Section 2: PugArch Brand Dark Band with 2 Side-by-Side Cards */}
           <section className="w-full bg-gradient-to-br from-[#1f0d30] via-[#3c1a59] to-[#261038] py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-              <div className="rounded-xl bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
-                <div className="p-8 sm:p-10 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870]">
+            <div
+              ref={visionMissionGridRef}
+              className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8"
+            >
+              <article
+                data-vision-card
+                className="group relative rounded-[22px] bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#A574C8]/85 hover:shadow-[0_12px_28px_-6px_rgba(12,6,20,0.45),0_28px_56px_-16px_rgba(165,116,200,0.32)] data-[mobile-focus=true]:-translate-y-1.5 data-[mobile-focus=true]:border-[#A574C8]/85 data-[mobile-focus=true]:shadow-[0_12px_28px_-6px_rgba(12,6,20,0.45),0_28px_56px_-16px_rgba(165,116,200,0.32)]"
+              >
+                {/* Precision top accent hairline revealed on hover or mobile focus */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[3px] origin-left scale-x-[0.22] opacity-80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-data-[mobile-focus=true]:scale-x-100 group-data-[mobile-focus=true]:opacity-100 bg-gradient-to-r from-[#502870] via-[#A574C8] to-[#B81020]"
+                />
+                {/* Soft corner ambient hover wash */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 group-data-[mobile-focus=true]:opacity-100 bg-gradient-to-br from-[#A574C8]/25 to-[#502870]/12"
+                />
+                <div className="relative z-10 p-8 sm:p-10 space-y-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870] transition-colors duration-200 group-hover:text-[#7E1B55] group-data-[mobile-focus=true]:text-[#7E1B55]">
                     {page.card1Title}
                   </p>
-                  <div className="w-12 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+                  <div className="w-12 group-hover:w-20 group-data-[mobile-focus=true]:w-20 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                   <p className="text-[#3F434D] text-base leading-relaxed pt-1">
                     {page.card1Body}
                   </p>
                 </div>
-                <div className="h-3 w-full bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
-              </div>
+                <div className="relative z-10 h-3 w-full bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
+              </article>
 
-              <div className="rounded-xl bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between">
-                <div className="p-8 sm:p-10 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870]">
+              <article
+                data-vision-card
+                className="group relative rounded-[22px] bg-white border border-[#E9DCEB]/80 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#E0506A]/75 hover:shadow-[0_12px_28px_-6px_rgba(12,6,20,0.45),0_28px_56px_-16px_rgba(224,80,106,0.3)] data-[mobile-focus=true]:-translate-y-1.5 data-[mobile-focus=true]:border-[#E0506A]/75 data-[mobile-focus=true]:shadow-[0_12px_28px_-6px_rgba(12,6,20,0.45),0_28px_56px_-16px_rgba(224,80,106,0.3)]"
+              >
+                {/* Precision top accent hairline revealed on hover or mobile focus */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[3px] origin-left scale-x-[0.22] opacity-80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100 group-data-[mobile-focus=true]:scale-x-100 group-data-[mobile-focus=true]:opacity-100 bg-gradient-to-r from-[#B81020] via-[#E0506A] to-[#502870]"
+                />
+                {/* Soft corner ambient hover wash */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 group-data-[mobile-focus=true]:opacity-100 bg-gradient-to-br from-[#E0506A]/22 to-[#B81020]/10"
+                />
+                <div className="relative z-10 p-8 sm:p-10 space-y-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#502870] transition-colors duration-200 group-hover:text-[#B81020] group-data-[mobile-focus=true]:text-[#B81020]">
                     {page.card2Title}
                   </p>
-                  <div className="w-12 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020]" />
+                  <div className="w-12 group-hover:w-20 group-data-[mobile-focus=true]:w-20 h-[2px] rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                   <p className="text-[#3F434D] text-base leading-relaxed pt-1">
                     {page.card2Body}
                   </p>
                 </div>
-                <div className="h-3 w-full bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
-              </div>
+                <div className="relative z-10 h-3 w-full bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A]" />
+              </article>
             </div>
           </section>
 
