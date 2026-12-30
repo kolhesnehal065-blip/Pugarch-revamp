@@ -69,13 +69,18 @@ function framePortrait(cam: THREE.PerspectiveCamera, size: { width: number; heig
   const a = view(from);
   const b = view(from + 1);
   const mix = THREE.MathUtils.lerp;
-  const fov = mix(a.fov, b.fov, t);
+  // On mobile Hero -> About (from === 0), keep the camera locked straight through the center
+  // until the Hero has cleared (~t = 0.5), then smoothly pan to About.
+  const isMobileHero = from === 0 && size.width < 768;
+  const panT = isMobileHero ? THREE.MathUtils.smoothstep(t, 0.5, 0.98) : t;
+  const zT = isMobileHero ? THREE.MathUtils.smoothstep(t, 0, 1) : t;
+  const fov = mix(a.fov, b.fov, panT);
   if (Math.abs(cam.fov - fov) > 0.001) {
     cam.fov = fov;
     cam.updateProjectionMatrix();
   }
   const dip = Math.sin(s * Math.PI) * -0.35;
-  cam.position.set(mix(a.x, b.x, t), mix(a.y, b.y, t) + dip, mix(a.z, b.z, t));
+  cam.position.set(mix(a.x, b.x, panT), mix(a.y, b.y, panT) + dip, mix(a.z, b.z, zT));
   cam.lookAt(cam.position.x, cam.position.y + dip * 0.4, cam.position.z - CAMERA_D);
 }
 

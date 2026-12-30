@@ -11,14 +11,14 @@ import { heroTexture, pugarchLogoBadgeTexture, softShadowTexture } from './textu
 
 /** Portrait placement of the floating panels: [centre x, centre y, scale]. */
 const PORTRAIT_PANELS: Record<string, [number, number, number]> = {
-  code: [640, 390, 0.72],
-  globe: [1045, 375, 0.72],
-  tag: [585, 600, 0.82],
-  chart: [1085, 600, 0.95],
-  blank: [850, 310, 0.85],
+  code: [656, 390, 0.72],
+  globe: [1016, 375, 0.72],
+  tag: [642, 600, 0.8],
+  chart: [1030, 600, 0.88],
+  blank: [836, 310, 0.82],
 };
 
-const HERO_CX = 838;
+const HERO_CX = 836;
 
 /** Spreads portrait panels horizontally when the viewport is wider than a phone. */
 function portraitPanelPlace(id: string, squeeze: number): [number, number, number] {
@@ -33,8 +33,21 @@ function makeTube(points: [number, number, number][], radius: number) {
 }
 
 /** Dotted rotating globe inside the right-hand panel. */
-function Globe({ portrait, squeeze }: { portrait: boolean; squeeze: number }) {
+function Globe({
+  portrait,
+  squeeze,
+  journey,
+}: {
+  portrait: boolean;
+  squeeze: number;
+  journey: MutableRefObject<JourneyState>;
+}) {
   const ref = useRef<THREE.Points>(null);
+  const globePlace = portraitPanelPlace('globe', squeeze);
+  const home = useMemo(
+    () => (portrait ? toWorld(globePlace[0], globePlace[1], -0.2) : toWorld(1492, 328, -0.2)),
+    [portrait, globePlace[0], globePlace[1]],
+  );
   const geometry = useMemo(() => {
     const count = 1400;
     const pos = new Float32Array(count * 3);
@@ -47,15 +60,25 @@ function Globe({ portrait, squeeze }: { portrait: boolean; squeeze: number }) {
     return new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3));
   }, []);
   useEffect(() => () => geometry.dispose(), [geometry]);
-  useFrame((_, delta) => {
-    if (ref.current) ref.current.rotation.y += delta * 0.18;
+  useFrame(({ clock }, delta) => {
+    const pts = ref.current;
+    if (!pts) return;
+    pts.rotation.y += delta * 0.18;
+    const away = Math.min(1, Math.max(0, journey.current.s));
+    const push = 1 + away * away * 1.6;
+    const t = clock.elapsedTime;
+    // Track the right-hand glass panel as the camera flies straight through the center.
+    pts.position.set(
+      home[0] * push + Math.sin(t * 0.4 + 2) * 0.05,
+      home[1] * push + Math.sin(t * 0.6 + 1.7) * 0.09,
+      home[2],
+    );
   });
-  const globePlace = portraitPanelPlace('globe', squeeze);
   return (
     <points
       ref={ref}
       geometry={geometry}
-      position={portrait ? toWorld(globePlace[0], globePlace[1], -0.2) : toWorld(1492, 328, -0.2)}
+      position={home}
       scale={portrait ? globePlace[2] : 1}
     >
       <pointsMaterial color="#ffffff" size={0.035} transparent opacity={0.95} />
@@ -219,7 +242,7 @@ export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState>
       {HERO_PANELS.map((p, i) => (
         <GlassPanel key={p.id} ref={(g) => void (panels.current[i] = g)} quad={p.quad} z={p.z} map={textures[i]} />
       ))}
-      <Globe portrait={!!journey.current.portrait} squeeze={squeeze} />
+      <Globe portrait={!!journey.current.portrait} squeeze={squeeze} journey={journey} />
       <Platform />
       <group scale={[squeeze, 1, 1]}>
         <Architecture />
