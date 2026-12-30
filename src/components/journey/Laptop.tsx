@@ -62,21 +62,21 @@ export function Laptop({ journey }: { journey: MutableRefObject<JourneyState> })
     const g = ref.current;
     if (!g) return;
     const s = journey.current.s;
-    const enter = smooth(0.2, 1, s); // arrives exactly on the reference pose at s = 1
-    const leave = smooth(1.05, 1.8, s);
+    const enter = smooth(0.12, 1, s); // arrives smoothly on the reference pose at s = 1
+    const leave = smooth(1.06, 1.9, s);
     const idle = 1 - Math.min(1, Math.abs(s - 1) * 1.5) * 0.5;
     const t = clock.elapsedTime;
     g.position.set(
-      pivot.x - (1 - enter) * 2.6 + leave * 5,
-      pivot.y + (1 - enter) * 1.8 + leave * 2.5 + Math.sin(t * 0.8) * 0.06 * idle,
-      pivot.z - (1 - enter) * 9 - leave * 6,
+      pivot.x - (1 - enter) * 1.4 + leave * 2.4,
+      pivot.y + (1 - enter) * 0.9 + leave * 1.2 + Math.sin(t * 0.7) * 0.06 * idle,
+      pivot.z - (1 - enter) * 4.5 - leave * 3.2,
     );
     g.rotation.set(
-      (1 - enter) * 0.35 + Math.sin(t * 0.5) * 0.015,
-      (1 - enter) * -1.9 + leave * 0.8 + Math.sin(t * 0.37) * 0.04,
+      (1 - enter) * 0.2 + Math.sin(t * 0.45) * 0.015,
+      (1 - enter) * -0.85 + leave * 0.45 + Math.sin(t * 0.32) * 0.035,
       0,
     );
-    if (shadowRef.current) shadowRef.current.scale.setScalar(enter * (1 - Math.sin(t * 0.8) * 0.02));
+    if (shadowRef.current) shadowRef.current.scale.setScalar(enter * (1 - Math.sin(t * 0.7) * 0.02));
   });
 
   return (

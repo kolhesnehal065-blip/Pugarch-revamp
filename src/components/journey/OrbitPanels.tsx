@@ -10,7 +10,7 @@ import { projectTexture } from './textures';
 
 /** Screen-space ellipse height / width. Each panel's ellipse passes through its reference position. */
 const TILT = 0.62;
-const SPEED = 0.09; // radians per second
+const SPEED = 0.06; // radians per second
 
 export function OrbitPanels({ journey }: { journey: MutableRefObject<JourneyState> }) {
   const refs = useRef<(THREE.Group | null)[]>([]);
@@ -43,12 +43,13 @@ export function OrbitPanels({ journey }: { journey: MutableRefObject<JourneyStat
 }, []);
 
   useFrame(({ clock }, delta) => {
+    const dt = Math.min(delta, 0.05);
     const s = journey.current.s;
     // The orbit runs only while About is on screen, and resets while hidden.
-    if (s < 0.2) angle.current = 0;
-    else if (Math.abs(s - 1) < 0.03) angle.current += Math.min(delta, 0.05) * SPEED;
+    if (s < 0.12) angle.current = 0;
+    else if (Math.abs(s - 1) < 0.05) angle.current += dt * SPEED;
     const t = clock.elapsedTime;
-    const leave = smooth(1.05, 1.8, s);
+    const leave = smooth(1.06, 1.9, s);
 
     const portrait = journey.current.portrait;
     const tilt = portrait ? 1.08 : TILT;
@@ -56,19 +57,19 @@ export function OrbitPanels({ journey }: { journey: MutableRefObject<JourneyStat
     orbits.forEach((o, i) => {
       const g = refs.current[i];
       if (!g) return;
-      const enter = smooth(0.35 + i * 0.03, 1, s);
-      const theta = o.start + angle.current - (1 - enter) * 2.2;
-      const radius = (portrait ? 262 : o.radius) * (1 + (1 - enter) * 0.9 + leave * 1.4);
-      const depth = o.z + (Math.sin(theta) - Math.sin(o.start)) * 1.3;
+      const enter = smooth(0.18 + i * 0.035, 1, s);
+      const theta = o.start + angle.current - (1 - enter) * 0.9;
+      const radius = (portrait ? 262 : o.radius) * (1 + (1 - enter) * 0.42 + leave * 0.65);
+      const depth = o.z + (Math.sin(theta) - Math.sin(o.start)) * 1.1;
       const p = toWorld(
         ORBIT_CENTRE[0] + Math.cos(theta) * radius,
         ORBIT_CENTRE[1] + Math.sin(theta) * radius * tilt,
         Math.min(depth, CAMERA_D / 3),
       );
-      g.position.set(p[0], p[1] + Math.sin(t * 0.9 + i * 1.9) * 0.05, p[2] - (1 - enter) * 6 - leave * 7);
+      g.position.set(p[0], p[1] + Math.sin(t * 0.8 + i * 1.9) * 0.05, p[2] - (1 - enter) * 3.0 - leave * 3.2);
       // Turn slightly towards the camera relative to where it started.
-      g.rotation.y = (Math.cos(theta) - Math.cos(o.start)) * -0.22 + Math.sin(t * 0.5 + i) * 0.05;
-      g.rotation.z = Math.sin(t * 0.4 + i * 2.3) * 0.018;
+      g.rotation.y = (Math.cos(theta) - Math.cos(o.start)) * -0.22 + Math.sin(t * 0.45 + i) * 0.04;
+      g.rotation.z = Math.sin(t * 0.35 + i * 2.3) * 0.015;
       g.visible = enter > 0.001;
       g.scale.setScalar(portrait ? 1.2 : 1);
     });

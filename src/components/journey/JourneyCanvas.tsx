@@ -2,6 +2,7 @@
 
 import { useRef, type MutableRefObject } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 import { AboutWorld } from './AboutWorld';
 import { CAMERA_D } from './design';
 import { Cubes } from './Cubes';
@@ -29,6 +30,29 @@ function ReadyBeacon({ onReady }: { onReady?: () => void }) {
   return null;
 }
 
+/** Damps scroll state once per frame so camera, worlds, ribbons and cubes move in exact unison. */
+function SmoothSync({
+  source,
+  target,
+}: {
+  source: MutableRefObject<JourneyState>;
+  target: MutableRefObject<JourneyState>;
+}) {
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const src = source.current;
+    const dst = target.current;
+    dst.s = THREE.MathUtils.damp(dst.s, src.s, 4.0, dt);
+    dst.workScroll = THREE.MathUtils.damp(dst.workScroll, src.workScroll, 4.0, dt);
+    dst.portrait = src.portrait;
+    dst.tops = src.tops;
+    dst.pointerX = src.pointerX;
+    dst.pointerY = src.pointerY;
+  }, -1);
+
+  return null;
+}
+
 export default function JourneyCanvas({
   journey,
   active,
@@ -38,6 +62,8 @@ export default function JourneyCanvas({
   active: boolean;
   onStage?: (stage: 'rendering' | 'ready') => void;
 }) {
+  const smoothJourney = useRef<JourneyState>({ ...journey.current });
+
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
@@ -49,14 +75,15 @@ export default function JourneyCanvas({
       aria-hidden="true"
       onCreated={() => onStage?.('rendering')}
     >
+      <SmoothSync source={journey} target={smoothJourney} />
       <Lighting />
-      <CameraRig journey={journey} />
-      <HeroWorld journey={journey} />
-      <AboutWorld journey={journey} />
-      <FoundationWorld journey={journey} />
-      <WorkWorld journey={journey} />
-      <Ribbons journey={journey} />
-      <Cubes journey={journey} />
+      <CameraRig journey={smoothJourney} />
+      <HeroWorld journey={smoothJourney} />
+      <AboutWorld journey={smoothJourney} />
+      <FoundationWorld journey={smoothJourney} />
+      <WorkWorld journey={smoothJourney} />
+      <Ribbons journey={smoothJourney} />
+      <Cubes journey={smoothJourney} />
       <ReadyBeacon onReady={() => onStage?.('ready')} />
     </Canvas>
   );

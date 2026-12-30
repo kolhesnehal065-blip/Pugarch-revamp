@@ -229,6 +229,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
   // Keep the scroll track steady with svh on phones while letting the visible stage fill 100dvh
   // so no gap appears below the hero/scenes when the mobile address bar collapses.
   const unit = portrait ? 'svh' : 'vh';
+  const trackSpan = portrait ? 560 : 650;
   const stageBg = portrait
     ? 'radial-gradient(150% 90% at 50% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 253, 0.65) 38%, rgba(240, 232, 252, 0.28) 68%, rgba(226, 214, 250, 0) 100%), linear-gradient(180deg, #FBF8FE 0%, #F6F0FC 26%, #EEE5FA 58%, #E4D8F8 84%, #DDD0F6 100%)'
     : 'radial-gradient(ellipse 76% 66% at 50% 30%, #FFFFFF 0%, #F7F3F5 40%, #E5DAFF 78%, #D4C3FF 100%)';
@@ -237,7 +238,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
     <div
       ref={track}
       className={`${archivo.variable} relative`}
-      style={{ height: `calc(500${unit} - ${header}px)`, background: portrait ? '#E4D8F8' : undefined }}
+      style={{ height: `calc(${trackSpan}${unit} - ${header}px)`, background: portrait ? '#E4D8F8' : undefined }}
     >
       {/* Scroll target for the About navigation link: the point where scene 2 rests. */}
       <div
@@ -245,7 +246,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((500${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[1]})`,
+          top: `calc((${trackSpan}${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[1]})`,
           height: 1,
           scrollMarginTop: header,
         }}
@@ -256,7 +257,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: `calc((500${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[3]})`,
+          top: `calc((${trackSpan}${unit} - ${header}px - (100dvh - ${header}px)) * ${STOPS[3]})`,
           height: 1,
           scrollMarginTop: header,
         }}

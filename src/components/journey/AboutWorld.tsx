@@ -40,7 +40,7 @@ export function AboutWorld({ journey }: { journey: MutableRefObject<JourneyState
   const root = useRef<THREE.Group>(null);
   useFrame(() => {
     const s = journey.current.s;
-    if (root.current) root.current.visible = s > 0.15 && s < 1.85;
+    if (root.current) root.current.visible = s > 0.08 && s < 1.95;
   });
   return (
     <group ref={root} position={ZONES[1]}>
