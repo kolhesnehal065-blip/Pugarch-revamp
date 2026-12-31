@@ -7,6 +7,7 @@ import { smooth } from './design';
 import type { JourneyState } from './journey';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** Scroll progress (0..1) at which each composition is framed: Hero, About, Foundation, Our Work. */
 export const STOPS = [0, 1 / 3, 2 / 3, 1];
@@ -93,7 +94,14 @@ export function useJourneyTimeline(enabled: boolean, headerHeight: number, refs:
     };
 
     mm.add('(min-width: 768px)', () => buildTimeline(false));
-    mm.add('(max-width: 767px)', () => buildTimeline(true));
+    mm.add('(max-width: 767px)', () => {
+      const cleanup = buildTimeline(true);
+      const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+      return () => {
+        window.clearTimeout(refreshId);
+        cleanup();
+      };
+    });
     apply();
 
     return () => {

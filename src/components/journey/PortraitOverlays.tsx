@@ -35,7 +35,7 @@ export const PortraitHero = forwardRef<HTMLDivElement, Actions>(function Portrai
           <button type="button" onClick={onAbout} className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#E0506A] bg-white/80 px-5 py-2.5 text-[13px] font-semibold text-[#502870] cursor-pointer active:scale-[0.97]">About Us ▶</button>
         </div>
       </div>
-      <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] flex justify-center [@media(max-height:720px)]:hidden">
+      <p aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] flex justify-center [@media(max-height:720px)]:hidden">
         <span className="rounded-full bg-white/75 px-3.5 py-1 text-[12px] font-medium text-[#502870] shadow-sm backdrop-blur-sm">↓ Scroll to explore</span>
       </p>
     </Layer>

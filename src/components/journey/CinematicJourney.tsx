@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { JourneyLoadStage } from '../PageLoader';
 import dynamic from 'next/dynamic';
 import { Archivo } from 'next/font/google';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { clamp01, FOUNDATION_PANELS, FRAME_H, FRAME_W, HEADER_IN_REF, smooth } from './design';
 import type { JourneyState } from './journey';
 import { AboutCopy, FoundationCopy, HeroCopy, WorkCopy, type Actions } from './Overlays';
@@ -81,6 +82,9 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
     (stage: 'rendering' | 'ready') => {
       if (stage === 'ready') {
         signalReady();
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          requestAnimationFrame(() => ScrollTrigger.refresh());
+        }
       } else if (!readySent.current) {
         onLoadStage?.('rendering');
       }
@@ -268,6 +272,7 @@ export function CinematicJourney({ onLoadStage, ...actions }: CinematicJourneyPr
         className="sticky overflow-hidden"
         style={{
           top: header,
+          minHeight: portrait ? `calc(100svh - ${header}px)` : undefined,
           height: `calc(100dvh - ${header}px)`,
           background: stageBg,
         }}

@@ -396,7 +396,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111315] relative overflow-x-clip">
+    <div className="min-h-[100svh] md:min-h-screen flex flex-col bg-[#FFFFFF] text-[#111315] relative overflow-x-clip">
       <SmoothScrollController />
 
       <div

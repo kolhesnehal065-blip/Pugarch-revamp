@@ -57,7 +57,9 @@ function framePortrait(cam: THREE.PerspectiveCamera, size: { width: number; heig
   const view = (i: number) => {
     const f = PORTRAIT_FOCUS[i];
     const top = state.tops?.[i] ?? 0;
-    const scale = Math.min(size.width / f.w, Math.max(160, size.height - top) / f.h);
+    // Slightly pull back the camera on narrow mobile (<768px) Hero so the left code card never clips.
+    const focusW = i === 0 && size.width < 768 ? f.w * 1.18 : f.w;
+    const scale = Math.min(size.width / focusW, Math.max(160, size.height - top) / f.h);
     const world = toWorld(f.cx, f.cy);
     return {
       x: ZONES[i][0] + world[0],

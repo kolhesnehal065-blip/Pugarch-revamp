@@ -72,7 +72,20 @@ export default function JourneyCanvas({
       dpr={journey.current.portrait ? [1, 1.1] : [1, 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, near: 0.1, far: 90, position: [0, 0, CAMERA_D] }}
-      style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        zIndex: 0,
+        pointerEvents: 'none',
+        ...(journey.current.portrait
+          ? {
+              maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+            }
+          : undefined),
+      }}
       aria-hidden="true"
       onCreated={() => onStage?.('rendering')}
     >

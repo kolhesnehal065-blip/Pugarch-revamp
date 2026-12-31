@@ -106,6 +106,13 @@ body {
   overflow-x: clip;
 }
 
+@media (max-width: 767px) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: var(--color-bg-primary);
+  }
+}
+
 h1,
 h2,
 h3,
