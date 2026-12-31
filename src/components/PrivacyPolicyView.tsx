@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Activity,
   AlertTriangle,
@@ -51,11 +52,13 @@ const AT_A_GLANCE = [
 ] as const;
 
 const CARD =
-  'rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(80,40,112,0.13)] transition-all duration-200 hover:border-[#D4B8E4] hover:shadow-[0_22px_50px_-22px_rgba(80,40,112,0.2)] scroll-mt-32';
+  'rounded-[22px] bg-white border border-[#E6DAE9] p-6 sm:p-8 shadow-[0_14px_36px_-22px_rgba(80,40,112,0.2)] scroll-mt-32';
 
-const SOFT_PANEL = 'rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-5 space-y-2.5';
+const SOFT_PANEL =
+  'rounded-2xl bg-gradient-to-br from-[#FAF7FC] via-[#F7F2FA] to-[#F3EBF7] border border-[#E9DCEB] p-5 space-y-2.5';
 
-const SECTION_EYEBROW = 'font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#B81020]';
+const SECTION_EYEBROW =
+  'inline-flex items-center rounded-full bg-[#FDF3F5] border border-[#F3D8DE] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B81020]';
 
 function SectionHeader({
   num,
@@ -74,14 +77,14 @@ function SectionHeader({
     <div className="flex items-start justify-between gap-4 border-b border-[#F1E8F5] pb-5">
       <div className="space-y-1.5">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] font-mono text-[11px] font-bold text-white tabular-nums shadow-[0_6px_14px_-6px_rgba(80,40,112,0.5)]">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#E0506A] text-[11px] font-bold text-white tabular-nums shadow-[0_6px_14px_-6px_rgba(80,40,112,0.55)]">
             {num}
           </span>
           {eyebrow && <span className={SECTION_EYEBROW}>{eyebrow}</span>}
         </div>
         <h2
-          style={{ textWrap: 'balance' }}
-          className="font-display text-2xl sm:text-[1.7rem] font-bold tracking-[-0.02em] leading-tight text-[#111315]"
+          style={{ fontFamily: 'var(--font-jakarta), Georgia, serif', textWrap: 'balance' }}
+          className="text-2xl sm:text-[1.75rem] font-light tracking-[-0.02em] leading-tight text-[#1b0e28]"
         >
           {title}
         </h2>
@@ -92,7 +95,7 @@ function SectionHeader({
       {Icon && (
         <span
           aria-hidden="true"
-          className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F8F4FA] border border-[#EFE5F4] text-[#502870]"
+          className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#502870] to-[#E0506A] text-white shadow-[0_10px_20px_-8px_rgba(80,40,112,0.55)]"
         >
           <Icon className="w-5 h-5" />
         </span>
@@ -106,7 +109,7 @@ const DATA_CATEGORIES = [
     sub: '2.1',
     title: 'Personal Information',
     icon: Database,
-    accent: 'text-[#502870] bg-[#502870]/10',
+    accent: 'bg-gradient-to-br from-[#502870] to-[#7E2268] text-white shadow-[0_6px_14px_-6px_rgba(80,40,112,0.55)]',
     items: [
       { label: 'Contact Information', desc: 'Name, email address, phone number, postal address' },
       { label: 'Account Information', desc: 'Username, password (encrypted), profile details' },
@@ -118,7 +121,7 @@ const DATA_CATEGORIES = [
     sub: '2.2',
     title: 'Technical Information',
     icon: Cpu,
-    accent: 'text-[#B81020] bg-[#B81020]/10',
+    accent: 'bg-gradient-to-br from-[#B81020] to-[#E0506A] text-white shadow-[0_6px_14px_-6px_rgba(184,16,32,0.55)]',
     items: [
       { desc: 'IP address, browser type, and version' },
       { desc: 'Device information and operating system' },
@@ -131,7 +134,7 @@ const DATA_CATEGORIES = [
     sub: '2.3',
     title: 'Service Usage Data',
     icon: Activity,
-    accent: 'text-[#502870] bg-[#502870]/10',
+    accent: 'bg-gradient-to-br from-[#502870] to-[#7E2268] text-white shadow-[0_6px_14px_-6px_rgba(80,40,112,0.55)]',
     items: [
       { desc: 'API usage logs and transaction records' },
       { desc: 'Service performance metrics' },
@@ -242,6 +245,7 @@ const RETENTION_SCHEDULE = [
 
 export function PrivacyPolicyView() {
   const [activeId, setActiveId] = useState<string>(TOC_ITEMS[0].id);
+  const reduced = useReducedMotion();
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const activeIndex = Math.max(
@@ -293,8 +297,8 @@ export function PrivacyPolicyView() {
 
   return (
     <div className="animate-fade-slide-up">
-      {/* Sticky Horizontal Tabs Bar (Single Row, No Numbering) */}
-      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-white/90 backdrop-blur-xl border-b border-[#E9DCEB] shadow-[0_10px_30px_-22px_rgba(80,40,112,0.28)]">
+      {/* Sticky Horizontal Tabs Bar */}
+      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-gradient-to-r from-[#1f0d30]/95 via-[#3d1b5c]/95 to-[#2b1240]/95 backdrop-blur-xl border-y border-white/10 shadow-[0_14px_32px_-18px_rgba(31,13,48,0.65)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Privacy policy sections"
@@ -313,13 +317,20 @@ export function PrivacyPolicyView() {
                     type="button"
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => jumpTo(item.id)}
-                    className={`inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B81020]/50 ${
+                    className={`relative inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0506A]/60 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#502870] to-[#B81020] text-white shadow-[0_8px_20px_-8px_rgba(80,40,112,0.55)]'
-                        : 'text-[#3F434D] bg-[#F8F4FA]/90 border border-[#E9DCEB]/80 hover:border-[#C9A8DF] hover:text-[#111315] hover:bg-white'
+                        ? 'text-white'
+                        : 'text-[#E9DCEB]/85 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="privacy-toc-pill"
+                        transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#B81020] to-[#E0506A] shadow-[0_6px_18px_-6px_rgba(224,80,106,0.65)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
                   </button>
                 );
               })}
@@ -327,9 +338,9 @@ export function PrivacyPolicyView() {
           </nav>
         </div>
         {/* Subtle reading progress indicator synced to active section */}
-        <div className="h-[2px] w-full bg-[#F1E8F5]" aria-hidden="true">
+        <div className="h-[2px] w-full bg-white/10" aria-hidden="true">
           <div
-            className="h-full origin-left bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A] transition-transform duration-300 ease-out"
+            className="h-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#FF7B93] transition-transform duration-300 ease-out"
             style={{ transform: `scaleX(${(progressPct / 100).toFixed(3)})` }}
           />
         </div>
@@ -341,13 +352,13 @@ export function PrivacyPolicyView() {
         <article id="privacy-sec-01" className="rounded-3xl bg-white/95 border border-[#E9DCEB] overflow-hidden shadow-[0_16px_44px_-22px_rgba(80,40,112,0.16)] scroll-mt-32">
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#502870]">
+              <span className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#502870]">
                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] text-[11px] font-bold text-white tabular-nums">
                   01
                 </span>
                 Introduction
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B81020]/15 bg-[#FDF2F3] px-3.5 py-1.5 font-mono text-xs font-semibold text-[#B81020] tabular-nums">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B81020]/15 bg-[#FDF2F3] px-3.5 py-1.5 text-xs font-semibold text-[#B81020] tabular-nums">
                 <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                 Last Updated: February 5, 2026
               </span>
@@ -389,10 +400,10 @@ export function PrivacyPolicyView() {
           </div>
 
           {/* Horizontal Gradient Compliance Strip */}
-          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 bg-gradient-to-r from-[#4a2668] via-[#6e3a94] to-[#b82848] text-white divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 bg-gradient-to-r from-[#1f0d30] via-[#462066] to-[#7d183b] text-white divide-y sm:divide-y-0 sm:divide-x divide-white/15">
             {AT_A_GLANCE.map((item) => (
               <div key={item.label} className="px-5 py-4 flex flex-col gap-0.5">
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F3EAF5]/85">
+                <dt className="text-[10.5px] uppercase tracking-[0.14em] text-[#F3EAF5]/85">
                   {item.label}
                 </dt>
                 <dd className="text-sm font-semibold tabular-nums">{item.value}</dd>
@@ -424,7 +435,7 @@ export function PrivacyPolicyView() {
                         <Icon className="w-4.5 h-4.5" />
                       </span>
                       <div>
-                        <div className="font-mono text-[11px] font-semibold text-[#6B707D] tabular-nums">
+                        <div className="text-[11px] font-semibold text-[#6B707D] tabular-nums">
                           {cat.sub}
                         </div>
                         <h3 className="font-display text-sm sm:text-base font-bold text-[#111315] leading-snug">
@@ -463,10 +474,10 @@ export function PrivacyPolicyView() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-white/15 pb-6">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 border border-white/25 font-mono text-[11px] font-bold text-white tabular-nums">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 border border-white/25 text-[11px] font-bold text-white tabular-nums">
                   03
                 </span>
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F5A3B5]">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F5A3B5]">
                   Messaging Privacy
                 </span>
               </div>
@@ -482,7 +493,7 @@ export function PrivacyPolicyView() {
             <div className="rounded-2xl border border-emerald-300/30 bg-emerald-950/50 px-4 py-3.5 max-w-md flex items-start gap-3">
               <Lock className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />
               <div className="space-y-0.5">
-                <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-300">
                   Data Protection Commitment
                 </div>
                 <p className="text-xs leading-relaxed text-emerald-50">
@@ -502,7 +513,7 @@ export function PrivacyPolicyView() {
                   <div className="flex items-center gap-2">
                     <MessageSquare className="w-4 h-4 text-[#B81020] shrink-0" aria-hidden="true" />
                     <h3 className="font-display text-sm sm:text-base font-bold text-[#111315]">
-                      <span className="font-mono text-xs text-[#502870] mr-1.5 tabular-nums">
+                      <span className="text-xs text-[#502870] mr-1.5 tabular-nums">
                         {card.sub}
                       </span>
                       {card.title}
@@ -550,7 +561,7 @@ export function PrivacyPolicyView() {
               {USAGE_PURPOSES.map((item) => (
                 <li
                   key={item.title}
-                  className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 space-y-1"
+                  className="rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] p-4 space-y-1"
                 >
                   <div className="text-sm font-semibold text-[#111315]">{item.title}</div>
                   <p className="text-xs leading-relaxed text-[#4A4E5A]">{item.desc}</p>
@@ -570,7 +581,7 @@ export function PrivacyPolicyView() {
             <SectionHeader num="05" title="Data Sharing and Disclosure" icon={Share2} />
             <div className={SOFT_PANEL}>
               <h3 className="font-display text-sm font-bold text-[#111315]">
-                <span className="font-mono text-xs text-[#502870] mr-1.5 tabular-nums">5.1</span>
+                <span className="text-xs text-[#502870] mr-1.5 tabular-nums">5.1</span>
                 Third-Party Service Providers
               </h3>
               <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">
@@ -595,9 +606,9 @@ export function PrivacyPolicyView() {
               </ul>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto">
-              <div className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 space-y-1.5">
+              <div className="rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] p-4 space-y-1.5">
                 <h3 className="font-display text-sm font-bold text-[#111315]">
-                  <span className="font-mono text-xs text-[#502870] mr-1.5 tabular-nums">5.2</span>
+                  <span className="text-xs text-[#502870] mr-1.5 tabular-nums">5.2</span>
                   Legal Requirements
                 </h3>
                 <p className="text-xs leading-relaxed text-[#4A4E5A]">
@@ -605,9 +616,9 @@ export function PrivacyPolicyView() {
                   protect rights, property, or safety.
                 </p>
               </div>
-              <div className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 space-y-1.5">
+              <div className="rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] p-4 space-y-1.5">
                 <h3 className="font-display text-sm font-bold text-[#111315]">
-                  <span className="font-mono text-xs text-[#502870] mr-1.5 tabular-nums">5.3</span>
+                  <span className="text-xs text-[#502870] mr-1.5 tabular-nums">5.3</span>
                   Business Transfers
                 </h3>
                 <p className="text-xs leading-relaxed text-[#4A4E5A]">
@@ -627,7 +638,7 @@ export function PrivacyPolicyView() {
               {SECURITY_CONTROLS.map((ctrl) => (
                 <li
                   key={ctrl.title}
-                  className="flex items-start gap-3 rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]"
+                  className="flex items-start gap-3 rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-4 py-3 text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]"
                 >
                   <CheckCircle2
                     className="w-4 h-4 text-[#502870] shrink-0 mt-0.5"
@@ -651,7 +662,7 @@ export function PrivacyPolicyView() {
               {USER_RIGHTS.map((right) => (
                 <div
                   key={right.title}
-                  className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 space-y-1"
+                  className="rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] p-4 space-y-1"
                 >
                   <div className="text-sm font-semibold text-[#502870]">{right.title}</div>
                   <p className="text-xs leading-relaxed text-[#4A4E5A]">{right.desc}</p>
@@ -678,12 +689,12 @@ export function PrivacyPolicyView() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           <article id="privacy-sec-08" className={`${CARD} flex flex-col space-y-4 !p-6`}>
             <div className="flex items-center justify-between">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] font-mono text-[11px] font-bold text-white tabular-nums">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] text-[11px] font-bold text-white tabular-nums">
                 08
               </span>
-              <Cookie className="w-4.5 h-4.5 text-[#B81020]" aria-hidden="true" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#502870] to-[#E0506A] text-white shadow-[0_8px_16px_-6px_rgba(80,40,112,0.5)]"><Cookie className="w-4 h-4" aria-hidden="true" /></span>
             </div>
-            <h2 className="font-display text-lg font-bold text-[#111315]">
+            <h2 style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }} className="text-xl font-light tracking-[-0.02em] text-[#1b0e28]">
               Cookies &amp; Tracking
             </h2>
             <div className="space-y-2 text-xs sm:text-[13px] leading-relaxed text-[#3F434D]">
@@ -694,7 +705,7 @@ export function PrivacyPolicyView() {
               ].map((cookie) => (
                 <div
                   key={cookie.title}
-                  className="rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-3.5 py-2.5"
+                  className="rounded-xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-3.5 py-2.5"
                 >
                   <strong className="text-[#111315]">{cookie.title}:</strong> {cookie.desc}
                 </div>
@@ -707,21 +718,21 @@ export function PrivacyPolicyView() {
 
           <article id="privacy-sec-09" className={`${CARD} flex flex-col space-y-4 !p-6`}>
             <div className="flex items-center justify-between">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] font-mono text-[11px] font-bold text-white tabular-nums">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] text-[11px] font-bold text-white tabular-nums">
                 09
               </span>
-              <Clock className="w-4.5 h-4.5 text-[#502870]" aria-hidden="true" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#502870] to-[#E0506A] text-white shadow-[0_8px_16px_-6px_rgba(80,40,112,0.5)]"><Clock className="w-4 h-4" aria-hidden="true" /></span>
             </div>
-            <h2 className="font-display text-lg font-bold text-[#111315]">Data Retention</h2>
+            <h2 style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }} className="text-xl font-light tracking-[-0.02em] text-[#1b0e28]">Data Retention</h2>
             <div className="space-y-2">
               {RETENTION_SCHEDULE.map((row) => (
                 <div
                   key={row.label}
-                  className="rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-3.5 py-2.5 space-y-0.5"
+                  className="rounded-xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-3.5 py-2.5 space-y-0.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-[#111315]">{row.label}</span>
-                    <span className="rounded-full bg-white border border-[#E9DCEB] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#502870] tabular-nums shrink-0">
+                    <span className="rounded-full bg-white border border-[#E9DCEB] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#502870] tabular-nums shrink-0">
                       {row.period}
                     </span>
                   </div>
@@ -738,12 +749,12 @@ export function PrivacyPolicyView() {
 
           <article id="privacy-sec-10" className={`${CARD} flex flex-col space-y-4 !p-6`}>
             <div className="flex items-center justify-between">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] font-mono text-[11px] font-bold text-white tabular-nums">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#502870] to-[#B81020] text-[11px] font-bold text-white tabular-nums">
                 10
               </span>
-              <Users className="w-4.5 h-4.5 text-[#B81020]" aria-hidden="true" />
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#502870] to-[#E0506A] text-white shadow-[0_8px_16px_-6px_rgba(80,40,112,0.5)]"><Users className="w-4 h-4" aria-hidden="true" /></span>
             </div>
-            <h2 className="font-display text-lg font-bold text-[#111315]">
+            <h2 style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }} className="text-xl font-light tracking-[-0.02em] text-[#1b0e28]">
               Children&apos;s Privacy
             </h2>
             <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#3F434D]">
@@ -751,9 +762,9 @@ export function PrivacyPolicyView() {
               personal data from children. If informed of data submitted without parental consent,
               we will promptly delete it.
             </p>
-            <div className="mt-auto rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 flex items-center justify-between gap-3">
+            <div className="mt-auto rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] p-4 flex items-center justify-between gap-3">
               <div>
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#502870]">
+                <div className="text-[10.5px] uppercase tracking-[0.14em] text-[#502870]">
                   Age Policy
                 </div>
                 <div className="font-display text-2xl font-bold text-[#111315] tabular-nums">
@@ -786,7 +797,7 @@ export function PrivacyPolicyView() {
               ].map((law) => (
                 <li
                   key={law}
-                  className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3"
+                  className="flex items-start gap-2.5 rounded-xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-4 py-3"
                 >
                   <CheckCircle2
                     className="w-4 h-4 text-[#B81020] shrink-0 mt-0.5"
@@ -813,7 +824,7 @@ export function PrivacyPolicyView() {
               ].map((notice) => (
                 <li
                   key={notice}
-                  className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3"
+                  className="flex items-start gap-2.5 rounded-xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-4 py-3"
                 >
                   <CheckCircle2
                     className="w-4 h-4 text-[#502870] shrink-0 mt-0.5"
@@ -833,14 +844,14 @@ export function PrivacyPolicyView() {
         {/* 13. Contact Us (Single authoritative address/contact card) */}
         <article
           id="privacy-sec-13"
-          className="rounded-3xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-7 sm:p-10 text-white shadow-[0_24px_56px_-22px_rgba(80,40,112,0.45)] grid grid-cols-1 md:grid-cols-12 gap-7 items-center scroll-mt-32"
+          className="rounded-3xl bg-gradient-to-br from-[#1f0d30] via-[#462066] to-[#7d183b] p-7 sm:p-10 text-white shadow-[0_24px_56px_-22px_rgba(80,40,112,0.45)] grid grid-cols-1 md:grid-cols-12 gap-7 items-center scroll-mt-32"
         >
           <div className="md:col-span-6 space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 border border-white/25 font-mono text-[11px] font-bold text-white tabular-nums">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/15 border border-white/25 text-[11px] font-bold text-white tabular-nums">
                 13
               </span>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#F3EAF5]">
+              <span className="text-xs uppercase tracking-[0.18em] text-[#F3EAF5]">
                 Privacy Desk
               </span>
             </div>
@@ -878,7 +889,7 @@ export function PrivacyPolicyView() {
               </a>
               <a
                 href="tel:+918180006916"
-                className="inline-flex items-center gap-2 font-mono font-semibold text-[#111315] hover:text-[#B81020] tabular-nums"
+                className="inline-flex items-center gap-2 font-semibold text-[#111315] hover:text-[#B81020] tabular-nums"
               >
                 <Phone className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
                 <span>+91 8180006916</span>
