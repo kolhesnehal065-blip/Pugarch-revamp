@@ -97,10 +97,24 @@ export function SmoothScrollController() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    let scrollLockCount = 0;
+    const onScrollLock = () => {
+      scrollLockCount += 1;
+      lenis.stop();
+    };
+    const onScrollUnlock = () => {
+      scrollLockCount = Math.max(0, scrollLockCount - 1);
+      if (scrollLockCount === 0) {
+        lenis.start();
+      }
+    };
+
     const onScrollTop = () => {
       lenis.stop();
       lenis.scrollTo(0, { immediate: true, force: true });
-      lenis.start();
+      if (scrollLockCount === 0) {
+        lenis.start();
+      }
     };
     const onScrollToSection = (event: Event) => {
       const customEvent = event as CustomEvent<{
@@ -127,6 +141,8 @@ export function SmoothScrollController() {
       lenis.resize();
       lenis.scrollTo(customEvent.detail.top, { force: true, duration: 0.9 });
     };
+    window.addEventListener('pugarch:scroll-lock', onScrollLock);
+    window.addEventListener('pugarch:scroll-unlock', onScrollUnlock);
     window.addEventListener('pugarch:scroll-top', onScrollTop);
     window.addEventListener('pugarch:scroll-to-section', onScrollToSection);
     window.addEventListener('pugarch:scroll-to-y', onScrollToY);
@@ -139,6 +155,8 @@ export function SmoothScrollController() {
     reducedMotion.addEventListener('change', onReducedChange);
 
     return () => {
+      window.removeEventListener('pugarch:scroll-lock', onScrollLock);
+      window.removeEventListener('pugarch:scroll-unlock', onScrollUnlock);
       window.removeEventListener('pugarch:scroll-top', onScrollTop);
       window.removeEventListener('pugarch:scroll-to-section', onScrollToSection);
       window.removeEventListener('pugarch:scroll-to-y', onScrollToY);

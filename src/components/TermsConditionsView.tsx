@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -136,9 +137,10 @@ const MISC_PROVISIONS = [
 ] as const;
 
 const CARD =
-  'rounded-3xl bg-white/95 border border-[#E9DCEB] p-6 sm:p-8 shadow-[0_14px_40px_-20px_rgba(80,40,112,0.13)] transition-all duration-200 hover:border-[#D4B8E4] hover:shadow-[0_22px_50px_-22px_rgba(80,40,112,0.2)] scroll-mt-32';
+  'rounded-[22px] bg-white border border-[#E6DAE9] p-6 sm:p-8 shadow-[0_14px_36px_-22px_rgba(80,40,112,0.2)] scroll-mt-32';
 
-const SOFT_BOX = 'rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-5';
+const SOFT_BOX =
+  'rounded-2xl bg-gradient-to-br from-[#FAF7FC] via-[#F7F2FA] to-[#F3EBF7] border border-[#E9DCEB] p-5';
 
 function SectionHeader({
   eyebrow,
@@ -153,18 +155,20 @@ function SectionHeader({
 }) {
   return (
     <div className="flex items-start justify-between gap-4 border-b border-[#F1E8F5] pb-5">
-      <div className="space-y-1">
-        <p className={`text-xs font-semibold tracking-[0.06em] ${accent}`}>{eyebrow}</p>
+      <div className="space-y-2">
+        <span className={`inline-flex items-center rounded-full bg-[#F7F1FA] border border-[#E9DCEB] px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${accent}`}>
+          {eyebrow}
+        </span>
         <h2
-          style={{ textWrap: 'balance' }}
-          className="font-display text-2xl sm:text-[1.65rem] font-bold tracking-[-0.02em] leading-tight text-[#111315]"
+          style={{ fontFamily: 'var(--font-jakarta), Georgia, serif', textWrap: 'balance' }}
+          className="text-2xl sm:text-[1.75rem] font-light tracking-[-0.02em] leading-tight text-[#1b0e28]"
         >
           {title}
         </h2>
       </div>
       <span
         aria-hidden="true"
-        className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F8F4FA] border border-[#EFE5F4] text-[#502870]"
+        className="hidden sm:inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#502870] to-[#E0506A] text-white shadow-[0_10px_20px_-8px_rgba(80,40,112,0.55)]"
       >
         <Icon className="w-5 h-5" />
       </span>
@@ -178,6 +182,7 @@ interface TermsConditionsViewProps {
 
 export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
   const [activeId, setActiveId] = useState<string>(NAV_TABS[0].id);
+  const reduced = useReducedMotion();
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const activeIdx = Math.max(
@@ -231,7 +236,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
   return (
     <div className="animate-fade-slide-up">
       {/* Sticky Single-Row Rounded Pill Tabs */}
-      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-white/90 backdrop-blur-xl border-b border-[#E9DCEB] shadow-[0_10px_30px_-22px_rgba(80,40,112,0.22)]">
+      <div className="sticky top-[64px] sm:top-[72px] z-20 -mt-10 sm:-mt-12 mb-8 sm:mb-10 bg-gradient-to-r from-[#1f0d30]/95 via-[#3d1b5c]/95 to-[#2b1240]/95 backdrop-blur-xl border-y border-white/10 shadow-[0_14px_32px_-18px_rgba(31,13,48,0.65)]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Terms and conditions sections"
@@ -250,22 +255,29 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                     type="button"
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => jumpTo(tab.id)}
-                    className={`inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-all duration-200 cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B81020]/50 ${
+                    className={`relative inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0506A]/60 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#502870] to-[#B81020] text-white shadow-[0_8px_18px_-8px_rgba(80,40,112,0.5)]'
-                        : 'text-[#3F434D] bg-[#F8F4FA]/90 border border-[#E9DCEB]/80 hover:border-[#C9A8DF] hover:text-[#111315] hover:bg-white'
+                        ? 'text-white'
+                        : 'text-[#E9DCEB]/85 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    {tab.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="terms-toc-pill"
+                        transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-gradient-to-r from-[#B81020] to-[#E0506A] shadow-[0_6px_18px_-6px_rgba(224,80,106,0.65)]"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
           </nav>
         </div>
-        <div className="h-[2px] w-full bg-[#F1E8F5]" aria-hidden="true">
+        <div className="h-[2px] w-full bg-white/10" aria-hidden="true">
           <div
-            className="h-full origin-left bg-gradient-to-r from-[#502870] via-[#B81020] to-[#E0506A] transition-transform duration-300 ease-out"
+            className="h-full origin-left bg-gradient-to-r from-[#A574C8] via-[#E0506A] to-[#FF7B93] transition-transform duration-300 ease-out"
             style={{ transform: `scaleX(${(progressPct / 100).toFixed(3)})` }}
           />
         </div>
@@ -323,7 +335,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
               </button>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-6 sm:p-7 text-white shadow-[0_18px_40px_-18px_rgba(80,40,112,0.4)] space-y-5">
+            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#1f0d30] via-[#462066] to-[#7d183b] p-6 sm:p-7 text-white shadow-[0_18px_40px_-18px_rgba(80,40,112,0.4)] space-y-5">
               <div className="flex items-center justify-between border-b border-white/20 pb-3.5">
                 <span className="text-xs font-semibold tracking-[0.06em] text-[#F3EAF5]">
                   Legal Framework
@@ -383,7 +395,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
                 {SERVICES_LIST.map((svc) => (
                   <li
                     key={svc}
-                    className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3"
+                    className="flex items-start gap-2.5 rounded-xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-4 py-3"
                   >
                     <Check className="w-4 h-4 text-[#502870] mt-0.5 shrink-0" aria-hidden="true" />
                     <span>{svc}</span>
@@ -416,7 +428,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
             title="Third-Party Platform Disclaimer"
             icon={Layers}
           />
-          <div className="rounded-2xl bg-gradient-to-r from-[#4a2668] to-[#7a2a6b] text-white px-5 py-4 text-xs sm:text-sm leading-relaxed">
+          <div className="rounded-2xl bg-gradient-to-r from-[#1f0d30] via-[#462066] to-[#7d183b] text-white px-5 py-4 text-xs sm:text-sm leading-relaxed">
             Our platform facilitates communication using third-party messaging platforms and does not
             control their policies or availability.
           </div>
@@ -594,7 +606,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
             <SectionHeader eyebrow="Subscriptions" title="Payment and Billing" icon={CreditCard} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
               {BILLING_TERMS.map((b) => (
-                <div key={b.label} className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] p-4 space-y-1">
+                <div key={b.label} className="rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] p-4 space-y-1">
                   <div className="text-sm font-semibold text-[#111315]">{b.label}</div>
                   <p className="text-xs sm:text-[13px] leading-relaxed text-[#4A4E5A]">{b.desc}</p>
                 </div>
@@ -680,7 +692,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
               {INDEMNITY_POINTS.map((pt) => (
                 <li
                   key={pt}
-                  className="flex items-start gap-2.5 rounded-xl bg-[#F8F4FA] border border-[#F0E6F5] px-4 py-3"
+                  className="flex items-start gap-2.5 rounded-xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-4 py-3"
                 >
                   <span
                     className="mt-2 h-1.5 w-1.5 rounded-full bg-[#502870] shrink-0"
@@ -841,7 +853,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
             ].map((channel) => (
               <div
                 key={channel}
-                className="rounded-2xl bg-[#F8F4FA] border border-[#F0E6F5] px-5 py-4 text-sm font-medium text-[#111315] flex items-center gap-2.5"
+                className="rounded-2xl bg-gradient-to-br from-[#FAF7FC] to-[#F3EBF7] border border-[#E9DCEB] px-5 py-4 text-sm font-medium text-[#111315] flex items-center gap-2.5"
               >
                 <Check className="w-4 h-4 text-[#502870] shrink-0" aria-hidden="true" />
                 <span>{channel}</span>
@@ -857,7 +869,7 @@ export function TermsConditionsView({ onNavigate }: TermsConditionsViewProps) {
         {/* 16. Contact Information */}
         <article
           id="tc-contact"
-          className="rounded-3xl bg-gradient-to-br from-[#4a2668] via-[#6e3a94] to-[#b82848] p-7 sm:p-10 text-white shadow-[0_24px_56px_-22px_rgba(80,40,112,0.45)] grid grid-cols-1 md:grid-cols-12 gap-7 items-center scroll-mt-32"
+          className="rounded-3xl bg-gradient-to-br from-[#1f0d30] via-[#462066] to-[#7d183b] p-7 sm:p-10 text-white shadow-[0_24px_56px_-22px_rgba(80,40,112,0.45)] grid grid-cols-1 md:grid-cols-12 gap-7 items-center scroll-mt-32"
         >
           <div className="md:col-span-6 space-y-3">
             <span className="text-xs font-semibold tracking-[0.06em] text-[#F3EAF5]">
