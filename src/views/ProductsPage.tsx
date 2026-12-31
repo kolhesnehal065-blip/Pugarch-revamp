@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Globe, Monitor, Smartphone, X } from 'lucide-react';
 import { RouteKey } from '../data/pugarchData';
+import { useMobileCenterFocus } from '../components/motion/useMobileCenterFocus';
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -235,6 +236,9 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
   const [selectedProduct, setSelectedProduct] = useState<ProductCardItem | null>(null);
   const reduced = useReducedMotion();
+  const productsGridRef = useRef<HTMLDivElement>(null);
+
+  useMobileCenterFocus(productsGridRef, '[data-product-card]');
 
   useEffect(() => {
     if (!selectedProduct) return;
@@ -242,11 +246,27 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
       if (e.key === 'Escape') setSelectedProduct(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    const prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
+
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    body.style.overscrollBehavior = 'none';
+    window.dispatchEvent(new Event('pugarch:scroll-lock'));
+
     return () => {
       window.removeEventListener('keydown', onKeyDown);
-      document.documentElement.style.overflow = prevOverflow;
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+      window.dispatchEvent(new Event('pugarch:scroll-unlock'));
     };
   }, [selectedProduct]);
 
@@ -254,6 +274,13 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
     activeCategory === 'All'
       ? PRODUCT_CARDS
       : PRODUCT_CARDS.filter((item) => item.category === activeCategory);
+
+  const modalHighlights = selectedProduct
+    ? (selectedProduct.benefits && selectedProduct.benefits.length > 0
+        ? selectedProduct.benefits
+        : selectedProduct.bullets
+      ).slice(0, 4)
+    : [];
 
   return (
     <main className="relative z-10 pb-12 sm:pb-16 lg:pb-20 font-sans overflow-x-clip bg-gradient-to-b from-[#FFFFFF] via-[#F7F3F5] to-[#E9DCEB]/45">
@@ -284,7 +311,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
           transition={{ duration: 0.6, ease: EASE_OUT }}
           className="relative z-10 text-center px-4 sm:px-6 py-10 lg:py-14"
         >
-          <p className="text-xs font-mono font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#E9DCEB] mb-2.5 lg:mb-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] sm:tracking-[0.3em] text-[#E9DCEB] mb-2.5 lg:mb-3">
             Company Product Suite
           </p>
           <h1
@@ -344,11 +371,16 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
 
       {/* 3-Column Visual Product Grid */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-16">
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
+        <motion.div
+          ref={productsGridRef}
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7"
+        >
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((item, i) => (
               <motion.article
                 key={item.id}
+                data-product-card
                 layout
                 initial={reduced ? undefined : { opacity: 0, y: 20, scale: 0.97 }}
                 animate={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
@@ -356,131 +388,204 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                 whileTap={reduced ? undefined : { scale: 0.985 }}
                 transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.24), ease: EASE_OUT }}
                 onClick={() => setSelectedProduct(item)}
-                className="group relative h-[300px] sm:h-[330px] lg:h-[360px] rounded-2xl overflow-hidden bg-[#1b0e28] border border-[#E9DCEB]/30 shadow-[0_18px_45px_-15px_rgba(80,40,112,0.28)] cursor-pointer"
+                className="group relative h-[310px] sm:h-[340px] lg:h-[365px] rounded-[22px] overflow-hidden bg-[#1b0e28] border border-white/15 shadow-[0_16px_40px_-16px_rgba(27,14,40,0.34)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#E0506A]/55 hover:shadow-[0_24px_54px_-16px_rgba(80,40,112,0.45),0_10px_24px_-8px_rgba(184,16,32,0.28)] data-[mobile-focus=true]:-translate-y-1.5 data-[mobile-focus=true]:border-[#E0506A]/55 data-[mobile-focus=true]:shadow-[0_24px_54px_-16px_rgba(80,40,112,0.45),0_10px_24px_-8px_rgba(184,16,32,0.28)] cursor-pointer"
               >
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 opacity-90"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-data-[mobile-focus=true]:scale-105 opacity-90"
                   loading="lazy"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#1f0d30]/95 via-[#2e1244]/55 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#160824]/95 via-[#2b1042]/55 to-[#160824]/15 transition-opacity duration-500"
+                  aria-hidden="true"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#160824]/98 via-[#26103b]/78 to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100 group-data-[mobile-focus=true]:opacity-100"
                   aria-hidden="true"
                 />
 
-                <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-end">
-                  <span className="text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#E0506A] mb-1.5">
-                    {item.eyebrow}
+                {/* Top Category Pill & Explore Arrow */}
+                <div className="relative z-10 flex items-center justify-between gap-2 px-5 pt-5 sm:px-6 sm:pt-6">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1b0e28]/55 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#F3EAF5] backdrop-blur-md">
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#E0506A]" />
+                    <span>{item.category}</span>
                   </span>
-                  <h2
-                    style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                    className="text-2xl font-light text-white tracking-tight leading-snug"
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/90 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-transparent group-hover:bg-gradient-to-br group-hover:from-[#B81020] group-hover:to-[#E0506A] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_18px_-4px_rgba(184,16,32,0.55)] group-data-[mobile-focus=true]:border-transparent group-data-[mobile-focus=true]:bg-gradient-to-br group-data-[mobile-focus=true]:from-[#B81020] group-data-[mobile-focus=true]:to-[#E0506A] group-data-[mobile-focus=true]:text-white group-data-[mobile-focus=true]:translate-x-0.5 group-data-[mobile-focus=true]:-translate-y-0.5"
                   >
-                    {item.title}
-                  </h2>
-                  <p className="text-xs text-[#E9DCEB]/90 mt-1.5 line-clamp-2">
-                    {item.tagline}
-                  </p>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </div>
 
-                  <ul className="mt-3 pt-3 border-t border-white/15 space-y-1 text-xs text-[#E9DCEB]/90 hidden sm:group-hover:block">
-                    {item.bullets.map((b) => (
-                      <li key={b} className="truncate">
-                        • {b}
-                      </li>
-                    ))}
-                  </ul>
+                {/* Bottom Animated Text Stack */}
+                <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 flex flex-col justify-end">
+                  <div className="transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-data-[mobile-focus=true]:-translate-y-0.5">
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E0506A] tabular-nums mb-1.5">
+                      {item.eyebrow}
+                    </span>
+                    <h2
+                      style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                      className="text-xl sm:text-2xl font-light text-white tracking-[-0.02em] leading-snug"
+                    >
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-[#E9DCEB]/90 mt-1.5 line-clamp-2 leading-relaxed">
+                      {item.tagline}
+                    </p>
+                  </div>
+
+                  {/* Smooth CSS Grid expand + slide/fade reveal on hover & mobile focus */}
+                  <div className="grid grid-rows-[0fr] opacity-0 translate-y-2 transition-[grid-template-rows,opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:translate-y-0 group-data-[mobile-focus=true]:grid-rows-[1fr] group-data-[mobile-focus=true]:opacity-100 group-data-[mobile-focus=true]:translate-y-0">
+                    <div className="overflow-hidden">
+                      <ul className="mt-3 pt-3 border-t border-white/15 space-y-1.5 text-xs text-[#E9DCEB]/90">
+                        {item.bullets.map((b) => (
+                          <li key={b} className="flex items-center gap-2 truncate">
+                            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#E0506A] shrink-0" />
+                            <span className="truncate">{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </div>
               </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>
       </section>
-      {/* Product Information Modal (portaled to body so transforms never offset fixed centering) */}
+
+      {/* Product Detail Modal — Services-style 12-column split card portaled to body */}
       {selectedProduct && typeof document !== 'undefined' && createPortal(
         <div
           data-lenis-prevent
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 sm:p-6 bg-[#1b0e28]/75 backdrop-blur-sm overscroll-contain"
           onClick={() => setSelectedProduct(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={selectedProduct.title}
+          aria-labelledby="product-modal-title"
+          className="fixed inset-0 z-[80] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overscroll-contain touch-none font-sans animate-fade-slide-up"
         >
           <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-[#1b0e28] border border-[#E0506A]/30 shadow-[0_32px_90px_-15px_rgba(27,14,40,0.85)] text-white animate-fade-slide-up"
+            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y rounded-3xl bg-white border border-slate-200 shadow-2xl grid grid-cols-1 md:grid-cols-12"
           >
-            {/* Modal Header Image */}
-            <div className="relative h-52 sm:h-60 w-full overflow-hidden">
-              <img
-                src={selectedProduct.image}
-                alt={selectedProduct.title}
-                className="w-full h-full object-cover opacity-80"
-              />
+            <button
+              type="button"
+              onClick={() => setSelectedProduct(null)}
+              aria-label="Close product details"
+              className="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-slate-100 border border-slate-200 shadow-sm text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            {/* Left Visual Preview & Dim-by-Default Highlight Tiles */}
+            <div className="md:col-span-5 bg-gradient-to-br from-[#140A24] via-[#261147] to-[#3F1A57] p-6 sm:p-7 text-white flex flex-col justify-between relative overflow-hidden">
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#1b0e28] via-[#1b0e28]/50 to-transparent"
+                className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#B81020]/40 blur-2xl pointer-events-none"
                 aria-hidden="true"
               />
-              <button
-                type="button"
-                onClick={() => setSelectedProduct(null)}
-                aria-label="Close product details"
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <div className="absolute bottom-4 left-6 right-6">
-                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#E0506A] mb-1">
-                  {selectedProduct.eyebrow}
+
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pr-12 md:pr-0 text-xs text-purple-200/90">
+                <span className="inline-flex items-center gap-1.5 font-semibold min-w-0">
+                  <Monitor className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{selectedProduct.category} Suite</span>
                 </span>
-                <h2
-                  style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
-                  className="text-2xl sm:text-3xl font-light text-white tracking-tight"
-                >
-                  {selectedProduct.title}
-                </h2>
+                <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-white/10 border border-white/15 shrink-0">
+                  <Smartphone className="w-3 h-3" aria-hidden="true" />
+                  <span>Responsive</span>
+                </span>
+              </div>
+
+              {/* Compact Product Visual Thumbnail */}
+              <div className="relative z-10 mt-5 h-32 sm:h-36 w-full overflow-hidden rounded-2xl border border-white/15 bg-[#1b0e28]">
+                <img
+                  src={selectedProduct.image}
+                  alt={selectedProduct.title}
+                  className="h-full w-full object-cover opacity-90"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#140A24]/75 via-transparent to-transparent"
+                  aria-hidden="true"
+                />
+              </div>
+
+              {/* 4-Square Highlights Grid (dim by default, highlighted on hover) */}
+              <div className="relative z-10 my-5 grid grid-cols-2 gap-2.5">
+                {modalHighlights.map((highlight, idx) => (
+                  <div
+                    key={highlight}
+                    className="group relative overflow-hidden p-3 rounded-xl border bg-white/5 border-white/10 hover:border-purple-400/50 transition-colors duration-300"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#B81020]/70 to-indigo-600/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    />
+                    <div className="relative z-10 text-xs text-purple-200/80 font-medium tabular-nums group-hover:text-white/90 transition-colors duration-300">
+                      Highlight 0{idx + 1}
+                    </div>
+                    <div className="relative z-10 text-xs font-semibold text-white mt-1 line-clamp-2">
+                      {highlight}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="relative z-10 flex flex-wrap gap-1.5">
+                <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-xs font-medium text-purple-100">
+                  {selectedProduct.category}
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-white/10 border border-white/15 text-xs font-medium text-purple-100">
+                  Enterprise Ready
+                </span>
               </div>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-6 sm:p-8 space-y-5">
-              <p className="text-sm sm:text-base text-[#E9DCEB] leading-relaxed">
-                {selectedProduct.tagline}
-              </p>
-
-              <div className="space-y-2.5">
-                <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#E0506A]">
-                  Key Capabilities
+            {/* Right Text Data Panel */}
+            <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div>
+                <div className="md:pr-12">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold tabular-nums bg-[#FDF2F3] text-[#B81020]">
+                    <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{selectedProduct.eyebrow}</span>
+                  </div>
                 </div>
-                <ul className="space-y-2">
-                  {selectedProduct.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm text-[#E9DCEB]">
-                      <CheckCircle2 className="w-4 h-4 text-[#E0506A] shrink-0 mt-0.5" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <h3
+                  id="product-modal-title"
+                  style={{ fontFamily: 'var(--font-jakarta), Georgia, serif' }}
+                  className="font-light text-2xl sm:text-3xl text-slate-900 mt-3 tracking-[-0.02em]"
+                >
+                  {selectedProduct.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+                  {selectedProduct.tagline}
+                </p>
+
+                <div className="mt-5">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7A6B82] mb-2.5">
+                    Key Capabilities
+                  </div>
+                  <ul className="space-y-2.5">
+                    {selectedProduct.bullets.map((b) => (
+                      <li
+                        key={b}
+                        className="flex items-start gap-2.5 text-sm text-slate-700"
+                      >
+                        <CheckCircle2
+                          className="w-4 h-4 text-[#B81020] mt-0.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              {selectedProduct.benefits && selectedProduct.benefits.length > 0 && (
-                <div className="space-y-2.5">
-                  <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#E0506A]">
-                    Key Benefits
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProduct.benefits.map((benefit) => (
-                      <span
-                        key={benefit}
-                        className="px-3 py-1.5 rounded-full bg-white/10 border border-[#E0506A]/35 text-xs text-[#E9DCEB]"
-                      >
-                        ✓ {benefit}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
@@ -488,25 +593,25 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
                       setSelectedProduct(null);
                       onNavigate('contact');
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#502870] to-[#B81020] hover:brightness-110 text-white text-xs font-semibold transition-all cursor-pointer shadow-lg"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#B81020] to-[#B81020] hover:opacity-95 text-white text-xs font-semibold transition-all cursor-pointer"
                   >
                     <span>Request a Demo</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                   {selectedProduct.id === 'pugarch-fsm' && (
                     <Link
                       href="/fsm-privacy-policy"
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F5F0F9] hover:bg-[#EAE0F4] border border-[#502870]/20 text-[#502870] text-xs font-semibold transition-colors"
                     >
                       <span>App Privacy Policy</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
                   )}
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedProduct(null)}
-                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[#E9DCEB] text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Close
                 </button>
@@ -516,6 +621,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
         </div>,
         document.body,
       )}
+
       {/* Smooth bottom blend into the footer */}
       <div
         aria-hidden="true"
