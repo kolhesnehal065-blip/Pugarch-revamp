@@ -565,20 +565,6 @@ export const LIVE_PROJECTS: LiveProject[] = [
     protoKey: 'forest',
   },
   {
-    id: 'sahaj',
-    index: '03',
-    name: 'Sahaj Portal',
-    domain: 'sahaj.pugarch.in',
-    url: 'https://sahaj.pugarch.in/',
-    category: 'Digital Operations',
-    description: 'Unified web platform simplifying multi-step citizen services and departmental operational workflows.',
-    accent: 'red',
-    industries: ['government'],
-    status: 'live',
-    highlights: ['Role-Based Case Tracking', 'Document Verification', 'Automated Citizen Alerts'],
-    image: '/assets/projects/sahaj.jpg',
-  },
-  {
     id: 'fsm-live',
     index: '04',
     name: 'PugArch FSM',
@@ -611,7 +597,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
   {
     id: 'ems-school',
     index: '06',
-    name: 'PugArch EMS',
+    name: 'Employee Management System',
     domain: 'ems.pugarch.in/live-sandbox',
     url: 'https://ems.pugarch.in/live-sandbox',
     category: 'Campus & Workforce OS',
@@ -653,7 +639,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
   {
     id: 'security-guard-ops',
     index: '09',
-    name: 'Guard Patrol & SOS',
+    name: 'Security Management System',
     domain: 'ems.pugarch.in/live-sandbox',
     url: 'https://ems.pugarch.in/live-sandbox',
     category: 'Biometric Patrol & SOS',

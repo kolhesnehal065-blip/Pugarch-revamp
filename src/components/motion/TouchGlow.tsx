@@ -26,22 +26,33 @@ export function TouchGlow() {
   useEffect(() => {
     const el = ref.current;
     if (!enabled || !el) return;
-    const move = (x: number, y: number) => {
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+    let raf = 0;
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.42;
+
+    const flush = () => {
+      raf = 0;
+      el.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
+    };
+    const schedule = (x: number, y: number) => {
+      targetX = x;
+      targetY = y;
+      if (!raf) raf = requestAnimationFrame(flush);
     };
     const onScroll = () => {
       const phase = window.scrollY / 420;
-      move(window.innerWidth * (0.5 + Math.sin(phase) * 0.36), window.innerHeight * (0.42 + Math.cos(phase * 0.7) * 0.2));
+      schedule(window.innerWidth * (0.5 + Math.sin(phase) * 0.36), window.innerHeight * (0.42 + Math.cos(phase * 0.7) * 0.2));
     };
     const onTouch = (e: TouchEvent) => {
       const touch = e.touches[0];
-      if (touch) move(touch.clientX, touch.clientY);
+      if (touch) schedule(touch.clientX, touch.clientY);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('touchstart', onTouch, { passive: true });
     window.addEventListener('touchmove', onTouch, { passive: true });
     return () => {
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('touchstart', onTouch);
       window.removeEventListener('touchmove', onTouch);
@@ -53,7 +64,7 @@ export function TouchGlow() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[5] h-[420px] w-[420px] rounded-full transition-transform duration-700 ease-out"
+      className="pointer-events-none fixed left-0 top-0 z-[5] h-[360px] w-[360px] rounded-full will-change-transform"
       style={{ background: 'radial-gradient(circle, rgba(224,80,106,0.09), rgba(165,116,200,0.06) 40%, transparent 70%)' }}
     />
   );

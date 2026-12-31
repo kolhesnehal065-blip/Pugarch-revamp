@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, type MutableRefObject } from 'react';
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RibbonKey, RIBBONS, smooth, toWorld, ZONES } from './design';
@@ -56,7 +56,7 @@ const worldKeys = (keys: RibbonKey[], zone: number) =>
     return { p: new THREE.Vector3(p[0] + o[0], p[1] + o[1], p[2] + o[2]), w: w / 100 };
   });
 
-function createRibbon(def: (typeof RIBBONS)[number]) {
+function createRibbon(def: (typeof RIBBONS)[number], segments = SEGMENTS) {
   const states = [
     worldKeys(def.about, 1),
     worldKeys(def.wrap, 1),
@@ -69,12 +69,12 @@ function createRibbon(def: (typeof RIBBONS)[number]) {
   const curve = new THREE.CatmullRomCurve3(control, false, 'centripetal');
 
   const geometry = new THREE.BufferGeometry();
-  const positions = new THREE.BufferAttribute(new Float32Array((SEGMENTS + 1) * 6), 3);
-  const uvs = new Float32Array((SEGMENTS + 1) * 4);
+  const positions = new THREE.BufferAttribute(new Float32Array((segments + 1) * 6), 3);
+  const uvs = new Float32Array((segments + 1) * 4);
   const index: number[] = [];
-  for (let i = 0; i <= SEGMENTS; i++) {
-    uvs.set([i / SEGMENTS, 0, i / SEGMENTS, 1], i * 4);
-    if (i < SEGMENTS) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  for (let i = 0; i <= segments; i++) {
+    uvs.set([i / segments, 0, i / segments, 1], i * 4);
+    if (i < segments) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
   }
   geometry.setAttribute('position', positions);
   geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
@@ -114,8 +114,8 @@ function createRibbon(def: (typeof RIBBONS)[number]) {
     const moving12 = Math.sin(Math.min(1, Math.max(0, s - 1)) * Math.PI);
     const moving23 = Math.sin(Math.min(1, Math.max(0, s - 2)) * Math.PI);
     const moving = Math.max(moving12, moving23 * 0.85);
-    for (let i = 0; i <= SEGMENTS; i++) {
-      const u = i / SEGMENTS;
+    for (let i = 0; i <= segments; i++) {
+      const u = i / segments;
       curve.getPoint(u, point);
       curve.getTangent(u, tangent);
       side.crossVectors(forward, tangent).normalize();
@@ -139,7 +139,10 @@ function createRibbon(def: (typeof RIBBONS)[number]) {
 
 /** One set of ribbons that lives across scenes 2, 3 and 4 and is never swapped. */
 export function Ribbons({ journey }: { journey: MutableRefObject<JourneyState> }) {
-  const ribbons = useMemo(() => RIBBONS.map(createRibbon), []);
+  const isPortrait = !!journey.current.portrait;
+  const segments = isPortrait ? 64 : SEGMENTS;
+  const ribbons = useMemo(() => RIBBONS.map((def) => createRibbon(def, segments)), [segments]);
+  const lastUpdate = useRef({ s: -1, workScroll: -1, time: -1 });
   useEffect(
     () => () =>
       ribbons.forEach((r) => {
@@ -150,10 +153,33 @@ export function Ribbons({ journey }: { journey: MutableRefObject<JourneyState> }
   );
   useFrame(({ clock }) => {
     const { s, workScroll } = journey.current;
-    ribbons.forEach((r) => {
-      r.mesh.visible = s > 0.45;
-      if (r.mesh.visible) r.update(s, workScroll, clock.elapsedTime);
-    });
+    const t = clock.elapsedTime;
+    const visible = s > 0.45;
+    if (!visible) {
+      ribbons.forEach((r) => {
+        r.mesh.visible = false;
+      });
+      return;
+    }
+    const needsGeometry =
+      !isPortrait ||
+      Math.abs(s - lastUpdate.current.s) > 0.002 ||
+      Math.abs(workScroll - lastUpdate.current.workScroll) > 0.002 ||
+      t - lastUpdate.current.time > 0.045;
+    if (needsGeometry) {
+      lastUpdate.current.s = s;
+      lastUpdate.current.workScroll = workScroll;
+      lastUpdate.current.time = t;
+      ribbons.forEach((r) => {
+        r.mesh.visible = true;
+        r.update(s, workScroll, t);
+      });
+    } else {
+      ribbons.forEach((r) => {
+        r.mesh.visible = true;
+        r.material.uniforms.uTime.value = t;
+      });
+    }
   });
   return (
     <>

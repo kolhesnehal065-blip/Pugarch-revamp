@@ -95,7 +95,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     id: 'tapaal-management',
     category: 'Government',
     eyebrow: '04 · PAPERLESS CORRESPONDENCE',
-    title: 'Tapaal Management System',
+    title: 'Mail & Dispatch System',
     tagline: 'Paperless Office Correspondence.',
     image: '/assets/projects/tapaal-management.jpg',
     bullets: [
@@ -168,23 +168,10 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     ],
   },
   {
-    id: 'sahaj-portal',
-    category: 'Government',
-    eyebrow: 'DIGITAL OPERATIONS · sahaj.pugarch.in',
-    title: 'Sahaj Portal',
-    tagline: 'Unified citizen & departmental operations portal for transparent governance.',
-    image: '/assets/projects/sahaj.jpg',
-    bullets: [
-      'Role-based workflows & real-time case tracking',
-      'Automated notifications & document verification',
-      'Audit-ready reporting & analytics dashboards',
-    ],
-  },
-  {
     id: 'facility',
     category: 'Facility Management',
     eyebrow: 'FACILITY MANAGEMENT',
-    title: 'FacilityOps',
+    title: 'Facility Management System',
     tagline: 'Effortless facility oversight across workforce, assets & maintenance.',
     image: '/assets/projects/facility-management.jpg',
     bullets: [
@@ -197,7 +184,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     id: 'ems-school',
     category: 'School',
     eyebrow: 'SCHOOL & CAMPUS',
-    title: 'PugArch EMS',
+    title: 'Employee Management System',
     tagline: 'Smarter staff attendance, rosters, payroll & campus administration.',
     image: '/assets/projects/school.jpg',
     bullets: [
@@ -223,7 +210,7 @@ const PRODUCT_CARDS: ProductCardItem[] = [
     id: 'security-guard',
     category: 'Security Guard',
     eyebrow: 'SECURITY GUARD',
-    title: 'Guard Patrol & SOS',
+    title: 'Security Management System',
     tagline: 'Live checkpoint patrolling, QR/NFC scans & instant SOS alerts.',
     image: '/assets/projects/security-guard.jpg',
     bullets: [

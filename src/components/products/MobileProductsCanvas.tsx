@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { smooth } from '../journey/design';
 import { fragmentShader, vertexShader } from '../journey/Ribbons';
 
-const RIBBON_SEGMENTS = 48;
+const RIBBON_SEGMENTS = 36;
 
 /** [nx (-1..1), ny (-1..1), z, relative half-width] */
 type ProductRibbonKey = [number, number, number, number];
@@ -191,13 +191,13 @@ function ProductsMobileRibbons({ scrollProgress }: { scrollProgress: MutableRefO
     smoothScroll.current = THREE.MathUtils.damp(
       smoothScroll.current,
       scrollProgress.current,
-      4.5,
-      delta,
+      5.0,
+      Math.min(delta, 0.05),
     );
     const t = clock.elapsedTime;
     const needsGeometry =
-      Math.abs(smoothScroll.current - lastUpdate.current.scroll) > 0.001 ||
-      t - lastUpdate.current.time > 0.05;
+      Math.abs(smoothScroll.current - lastUpdate.current.scroll) > 0.002 ||
+      t - lastUpdate.current.time > 0.06;
     if (needsGeometry) {
       lastUpdate.current.scroll = smoothScroll.current;
       lastUpdate.current.time = t;
@@ -229,8 +229,8 @@ function ProductsMobileRings({ scrollProgress }: { scrollProgress: MutableRefObj
     smoothScroll.current = THREE.MathUtils.damp(
       smoothScroll.current,
       scrollProgress.current,
-      4,
-      delta,
+      4.5,
+      Math.min(delta, 0.05),
     );
     const t = clock.elapsedTime;
     const scale = Math.min(viewport.width, viewport.height) * 0.24;
@@ -278,8 +278,8 @@ function ProductsMobileCubes({ scrollProgress }: { scrollProgress: MutableRefObj
     smoothScroll.current = THREE.MathUtils.damp(
       smoothScroll.current,
       scrollProgress.current,
-      4,
-      delta,
+      4.5,
+      Math.min(delta, 0.05),
     );
     const t = clock.elapsedTime;
     const halfW = viewport.width * 0.5;
@@ -367,7 +367,7 @@ export default function MobileProductsCanvas({
     <Canvas
       frameloop={active ? 'always' : 'never'}
       flat
-      dpr={[1, 1.25]}
+      dpr={1}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 42, near: 0.1, far: 45, position: [0, 0, 12] }}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}

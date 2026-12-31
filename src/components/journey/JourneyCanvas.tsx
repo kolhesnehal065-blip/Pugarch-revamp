@@ -42,8 +42,9 @@ function SmoothSync({
     const dt = Math.min(delta, 0.05);
     const src = source.current;
     const dst = target.current;
-    dst.s = THREE.MathUtils.damp(dst.s, src.s, 4.0, dt);
-    dst.workScroll = THREE.MathUtils.damp(dst.workScroll, src.workScroll, 4.0, dt);
+    const speed = src.portrait ? 6.5 : 4.0;
+    dst.s = THREE.MathUtils.damp(dst.s, src.s, speed, dt);
+    dst.workScroll = THREE.MathUtils.damp(dst.workScroll, src.workScroll, speed, dt);
     dst.portrait = src.portrait;
     dst.tops = src.tops;
     dst.pointerX = src.pointerX;
@@ -68,7 +69,7 @@ export default function JourneyCanvas({
     <Canvas
       frameloop={active ? 'always' : 'never'}
       flat
-      dpr={[1, journey.current.portrait ? 1.5 : 1.75]}
+      dpr={journey.current.portrait ? [1, 1.1] : [1, 1.75]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, near: 0.1, far: 90, position: [0, 0, CAMERA_D] }}
       style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}
