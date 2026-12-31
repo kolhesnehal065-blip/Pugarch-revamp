@@ -384,7 +384,7 @@ export function CinematicFooter({
     >
       <FooterBackdrop />
 
-      <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-4 pt-3 md:pb-8 md:pt-6">
+      <div className="relative z-10 mx-auto w-[min(94%,92rem)] pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:pb-8 md:pt-6">
 
         {/* Main footer glass panel */}
         <div data-ft="panel" className="will-change-transform">

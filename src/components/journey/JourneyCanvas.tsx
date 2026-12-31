@@ -79,12 +79,6 @@ export default function JourneyCanvas({
         height: '100%',
         zIndex: 0,
         pointerEvents: 'none',
-        ...(journey.current.portrait
-          ? {
-              maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-            }
-          : undefined),
       }}
       aria-hidden="true"
       onCreated={() => onStage?.('rendering')}

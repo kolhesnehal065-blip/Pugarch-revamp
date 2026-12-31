@@ -131,15 +131,28 @@ function Platform() {
 }
 
 /** Perspective floor lines, towers, orbital paths and travelling lights. */
-function Architecture() {
+function Architecture({ extendFloor }: { extendFloor: boolean }) {
   const floor = useMemo(() => {
     const pts: THREE.Vector3[] = [];
     const push = (a: number, b: number, c: number, d: number) =>
       pts.push(new THREE.Vector3(...toWorld(a, b, -1)), new THREE.Vector3(...toWorld(c, d, -1)));
-    for (let i = -7; i <= 7; i++) push(836 + i * 55, 668, 836 + i * 330, 960);
-    [672, 690, 718, 762, 832, 935].forEach((py) => push(-200, py, 1872, py));
+    // On mobile portrait (<768px), extend perspective rays & rows far past the bottom viewport
+    // edge so the floor grid never stops mid-screen as a hard horizontal cutoff.
+    const endY = extendFloor ? 1480 : 960;
+    const t = (endY - 668) / (960 - 668);
+    for (let i = -7; i <= 7; i++) {
+      const startX = 836 + i * 55;
+      const endX = startX + i * 275 * t;
+      push(startX, 668, endX, endY);
+    }
+    const rows = extendFloor
+      ? [672, 690, 718, 762, 832, 935, 1080, 1260, 1470]
+      : [672, 690, 718, 762, 832, 935];
+    const rowMinX = extendFloor ? -600 : -200;
+    const rowMaxX = extendFloor ? 2272 : 1872;
+    rows.forEach((py) => push(rowMinX, py, rowMaxX, py));
     return new THREE.BufferGeometry().setFromPoints(pts);
-  }, []);
+  }, [extendFloor]);
   const paths = useMemo(
     () => [
       makeTube([[330, 262, -1], [130, 290, 0], [34, 305, 0.4], [90, 370, 0.8], [330, 480, 0.6], [640, 580, -2], [900, 620, -4]], 0.014),
@@ -245,7 +258,7 @@ export function HeroWorld({ journey }: { journey: MutableRefObject<JourneyState>
       <Globe portrait={!!journey.current.portrait} squeeze={squeeze} journey={journey} />
       <Platform />
       <group scale={[squeeze, 1, 1]}>
-        <Architecture />
+        <Architecture extendFloor={!!journey.current.portrait && size.width < 768} />
       </group>
     </group>
   );
